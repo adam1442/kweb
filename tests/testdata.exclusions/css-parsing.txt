@@ -1,0 +1,1 @@
+# css-parsing-tests exclusions: "<file>#<index><TAB><reason>". One reason per entry; no entry may pass (stale entries fail the suite).

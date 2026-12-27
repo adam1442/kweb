@@ -1,0 +1,4 @@
+# The CSS syntax tree exposes many small node types and properties whose meaning is given by the
+# CSS specifications and docs/reference/css-parser.md; type-level XML docs are required, member-level are not (ADR-0022).
+[*.cs]
+dotnet_diagnostic.CS1591.severity = none
