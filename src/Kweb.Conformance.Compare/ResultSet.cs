@@ -10,6 +10,7 @@ internal sealed class ResultSet
         PropertyNameCaseInsensitive = true,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         WriteIndented = true,
+        NewLine = "\n",
     };
 
     private ResultSet(string directory, SortedDictionary<string, ResultDocument> documents)

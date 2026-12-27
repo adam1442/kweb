@@ -56,6 +56,7 @@ internal sealed record FeaturesFile(int Schema, SourceInfo Source, IReadOnlyDict
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         PropertyNameCaseInsensitive = true,
         WriteIndented = true,
+        NewLine = "\n",
         DefaultIgnoreCondition = JsonIgnoreCondition.Never,
     };
 
