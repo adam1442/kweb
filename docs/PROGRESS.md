@@ -85,6 +85,8 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 - Hostile-repetition tests raised to 30 000–100 000 repetitions and extended with `<div>`, `<div><span>`, `<ul><li>`, `<a><b>`, `<a><div>`, `<b></i>`, `<span></div>`, `<noscript><a>`; suite now 756 tests, all passing locally (html5lib results unchanged); `Kweb.Syntax.Bench --quick` min 38 ms (unchanged).
 - CI of the previous commit `3df26b1`: run https://github.com/adam1442/kweb/actions/runs/52163363703 green on ubuntu and windows (748/748); the Linux perf step printed parse median 68.6 ms / min 36.2 ms / max 88.7 ms for the 1 MB document.
 
+- CI of the fix commit `e8a7d6e`: run https://github.com/adam1442/kweb/actions/runs/52167421587 (`ci`) and the `conformance` run are green (jobs: see run page; Kweb.Syntax.Tests 756/756 on ubuntu).
+
 ### Not done / not verified
 
 - No depth limit like Blink's 512 (changes trees for deep input; ADR-0020 item 9). Pathological nesting is now handled without a limit (see "Handoff fix" below); very deep trees must be walked iteratively by consumers.
