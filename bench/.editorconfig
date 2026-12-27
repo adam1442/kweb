@@ -1,0 +1,8 @@
+[*.cs]
+# BenchmarkDotNet requires public, non-sealed benchmark classes in an executable; this is not a library.
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA1852.severity = none
+dotnet_diagnostic.CA1303.severity = none
+dotnet_diagnostic.CA5394.severity = none
+dotnet_diagnostic.CA1707.severity = none

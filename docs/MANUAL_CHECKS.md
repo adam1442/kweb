@@ -19,3 +19,10 @@ Things a human must look at. Agents never tick these and never claim the feature
 - [ ] **Anti-aliasing heuristic.** Once kweb output exists (prompt 09), look at `diff` images of text cases and confirm yellow (ignored) pixels are only glyph edges, not missing strokes. The heuristic is an own implementation; its quality is judged visually.
 - [ ] **Cross-machine behaviour.** The harness proves same-machine stability only. Run the capture on a second OS image/runner type and inspect how many pixels differ before relying on committed pixel baselines anywhere.
 - [ ] **Paper constants.** Re-read Kotsarenko & Ramos (2010) and Vysniauskas (2009) and confirm the weights and the anti-aliasing rules quoted in ADR-0019.
+
+## Prompt 03 — HTML parser
+
+- [ ] **Spec drift review.** Re-read https://html.spec.whatwg.org/multipage/parsing.html (select handling, processing instructions) and confirm ADR-0020 still describes the standard; if the "in select" mode or the PI tokens changed again, move the corpus pin and review `tests/testdata.exclusions/html5lib.txt` line by line.
+- [ ] **webkit02 select case.** Check `<font><select><option>a</option></font></select>` in a current Chromium/Firefox (`document.body.innerHTML` after `innerHTML` assignment) against the exclusion `tree:webkit02.dat#48` — the exclusion reasons that the current spec text yields the adoption-agency result; no browser was available to confirm.
+- [ ] **Licence read.** `entities.json` and the specification tables are © WHATWG (CC BY 4.0 for the text); confirm the attribution in `THIRD_PARTY_NOTICES.md` is sufficient for a commercial product.
+- [ ] **Performance on real hardware.** Run `dotnet run -c Release --project bench/Kweb.Syntax.Bench -- --quick` on a typical developer laptop and on the CI runner type; compare with the numbers in `docs/PERF.md` (the budget is 150 ms for 1 MB).

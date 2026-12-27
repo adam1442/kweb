@@ -34,3 +34,8 @@ Avalonia family 12.2.2, SkiaSharp 3.119.4, StreamJsonRpc 2.26.154, BenchmarkDotN
 | w3c/webref data via @webref/css 8.8.4 and @webref/elements 2.9.2 | snapshot in `tools/matrix/snapshot/` | MIT (`LICENSE-webref.txt`) | feature inventory of the support matrix |
 
 Licence expressions are those declared by the packages/repositories (npm manifests, GitHub licence API) and the licence files shipped with the fonts, read on 2026-12-27. Playwright and ajv licences are from their npm manifests and were not re-read in their repositories.
+
+## HTML parser data and test corpus (prompt 03)
+
+- `src/Kweb.Syntax/Html/NamedCharacterReferences.Generated.cs`, `HtmlForeignTables.Generated.cs` and `HtmlQuirks.Generated.cs` are generated from tables of the WHATWG HTML Living Standard (https://html.spec.whatwg.org/, including `entities.json`), Copyright © WHATWG (Apple, Google, Mozilla, Microsoft), licensed under CC BY 4.0 (see https://whatwg.org/ and the licence notice of the standard).
+- The html5lib-tests corpus (https://github.com/html5lib/html5lib-tests, MIT licence) is downloaded by `tools/fetch-testdata.sh` into the gitignored `tests/testdata/`; it is not redistributed in this repository.
