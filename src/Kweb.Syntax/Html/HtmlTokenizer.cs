@@ -3,7 +3,7 @@ using System.Globalization;
 
 namespace Kweb.Syntax.Html;
 
-/// <summary>Tokenizer states (WHATWG HTML §13.2.5). Character-reference states are folded into one routine, see ADR-0017.</summary>
+/// <summary>Tokenizer states (WHATWG HTML §13.2.5). Character-reference states are folded into one routine, see ADR-0020.</summary>
 internal enum TokenizerState
 {
     Data,

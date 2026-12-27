@@ -24,7 +24,7 @@ public class Html5libTests
         int failed = 0;
         if (!doc.RootElement.TryGetProperty("tests", out JsonElement tests))
         {
-            // xmlViolation.test uses a different root key ("xmlViolationTests"): kweb does not implement XML coercion (ADR-0017).
+            // xmlViolation.test uses a different root key ("xmlViolationTests"): kweb does not implement XML coercion (ADR-0020).
             Assert.True(Html5libFixtures.Exclusions.ContainsKey($"tokenizer:{file}#*"), $"{file} has no 'tests' key and is not excluded");
             return;
         }
@@ -89,7 +89,7 @@ public class Html5libTests
             bool expectFailure = Html5libFixtures.Exclusions.ContainsKey(id);
             if (c.ScriptOn)
             {
-                // Scripting is always off in kweb (ADR-0017): '#script-on' cases are excluded by construction and listed in html5lib.txt.
+                // Scripting is always off in kweb (ADR-0020): '#script-on' cases are excluded by construction and listed in html5lib.txt.
                 Assert.True(expectFailure, $"{id} is script-on and must be listed in html5lib.txt");
                 excluded++;
                 continue;

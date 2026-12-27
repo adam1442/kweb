@@ -35,7 +35,7 @@ internal enum ScopeKind
     Table,
 }
 
-/// <summary>The WHATWG HTML tree construction algorithm (§13.2.6), scripting flag always off (ADR-0017).</summary>
+/// <summary>The WHATWG HTML tree construction algorithm (§13.2.6), scripting flag always off (ADR-0020).</summary>
 internal sealed partial class HtmlTreeBuilder
 {
     private readonly HtmlTokenizer _tokenizer;

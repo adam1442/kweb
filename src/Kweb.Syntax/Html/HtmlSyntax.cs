@@ -64,7 +64,7 @@ public enum HtmlSyntaxKind
 
 /// <summary>
 /// Base class of the immutable HTML syntax tree. Nodes hold absolute source offsets and no parent pointer,
-/// so a subtree can be reused by an incremental parser (see ADR-0020).
+/// so a subtree can be reused by an incremental parser (see ADR-0021).
 /// </summary>
 public abstract class HtmlSyntaxNode
 {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads the html5lib-tests corpus (MIT licence, https://github.com/html5lib/html5lib-tests) at pinned commits into tests/testdata/.
 # The directory is gitignored and re-fetched in CI. Tree-construction tests were moved to web-platform-tests upstream
-# (commit 224991e); the last commit that still contains the .dat files is pinned separately (see ADR-0017).
+# (commit 224991e); the last commit that still contains the .dat files is pinned separately (see ADR-0020).
 set -euo pipefail
 TOKENIZER_COMMIT=c5495c539ca8a79c3c5107f5f14010bcff9a35d5
 TREE_COMMIT=9329e64694e7835d0dcff9811e22856ef6ad16f9

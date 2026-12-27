@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace Kweb.Syntax.Html;
 
 /// <summary>
-/// Error-tolerant HTML parser implementing the WHATWG HTML parsing algorithm (scripting disabled, see ADR-0017).
+/// Error-tolerant HTML parser implementing the WHATWG HTML parsing algorithm (scripting disabled, see ADR-0020).
 /// Parsing never throws; every problem is reported as a diagnostic and the tree is repaired the way browsers repair it.
 /// </summary>
 public static class HtmlParser
