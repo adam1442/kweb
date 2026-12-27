@@ -33,6 +33,78 @@ Kweb.Syntax.DiagnosticSeverity.Error = 1 -> Kweb.Syntax.DiagnosticSeverity
 Kweb.Syntax.DiagnosticSeverity.Hint = 4 -> Kweb.Syntax.DiagnosticSeverity
 Kweb.Syntax.DiagnosticSeverity.Information = 3 -> Kweb.Syntax.DiagnosticSeverity
 Kweb.Syntax.DiagnosticSeverity.Warning = 2 -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.Html.AttributeSyntax
+Kweb.Syntax.Html.AttributeSyntax.Name.get -> string!
+Kweb.Syntax.Html.AttributeSyntax.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Html.AttributeSyntax.Namespace.get -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.AttributeSyntax.Prefix.get -> string?
+Kweb.Syntax.Html.AttributeSyntax.QualifiedName.get -> string!
+Kweb.Syntax.Html.AttributeSyntax.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Html.AttributeSyntax.Value.get -> string!
+Kweb.Syntax.Html.AttributeSyntax.ValueSpan.get -> Kweb.Syntax.TextSpan?
+Kweb.Syntax.Html.CommentSyntax
+Kweb.Syntax.Html.CommentSyntax.Data.get -> string!
+Kweb.Syntax.Html.DoctypeSyntax
+Kweb.Syntax.Html.DoctypeSyntax.ForceQuirks.get -> bool
+Kweb.Syntax.Html.DoctypeSyntax.Name.get -> string!
+Kweb.Syntax.Html.DoctypeSyntax.PublicId.get -> string?
+Kweb.Syntax.Html.DoctypeSyntax.SystemId.get -> string?
+Kweb.Syntax.Html.ElementSyntax
+Kweb.Syntax.Html.ElementSyntax.Attributes.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Html.AttributeSyntax!>
+Kweb.Syntax.Html.ElementSyntax.EndTagSpan.get -> Kweb.Syntax.TextSpan?
+Kweb.Syntax.Html.ElementSyntax.GetAttribute(string! name) -> Kweb.Syntax.Html.AttributeSyntax?
+Kweb.Syntax.Html.ElementSyntax.HasImpliedEndTag.get -> bool
+Kweb.Syntax.Html.ElementSyntax.HasSelfClosingSyntax.get -> bool
+Kweb.Syntax.Html.ElementSyntax.IsTemplate.get -> bool
+Kweb.Syntax.Html.ElementSyntax.Name.get -> string!
+Kweb.Syntax.Html.ElementSyntax.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Html.ElementSyntax.Namespace.get -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.ElementSyntax.StartTagSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Html.FragmentContext
+Kweb.Syntax.Html.FragmentContext.FragmentContext(string! localName, Kweb.Syntax.Html.HtmlNamespace ns = Kweb.Syntax.Html.HtmlNamespace.Html, bool isHtmlIntegrationPoint = false) -> void
+Kweb.Syntax.Html.FragmentContext.IsHtmlIntegrationPoint.get -> bool
+Kweb.Syntax.Html.FragmentContext.LocalName.get -> string!
+Kweb.Syntax.Html.FragmentContext.Namespace.get -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlDocumentSyntax
+Kweb.Syntax.Html.HtmlDocumentSyntax.IsFragment.get -> bool
+Kweb.Syntax.Html.HtmlDocumentSyntax.QuirksMode.get -> Kweb.Syntax.Html.HtmlQuirksMode
+Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.Html = 1 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.MathMl = 3 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.None = 0 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.Svg = 2 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.XLink = 4 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.Xml = 5 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlNamespace.Xmlns = 6 -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Syntax.Html.HtmlParseOptions
+Kweb.Syntax.Html.HtmlParseOptions.HtmlParseOptions() -> void
+Kweb.Syntax.Html.HtmlParseOptions.ReportDiagnostics.get -> bool
+Kweb.Syntax.Html.HtmlParseOptions.ReportDiagnostics.init -> void
+Kweb.Syntax.Html.HtmlParser
+Kweb.Syntax.Html.HtmlQuirksMode
+Kweb.Syntax.Html.HtmlQuirksMode.LimitedQuirks = 1 -> Kweb.Syntax.Html.HtmlQuirksMode
+Kweb.Syntax.Html.HtmlQuirksMode.NoQuirks = 0 -> Kweb.Syntax.Html.HtmlQuirksMode
+Kweb.Syntax.Html.HtmlQuirksMode.Quirks = 2 -> Kweb.Syntax.Html.HtmlQuirksMode
+Kweb.Syntax.Html.HtmlSerializer
+Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxKind.Comment = 3 -> Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxKind.Doctype = 4 -> Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxKind.Document = 0 -> Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxKind.Element = 1 -> Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxKind.ProcessingInstruction = 5 -> Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxKind.Text = 2 -> Kweb.Syntax.Html.HtmlSyntaxKind
+Kweb.Syntax.Html.HtmlSyntaxNode
+Kweb.Syntax.Html.HtmlSyntaxNode.IsImplied.get -> bool
+Kweb.Syntax.Html.HtmlSyntaxNode.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Html.HtmlTreeDump
+Kweb.Syntax.Html.ParseResult
+Kweb.Syntax.Html.ParseResult.Diagnostics.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Diagnostic!>
+Kweb.Syntax.Html.ParseResult.Root.get -> Kweb.Syntax.Html.HtmlDocumentSyntax!
+Kweb.Syntax.Html.ProcessingInstructionSyntax
+Kweb.Syntax.Html.ProcessingInstructionSyntax.Data.get -> string!
+Kweb.Syntax.Html.ProcessingInstructionSyntax.Target.get -> string!
+Kweb.Syntax.Html.TextSyntax
+Kweb.Syntax.Html.TextSyntax.Text.get -> string!
 Kweb.Syntax.LinePosition
 Kweb.Syntax.LinePosition.Character.get -> int
 Kweb.Syntax.LinePosition.CompareTo(Kweb.Syntax.LinePosition other) -> int
@@ -97,10 +169,19 @@ Kweb.Syntax.TextSpan.Start.get -> int
 Kweb.Syntax.TextSpan.TextSpan() -> void
 Kweb.Syntax.TextSpan.TextSpan(int start, int length) -> void
 Kweb.Syntax.WellKnownDiagnostics
+abstract Kweb.Syntax.Html.HtmlSyntaxNode.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
 override Kweb.Syntax.Diagnostic.Equals(object? obj) -> bool
 override Kweb.Syntax.Diagnostic.GetHashCode() -> int
 override Kweb.Syntax.Diagnostic.ToString() -> string!
 override Kweb.Syntax.DiagnosticDescriptor.ToString() -> string!
+override Kweb.Syntax.Html.CommentSyntax.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
+override Kweb.Syntax.Html.DoctypeSyntax.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
+override Kweb.Syntax.Html.ElementSyntax.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Html.HtmlSyntaxNode!>
+override Kweb.Syntax.Html.ElementSyntax.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
+override Kweb.Syntax.Html.HtmlDocumentSyntax.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Html.HtmlSyntaxNode!>
+override Kweb.Syntax.Html.HtmlDocumentSyntax.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
+override Kweb.Syntax.Html.ProcessingInstructionSyntax.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
+override Kweb.Syntax.Html.TextSyntax.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
 override Kweb.Syntax.LinePosition.GetHashCode() -> int
 override Kweb.Syntax.LinePosition.ToString() -> string!
 override Kweb.Syntax.LinePositionSpan.GetHashCode() -> int
@@ -113,6 +194,12 @@ static Kweb.Syntax.Diagnostic.Create(Kweb.Syntax.DiagnosticDescriptor! descripto
 static Kweb.Syntax.Diagnostic.operator !=(Kweb.Syntax.Diagnostic? left, Kweb.Syntax.Diagnostic? right) -> bool
 static Kweb.Syntax.Diagnostic.operator ==(Kweb.Syntax.Diagnostic? left, Kweb.Syntax.Diagnostic? right) -> bool
 static Kweb.Syntax.DiagnosticDescriptor.IsValidId(string? id) -> bool
+static Kweb.Syntax.Html.HtmlParseOptions.Default.get -> Kweb.Syntax.Html.HtmlParseOptions!
+static Kweb.Syntax.Html.HtmlParser.IsVoidElement(string! name) -> bool
+static Kweb.Syntax.Html.HtmlParser.Parse(Kweb.Syntax.SourceText! text, Kweb.Syntax.Html.HtmlParseOptions? options = null) -> Kweb.Syntax.Html.ParseResult!
+static Kweb.Syntax.Html.HtmlParser.ParseFragment(Kweb.Syntax.SourceText! text, Kweb.Syntax.Html.FragmentContext! context, Kweb.Syntax.Html.HtmlParseOptions? options = null) -> Kweb.Syntax.Html.ParseResult!
+static Kweb.Syntax.Html.HtmlSerializer.Serialize(Kweb.Syntax.Html.HtmlSyntaxNode! node, bool includeSelf = false) -> string!
+static Kweb.Syntax.Html.HtmlTreeDump.Dump(Kweb.Syntax.Html.HtmlSyntaxNode! node) -> string!
 static Kweb.Syntax.LinePosition.operator !=(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
 static Kweb.Syntax.LinePosition.operator <(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
 static Kweb.Syntax.LinePosition.operator <=(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
@@ -133,6 +220,7 @@ static Kweb.Syntax.TextSpan.operator ==(Kweb.Syntax.TextSpan left, Kweb.Syntax.T
 static Kweb.Syntax.TextSpan.operator >(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
 static Kweb.Syntax.TextSpan.operator >=(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
 static Kweb.Syntax.WellKnownDiagnostics.ScriptNotSupported.get -> Kweb.Syntax.DiagnosticDescriptor!
+virtual Kweb.Syntax.Html.HtmlSyntaxNode.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Html.HtmlSyntaxNode!>
 ~override Kweb.Syntax.LinePosition.Equals(object obj) -> bool
 ~override Kweb.Syntax.LinePositionSpan.Equals(object obj) -> bool
 ~override Kweb.Syntax.LinePositionSpan.ToString() -> string

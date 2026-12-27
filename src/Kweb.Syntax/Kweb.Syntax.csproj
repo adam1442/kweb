@@ -4,4 +4,8 @@
     <Description>Text primitives, source text, spans and diagnostics shared by all kweb tools.</Description>
     <PackageTags>kweb;html;css;syntax</PackageTags>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kweb.Syntax.Tests" />
+    <InternalsVisibleTo Include="Kweb.Syntax.Bench" />
+  </ItemGroup>
 </Project>
