@@ -1156,7 +1156,7 @@ internal sealed partial class HtmlTreeBuilder
                 Pop();
             }
 
-            Reprocess(t);
+            ProcessMode(t);
             return;
         }
 
@@ -1178,6 +1178,24 @@ internal sealed partial class HtmlTreeBuilder
 
     private void ForeignEndTag(HtmlToken t)
     {
+        if (t.Name is "br" or "p")
+        {
+            Err(HtmlParseError.UnexpectedElementInForeignContent);
+            while (_stack.Count > 1)
+            {
+                HtmlNode current = CurrentNode;
+                if (current.Namespace == HtmlNamespace.Html || IsMathTextIntegrationPoint(current) || IsHtmlIntegrationPoint(current))
+                {
+                    break;
+                }
+
+                Pop();
+            }
+
+            ProcessMode(t);
+            return;
+        }
+
         int i = _stack.Count - 1;
         HtmlNode node = _stack[i];
         if (!string.Equals(node.Name, t.Name, StringComparison.OrdinalIgnoreCase))

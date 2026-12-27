@@ -1,0 +1,19 @@
+# html5lib exclusions: "<kind>:<file>#<index><TAB><reason>". One reason per entry; no entry may pass (stale entries fail the suite).
+tokenizer:xmlViolation.test#*	kweb does not implement the XML-compatibility coercion mode; the file uses a different root key (ADR-0017)
+tree:tests16.dat#83	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:tests16.dat#85	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:tests16.dat#87	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:tests16.dat#180	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:tests16.dat#182	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:tests16.dat#184	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:tests5.dat#15	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:webkit02.dat#1	case requires scripting (#script-on); the scripting flag is always off in kweb (ADR-0017)
+tree:html5test-com.dat#11	expects a bogus comment for "<?"; the current WHATWG tokenizer produces a processing instruction or a different bogus comment (spec change after the pinned corpus, ADR-0017)
+tree:tests1.dat#39	expects a bogus comment for "<?"; the current WHATWG tokenizer produces a processing instruction or a different bogus comment (spec change after the pinned corpus, ADR-0017)
+tree:tests1.dat#43	expects a bogus comment for "<?"; the current WHATWG tokenizer produces a processing instruction or a different bogus comment (spec change after the pinned corpus, ADR-0017)
+tree:tests1.dat#46	expects a bogus comment for "<?"; the current WHATWG tokenizer produces a processing instruction or a different bogus comment (spec change after the pinned corpus, ADR-0017)
+tree:webkit02.dat#44	customizable-select <selectedcontent> option cloning is a DOM mutation algorithm (HTML §4.10.7), not part of parsing; the syntax tree has no such step
+tree:webkit02.dat#45	customizable-select <selectedcontent> option cloning is a DOM mutation algorithm (HTML §4.10.7), not part of parsing; the syntax tree has no such step
+tree:webkit02.dat#46	customizable-select <selectedcontent> option cloning is a DOM mutation algorithm (HTML §4.10.7), not part of parsing; the syntax tree has no such step
+tree:webkit02.dat#47	customizable-select <selectedcontent> option cloning is a DOM mutation algorithm (HTML §4.10.7), not part of parsing; the syntax tree has no such step
+tree:webkit02.dat#48	expectation predates removal of the "in select" insertion mode: the current WHATWG text has no such mode, so </font> runs the adoption agency across the special element select; NOT yet cross-checked against WPT (see PROGRESS)
