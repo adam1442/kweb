@@ -76,8 +76,8 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 - 748 tests passed, 0 failed (includes 14 tokenizer files / 6820 tests / 7046 runs and 57 tree-construction files / 1792 cases; 17 tree cases excluded with reasons, 1 tokenizer file excluded). Corpus-size guard test prevents a vacuous pass.
 - Fuzz: 100 000 random inputs without exception, spans in range and nested, token+error coverage of the input, in about 10 s.
-- Performance: `Kweb.Syntax.Bench --quick`: median 48 ms for a 1 000 555-character document (budget 150 ms) with default GC settings; tokenizer alone 14 ms. Under `DOTNET_GCHeapHardLimit=0x60000000` (sandbox setting) the median is 201 ms, i.e. the budget is missed in that constrained configuration (see PERF.md).
-- CI: see the end of this section (filled in after the push).
+- Performance (sandbox, noisy): `Kweb.Syntax.Bench --quick` median 48–103 ms, min 40–50 ms for a 1 000 555-character document (budget 150 ms); tokenizer alone 14 ms. Under `DOTNET_GCHeapHardLimit=0x60000000` (sandbox setting) the median is 201 ms, i.e. the budget is missed in that constrained configuration (see PERF.md).
+- CI, commit `9723d52`: run https://github.com/adam1442/kweb/actions/runs/52162977735 — `build-test (ubuntu-latest)` success (Kweb.Syntax.Tests 748/748), `build-test (windows-latest)` success (748/748), `docs-check` success, `secret-scan` success; the Linux perf step printed parse median 120.9 ms / min 101.5 ms / max 157.1 ms for the 1 MB document (budget 150 ms: met by median, thin margin; the gate was then changed to the best of 15 runs because of runner noise). A later commit (allocation tweaks, GC/PGO settings of the bench) is verified by its own CI run, see the final message of the prompt.
 
 ### Not done / not verified
 

@@ -386,12 +386,13 @@ internal sealed partial class HtmlTreeBuilder
 
         if (previous is { Kind: HtmlSyntaxKind.Text })
         {
-            previous.Text!.Append(text);
+            previous.Text ??= new StringBuilder(previous.TextValue);
+            previous.Text.Append(text);
             previous.LeafSpan = TextSpan.FromBounds(Math.Min(previous.LeafSpan.Start, span.Start), Math.Max(previous.LeafSpan.End, span.End));
             return;
         }
 
-        var node = new HtmlNode(HtmlSyntaxKind.Text) { Text = new StringBuilder(text), LeafSpan = span };
+        var node = new HtmlNode(HtmlSyntaxKind.Text) { TextValue = text, LeafSpan = span };
         parent.InsertBefore(node, before);
     }
 
@@ -427,7 +428,18 @@ internal sealed partial class HtmlTreeBuilder
 
     private bool StackContains(HtmlNode n) => _stack.LastIndexOf(n) >= 0;
 
-    private bool HasHtmlOnStack(string name) => _stack.FindLastIndex(n => n.IsHtml(name)) >= 0;
+    private bool HasHtmlOnStack(string name)
+    {
+        for (int i = _stack.Count - 1; i >= 0; i--)
+        {
+            if (_stack[i].IsHtml(name))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private static bool IsScopeBoundary(HtmlNode n, ScopeKind kind)
     {

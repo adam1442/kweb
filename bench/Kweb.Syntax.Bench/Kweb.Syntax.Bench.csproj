@@ -4,6 +4,9 @@
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <RootNamespace>Kweb.Syntax.Bench</RootNamespace>
+    <!-- Steady-state throughput: no background GC thread, no PGO instrumentation overhead during the timed runs. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />

@@ -4,7 +4,7 @@ Budgets come from [SPEC §10](SPEC.md). A budget is "met" only with a measuremen
 
 | Budget | Target | Measured | Environment | Date | Commit | Status |
 |---|---|---|---|---|---|---|
-| Parse 1 MB of HTML | < 150 ms | median 48 ms (min 40 ms), generated 1 000 555-char document, `--quick` mode of `bench/Kweb.Syntax.Bench`; under a 1.5 GB `DOTNET_GCHeapHardLimit` (the sandbox setting) the same run takes median 201 ms | sandbox: linux x64, 2 CPUs, .NET 11.0.101, Release, workstation non-concurrent GC | 2026-12-27 | see git log of prompt 03 | met without GC heap limit; CI value to be read from the `ci` log; **missed under the sandbox heap limit** (allocation-bound: ~165k tokens, one object per token/node; plan: pool tokens and attribute lists, avoid per-node lists) |
+| Parse 1 MB of HTML | < 150 ms | **GitHub Actions ubuntu-latest (CI run of commit 9723d52): median 120.9 ms, min 101.5 ms, max 157.1 ms** (generated 1 000 555-char document, `bench/Kweb.Syntax.Bench -- --quick`, 15 runs after warm-up). Sandbox (2 CPUs, noisy): median 48–103 ms, min 40–50 ms; tokenizer alone 14 ms; with a 1.5 GB `DOTNET_GCHeapHardLimit` median 201 ms | CI: ubuntu-latest, Release, .NET 11.0.101 | 2026-12-27 | 9723d52 | met on CI by median and best run, but with little margin (max run 157 ms); the CI gate uses the best of 15 runs. Allocation-bound (~165k tokens, one object per token/node); plan: pool tokens/attribute lists and avoid per-node lists if the margin shrinks |
 | Layout of 5 000 boxes | < 30 ms | — | — | — | — | not measured |
 | Steady-state memory of an empty window | < 120 MB | — | — | — | — | not measured |
 

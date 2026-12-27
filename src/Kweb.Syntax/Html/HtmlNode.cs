@@ -16,6 +16,7 @@ internal sealed class HtmlNode
     public HtmlNode? Parent;
     public List<HtmlNode>? Children;
     public StringBuilder? Text;
+    public string? TextValue;
     public string Data = string.Empty;
     public string? PublicId;
     public string? SystemId;
@@ -141,7 +142,7 @@ internal sealed class HtmlNode
         switch (Kind)
         {
             case HtmlSyntaxKind.Text:
-                Frozen = new TextSyntax(LeafSpan, Text!.ToString(), Implied);
+                Frozen = new TextSyntax(LeafSpan, Text?.ToString() ?? TextValue ?? string.Empty, Implied);
                 break;
             case HtmlSyntaxKind.Comment:
                 Frozen = new CommentSyntax(LeafSpan, Data);
