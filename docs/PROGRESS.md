@@ -211,7 +211,7 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 02 — Conformance harness: Chromium capture, comparer, matrix tool
 
-- State: `partial` (CI result of the final commit not yet recorded; see "Verified")
+- State: `done` (harness, comparer, matrix tool and CI proven; kweb-side runner and any promotion of statuses belong to later prompts, see "Not done")
 
 ### Implemented
 
@@ -228,7 +228,8 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 - Local (SDK 11.0.101): `dotnet build` with warnings as errors for Compare, Matrix and both test projects; `Kweb.Conformance.Compare.Tests` 42/42 and `Kweb.Matrix.Tests` 26/26 passed (synthetic PNG pairs: identical, 1 px shift, AA-only, colour change, channel-delta edge; box delta exactly at tolerance; statuses from fabricated reports; hand-edited `supported` rejected; unexpected pass is an error).
 - Local (sandbox, Chrome Headless Shell 161.0.8219.4 from Playwright 1.66.1 after installing system libraries with `apt`): capture of all 12 cases twice, `validate.mjs` on both result sets (0 invalid), comparer `--strict` run-a vs run-b: 12/12 pass; screenshot of the wrapped text case inspected (Noto Sans, 4 lines). This is a local check, not the CI proof.
 - `node validate.mjs`: 12 cases valid; `tools/fetch-fonts.sh --check`: 8 files match; `tools/check_doc_links.py`: 0 broken links.
-- CI: pending at the time of writing this section.
+- CI, commit `6368508`: `ci` run https://github.com/adam1442/kweb/actions/runs/52153928483 — success (ubuntu and windows build-test incl. the two new test projects, secret-scan, docs-check); `conformance` run https://github.com/adam1442/kweb/actions/runs/52153928471 — success: `validate-cases`, `chromium-capture` (12 cases twice), `determinism` (strict run-a vs run-b, exit 0), `matrix-verify`.
+- A first push (`6f3f413`) failed `build-test (windows-latest)` only: `System.Text.Json` indented output used `\r\n` on Windows so `verify` reported features.json as not byte-identical. Fixed by setting `NewLine = "\n"` (commit `6368508`).
 
 ### Not done / not verified
 
