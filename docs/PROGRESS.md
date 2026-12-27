@@ -4,8 +4,56 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 01 — Bootstrap repository, central pinning, docs, HtmlML study, CI
 
-- State: `partial` (work in progress: first CI run not yet read; this section is rewritten before the prompt ends)
+- State: `done`
 
+### Implemented
+
+- Repository `adam1442/kweb` created (public, `main`). `docs/SPEC.md` and `docs/ARCHITECTURE.md` committed verbatim from the prompt appendices; `docs/PROMPTS.md` from appendix C.
+- Central pinning: `global.json` (SDK 11.0.101, `latestPatch`, MTP test runner), `Directory.Build.props`, `Directory.Packages.props` (all versions justified in [ADR-0001](decisions/0001-dotnet-avalonia-pinning-licence.md)), `nuget.config` (nuget.org only, source mapping), `.editorconfig`, `.gitattributes`, `.gitignore`, MIT `LICENSE`, `THIRD_PARTY_NOTICES.md`, `README.md`, `CONTRIBUTING.md`, `kweb.slnx`.
+- `src/Kweb.Syntax`: `SourceText` (UTF-16, line map LF/CRLF/CR, offset ↔ line/column ↔ LSP position in UTF-16/UTF-8/UTF-32 with surrogate-pair handling and clamping), `TextSpan`, `LinePosition`, `TextLine`, `Diagnostic`, `DiagnosticDescriptor` (`KWEBnnnn`), `DiagnosticBag`, `WellKnownDiagnostics.ScriptNotSupported` (KWEB1001). Public API tracked with PublicApiAnalyzers (`PublicAPI.Unshipped.txt`; nothing released, `Shipped` is empty).
+- `tests/Kweb.Syntax.Tests`: 649 xUnit v3 tests, including 600 seeded random-text property cases (200 seeds × 3 theories) compared with an independent reference implementation, for every offset and all three encodings.
+- `.github/workflows/ci.yml` (ubuntu + windows build/test, `secret-scan`, `docs-check`), actions pinned by SHA ([ADR-0017](decisions/0017-pin-actions-by-sha.md)), `.github/dependabot.yml`, `tools/secret-scan.sh`, `tools/check_doc_links.py`, and Python self-tests for both (13 tests).
+- Docs: `PERF.md` (empty budget table), `MANUAL_CHECKS.md`, ADRs 0000–0018, `docs/reference/diagnostics.md`, `docs/guide/getting-started.md`, `docs/support-matrix/README.md` and `docs/support-matrix/priority.json` (812 CSS properties with Chrome use-counter percentages plus tiers for elements, selectors, units, layout, at-rules; see [ADR-0003](decisions/0003-usage-priority.md)).
+- HtmlML study: [ADR-0002](decisions/0002-htmlml-study-copy-nothing.md) (licence quoted, study only, copy nothing).
+
+### Verified
+
+- Locally (SDK 11.0.101 installed with `dotnet-install`): `dotnet build kweb.slnx -c Release` succeeded with warnings as errors; `dotnet test --project tests/Kweb.Syntax.Tests -c Release` passed 649/649; Python self-tests 13/13; `tools/check_doc_links.py` 0 broken links; `kscan` clean.
+- CI, commit `bda87aa`: run https://github.com/adam1442/kweb/actions/runs/52150017712 — `build-test (ubuntu-latest)` success (649/649), `build-test (windows-latest)` success (649/649), `secret-scan` success, `docs-check` success.
+- Secret-scan negative test: a throw-away branch containing a fake token-shaped string made the `secret-scan` job fail at the scan step while all other jobs passed: https://github.com/adam1442/kweb/actions/runs/52150191076 . The branch was deleted afterwards (its single commit contains only the fake string and is unreachable from `main`).
+- Newest-version lookups on NuGet and `releases.json` were performed on the day of the work; Avalonia 12.2.2 was confirmed as newest stable (SPEC value confirmed, not assumed).
+
+### Defects found by the tests
+
+- The first random-text run exposed a real bug in `SourceText` (UTF-8/UTF-32 counting treated a surrogate pair split by the target offset as two lone surrogates). Fixed before commit; the regression is covered by the property tests.
+
+### Not done / not verified
+
+- SourceLink output is not verified (inputs are set; see MANUAL_CHECKS).
+- The script that produced `priority.json` was run inline and is **not committed**; regenerate by repeating the method in ADR-0003. Usage of at-rules other than media/prefers/transitions was not measured (null in the file). The Web Almanac 2025 CSS chapter is an empty stub and 2024 has no CSS chapter, so CSS selector/unit data are from 2022.
+- The HtmlML project page `https://wieslawsoltes.github.io/Home/projects/htmlml/` was unreachable; older repository history was not read.
+- Kekenik-Code was not read (ADR-0014/0016 depend on facts to be re-verified in prompt 27). StreamJsonRpc/LSP-package maintenance and the licence of `Microsoft.VisualStudio.LanguageServer.Protocol` were not assessed.
+- GitHub settings (secret scanning/push protection, branch protection) and the token rotation are manual (see [MANUAL_CHECKS](MANUAL_CHECKS.md)).
+- `docs/reference/*` and `docs/guide/*` contain only what exists (diagnostics, getting started). No support-matrix rows exist yet.
+
+### Known divergences from the prompt text / SPEC
+
+- ADR-0004 corrects a statement in SPEC §2 / ARCHITECTURE §3: the Avalonia.Labs issue #103 comment about FlexPanel limits was written by a contributor, not a maintainer. The SPEC text was committed verbatim and not edited.
+- ADR-0007 confirms the 1/64 px LayoutUnit claim from Chromium's source; ADR-0005 notes that the WPT BSD-3 licence claim in ARCHITECTURE §5 was not verified (GitHub API reports `NOASSERTION`).
+- `Microsoft.NET.Test.Sdk` and `xunit.runner.visualstudio` are pinned but unreferenced because tests run on Microsoft.Testing.Platform ([ADR-0018](decisions/0018-test-runner-mtp.md)); `dotnet test --project <path>` replaces `dotnet test <path>`.
+- SkiaSharp is pinned to 3.119.4 (Avalonia.Skia's dependency) rather than the newest 4.159.0; Roslyn is 4.14.0 rather than 5.13.0 (generator compatibility).
+- ADRs 0017 (action pinning) and 0018 (test runner) were added beyond the 0001–0016 in ARCHITECTURE §3.
+- FsCheck is not used; property tests use seeded `System.Random` (reproducible) instead.
+
+### Decisions (ADR ids)
+
+0001–0018, see [decisions/](decisions/0000-template.md).
+
+### Prerequisites for the next prompts
+
+- Prompt 02 (conformance harness): add Node/Playwright jobs to `ci.yml` (use the pinned `actions/upload-artifact` SHA from ADR-0017); new .NET test projects go under `tests/`, inherit `tests/Directory.Build.props` (xunit.v3, MTP, `OutputType Exe`) and get their own `dotnet test --project …` step; new libraries under `src/` inherit PublicApiAnalyzers and need `PublicAPI.Shipped.txt`/`PublicAPI.Unshipped.txt` (to bootstrap, build once and copy the RS0016 symbols into `Unshipped`). `priority.json` is the tier source for matrix rows.
+- Prompts 03/04 build on `Kweb.Syntax` (`SourceText`, `TextSpan`, `DiagnosticBag`, descriptors); new diagnostic ids must be added to `docs/reference/diagnostics.md`.
+- Every prompt: the shell does not keep environment variables between tool calls, so the token and the `kgit`/`kapi`/`kscan` helpers must be re-established in each `bash` call; run `dotnet` with `DOTNET_ROOT=$HOME/.dotnet`.
 
 ## Prompt 02 — Conformance harness: Chromium capture, comparer, matrix tool
 
