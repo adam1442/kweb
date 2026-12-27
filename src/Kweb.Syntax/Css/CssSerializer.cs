@@ -143,9 +143,8 @@ public static partial class CssSerializer
         switch (v)
         {
             case CssToken t:
-                if (t.Kind == CssTokenKind.Whitespace && st.SkipNextWhitespace)
+                if (t.Kind == CssTokenKind.Whitespace && (st.SkipNextWhitespace || st.Prev is { Kind: CssTokenKind.Whitespace }))
                 {
-                    st.SkipNextWhitespace = false;
                     return;
                 }
 
@@ -334,12 +333,8 @@ public static partial class CssSerializer
 
     private static void AppendNumber(StringBuilder sb, CssToken t)
     {
-        double d = t.Number;
+        double d = double.IsNaN(t.Number) ? 0 : Math.Clamp(t.Number, -float.MaxValue, float.MaxValue);
         string s = d.ToString("R", CultureInfo.InvariantCulture).Replace('E', 'e');
-        if (double.IsInfinity(d) || double.IsNaN(d))
-        {
-            s = d > 0 ? "3.4028235e38" : "-3.4028235e38";
-        }
 
         if (!t.IsInteger && s.AsSpan().IndexOfAny('.', 'e') < 0)
         {
@@ -402,28 +397,29 @@ public static partial class CssSerializer
         bool bIdentLike = cb is 1 or 2 or 3;
         bool bNumeric = cb is 4 or 5 or 6;
         bool bDash = b.IsDelim('-');
+        bool bCdc = b.Kind == CssTokenKind.Cdc;
         switch (ca)
         {
             case 1:
-                return bIdentLike || bDash || bNumeric || b.Kind == CssTokenKind.Cdc || cb == 11 || (cb == 7);
+                return bIdentLike || bDash || bNumeric || bCdc || cb == 11 || cb == 7 || (a.Value == "--" && b.IsDelim('>'));
             case 8:
             case 9:
             case 6:
                 return bIdentLike || bDash || bNumeric || cb == 7 || b.Kind == CssTokenKind.Cdc;
             case 4:
-                return bIdentLike || bNumeric || cb == 7 || b.IsDelim('%');
+                return bIdentLike || bNumeric || cb == 7 || b.IsDelim('%') || bCdc;
             case 7:
-                return cb is 1 or 2 or 4 || b.IsDelim('?') || b.IsDelim('-') || cb is 5 or 6;
+                return cb is 1 or 2 or 4 || b.IsDelim('?') || b.IsDelim('-') || cb is 5 or 6 || bCdc;
             case 10:
                 char c = a.DelimChar;
                 if (c is '#' or '-')
                 {
-                    return bIdentLike || bDash || bNumeric || cb == 7;
+                    return bIdentLike || bDash || bNumeric || cb == 7 || bCdc;
                 }
 
                 if (c == '@')
                 {
-                    return bIdentLike || bDash || cb == 7;
+                    return bIdentLike || bDash || cb == 7 || bCdc;
                 }
 
                 if (c is '.' or '+')

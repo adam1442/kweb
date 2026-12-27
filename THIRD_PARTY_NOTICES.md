@@ -39,3 +39,8 @@ Licence expressions are those declared by the packages/repositories (npm manifes
 
 - `src/Kweb.Syntax/Html/NamedCharacterReferences.Generated.cs`, `HtmlForeignTables.Generated.cs` and `HtmlQuirks.Generated.cs` are generated from tables of the WHATWG HTML Living Standard (https://html.spec.whatwg.org/, including `entities.json`), Copyright © WHATWG (Apple, Google, Mozilla, Microsoft), licensed under CC BY 4.0 (see https://whatwg.org/ and the licence notice of the standard).
 - The html5lib-tests corpus (https://github.com/html5lib/html5lib-tests, MIT licence) is downloaded by `tools/fetch-testdata.sh` into the gitignored `tests/testdata/`; it is not redistributed in this repository.
+
+## CSS parser test corpus (prompt 04)
+
+- The css-parsing-tests corpus (https://github.com/SimonSapin/css-parsing-tests, Simon Sapin, dedicated to the public domain under CC0 1.0; the repository `LICENSE` reads "Written in 2013 by Simon Sapin ... dedicated ... to the public domain worldwide") is downloaded at a pinned commit by `tools/fetch-testdata.sh` into the gitignored `tests/testdata/`; it is not redistributed in this repository.
+

@@ -6,7 +6,7 @@ formatted with the invariant culture.
 
 | Range | Area |
 |---|---|
-| `KWEB1xxx` | Markup and syntax (parsers, `.khtml` / `.kcss`); `KWEB1100–1150` HTML tokenizer parse errors, `KWEB1200–1210` HTML tree-construction repairs (prompt 03) |
+| `KWEB1xxx` | Markup and syntax (parsers, `.khtml` / `.kcss`); `KWEB1100–1150` HTML tokenizer parse errors, `KWEB1200–1210` HTML tree-construction repairs (prompt 03), `KWEB1300–1350` CSS tokenizer/parser/selector/at-rule recoveries (prompt 04) |
 | `KWEB2xxx` | Unsupported or partially supported features (see the support matrix) |
 | `KWEB3xxx` | Compiler and code generation |
 
@@ -77,6 +77,35 @@ formatted with the invariant culture.
 | `KWEB1208` | `non-void-self-closing` | Warning | A self-closing slash on a non-void HTML element is ignored. |
 | `KWEB1209` | `unclosed-element` | Warning | An element was closed implicitly by an enclosing end tag. |
 | `KWEB1210` | `unexpected-element-in-foreign-content` | Warning | This HTML tag breaks out of foreign (SVG or MathML) content. |
+| `KWEB1300` | `css-unclosed-comment` | Warning | A comment was not closed before the end of the input. |
+| `KWEB1301` | `css-unclosed-string` | Warning | A string was not closed before the end of the input. |
+| `KWEB1302` | `css-newline-in-string` | Warning | An unescaped newline ended a string (bad-string token). |
+| `KWEB1303` | `css-bad-url` | Warning | Invalid character in an unquoted `url()` (bad-url token). |
+| `KWEB1304` | `css-unclosed-url` | Warning | `url(` was not closed before the end of the input. |
+| `KWEB1305` | `css-invalid-escape` | Warning | A backslash that does not start a valid escape is a delimiter. |
+| `KWEB1310` | `css-unclosed-block` | Warning | A `{}`, `[]`, `()` block or function was not closed. |
+| `KWEB1311` | `css-nesting-too-deep` | Warning | Brackets nested deeper than 256 levels stay plain tokens. |
+| `KWEB1312` | `css-unexpected-token` | Warning | Reserved: an unexpected token was ignored. |
+| `KWEB1313` | `css-invalid-declaration` | Warning | A declaration list entry is not a declaration and was dropped. |
+| `KWEB1314` | `css-invalid-rule` | Warning | A qualified rule has no block, or its prelude cannot start a rule; it was dropped. |
+| `KWEB1315` | `css-misplaced-declaration` | Warning | A declaration appeared where only rules are allowed. |
+| `KWEB1320` | `css-invalid-selector` | Warning | Invalid selector; the whole rule is dropped (items of `:is()`/`:where()` lists are reported at Information level and only the item is dropped). |
+| `KWEB1321` | `css-unknown-pseudo-class` | Warning | Unknown (functional) pseudo-class. |
+| `KWEB1322` | `css-unknown-pseudo-element` | Warning | Unknown (functional) pseudo-element. |
+| `KWEB1323` | `css-invalid-an-plus-b` | Warning | Invalid `An+B` argument of an `:nth-*` pseudo-class. |
+| `KWEB1324` | `css-invalid-unicode-range` | Warning | Reserved: invalid `<urange>`. |
+| `KWEB1340` | `css-unknown-at-rule` | Warning | Unknown at-rule, preserved without effect. |
+| `KWEB1341` | `css-invalid-at-rule-prelude` | Warning | The prelude of an at-rule is invalid; the rule is dropped. |
+| `KWEB1342` | `css-invalid-media-query` | Warning | A media query did not parse and evaluates to `not all`. |
+| `KWEB1343` | `css-invalid-condition` | Warning | Invalid `@supports` / `@container` condition; the rule is dropped. |
+| `KWEB1345` | `css-invalid-keyframe-selector` | Warning | Invalid keyframe selector; the keyframe is dropped. |
+| `KWEB1346` | `css-invalid-layer-name` | Warning | Invalid `@layer` name; the rule is dropped. |
+| `KWEB1347` | `css-misplaced-at-rule` | Warning | At-rule not allowed here (for example `@import` after style rules). |
+| `KWEB1348` | `css-missing-block` | Warning | The at-rule needs a `{}` block. |
+| `KWEB1349` | `css-unexpected-block` | Warning | The at-rule must end with `;`. |
+| `KWEB1350` | `css-misplaced-charset` | Warning | `@charset` is only recognised at the very start; dropped elsewhere. |
+| `KWEB2001` | `css-column-combinator-unsupported` | Warning | The column combinator `||` (and `:nth-col()`) is parsed but not supported. |
+| `KWEB2002` | `css-shadow-selector-unsupported` | Warning | `::part()`, `::slotted()`, `:host`, `:host()` are parsed but not supported. |
 
 ## Reserved by the specification, not yet implemented
 

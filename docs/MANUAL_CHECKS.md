@@ -27,3 +27,14 @@ Things a human must look at. Agents never tick these and never claim the feature
 - [ ] **Licence read.** `entities.json` and the specification tables are © WHATWG (CC BY 4.0 for the text); confirm the attribution in `THIRD_PARTY_NOTICES.md` is sufficient for a commercial product.
 - [ ] **Performance on real hardware.** Run `dotnet run -c Release --project bench/Kweb.Syntax.Bench -- --quick` on a typical developer laptop and on the CI runner type; compare with the numbers in `docs/PERF.md` (the budget is 150 ms for 1 MB).
 - [ ] **Deep nesting in consumers.** The parser accepts unbounded nesting (ADR-0020 item 9) and parses 400 000 nested `<div>` in under a second, but later consumers (DOM, layout, language server) must walk trees iteratively. When they exist, feed them `<div>` × 100 000 and confirm no stack overflow and acceptable time; decide whether a Blink-style depth cap (512) is wanted.
+
+## Prompt 04 — CSS parser
+
+- [ ] **Chromium serialization of selectors.** In current Chrome/Edge run `document.styleSheets[0].cssRules[0].selectorText` for: `:nth-child(odd)`, `:nth-child(2n+1 of .a, b)`, `a:before`, `.a { .b {} }` (nested rule's `selectorText`), `.a { > .b {} }`, `[a=b i]`, `#\31 23`; compare with the ADR-0022 item 9 (`2n+1`, `::before`, `& .b`, `& > .b`). Record differences before prompt 05/07 builds on them.
+- [ ] **Chromium specificity of `&`.** Check `.foo, .foo::before { &:hover {} }` and `#a, b { & c {} }` against a competing `.foo c` rule in a real browser (expected: `& c` wins with (1,0,1)).
+- [ ] **Chromium selector vocabulary.** Confirm in Chrome which pseudo-classes/elements make a rule invalid (`:bogus`, `::-moz-selection`, `:-webkit-any()`, `::before:first-child`, `::before::marker`) versus the lists in `CssSelectorVocabulary.cs`.
+- [ ] **`:has()` / `:is()` forgiveness.** Confirm that `:has(:bogus, a)` drops the whole rule and `:is(:bogus, a)` keeps `a` in current Chrome (ADR-0022 item 7).
+- [ ] **Media query edge cases.** Check in Chrome that `(width > 1px < 2px)` (general-enclosed, valid, unknown) and `screen and (min-width)` (valid, evaluates false) behave as `CssConditions` parses them.
+- [ ] **Encodings.** Legacy multi-byte encodings (Shift_JIS, GBK, EUC-KR, Big5) are not mapped by `CssEncoding`; decide whether a product needs them.
+- [ ] **Performance on real hardware.** Run `Two_megabyte_stylesheet_benchmark` (`dotnet test --project tests/Kweb.Syntax.Tests -c Release`) on a developer laptop and read `bin/Release/net11.0/css-perf.txt`; the PERF.md figure is from the sandbox only.
+

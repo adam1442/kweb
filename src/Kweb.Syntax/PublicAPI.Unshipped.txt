@@ -1,4 +1,323 @@
 #nullable enable
+Kweb.Syntax.Css.CssAnPlusB
+Kweb.Syntax.Css.CssAnPlusB.A.get -> int
+Kweb.Syntax.Css.CssAnPlusB.A.init -> void
+Kweb.Syntax.Css.CssAnPlusB.B.get -> int
+Kweb.Syntax.Css.CssAnPlusB.B.init -> void
+Kweb.Syntax.Css.CssAnPlusB.CssAnPlusB() -> void
+Kweb.Syntax.Css.CssAnPlusB.CssAnPlusB(int A, int B) -> void
+Kweb.Syntax.Css.CssAnPlusB.Deconstruct(out int A, out int B) -> void
+Kweb.Syntax.Css.CssAnPlusB.Equals(Kweb.Syntax.Css.CssAnPlusB other) -> bool
+Kweb.Syntax.Css.CssAtRuleSyntax
+Kweb.Syntax.Css.CssAtRuleSyntax.HasBlock.get -> bool
+Kweb.Syntax.Css.CssAtRuleSyntax.Name.get -> string!
+Kweb.Syntax.Css.CssAtRuleSyntax.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssAtRuleSyntax.Prelude.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssAttributeCase
+Kweb.Syntax.Css.CssAttributeCase.Default = 0 -> Kweb.Syntax.Css.CssAttributeCase
+Kweb.Syntax.Css.CssAttributeCase.Insensitive = 1 -> Kweb.Syntax.Css.CssAttributeCase
+Kweb.Syntax.Css.CssAttributeCase.Sensitive = 2 -> Kweb.Syntax.Css.CssAttributeCase
+Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.DashMatch = 3 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.Equals = 1 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.Exists = 0 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.Includes = 2 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.Prefix = 4 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.Substring = 6 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeMatch.Suffix = 5 -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeSelector
+Kweb.Syntax.Css.CssAttributeSelector.CaseFlag.get -> Kweb.Syntax.Css.CssAttributeCase
+Kweb.Syntax.Css.CssAttributeSelector.Match.get -> Kweb.Syntax.Css.CssAttributeMatch
+Kweb.Syntax.Css.CssAttributeSelector.Name.get -> string!
+Kweb.Syntax.Css.CssAttributeSelector.Namespace.get -> string?
+Kweb.Syntax.Css.CssAttributeSelector.Value.get -> string?
+Kweb.Syntax.Css.CssAttributeSelector.ValueWasString.get -> bool
+Kweb.Syntax.Css.CssBlockItemSyntax
+Kweb.Syntax.Css.CssCharsetRuleSyntax
+Kweb.Syntax.Css.CssCharsetRuleSyntax.Encoding.get -> string!
+Kweb.Syntax.Css.CssClassSelector
+Kweb.Syntax.Css.CssClassSelector.Name.get -> string!
+Kweb.Syntax.Css.CssCombinator
+Kweb.Syntax.Css.CssCombinator.Child = 1 -> Kweb.Syntax.Css.CssCombinator
+Kweb.Syntax.Css.CssCombinator.Column = 4 -> Kweb.Syntax.Css.CssCombinator
+Kweb.Syntax.Css.CssCombinator.Descendant = 0 -> Kweb.Syntax.Css.CssCombinator
+Kweb.Syntax.Css.CssCombinator.NextSibling = 2 -> Kweb.Syntax.Css.CssCombinator
+Kweb.Syntax.Css.CssCombinator.SubsequentSibling = 3 -> Kweb.Syntax.Css.CssCombinator
+Kweb.Syntax.Css.CssComplexSelector
+Kweb.Syntax.Css.CssComplexSelector.Combinators.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssCombinator>
+Kweb.Syntax.Css.CssComplexSelector.Compounds.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssCompoundSelector!>
+Kweb.Syntax.Css.CssComplexSelector.GetSpecificity(Kweb.Syntax.Css.CssSelectorList? parent = null) -> Kweb.Syntax.Css.CssSpecificity
+Kweb.Syntax.Css.CssComplexSelector.IsImplicitlyNested.get -> bool
+Kweb.Syntax.Css.CssComplexSelector.LeadingCombinator.get -> Kweb.Syntax.Css.CssCombinator?
+Kweb.Syntax.Css.CssComponentValue
+Kweb.Syntax.Css.CssComponentValue.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssCompoundSelector
+Kweb.Syntax.Css.CssCompoundSelector.Parts.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssSimpleSelector!>
+Kweb.Syntax.Css.CssCondition
+Kweb.Syntax.Css.CssCondition.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssCondition!>
+Kweb.Syntax.Css.CssCondition.Form.get -> Kweb.Syntax.Css.CssFeatureForm
+Kweb.Syntax.Css.CssCondition.Kind.get -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssCondition.Name.get -> string!
+Kweb.Syntax.Css.CssCondition.Selectors.get -> Kweb.Syntax.Css.CssSelectorList?
+Kweb.Syntax.Css.CssCondition.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssCondition.Values.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.And = 1 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.Declaration = 4 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.Feature = 3 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.GeneralEnclosed = 8 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.Not = 0 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.Or = 2 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.ScrollState = 7 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.Selector = 5 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditionKind.Style = 6 -> Kweb.Syntax.Css.CssConditionKind
+Kweb.Syntax.Css.CssConditions
+Kweb.Syntax.Css.CssContainerQuery
+Kweb.Syntax.Css.CssContainerQuery.Condition.get -> Kweb.Syntax.Css.CssCondition?
+Kweb.Syntax.Css.CssContainerQuery.Name.get -> string?
+Kweb.Syntax.Css.CssContainerRuleSyntax
+Kweb.Syntax.Css.CssContainerRuleSyntax.Query.get -> Kweb.Syntax.Css.CssContainerQuery!
+Kweb.Syntax.Css.CssDeclarationBlockKind
+Kweb.Syntax.Css.CssDeclarationBlockKind.FontFace = 0 -> Kweb.Syntax.Css.CssDeclarationBlockKind
+Kweb.Syntax.Css.CssDeclarationBlockKind.Page = 2 -> Kweb.Syntax.Css.CssDeclarationBlockKind
+Kweb.Syntax.Css.CssDeclarationBlockKind.Property = 1 -> Kweb.Syntax.Css.CssDeclarationBlockKind
+Kweb.Syntax.Css.CssDeclarationBlockRuleSyntax
+Kweb.Syntax.Css.CssDeclarationBlockRuleSyntax.Declarations.get -> System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssDeclarationSyntax!>!
+Kweb.Syntax.Css.CssDeclarationBlockRuleSyntax.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssBlockItemSyntax!>
+Kweb.Syntax.Css.CssDeclarationBlockRuleSyntax.Kind.get -> Kweb.Syntax.Css.CssDeclarationBlockKind
+Kweb.Syntax.Css.CssDeclarationBlockRuleSyntax.PropertyName.get -> string?
+Kweb.Syntax.Css.CssDeclarationSyntax
+Kweb.Syntax.Css.CssDeclarationSyntax.Important.get -> bool
+Kweb.Syntax.Css.CssDeclarationSyntax.IsCustomProperty.get -> bool
+Kweb.Syntax.Css.CssDeclarationSyntax.Name.get -> string!
+Kweb.Syntax.Css.CssDeclarationSyntax.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssDeclarationSyntax.NormalizedName.get -> string!
+Kweb.Syntax.Css.CssDeclarationSyntax.OriginalValueText.get -> string?
+Kweb.Syntax.Css.CssDeclarationSyntax.TryParseValue<T>(Kweb.Syntax.Css.ICssValueParser<T>! parser, Kweb.Syntax.DiagnosticBag? diagnostics, out T result) -> bool
+Kweb.Syntax.Css.CssDeclarationSyntax.Value.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssDiagnostics
+Kweb.Syntax.Css.CssEncoding
+Kweb.Syntax.Css.CssFeatureForm
+Kweb.Syntax.Css.CssFeatureForm.Boolean = 1 -> Kweb.Syntax.Css.CssFeatureForm
+Kweb.Syntax.Css.CssFeatureForm.None = 0 -> Kweb.Syntax.Css.CssFeatureForm
+Kweb.Syntax.Css.CssFeatureForm.Plain = 2 -> Kweb.Syntax.Css.CssFeatureForm
+Kweb.Syntax.Css.CssFeatureForm.Range = 3 -> Kweb.Syntax.Css.CssFeatureForm
+Kweb.Syntax.Css.CssFunction
+Kweb.Syntax.Css.CssFunction.IsClosed.get -> bool
+Kweb.Syntax.Css.CssFunction.Name.get -> string!
+Kweb.Syntax.Css.CssFunction.Value.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssGroupRuleSyntax
+Kweb.Syntax.Css.CssGroupRuleSyntax.Declarations.get -> System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssDeclarationSyntax!>!
+Kweb.Syntax.Css.CssGroupRuleSyntax.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssBlockItemSyntax!>
+Kweb.Syntax.Css.CssGroupRuleSyntax.Rules.get -> System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssRuleSyntax!>!
+Kweb.Syntax.Css.CssIdSelector
+Kweb.Syntax.Css.CssIdSelector.Name.get -> string!
+Kweb.Syntax.Css.CssImportRuleSyntax
+Kweb.Syntax.Css.CssImportRuleSyntax.HasLayer.get -> bool
+Kweb.Syntax.Css.CssImportRuleSyntax.LayerName.get -> System.Collections.Immutable.ImmutableArray<string!>
+Kweb.Syntax.Css.CssImportRuleSyntax.Media.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!>
+Kweb.Syntax.Css.CssImportRuleSyntax.Supports.get -> Kweb.Syntax.Css.CssCondition?
+Kweb.Syntax.Css.CssImportRuleSyntax.Url.get -> string!
+Kweb.Syntax.Css.CssKeyframeRuleSyntax
+Kweb.Syntax.Css.CssKeyframeRuleSyntax.Declarations.get -> System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssDeclarationSyntax!>!
+Kweb.Syntax.Css.CssKeyframeRuleSyntax.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssBlockItemSyntax!>
+Kweb.Syntax.Css.CssKeyframeRuleSyntax.Offsets.get -> System.Collections.Immutable.ImmutableArray<double>
+Kweb.Syntax.Css.CssKeyframeRuleSyntax.Prelude.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssKeyframesRuleSyntax
+Kweb.Syntax.Css.CssKeyframesRuleSyntax.AnimationName.get -> string!
+Kweb.Syntax.Css.CssKeyframesRuleSyntax.Keyframes.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssKeyframeRuleSyntax!>
+Kweb.Syntax.Css.CssLayerRuleSyntax
+Kweb.Syntax.Css.CssLayerRuleSyntax.IsStatement.get -> bool
+Kweb.Syntax.Css.CssLayerRuleSyntax.Names.get -> System.Collections.Immutable.ImmutableArray<System.Collections.Immutable.ImmutableArray<string!>>
+Kweb.Syntax.Css.CssMediaQualifier
+Kweb.Syntax.Css.CssMediaQualifier.None = 0 -> Kweb.Syntax.Css.CssMediaQualifier
+Kweb.Syntax.Css.CssMediaQualifier.Not = 1 -> Kweb.Syntax.Css.CssMediaQualifier
+Kweb.Syntax.Css.CssMediaQualifier.Only = 2 -> Kweb.Syntax.Css.CssMediaQualifier
+Kweb.Syntax.Css.CssMediaQuery
+Kweb.Syntax.Css.CssMediaQuery.Condition.get -> Kweb.Syntax.Css.CssCondition?
+Kweb.Syntax.Css.CssMediaQuery.IsNotAll.get -> bool
+Kweb.Syntax.Css.CssMediaQuery.MediaType.get -> string?
+Kweb.Syntax.Css.CssMediaQuery.Qualifier.get -> Kweb.Syntax.Css.CssMediaQualifier
+Kweb.Syntax.Css.CssMediaQuery.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssMediaRuleSyntax
+Kweb.Syntax.Css.CssMediaRuleSyntax.Queries.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!>
+Kweb.Syntax.Css.CssMicrosyntax
+Kweb.Syntax.Css.CssNamespaceRuleSyntax
+Kweb.Syntax.Css.CssNamespaceRuleSyntax.NamespaceName.get -> string!
+Kweb.Syntax.Css.CssNamespaceRuleSyntax.Prefix.get -> string?
+Kweb.Syntax.Css.CssNestingSelector
+Kweb.Syntax.Css.CssParseError
+Kweb.Syntax.Css.CssParseError.Empty = 1 -> Kweb.Syntax.Css.CssParseError
+Kweb.Syntax.Css.CssParseError.ExtraInput = 3 -> Kweb.Syntax.Css.CssParseError
+Kweb.Syntax.Css.CssParseError.Invalid = 2 -> Kweb.Syntax.Css.CssParseError
+Kweb.Syntax.Css.CssParseError.None = 0 -> Kweb.Syntax.Css.CssParseError
+Kweb.Syntax.Css.CssParseResult<T>
+Kweb.Syntax.Css.CssParseResult<T>.CssParseResult() -> void
+Kweb.Syntax.Css.CssParseResult<T>.CssParseResult(T? Value, Kweb.Syntax.Css.CssParseError Error) -> void
+Kweb.Syntax.Css.CssParseResult<T>.Deconstruct(out T? Value, out Kweb.Syntax.Css.CssParseError Error) -> void
+Kweb.Syntax.Css.CssParseResult<T>.Error.get -> Kweb.Syntax.Css.CssParseError
+Kweb.Syntax.Css.CssParseResult<T>.Error.init -> void
+Kweb.Syntax.Css.CssParseResult<T>.Value.get -> T?
+Kweb.Syntax.Css.CssParseResult<T>.Value.init -> void
+Kweb.Syntax.Css.CssPseudoClassSelector
+Kweb.Syntax.Css.CssPseudoClassSelector.IsFunctional.get -> bool
+Kweb.Syntax.Css.CssPseudoClassSelector.Name.get -> string!
+Kweb.Syntax.Css.CssPseudoClassSelector.Nth.get -> Kweb.Syntax.Css.CssAnPlusB?
+Kweb.Syntax.Css.CssPseudoClassSelector.RawArguments.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssPseudoClassSelector.Selectors.get -> Kweb.Syntax.Css.CssSelectorList?
+Kweb.Syntax.Css.CssPseudoElementSelector
+Kweb.Syntax.Css.CssPseudoElementSelector.IsFunctional.get -> bool
+Kweb.Syntax.Css.CssPseudoElementSelector.IsLegacySingleColon.get -> bool
+Kweb.Syntax.Css.CssPseudoElementSelector.Name.get -> string!
+Kweb.Syntax.Css.CssPseudoElementSelector.RawArguments.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssPseudoElementSelector.Selectors.get -> Kweb.Syntax.Css.CssSelectorList?
+Kweb.Syntax.Css.CssRawAtRule
+Kweb.Syntax.Css.CssRawAtRule.Block.get -> Kweb.Syntax.Css.CssSimpleBlock?
+Kweb.Syntax.Css.CssRawAtRule.Name.get -> string!
+Kweb.Syntax.Css.CssRawAtRule.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssRawAtRule.Prelude.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssRawDeclaration
+Kweb.Syntax.Css.CssRawDeclaration.Important.get -> bool
+Kweb.Syntax.Css.CssRawDeclaration.Name.get -> string!
+Kweb.Syntax.Css.CssRawDeclaration.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssRawDeclaration.Value.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssRawInvalid
+Kweb.Syntax.Css.CssRawInvalid.Reason.get -> string!
+Kweb.Syntax.Css.CssRawItem
+Kweb.Syntax.Css.CssRawItem.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssRawQualifiedRule
+Kweb.Syntax.Css.CssRawQualifiedRule.Block.get -> Kweb.Syntax.Css.CssSimpleBlock!
+Kweb.Syntax.Css.CssRawQualifiedRule.Prelude.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssRuleSyntax
+Kweb.Syntax.Css.CssScopeRuleSyntax
+Kweb.Syntax.Css.CssScopeRuleSyntax.End.get -> Kweb.Syntax.Css.CssSelectorList?
+Kweb.Syntax.Css.CssScopeRuleSyntax.Start.get -> Kweb.Syntax.Css.CssSelectorList?
+Kweb.Syntax.Css.CssSelectorContext
+Kweb.Syntax.Css.CssSelectorContext.Nested = 1 -> Kweb.Syntax.Css.CssSelectorContext
+Kweb.Syntax.Css.CssSelectorContext.Relative = 3 -> Kweb.Syntax.Css.CssSelectorContext
+Kweb.Syntax.Css.CssSelectorContext.Scoped = 2 -> Kweb.Syntax.Css.CssSelectorContext
+Kweb.Syntax.Css.CssSelectorContext.Standard = 0 -> Kweb.Syntax.Css.CssSelectorContext
+Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorFeatures.ColumnCombinator = 1 -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorFeatures.NestingSelector = 4 -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorFeatures.None = 0 -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorFeatures.PseudoElement = 16 -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorFeatures.Relative = 8 -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorFeatures.ShadowSelectors = 2 -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorList
+Kweb.Syntax.Css.CssSelectorList.Features.get -> Kweb.Syntax.Css.CssSelectorFeatures
+Kweb.Syntax.Css.CssSelectorList.GetSpecificity(Kweb.Syntax.Css.CssSelectorList? parent = null) -> Kweb.Syntax.Css.CssSpecificity
+Kweb.Syntax.Css.CssSelectorList.IsForgiving.get -> bool
+Kweb.Syntax.Css.CssSelectorList.Selectors.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComplexSelector!>
+Kweb.Syntax.Css.CssSelectorNode
+Kweb.Syntax.Css.CssSelectorNode.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssSelectors
+Kweb.Syntax.Css.CssSerializationStyle
+Kweb.Syntax.Css.CssSerializationStyle.Minimal = 0 -> Kweb.Syntax.Css.CssSerializationStyle
+Kweb.Syntax.Css.CssSerializationStyle.Pretty = 1 -> Kweb.Syntax.Css.CssSerializationStyle
+Kweb.Syntax.Css.CssSerializer
+Kweb.Syntax.Css.CssSimpleBlock
+Kweb.Syntax.Css.CssSimpleBlock.IsClosed.get -> bool
+Kweb.Syntax.Css.CssSimpleBlock.Opener.get -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssSimpleBlock.Value.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssSimpleSelector
+Kweb.Syntax.Css.CssSpecificity
+Kweb.Syntax.Css.CssSpecificity.A.get -> int
+Kweb.Syntax.Css.CssSpecificity.A.init -> void
+Kweb.Syntax.Css.CssSpecificity.B.get -> int
+Kweb.Syntax.Css.CssSpecificity.B.init -> void
+Kweb.Syntax.Css.CssSpecificity.C.get -> int
+Kweb.Syntax.Css.CssSpecificity.C.init -> void
+Kweb.Syntax.Css.CssSpecificity.CompareTo(Kweb.Syntax.Css.CssSpecificity other) -> int
+Kweb.Syntax.Css.CssSpecificity.CssSpecificity() -> void
+Kweb.Syntax.Css.CssSpecificity.CssSpecificity(int A, int B, int C) -> void
+Kweb.Syntax.Css.CssSpecificity.Deconstruct(out int A, out int B, out int C) -> void
+Kweb.Syntax.Css.CssSpecificity.Equals(Kweb.Syntax.Css.CssSpecificity other) -> bool
+Kweb.Syntax.Css.CssStartingStyleRuleSyntax
+Kweb.Syntax.Css.CssStyleRuleSyntax
+Kweb.Syntax.Css.CssStyleRuleSyntax.Declarations.get -> System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssDeclarationSyntax!>!
+Kweb.Syntax.Css.CssStyleRuleSyntax.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssBlockItemSyntax!>
+Kweb.Syntax.Css.CssStyleRuleSyntax.NestedRules.get -> System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssRuleSyntax!>!
+Kweb.Syntax.Css.CssStyleRuleSyntax.Prelude.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+Kweb.Syntax.Css.CssStyleRuleSyntax.Selectors.get -> Kweb.Syntax.Css.CssSelectorList!
+Kweb.Syntax.Css.CssStylesheetParser
+Kweb.Syntax.Css.CssStylesheetSyntax
+Kweb.Syntax.Css.CssStylesheetSyntax.Diagnostics.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Diagnostic!>
+Kweb.Syntax.Css.CssStylesheetSyntax.Rules.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssRuleSyntax!>
+Kweb.Syntax.Css.CssStylesheetSyntax.Text.get -> string!
+Kweb.Syntax.Css.CssSupportsRuleSyntax
+Kweb.Syntax.Css.CssSupportsRuleSyntax.Condition.get -> Kweb.Syntax.Css.CssCondition!
+Kweb.Syntax.Css.CssSyntaxNode
+Kweb.Syntax.Css.CssSyntaxNode.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Css.CssSyntaxParser
+Kweb.Syntax.Css.CssSyntaxVisitor
+Kweb.Syntax.Css.CssSyntaxVisitor.CssSyntaxVisitor() -> void
+Kweb.Syntax.Css.CssToken
+Kweb.Syntax.Css.CssToken.DelimChar.get -> char
+Kweb.Syntax.Css.CssToken.HasSign.get -> bool
+Kweb.Syntax.Css.CssToken.IsDelim(char c) -> bool
+Kweb.Syntax.Css.CssToken.IsIdHash.get -> bool
+Kweb.Syntax.Css.CssToken.IsIdent(string! lowerAsciiName) -> bool
+Kweb.Syntax.Css.CssToken.IsInteger.get -> bool
+Kweb.Syntax.Css.CssToken.IsUnterminated.get -> bool
+Kweb.Syntax.Css.CssToken.Kind.get -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssToken.Number.get -> double
+Kweb.Syntax.Css.CssToken.NumberLength.get -> int
+Kweb.Syntax.Css.CssToken.RangeEnd.get -> int
+Kweb.Syntax.Css.CssToken.RangeStart.get -> int
+Kweb.Syntax.Css.CssToken.Representation(string! text) -> string!
+Kweb.Syntax.Css.CssToken.Value.get -> string!
+Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.AtKeyword = 2 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.BadString = 5 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.BadUrl = 7 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Cdc = 15 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Cdo = 14 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Colon = 16 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Column = 30 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Comma = 18 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.DashMatch = 26 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Delim = 8 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Dimension = 11 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Eof = 31 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Function = 1 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Hash = 3 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Ident = 0 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.IncludeMatch = 25 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.LeftBrace = 23 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.LeftBracket = 19 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.LeftParen = 21 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Number = 9 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Percentage = 10 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.PrefixMatch = 27 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.QuotedString = 4 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.RightBrace = 24 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.RightBracket = 20 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.RightParen = 22 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Semicolon = 17 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.SubstringMatch = 29 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.SuffixMatch = 28 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.UnicodeRange = 12 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Url = 6 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenKind.Whitespace = 13 -> Kweb.Syntax.Css.CssTokenKind
+Kweb.Syntax.Css.CssTokenizer
+Kweb.Syntax.Css.CssTypeSelector
+Kweb.Syntax.Css.CssTypeSelector.IsUniversal.get -> bool
+Kweb.Syntax.Css.CssTypeSelector.LocalName.get -> string!
+Kweb.Syntax.Css.CssTypeSelector.Namespace.get -> string?
+Kweb.Syntax.Css.CssUnicodeRange
+Kweb.Syntax.Css.CssUnicodeRange.CssUnicodeRange() -> void
+Kweb.Syntax.Css.CssUnicodeRange.CssUnicodeRange(int Start, int End) -> void
+Kweb.Syntax.Css.CssUnicodeRange.Deconstruct(out int Start, out int End) -> void
+Kweb.Syntax.Css.CssUnicodeRange.End.get -> int
+Kweb.Syntax.Css.CssUnicodeRange.End.init -> void
+Kweb.Syntax.Css.CssUnicodeRange.Equals(Kweb.Syntax.Css.CssUnicodeRange other) -> bool
+Kweb.Syntax.Css.CssUnicodeRange.Start.get -> int
+Kweb.Syntax.Css.CssUnicodeRange.Start.init -> void
+Kweb.Syntax.Css.CssUnknownAtRuleSyntax
+Kweb.Syntax.Css.CssUnknownAtRuleSyntax.Block.get -> Kweb.Syntax.Css.CssSimpleBlock?
+Kweb.Syntax.Css.ICssValueParser<T>
+Kweb.Syntax.Css.ICssValueParser<T>.TryParse(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> value, Kweb.Syntax.DiagnosticBag? diagnostics, out T result) -> bool
 Kweb.Syntax.Diagnostic
 Kweb.Syntax.Diagnostic.<Clone>$() -> Kweb.Syntax.Diagnostic!
 Kweb.Syntax.Diagnostic.Deconstruct(out Kweb.Syntax.DiagnosticDescriptor! Descriptor, out Kweb.Syntax.TextSpan Span, out string! Message, out Kweb.Syntax.DiagnosticSeverity Severity) -> void
@@ -170,6 +489,17 @@ Kweb.Syntax.TextSpan.TextSpan() -> void
 Kweb.Syntax.TextSpan.TextSpan(int start, int length) -> void
 Kweb.Syntax.WellKnownDiagnostics
 abstract Kweb.Syntax.Html.HtmlSyntaxNode.Kind.get -> Kweb.Syntax.Html.HtmlSyntaxKind
+const Kweb.Syntax.Css.CssSyntaxParser.MaxNesting = 256 -> int
+override Kweb.Syntax.Css.CssAnPlusB.GetHashCode() -> int
+override Kweb.Syntax.Css.CssAnPlusB.ToString() -> string!
+override Kweb.Syntax.Css.CssParseResult<T>.GetHashCode() -> int
+override Kweb.Syntax.Css.CssSelectorNode.ToString() -> string!
+override Kweb.Syntax.Css.CssSpecificity.GetHashCode() -> int
+override Kweb.Syntax.Css.CssSpecificity.ToString() -> string!
+override Kweb.Syntax.Css.CssStylesheetSyntax.ToString() -> string!
+override Kweb.Syntax.Css.CssToken.ToString() -> string!
+override Kweb.Syntax.Css.CssUnicodeRange.GetHashCode() -> int
+override Kweb.Syntax.Css.CssUnicodeRange.ToString() -> string!
 override Kweb.Syntax.Diagnostic.Equals(object? obj) -> bool
 override Kweb.Syntax.Diagnostic.GetHashCode() -> int
 override Kweb.Syntax.Diagnostic.ToString() -> string!
@@ -189,6 +519,81 @@ override Kweb.Syntax.SourceText.ToString() -> string!
 override Kweb.Syntax.TextLine.GetHashCode() -> int
 override Kweb.Syntax.TextSpan.GetHashCode() -> int
 override Kweb.Syntax.TextSpan.ToString() -> string!
+static Kweb.Syntax.Css.CssAnPlusB.operator !=(Kweb.Syntax.Css.CssAnPlusB left, Kweb.Syntax.Css.CssAnPlusB right) -> bool
+static Kweb.Syntax.Css.CssAnPlusB.operator ==(Kweb.Syntax.Css.CssAnPlusB left, Kweb.Syntax.Css.CssAnPlusB right) -> bool
+static Kweb.Syntax.Css.CssConditions.ParseContainerQuery(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> values, Kweb.Syntax.DiagnosticBag? diagnostics) -> Kweb.Syntax.Css.CssContainerQuery?
+static Kweb.Syntax.Css.CssConditions.ParseContainerQuery(string! text, Kweb.Syntax.DiagnosticBag? diagnostics) -> Kweb.Syntax.Css.CssContainerQuery?
+static Kweb.Syntax.Css.CssConditions.ParseKeyframeSelectors(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> values) -> System.Collections.Immutable.ImmutableArray<double>
+static Kweb.Syntax.Css.CssConditions.ParseLayerNames(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> values) -> System.Collections.Immutable.ImmutableArray<System.Collections.Immutable.ImmutableArray<string!>>
+static Kweb.Syntax.Css.CssConditions.ParseMediaQueryList(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> values, Kweb.Syntax.DiagnosticBag? diagnostics) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!>
+static Kweb.Syntax.Css.CssConditions.ParseMediaQueryList(string! text, Kweb.Syntax.DiagnosticBag? diagnostics) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!>
+static Kweb.Syntax.Css.CssConditions.ParseSupportsCondition(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> values, Kweb.Syntax.DiagnosticBag? diagnostics) -> Kweb.Syntax.Css.CssCondition?
+static Kweb.Syntax.Css.CssConditions.ParseSupportsCondition(string! text, Kweb.Syntax.DiagnosticBag? diagnostics) -> Kweb.Syntax.Css.CssCondition?
+static Kweb.Syntax.Css.CssDiagnostics.BadUrl.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.ColumnCombinatorUnsupported.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidAnPlusB.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidAtRulePrelude.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidCondition.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidDeclaration.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidEscape.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidKeyframeSelector.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidLayerName.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidMediaQuery.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidQualifiedRule.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidSelector.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.InvalidUnicodeRange.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.MisplacedAtRule.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.MisplacedCharset.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.MisplacedDeclaration.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.MissingBlock.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.NestingTooDeep.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.NewlineInString.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.ShadowSelectorUnsupported.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnclosedBlock.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnclosedComment.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnclosedString.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnclosedUrl.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnexpectedBlock.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnexpectedToken.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnknownAtRule.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnknownPseudoClass.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssDiagnostics.UnknownPseudoElement.get -> Kweb.Syntax.DiagnosticDescriptor!
+static Kweb.Syntax.Css.CssEncoding.Decode(System.ReadOnlySpan<byte> bytes, string? protocolEncoding = null, string? environmentEncoding = null) -> (string! Text, string! EncodingName)
+static Kweb.Syntax.Css.CssMicrosyntax.TryParseAnPlusB(System.ReadOnlySpan<Kweb.Syntax.Css.CssComponentValue!> values, out Kweb.Syntax.Css.CssAnPlusB result) -> bool
+static Kweb.Syntax.Css.CssMicrosyntax.TryParseAnPlusB(string! text, out Kweb.Syntax.Css.CssAnPlusB result) -> bool
+static Kweb.Syntax.Css.CssMicrosyntax.TryParseUnicodeRange(System.ReadOnlySpan<Kweb.Syntax.Css.CssComponentValue!> values, out Kweb.Syntax.Css.CssUnicodeRange range) -> bool
+static Kweb.Syntax.Css.CssMicrosyntax.TryParseUnicodeRangeList(System.ReadOnlySpan<Kweb.Syntax.Css.CssComponentValue!> values, out System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssUnicodeRange> ranges) -> bool
+static Kweb.Syntax.Css.CssMicrosyntax.TryParseUnicodeRangeList(string! text, out System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssUnicodeRange> ranges) -> bool
+static Kweb.Syntax.Css.CssSelectors.Parse(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null, Kweb.Syntax.Css.CssSelectorContext context = Kweb.Syntax.Css.CssSelectorContext.Standard) -> Kweb.Syntax.Css.CssSelectorList?
+static Kweb.Syntax.Css.CssSelectors.ParseValues(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!> values, Kweb.Syntax.DiagnosticBag? diagnostics, Kweb.Syntax.Css.CssSelectorContext context) -> Kweb.Syntax.Css.CssSelectorList?
+static Kweb.Syntax.Css.CssSerializer.Serialize(Kweb.Syntax.Css.CssStylesheetSyntax! stylesheet, Kweb.Syntax.Css.CssSerializationStyle style) -> string!
+static Kweb.Syntax.Css.CssSerializer.SerializeIdentifier(string! value) -> string!
+static Kweb.Syntax.Css.CssSerializer.SerializeString(string! value) -> string!
+static Kweb.Syntax.Css.CssSerializer.SerializeValues(System.Collections.Generic.IEnumerable<Kweb.Syntax.Css.CssComponentValue!>! values) -> string!
+static Kweb.Syntax.Css.CssSpecificity.Add(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> Kweb.Syntax.Css.CssSpecificity
+static Kweb.Syntax.Css.CssSpecificity.Max(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> Kweb.Syntax.Css.CssSpecificity
+static Kweb.Syntax.Css.CssSpecificity.Zero.get -> Kweb.Syntax.Css.CssSpecificity
+static Kweb.Syntax.Css.CssSpecificity.operator !=(Kweb.Syntax.Css.CssSpecificity left, Kweb.Syntax.Css.CssSpecificity right) -> bool
+static Kweb.Syntax.Css.CssSpecificity.operator +(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> Kweb.Syntax.Css.CssSpecificity
+static Kweb.Syntax.Css.CssSpecificity.operator <(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> bool
+static Kweb.Syntax.Css.CssSpecificity.operator <=(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> bool
+static Kweb.Syntax.Css.CssSpecificity.operator ==(Kweb.Syntax.Css.CssSpecificity left, Kweb.Syntax.Css.CssSpecificity right) -> bool
+static Kweb.Syntax.Css.CssSpecificity.operator >(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> bool
+static Kweb.Syntax.Css.CssSpecificity.operator >=(Kweb.Syntax.Css.CssSpecificity x, Kweb.Syntax.Css.CssSpecificity y) -> bool
+static Kweb.Syntax.Css.CssStylesheetParser.Parse(string! text) -> Kweb.Syntax.Css.CssStylesheetSyntax!
+static Kweb.Syntax.Css.CssStylesheetParser.ParseBytes(System.ReadOnlySpan<byte> bytes, string? protocolEncoding, string? environmentEncoding) -> Kweb.Syntax.Css.CssStylesheetSyntax!
+static Kweb.Syntax.Css.CssStylesheetParser.ParseDeclarations(string! text, Kweb.Syntax.DiagnosticBag? diagnostics) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssDeclarationSyntax!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseBlockContents(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssRawItem!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseComponentValue(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> Kweb.Syntax.Css.CssParseResult<Kweb.Syntax.Css.CssComponentValue!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseComponentValueList(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssComponentValue!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseDeclaration(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> Kweb.Syntax.Css.CssParseResult<Kweb.Syntax.Css.CssRawDeclaration!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseDeclarationList(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssRawItem!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseRule(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> Kweb.Syntax.Css.CssParseResult<Kweb.Syntax.Css.CssRawItem!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseRuleList(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssRawItem!>
+static Kweb.Syntax.Css.CssSyntaxParser.ParseStylesheet(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssRawItem!>
+static Kweb.Syntax.Css.CssTokenizer.Tokenize(string! text, Kweb.Syntax.DiagnosticBag? diagnostics = null) -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssToken!>
+static Kweb.Syntax.Css.CssUnicodeRange.operator !=(Kweb.Syntax.Css.CssUnicodeRange left, Kweb.Syntax.Css.CssUnicodeRange right) -> bool
+static Kweb.Syntax.Css.CssUnicodeRange.operator ==(Kweb.Syntax.Css.CssUnicodeRange left, Kweb.Syntax.Css.CssUnicodeRange right) -> bool
 static Kweb.Syntax.Diagnostic.Create(Kweb.Syntax.DiagnosticDescriptor! descriptor, Kweb.Syntax.DiagnosticSeverity severity, Kweb.Syntax.TextSpan span, params object?[]! messageArgs) -> Kweb.Syntax.Diagnostic!
 static Kweb.Syntax.Diagnostic.Create(Kweb.Syntax.DiagnosticDescriptor! descriptor, Kweb.Syntax.TextSpan span, params object?[]! messageArgs) -> Kweb.Syntax.Diagnostic!
 static Kweb.Syntax.Diagnostic.operator !=(Kweb.Syntax.Diagnostic? left, Kweb.Syntax.Diagnostic? right) -> bool
@@ -220,10 +625,24 @@ static Kweb.Syntax.TextSpan.operator ==(Kweb.Syntax.TextSpan left, Kweb.Syntax.T
 static Kweb.Syntax.TextSpan.operator >(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
 static Kweb.Syntax.TextSpan.operator >=(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
 static Kweb.Syntax.WellKnownDiagnostics.ScriptNotSupported.get -> Kweb.Syntax.DiagnosticDescriptor!
+virtual Kweb.Syntax.Css.CssSyntaxVisitor.Visit(Kweb.Syntax.Css.CssSyntaxNode? node) -> void
+virtual Kweb.Syntax.Css.CssSyntaxVisitor.VisitAtRule(Kweb.Syntax.Css.CssAtRuleSyntax! node) -> void
+virtual Kweb.Syntax.Css.CssSyntaxVisitor.VisitDeclaration(Kweb.Syntax.Css.CssDeclarationSyntax! node) -> void
+virtual Kweb.Syntax.Css.CssSyntaxVisitor.VisitKeyframe(Kweb.Syntax.Css.CssKeyframeRuleSyntax! node) -> void
+virtual Kweb.Syntax.Css.CssSyntaxVisitor.VisitStyleRule(Kweb.Syntax.Css.CssStyleRuleSyntax! node) -> void
+virtual Kweb.Syntax.Css.CssSyntaxVisitor.VisitStylesheet(Kweb.Syntax.Css.CssStylesheetSyntax! node) -> void
 virtual Kweb.Syntax.Html.HtmlSyntaxNode.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Html.HtmlSyntaxNode!>
+~Kweb.Syntax.Css.CssParseResult<T>.Equals(Kweb.Syntax.Css.CssParseResult<T> other) -> bool
+~override Kweb.Syntax.Css.CssAnPlusB.Equals(object obj) -> bool
+~override Kweb.Syntax.Css.CssParseResult<T>.Equals(object obj) -> bool
+~override Kweb.Syntax.Css.CssParseResult<T>.ToString() -> string
+~override Kweb.Syntax.Css.CssSpecificity.Equals(object obj) -> bool
+~override Kweb.Syntax.Css.CssUnicodeRange.Equals(object obj) -> bool
 ~override Kweb.Syntax.LinePosition.Equals(object obj) -> bool
 ~override Kweb.Syntax.LinePositionSpan.Equals(object obj) -> bool
 ~override Kweb.Syntax.LinePositionSpan.ToString() -> string
 ~override Kweb.Syntax.TextLine.Equals(object obj) -> bool
 ~override Kweb.Syntax.TextLine.ToString() -> string
 ~override Kweb.Syntax.TextSpan.Equals(object obj) -> bool
+~static Kweb.Syntax.Css.CssParseResult<T>.operator !=(Kweb.Syntax.Css.CssParseResult<T> left, Kweb.Syntax.Css.CssParseResult<T> right) -> bool
+~static Kweb.Syntax.Css.CssParseResult<T>.operator ==(Kweb.Syntax.Css.CssParseResult<T> left, Kweb.Syntax.Css.CssParseResult<T> right) -> bool

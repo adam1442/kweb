@@ -105,8 +105,53 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 04 — Kweb.Syntax: CSS tokenizer, parser, selectors, at-rules
 
-- State: `not-started`
-- Depends on: 01
+- State: `done` for the scope below as verified locally; CI evidence is recorded at the end of this section (see "CI").
+- Depends on: 01 (and reuses 03's test-data fetching pattern)
+
+### Implemented (`src/Kweb.Syntax/Css/`)
+
+- Tokenizer per CSS Syntax 3 (all token types incl. unicode-range, match tokens, column, CDO/CDC, escapes, `url()` rules, bad-string/bad-url, comments, number/dimension/percentage, spans on the original text, CRLF/`\0`/lone surrogates handled while reading); generic parser (component-value tree built iteratively, consume-a-stylesheet/rule list/at-rule/qualified rule/declaration/block contents, `!important`, custom-property rule exception, nesting cap 256); byte decoding with BOM/`@charset`/protocol/environment encodings (`CssEncoding`).
+- Typed tree `CssStylesheetSyntax`: style rules (selector list, declarations and nested rules in order), `@media @supports @container @layer (block+statement) @scope @starting-style @import @namespace @charset @font-face @property @page @keyframes`, unknown at-rules preserved with `KWEB1340`; declaration values kept as component values + `ICssValueParser<T>` hook; `CssSyntaxVisitor`; serializer (Minimal/Pretty).
+- Selectors 4 parser: type/universal with namespaces, class, id, attributes with `i`/`s`, all combinators incl. `||` (flagged `KWEB2001`), `&`, relative selectors (`:has`, nested rules, `@scope`), pseudo-classes incl. functional (`:is :where :not :has :nth-* (An+B of S) :lang :dir :host :host-context :state ...`), pseudo-elements incl. functional (`::part ::slotted` flagged `KWEB2002`), forgiving lists for `:is/:where`, specificity (with `&`), CSSOM serialization.
+- Micro-syntaxes: `An+B`, `<urange>` and list, media query list (MQ4 ranges, `not/and/or/only`, invalid -> `not all`), `@supports` condition (declaration, `selector()`, general-enclosed), container query (name, size features, `style()`, `scroll-state()`), keyframe selectors, layer names.
+- Diagnostics `KWEB1300–1350`, `KWEB2001/2002` (documented in `docs/reference/diagnostics.md`); `docs/reference/css-parser.md`; [ADR-0022](decisions/0022-css-parser-notes.md) (the prompt's "0018" number was taken, see ADR); `tools/fetch-testdata.sh` fetches css-parsing-tests at a pinned commit; `THIRD_PARTY_NOTICES.md`, PERF row, MANUAL_CHECKS.
+
+### Verified (local sandbox, SDK 11.0.101, `dotnet test --project tests/Kweb.Syntax.Tests -c Release`)
+
+- `dotnet build kweb.slnx -c Release` (warnings as errors, PublicApiAnalyzers) succeeded.
+- 1117 tests passed, 0 failed (361 new). css-parsing-tests: 152/152 (component values, declaration lists, block contents, one declaration/rule, rule list, stylesheet, `An+B.json`, `stylesheet_bytes.json`), **no exclusions** (`tests/testdata.exclusions/css-parsing.txt` is empty by design; stale entries would fail the suite).
+- Selectors: 133 tests (Selectors 4 §17 specificity examples, `:is/:where/:nth-child(of)` prose examples, nesting `&` specificity example of css-nesting-1 §4, serialization cases that are also fixpoints, invalid selectors that must report a diagnostic, forgiving/unforgiving behaviour, namespaces, spans).
+- Fuzz (100 000 random inputs built from about 130 token fragments): no exception, token/diagnostic/rule spans inside the input, ordered and nested; serialization fixpoint for Minimal and Pretty (40 000 inputs each) and component-value round trip (40 000); hostile repetitions of 11 patterns (up to 200 000 repeats) under 10 s each with no stack overflow; linearity check (2k vs 16k rule copies).
+- 2 MB benchmark (sandbox): tokenizer 92 ms, full typed parse 399 ms (best of 5), recorded in `docs/PERF.md`.
+- `Kweb.Syntax.Bench --quick` (HTML) unchanged: min 58 ms for the 1 MB document.
+
+### Not done / not verified
+
+- **No Chromium comparison.** Nothing in this prompt is "supported" in the matrix sense: no support-matrix row or conformance case was added, statuses stay computed from Chromium runs (prompt 02 harness). All Chromium-vs-spec questions are listed in ADR-0022 (items 7, 8, 9) and `MANUAL_CHECKS.md`.
+- The at-rule grammars for media/supports/container/import/page were written from the draft grammars as I know them; only the css-nesting-1, selectors-4 (forgiving, specificity), css-syntax-3 (consume algorithms, An+B serialization) texts were re-read on 2026-12-27. Media Queries 4 / Conditional 3 / Containment 3 / Cascade 5 were **not** re-fetched.
+- WPT `css/css-syntax` fixtures were not used (only the css-parsing-tests corpus); the corpus README states it follows the 2021 draft, so behaviour that changed afterwards is not covered by it.
+- `@page` selectors are only shape-checked; margin rules are kept as unknown at-rules; `@font-face`/`@property` descriptors are not validated; `@import` URL is not resolved; `:nth-col()` is parsed and flagged with the column-combinator diagnostic; vendor-prefixed `-webkit-keyframes` is treated like `@keyframes`.
+- Legacy multi-byte encodings are not supported by `CssEncoding` (ADR-0022 item 11).
+- Selector vocabulary is a static list (not generated from webref data; data-driven registry is prompt 06/07 territory, ADR-0005).
+- Incremental parsing/reuse for the language server is not implemented (trees are immutable and rebuilt).
+
+### Known divergences
+
+- ADR-0022 lists all of them: whitespace kept in generic declaration values, standalone declaration not stopping at `;`, nesting cap 256, unicode-range token and match tokens kept (editor's draft removed them), `odd` serialized as `2n+1`, explicit `&` in nested selector output.
+
+### Decisions (ADR ids)
+
+- ADR-0022.
+
+### Next prompt's prerequisites
+
+- Prompt 05 (DOM/selector matching) consumes `CssSelectorList`/`CssComplexSelector` (compounds + combinators, `IsImplicitlyNested`, `LeadingCombinator` for relative selectors, `Features`), implements `:is/:where/:not/:has/:nth-*` semantics itself and decides how `&`/`:scope` resolve; it must check the ADR-0022 "not verified" items with Chromium conformance cases before relying on serialization/specificity details.
+- Prompt 06 (style): use `CssDeclarationSyntax.Value` (component values, trimmed) and `ICssValueParser<T>`; custom property text is in `OriginalValueText`; `!important` is a flag; at-rule typed nodes expose raw `Prelude` plus parsed conditions.
+- New diagnostics must be added to `docs/reference/diagnostics.md` in the same change.
+
+### CI
+
+- (filled in after the push, see below)
 
 ## Prompt 05 — Kweb.Dom: DOM, selector matching, event dispatch
 

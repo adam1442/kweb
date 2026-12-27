@@ -11,6 +11,9 @@ public enum CssSelectorContext
     /// <summary>A nested style rule prelude: relative selectors; selectors without <c>&amp;</c> are implicitly nested.</summary>
     Nested,
 
+    /// <summary>A rule inside <c>@scope</c>: relative selectors are allowed, no implicit <c>&amp;</c> is inserted when serializing.</summary>
+    Scoped,
+
     /// <summary>A <c>&lt;relative-selector-list&gt;</c> such as the argument of <c>:has()</c>.</summary>
     Relative,
 }
@@ -151,7 +154,7 @@ internal sealed class CssSelectorParser
 
         int selStart = v[i].Span.Start;
         CssCombinator? leading = null;
-        if (relative || (_context == CssSelectorContext.Nested && _argDepth == 0))
+        if (relative || (_context is CssSelectorContext.Nested or CssSelectorContext.Scoped && _argDepth == 0))
         {
             if (TryCombinator(v[i], out CssCombinator lc))
             {
