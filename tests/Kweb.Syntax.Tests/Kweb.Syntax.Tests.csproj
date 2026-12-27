@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kweb.Syntax\Kweb.Syntax.csproj" />
+  </ItemGroup>
+</Project>

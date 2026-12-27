@@ -1,0 +1,35 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{cs,csx}]
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+csharp_style_var_for_built_in_types = false:suggestion
+# Library code is not localised; messages are English diagnostics with stable ids.
+dotnet_diagnostic.CA1303.severity = none
+# Public API is tracked by PublicApiAnalyzers (PublicAPI.*.txt), not by assembly-level attributes.
+dotnet_diagnostic.CA1014.severity = none
+
+[tests/**.cs]
+# Test method names use Subject_Condition_Result.
+dotnet_diagnostic.CA1707.severity = none
+# xUnit requires public test classes in an executable test project.
+dotnet_diagnostic.CA1515.severity = none
+# Seeded System.Random generates reproducible test data; it is not used for security.
+dotnet_diagnostic.CA5394.severity = none
+# Tests intentionally pass literal strings and magic numbers.
+dotnet_diagnostic.CA1861.severity = none
+
+[*.{csproj,props,targets,slnx,xml,json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

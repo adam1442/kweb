@@ -1,0 +1,141 @@
+#nullable enable
+Kweb.Syntax.Diagnostic
+Kweb.Syntax.Diagnostic.<Clone>$() -> Kweb.Syntax.Diagnostic!
+Kweb.Syntax.Diagnostic.Deconstruct(out Kweb.Syntax.DiagnosticDescriptor! Descriptor, out Kweb.Syntax.TextSpan Span, out string! Message, out Kweb.Syntax.DiagnosticSeverity Severity) -> void
+Kweb.Syntax.Diagnostic.Descriptor.get -> Kweb.Syntax.DiagnosticDescriptor!
+Kweb.Syntax.Diagnostic.Descriptor.init -> void
+Kweb.Syntax.Diagnostic.Diagnostic(Kweb.Syntax.DiagnosticDescriptor! Descriptor, Kweb.Syntax.TextSpan Span, string! Message, Kweb.Syntax.DiagnosticSeverity Severity) -> void
+Kweb.Syntax.Diagnostic.Equals(Kweb.Syntax.Diagnostic? other) -> bool
+Kweb.Syntax.Diagnostic.Id.get -> string!
+Kweb.Syntax.Diagnostic.Message.get -> string!
+Kweb.Syntax.Diagnostic.Message.init -> void
+Kweb.Syntax.Diagnostic.Severity.get -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.Diagnostic.Severity.init -> void
+Kweb.Syntax.Diagnostic.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.Diagnostic.Span.init -> void
+Kweb.Syntax.DiagnosticBag
+Kweb.Syntax.DiagnosticBag.Add(Kweb.Syntax.Diagnostic! diagnostic) -> void
+Kweb.Syntax.DiagnosticBag.AddRange(System.Collections.Generic.IEnumerable<Kweb.Syntax.Diagnostic!>! diagnostics) -> void
+Kweb.Syntax.DiagnosticBag.Clear() -> void
+Kweb.Syntax.DiagnosticBag.Count.get -> int
+Kweb.Syntax.DiagnosticBag.DiagnosticBag() -> void
+Kweb.Syntax.DiagnosticBag.HasErrors.get -> bool
+Kweb.Syntax.DiagnosticBag.Report(Kweb.Syntax.DiagnosticDescriptor! descriptor, Kweb.Syntax.TextSpan span, params object?[]! messageArgs) -> void
+Kweb.Syntax.DiagnosticBag.ToImmutable() -> System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Diagnostic!>
+Kweb.Syntax.DiagnosticDescriptor
+Kweb.Syntax.DiagnosticDescriptor.DefaultSeverity.get -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.DiagnosticDescriptor.DiagnosticDescriptor(string! id, string! title, string! messageFormat, Kweb.Syntax.DiagnosticSeverity defaultSeverity) -> void
+Kweb.Syntax.DiagnosticDescriptor.Id.get -> string!
+Kweb.Syntax.DiagnosticDescriptor.MessageFormat.get -> string!
+Kweb.Syntax.DiagnosticDescriptor.Title.get -> string!
+Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.DiagnosticSeverity.Error = 1 -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.DiagnosticSeverity.Hint = 4 -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.DiagnosticSeverity.Information = 3 -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.DiagnosticSeverity.Warning = 2 -> Kweb.Syntax.DiagnosticSeverity
+Kweb.Syntax.LinePosition
+Kweb.Syntax.LinePosition.Character.get -> int
+Kweb.Syntax.LinePosition.CompareTo(Kweb.Syntax.LinePosition other) -> int
+Kweb.Syntax.LinePosition.Equals(Kweb.Syntax.LinePosition other) -> bool
+Kweb.Syntax.LinePosition.Line.get -> int
+Kweb.Syntax.LinePosition.LinePosition() -> void
+Kweb.Syntax.LinePosition.LinePosition(int line, int character) -> void
+Kweb.Syntax.LinePositionSpan
+Kweb.Syntax.LinePositionSpan.Deconstruct(out Kweb.Syntax.LinePosition Start, out Kweb.Syntax.LinePosition End) -> void
+Kweb.Syntax.LinePositionSpan.End.get -> Kweb.Syntax.LinePosition
+Kweb.Syntax.LinePositionSpan.End.init -> void
+Kweb.Syntax.LinePositionSpan.Equals(Kweb.Syntax.LinePositionSpan other) -> bool
+Kweb.Syntax.LinePositionSpan.LinePositionSpan() -> void
+Kweb.Syntax.LinePositionSpan.LinePositionSpan(Kweb.Syntax.LinePosition Start, Kweb.Syntax.LinePosition End) -> void
+Kweb.Syntax.LinePositionSpan.Start.get -> Kweb.Syntax.LinePosition
+Kweb.Syntax.LinePositionSpan.Start.init -> void
+Kweb.Syntax.PositionEncoding
+Kweb.Syntax.PositionEncoding.Utf16 = 0 -> Kweb.Syntax.PositionEncoding
+Kweb.Syntax.PositionEncoding.Utf32 = 2 -> Kweb.Syntax.PositionEncoding
+Kweb.Syntax.PositionEncoding.Utf8 = 1 -> Kweb.Syntax.PositionEncoding
+Kweb.Syntax.SourceText
+Kweb.Syntax.SourceText.GetLine(int lineNumber) -> Kweb.Syntax.TextLine
+Kweb.Syntax.SourceText.GetLineIndex(int offset) -> int
+Kweb.Syntax.SourceText.GetLinePosition(int offset, Kweb.Syntax.PositionEncoding encoding = Kweb.Syntax.PositionEncoding.Utf16) -> Kweb.Syntax.LinePosition
+Kweb.Syntax.SourceText.GetLinePositionSpan(Kweb.Syntax.TextSpan span, Kweb.Syntax.PositionEncoding encoding = Kweb.Syntax.PositionEncoding.Utf16) -> Kweb.Syntax.LinePositionSpan
+Kweb.Syntax.SourceText.GetOffset(Kweb.Syntax.LinePosition position, Kweb.Syntax.PositionEncoding encoding = Kweb.Syntax.PositionEncoding.Utf16) -> int
+Kweb.Syntax.SourceText.GetText(Kweb.Syntax.TextSpan span) -> string!
+Kweb.Syntax.SourceText.GetTextSpan(Kweb.Syntax.LinePositionSpan span, Kweb.Syntax.PositionEncoding encoding = Kweb.Syntax.PositionEncoding.Utf16) -> Kweb.Syntax.TextSpan
+Kweb.Syntax.SourceText.Length.get -> int
+Kweb.Syntax.SourceText.LineCount.get -> int
+Kweb.Syntax.SourceText.TryGetOffset(Kweb.Syntax.LinePosition position, Kweb.Syntax.PositionEncoding encoding, out int offset) -> bool
+Kweb.Syntax.SourceText.this[int index].get -> char
+Kweb.Syntax.TextLine
+Kweb.Syntax.TextLine.Deconstruct(out int LineNumber, out int Start, out int Length, out int LineBreakLength) -> void
+Kweb.Syntax.TextLine.End.get -> int
+Kweb.Syntax.TextLine.EndIncludingLineBreak.get -> int
+Kweb.Syntax.TextLine.Equals(Kweb.Syntax.TextLine other) -> bool
+Kweb.Syntax.TextLine.Length.get -> int
+Kweb.Syntax.TextLine.Length.init -> void
+Kweb.Syntax.TextLine.LineBreakLength.get -> int
+Kweb.Syntax.TextLine.LineBreakLength.init -> void
+Kweb.Syntax.TextLine.LineNumber.get -> int
+Kweb.Syntax.TextLine.LineNumber.init -> void
+Kweb.Syntax.TextLine.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.TextLine.SpanIncludingLineBreak.get -> Kweb.Syntax.TextSpan
+Kweb.Syntax.TextLine.Start.get -> int
+Kweb.Syntax.TextLine.Start.init -> void
+Kweb.Syntax.TextLine.TextLine() -> void
+Kweb.Syntax.TextLine.TextLine(int LineNumber, int Start, int Length, int LineBreakLength) -> void
+Kweb.Syntax.TextSpan
+Kweb.Syntax.TextSpan.CompareTo(Kweb.Syntax.TextSpan other) -> int
+Kweb.Syntax.TextSpan.Contains(Kweb.Syntax.TextSpan other) -> bool
+Kweb.Syntax.TextSpan.Contains(int position) -> bool
+Kweb.Syntax.TextSpan.End.get -> int
+Kweb.Syntax.TextSpan.Equals(Kweb.Syntax.TextSpan other) -> bool
+Kweb.Syntax.TextSpan.Intersection(Kweb.Syntax.TextSpan other) -> Kweb.Syntax.TextSpan?
+Kweb.Syntax.TextSpan.IntersectsWith(Kweb.Syntax.TextSpan other) -> bool
+Kweb.Syntax.TextSpan.IsEmpty.get -> bool
+Kweb.Syntax.TextSpan.Length.get -> int
+Kweb.Syntax.TextSpan.OverlapsWith(Kweb.Syntax.TextSpan other) -> bool
+Kweb.Syntax.TextSpan.Start.get -> int
+Kweb.Syntax.TextSpan.TextSpan() -> void
+Kweb.Syntax.TextSpan.TextSpan(int start, int length) -> void
+Kweb.Syntax.WellKnownDiagnostics
+override Kweb.Syntax.Diagnostic.Equals(object? obj) -> bool
+override Kweb.Syntax.Diagnostic.GetHashCode() -> int
+override Kweb.Syntax.Diagnostic.ToString() -> string!
+override Kweb.Syntax.DiagnosticDescriptor.ToString() -> string!
+override Kweb.Syntax.LinePosition.GetHashCode() -> int
+override Kweb.Syntax.LinePosition.ToString() -> string!
+override Kweb.Syntax.LinePositionSpan.GetHashCode() -> int
+override Kweb.Syntax.SourceText.ToString() -> string!
+override Kweb.Syntax.TextLine.GetHashCode() -> int
+override Kweb.Syntax.TextSpan.GetHashCode() -> int
+override Kweb.Syntax.TextSpan.ToString() -> string!
+static Kweb.Syntax.Diagnostic.Create(Kweb.Syntax.DiagnosticDescriptor! descriptor, Kweb.Syntax.DiagnosticSeverity severity, Kweb.Syntax.TextSpan span, params object?[]! messageArgs) -> Kweb.Syntax.Diagnostic!
+static Kweb.Syntax.Diagnostic.Create(Kweb.Syntax.DiagnosticDescriptor! descriptor, Kweb.Syntax.TextSpan span, params object?[]! messageArgs) -> Kweb.Syntax.Diagnostic!
+static Kweb.Syntax.Diagnostic.operator !=(Kweb.Syntax.Diagnostic? left, Kweb.Syntax.Diagnostic? right) -> bool
+static Kweb.Syntax.Diagnostic.operator ==(Kweb.Syntax.Diagnostic? left, Kweb.Syntax.Diagnostic? right) -> bool
+static Kweb.Syntax.DiagnosticDescriptor.IsValidId(string? id) -> bool
+static Kweb.Syntax.LinePosition.operator !=(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
+static Kweb.Syntax.LinePosition.operator <(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
+static Kweb.Syntax.LinePosition.operator <=(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
+static Kweb.Syntax.LinePosition.operator ==(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
+static Kweb.Syntax.LinePosition.operator >(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
+static Kweb.Syntax.LinePosition.operator >=(Kweb.Syntax.LinePosition left, Kweb.Syntax.LinePosition right) -> bool
+static Kweb.Syntax.LinePositionSpan.operator !=(Kweb.Syntax.LinePositionSpan left, Kweb.Syntax.LinePositionSpan right) -> bool
+static Kweb.Syntax.LinePositionSpan.operator ==(Kweb.Syntax.LinePositionSpan left, Kweb.Syntax.LinePositionSpan right) -> bool
+static Kweb.Syntax.SourceText.Empty.get -> Kweb.Syntax.SourceText!
+static Kweb.Syntax.SourceText.From(string! text) -> Kweb.Syntax.SourceText!
+static Kweb.Syntax.TextLine.operator !=(Kweb.Syntax.TextLine left, Kweb.Syntax.TextLine right) -> bool
+static Kweb.Syntax.TextLine.operator ==(Kweb.Syntax.TextLine left, Kweb.Syntax.TextLine right) -> bool
+static Kweb.Syntax.TextSpan.FromBounds(int start, int end) -> Kweb.Syntax.TextSpan
+static Kweb.Syntax.TextSpan.operator !=(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
+static Kweb.Syntax.TextSpan.operator <(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
+static Kweb.Syntax.TextSpan.operator <=(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
+static Kweb.Syntax.TextSpan.operator ==(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
+static Kweb.Syntax.TextSpan.operator >(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
+static Kweb.Syntax.TextSpan.operator >=(Kweb.Syntax.TextSpan left, Kweb.Syntax.TextSpan right) -> bool
+static Kweb.Syntax.WellKnownDiagnostics.ScriptNotSupported.get -> Kweb.Syntax.DiagnosticDescriptor!
+~override Kweb.Syntax.LinePosition.Equals(object obj) -> bool
+~override Kweb.Syntax.LinePositionSpan.Equals(object obj) -> bool
+~override Kweb.Syntax.LinePositionSpan.ToString() -> string
+~override Kweb.Syntax.TextLine.Equals(object obj) -> bool
+~override Kweb.Syntax.TextLine.ToString() -> string
+~override Kweb.Syntax.TextSpan.Equals(object obj) -> bool

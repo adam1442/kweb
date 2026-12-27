@@ -1,0 +1,6168 @@
+{
+  "schema": 1,
+  "generated": "2026-12-27",
+  "method": "Tiers follow SPEC §5 first (explicit feature groups). Properties not named there are tiered by Chrome use-counter share: >=5% P1, >=0.5% P2, else P3. Percentages are copied from the cited sources, never estimated; fields that were not measured are null. Different sources measure different things (page loads vs share of pages) and must not be compared with each other.",
+  "tiers": {
+    "P0": "core of nearly every page",
+    "P1": "common; needed for typical apps",
+    "P2": "advanced / less common",
+    "P3": "rare or specialised"
+  },
+  "sources": [
+    {
+      "id": "chromestatus-css",
+      "url": "https://chromestatus.com/metrics/css/popularity",
+      "data_url": "https://chromestatus.com/data/csspopularity",
+      "retrieved": "2026-12-27",
+      "data_date": "2026-12-25",
+      "measure": "fraction of Chrome page loads that use the CSS property (day_percentage x 100)"
+    },
+    {
+      "id": "almanac-css-2022",
+      "url": "https://almanac.httparchive.org/en/2022/css",
+      "raw": "https://github.com/HTTPArchive/almanac.httparchive.org/blob/main/src/content/en/2022/css.md",
+      "retrieved": "2026-12-27",
+      "measure": "share of mobile pages (HTTP Archive crawl, 2022). The 2025 CSS chapter in the repository is an unpublished stub and the 2024 edition has no CSS chapter, so 2022 is the newest CSS chapter with data."
+    },
+    {
+      "id": "almanac-markup-2024",
+      "url": "https://almanac.httparchive.org/en/2024/markup",
+      "raw": "https://github.com/HTTPArchive/almanac.httparchive.org/blob/main/src/content/en/2024/markup.md",
+      "retrieved": "2026-12-27",
+      "measure": "element frequency and share of mobile pages (HTTP Archive crawl, 2024)"
+    }
+  ],
+  "css_property_counts_by_tier": {
+    "P0": 107,
+    "P1": 243,
+    "P2": 285,
+    "P3": 177
+  },
+  "css_properties": [
+    {
+      "rank": 1,
+      "name": "display",
+      "chrome_page_load_percent": 93.0559,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 2,
+      "name": "width",
+      "chrome_page_load_percent": 92.1902,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 3,
+      "name": "height",
+      "chrome_page_load_percent": 91.6515,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 4,
+      "name": "margin",
+      "chrome_page_load_percent": 90.7121,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 5,
+      "name": "position",
+      "chrome_page_load_percent": 90.4238,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 6,
+      "name": "padding",
+      "chrome_page_load_percent": 90.161,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 7,
+      "name": "color",
+      "chrome_page_load_percent": 89.8856,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 8,
+      "name": "border",
+      "chrome_page_load_percent": 89.0229,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 9,
+      "name": "top",
+      "chrome_page_load_percent": 88.8103,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 10,
+      "name": "font-size",
+      "chrome_page_load_percent": 88.6969,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 11,
+      "name": "left",
+      "chrome_page_load_percent": 88.6952,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 12,
+      "name": "background-color",
+      "chrome_page_load_percent": 87.187,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 13,
+      "name": "font-family",
+      "chrome_page_load_percent": 87.1457,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 14,
+      "name": "font-weight",
+      "chrome_page_load_percent": 86.6056,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 15,
+      "name": "text-align",
+      "chrome_page_load_percent": 86.5532,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 16,
+      "name": "background",
+      "chrome_page_load_percent": 86.4024,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 17,
+      "name": "z-index",
+      "chrome_page_load_percent": 86.1092,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 18,
+      "name": "overflow",
+      "chrome_page_load_percent": 85.886,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 19,
+      "name": "opacity",
+      "chrome_page_load_percent": 85.7564,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 20,
+      "name": "margin-top",
+      "chrome_page_load_percent": 85.7163,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 21,
+      "name": "border-radius",
+      "chrome_page_load_percent": 85.3539,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 22,
+      "name": "line-height",
+      "chrome_page_load_percent": 85.1792,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 23,
+      "name": "transform",
+      "chrome_page_load_percent": 84.7413,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 24,
+      "name": "box-sizing",
+      "chrome_page_load_percent": 84.7185,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 25,
+      "name": "cursor",
+      "chrome_page_load_percent": 83.422,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 26,
+      "name": "right",
+      "chrome_page_load_percent": 83.0089,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 27,
+      "name": "max-width",
+      "chrome_page_load_percent": 82.9038,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 28,
+      "name": "text-decoration",
+      "chrome_page_load_percent": 81.8174,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 29,
+      "name": "margin-bottom",
+      "chrome_page_load_percent": 81.7184,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 30,
+      "name": "align-items",
+      "chrome_page_load_percent": 81.4197,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 31,
+      "name": "justify-content",
+      "chrome_page_load_percent": 81.2808,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 32,
+      "name": "box-shadow",
+      "chrome_page_load_percent": 81.139,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 33,
+      "name": "bottom",
+      "chrome_page_load_percent": 81.0615,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 34,
+      "name": "margin-right",
+      "chrome_page_load_percent": 81.0415,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 35,
+      "name": "white-space",
+      "chrome_page_load_percent": 80.9317,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 36,
+      "name": "margin-left",
+      "chrome_page_load_percent": 80.7719,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 37,
+      "name": "min-height",
+      "chrome_page_load_percent": 80.352,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 38,
+      "name": "transition",
+      "chrome_page_load_percent": 80.0355,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 39,
+      "name": "content",
+      "chrome_page_load_percent": 79.677,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 40,
+      "name": "vertical-align",
+      "chrome_page_load_percent": 79.5011,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 41,
+      "name": "padding-top",
+      "chrome_page_load_percent": 78.5948,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 42,
+      "name": "min-width",
+      "chrome_page_load_percent": 78.0912,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 43,
+      "name": "visibility",
+      "chrome_page_load_percent": 78.0492,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 44,
+      "name": "padding-bottom",
+      "chrome_page_load_percent": 77.3669,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 45,
+      "name": "padding-left",
+      "chrome_page_load_percent": 77.1765,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 46,
+      "name": "background-image",
+      "chrome_page_load_percent": 77.1306,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 47,
+      "name": "font-style",
+      "chrome_page_load_percent": 76.8383,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 48,
+      "name": "flex-direction",
+      "chrome_page_load_percent": 75.8228,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 49,
+      "name": "outline",
+      "chrome_page_load_percent": 75.6348,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 50,
+      "name": "padding-right",
+      "chrome_page_load_percent": 75.5336,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 51,
+      "name": "border-color",
+      "chrome_page_load_percent": 74.7453,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 52,
+      "name": "variable",
+      "chrome_page_load_percent": 73.452,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 (custom properties). The Chrome counter is named \"variable\"; that it counts custom-property (--*) use was presumed from its name and not verified."
+    },
+    {
+      "rank": 53,
+      "name": "max-height",
+      "chrome_page_load_percent": 73.2762,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 54,
+      "name": "background-position",
+      "chrome_page_load_percent": 72.8572,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 55,
+      "name": "pointer-events",
+      "chrome_page_load_percent": 72.7216,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 56,
+      "name": "border-bottom",
+      "chrome_page_load_percent": 72.4184,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 57,
+      "name": "flex",
+      "chrome_page_load_percent": 71.8181,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 58,
+      "name": "background-size",
+      "chrome_page_load_percent": 71.6463,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 59,
+      "name": "text-transform",
+      "chrome_page_load_percent": 71.2142,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 60,
+      "name": "flex-wrap",
+      "chrome_page_load_percent": 70.9706,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 61,
+      "name": "animation",
+      "chrome_page_load_percent": 70.3039,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 62,
+      "name": "background-repeat",
+      "chrome_page_load_percent": 69.6037,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 63,
+      "name": "src",
+      "chrome_page_load_percent": 69.3821,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 64,
+      "name": "letter-spacing",
+      "chrome_page_load_percent": 69.3252,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 65,
+      "name": "border-top",
+      "chrome_page_load_percent": 69.2324,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 66,
+      "name": "gap",
+      "chrome_page_load_percent": 68.8242,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 67,
+      "name": "float",
+      "chrome_page_load_percent": 68.1563,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 68,
+      "name": "overflow-y",
+      "chrome_page_load_percent": 66.8838,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 69,
+      "name": "user-select",
+      "chrome_page_load_percent": 66.5592,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 70,
+      "name": "fill",
+      "chrome_page_load_percent": 66.2368,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 71,
+      "name": "text-overflow",
+      "chrome_page_load_percent": 66.1419,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 72,
+      "name": "list-style",
+      "chrome_page_load_percent": 64.7644,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 73,
+      "name": "overflow-x",
+      "chrome_page_load_percent": 64.5675,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 74,
+      "name": "border-width",
+      "chrome_page_load_percent": 64.314,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 75,
+      "name": "background-clip",
+      "chrome_page_load_percent": 63.9618,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 76,
+      "name": "flex-shrink",
+      "chrome_page_load_percent": 63.6091,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 77,
+      "name": "alias-webkit-user-select",
+      "chrome_page_load_percent": 62.8877,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 78,
+      "name": "webkit-tap-highlight-color",
+      "chrome_page_load_percent": 62.6554,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 79,
+      "name": "font",
+      "chrome_page_load_percent": 62.6506,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 80,
+      "name": "alias-webkit-appearance",
+      "chrome_page_load_percent": 61.9722,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 81,
+      "name": "border-style",
+      "chrome_page_load_percent": 59.6078,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 82,
+      "name": "object-fit",
+      "chrome_page_load_percent": 59.3399,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 83,
+      "name": "webkit-font-smoothing",
+      "chrome_page_load_percent": 59.1099,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 84,
+      "name": "alias-webkit-text-size-adjust",
+      "chrome_page_load_percent": 58.1724,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 85,
+      "name": "border-left",
+      "chrome_page_load_percent": 57.3777,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 86,
+      "name": "transform-origin",
+      "chrome_page_load_percent": 57.1643,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 87,
+      "name": "clear",
+      "chrome_page_load_percent": 56.9832,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 88,
+      "name": "flex-grow",
+      "chrome_page_load_percent": 56.663,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 89,
+      "name": "filter",
+      "chrome_page_load_percent": 56.6379,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 90,
+      "name": "word-break",
+      "chrome_page_load_percent": 56.2533,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 91,
+      "name": "alias-webkit-transform",
+      "chrome_page_load_percent": 55.1587,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 92,
+      "name": "font-display",
+      "chrome_page_load_percent": 54.9267,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 93,
+      "name": "align-self",
+      "chrome_page_load_percent": 54.6528,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 94,
+      "name": "border-right",
+      "chrome_page_load_percent": 53.8189,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 95,
+      "name": "alias-word-wrap",
+      "chrome_page_load_percent": 52.7795,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 96,
+      "name": "clip",
+      "chrome_page_load_percent": 51.9873,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 97,
+      "name": "appearance",
+      "chrome_page_load_percent": 51.9868,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 98,
+      "name": "grid-template-columns",
+      "chrome_page_load_percent": 51.5255,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 99,
+      "name": "webkit-box-orient",
+      "chrome_page_load_percent": 51.1797,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 100,
+      "name": "alias-webkit-transition",
+      "chrome_page_load_percent": 50.7617,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 101,
+      "name": "inset",
+      "chrome_page_load_percent": 50.1822,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 102,
+      "name": "border-top-left-radius",
+      "chrome_page_load_percent": 48.9292,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 103,
+      "name": "border-top-right-radius",
+      "chrome_page_load_percent": 48.8448,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 104,
+      "name": "border-bottom-left-radius",
+      "chrome_page_load_percent": 48.2473,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 105,
+      "name": "touch-action",
+      "chrome_page_load_percent": 48.0623,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 106,
+      "name": "border-bottom-right-radius",
+      "chrome_page_load_percent": 47.922,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 107,
+      "name": "stroke-width",
+      "chrome_page_load_percent": 47.7846,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 108,
+      "name": "clip-path",
+      "chrome_page_load_percent": 47.6233,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 109,
+      "name": "overflow-wrap",
+      "chrome_page_load_percent": 47.2135,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 110,
+      "name": "outline-offset",
+      "chrome_page_load_percent": 46.9438,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 111,
+      "name": "animation-timing-function",
+      "chrome_page_load_percent": 46.7384,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 112,
+      "name": "animation-duration",
+      "chrome_page_load_percent": 46.3242,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 113,
+      "name": "webkit-line-clamp",
+      "chrome_page_load_percent": 46.1556,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 114,
+      "name": "text-shadow",
+      "chrome_page_load_percent": 45.6531,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 115,
+      "name": "transition-duration",
+      "chrome_page_load_percent": 45.4756,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 116,
+      "name": "scrollbar-width",
+      "chrome_page_load_percent": 45.0427,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 117,
+      "name": "direction",
+      "chrome_page_load_percent": 44.8263,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 118,
+      "name": "unicode-range",
+      "chrome_page_load_percent": 44.8254,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 119,
+      "name": "flex-basis",
+      "chrome_page_load_percent": 43.9901,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 120,
+      "name": "list-style-type",
+      "chrome_page_load_percent": 43.7251,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 121,
+      "name": "transition-property",
+      "chrome_page_load_percent": 43.3166,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 122,
+      "name": "aspect-ratio",
+      "chrome_page_load_percent": 43.2285,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 123,
+      "name": "border-collapse",
+      "chrome_page_load_percent": 43.1109,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 124,
+      "name": "will-change",
+      "chrome_page_load_percent": 42.757,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 125,
+      "name": "border-top-color",
+      "chrome_page_load_percent": 42.6175,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 126,
+      "name": "stroke",
+      "chrome_page_load_percent": 42.5021,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 127,
+      "name": "animation-name",
+      "chrome_page_load_percent": 42.264,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 128,
+      "name": "order",
+      "chrome_page_load_percent": 42.1495,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 129,
+      "name": "backdrop-filter",
+      "chrome_page_load_percent": 40.6941,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 130,
+      "name": "align-content",
+      "chrome_page_load_percent": 40.688,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 131,
+      "name": "column-gap",
+      "chrome_page_load_percent": 40.496,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 132,
+      "name": "transition-timing-function",
+      "chrome_page_load_percent": 40.4015,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 133,
+      "name": "border-bottom-color",
+      "chrome_page_load_percent": 40.2116,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 134,
+      "name": "alias-webkit-box-sizing",
+      "chrome_page_load_percent": 37.9277,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 135,
+      "name": "text-indent",
+      "chrome_page_load_percent": 37.6032,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 136,
+      "name": "animation-delay",
+      "chrome_page_load_percent": 37.2287,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 137,
+      "name": "border-bottom-width",
+      "chrome_page_load_percent": 36.8758,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 138,
+      "name": "border-top-width",
+      "chrome_page_load_percent": 35.2068,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 139,
+      "name": "alias-webkit-animation",
+      "chrome_page_load_percent": 34.6844,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 140,
+      "name": "webkit-box-pack",
+      "chrome_page_load_percent": 34.5917,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 141,
+      "name": "resize",
+      "chrome_page_load_percent": 34.3641,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 142,
+      "name": "row-gap",
+      "chrome_page_load_percent": 33.9647,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 143,
+      "name": "grid-template-rows",
+      "chrome_page_load_percent": 33.6806,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 144,
+      "name": "alias-webkit-box-shadow",
+      "chrome_page_load_percent": 32.8598,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 145,
+      "name": "flex-flow",
+      "chrome_page_load_percent": 32.6748,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 146,
+      "name": "border-left-color",
+      "chrome_page_load_percent": 32.5843,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 147,
+      "name": "stroke-dashoffset",
+      "chrome_page_load_percent": 32.2817,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 148,
+      "name": "margin-inline-end",
+      "chrome_page_load_percent": 32.2766,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 149,
+      "name": "mask-image",
+      "chrome_page_load_percent": 32.1444,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 150,
+      "name": "font-stretch",
+      "chrome_page_load_percent": 32.0482,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 151,
+      "name": "transition-delay",
+      "chrome_page_load_percent": 31.8023,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 152,
+      "name": "text-rendering",
+      "chrome_page_load_percent": 31.4063,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 153,
+      "name": "margin-inline-start",
+      "chrome_page_load_percent": 31.3704,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 154,
+      "name": "font-variant",
+      "chrome_page_load_percent": 31.0836,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 155,
+      "name": "font-feature-settings",
+      "chrome_page_load_percent": 30.9427,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 156,
+      "name": "alias-webkit-mask-image",
+      "chrome_page_load_percent": 30.8985,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 157,
+      "name": "webkit-box-align",
+      "chrome_page_load_percent": 30.3476,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 158,
+      "name": "animation-fill-mode",
+      "chrome_page_load_percent": 29.9594,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 159,
+      "name": "padding-inline",
+      "chrome_page_load_percent": 29.7843,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 160,
+      "name": "grid-column",
+      "chrome_page_load_percent": 29.5938,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 161,
+      "name": "border-right-color",
+      "chrome_page_load_percent": 29.4428,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 162,
+      "name": "stroke-dasharray",
+      "chrome_page_load_percent": 28.6088,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 163,
+      "name": "zoom",
+      "chrome_page_load_percent": 28.6067,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 164,
+      "name": "alias-webkit-justify-content",
+      "chrome_page_load_percent": 28.5807,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 165,
+      "name": "border-spacing",
+      "chrome_page_load_percent": 28.5625,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 166,
+      "name": "object-position",
+      "chrome_page_load_percent": 28.393,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 167,
+      "name": "border-left-width",
+      "chrome_page_load_percent": 28.3367,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 168,
+      "name": "outline-color",
+      "chrome_page_load_percent": 27.9146,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 169,
+      "name": "outline-width",
+      "chrome_page_load_percent": 27.6263,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 170,
+      "name": "animation-iteration-count",
+      "chrome_page_load_percent": 27.5837,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 171,
+      "name": "padding-inline-start",
+      "chrome_page_load_percent": 27.5802,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 172,
+      "name": "isolation",
+      "chrome_page_load_percent": 27.5311,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 173,
+      "name": "backface-visibility",
+      "chrome_page_load_percent": 27.5084,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 174,
+      "name": "border-right-width",
+      "chrome_page_load_percent": 27.1851,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 175,
+      "name": "grid-area",
+      "chrome_page_load_percent": 27.1602,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 176,
+      "name": "padding-inline-end",
+      "chrome_page_load_percent": 26.4582,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 177,
+      "name": "margin-inline",
+      "chrome_page_load_percent": 26.1129,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 178,
+      "name": "overscroll-behavior",
+      "chrome_page_load_percent": 25.7901,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 179,
+      "name": "padding-block",
+      "chrome_page_load_percent": 25.7319,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 180,
+      "name": "text-wrap",
+      "chrome_page_load_percent": 25.7148,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 181,
+      "name": "text-decoration-line",
+      "chrome_page_load_percent": 25.6897,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 182,
+      "name": "color-scheme",
+      "chrome_page_load_percent": 25.269,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 183,
+      "name": "webkit-box-flex",
+      "chrome_page_load_percent": 25.2449,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 184,
+      "name": "mask",
+      "chrome_page_load_percent": 25.1621,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 185,
+      "name": "container-type",
+      "chrome_page_load_percent": 25.1324,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 186,
+      "name": "justify-self",
+      "chrome_page_load_percent": 25.1043,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 187,
+      "name": "contain",
+      "chrome_page_load_percent": 25.077,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 188,
+      "name": "font-variation-settings",
+      "chrome_page_load_percent": 24.672,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 189,
+      "name": "scroll-behavior",
+      "chrome_page_load_percent": 24.4605,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 190,
+      "name": "inset-inline-start",
+      "chrome_page_load_percent": 24.1674,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 191,
+      "name": "alias-webkit-align-items",
+      "chrome_page_load_percent": 23.7239,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 192,
+      "name": "outline-style",
+      "chrome_page_load_percent": 23.0754,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 193,
+      "name": "margin-block-start",
+      "chrome_page_load_percent": 22.6524,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 194,
+      "name": "text-underline-offset",
+      "chrome_page_load_percent": 22.4914,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 195,
+      "name": "text-size-adjust",
+      "chrome_page_load_percent": 22.4552,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 196,
+      "name": "scrollbar-color",
+      "chrome_page_load_percent": 22.0032,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 197,
+      "name": "inset-inline-end",
+      "chrome_page_load_percent": 21.7799,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 198,
+      "name": "margin-block-end",
+      "chrome_page_load_percent": 21.6909,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 199,
+      "name": "border-bottom-style",
+      "chrome_page_load_percent": 21.4945,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 200,
+      "name": "margin-block",
+      "chrome_page_load_percent": 21.4864,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 201,
+      "name": "scroll-snap-type",
+      "chrome_page_load_percent": 21.2535,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 202,
+      "name": "translate",
+      "chrome_page_load_percent": 20.9406,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 203,
+      "name": "grid-row",
+      "chrome_page_load_percent": 20.7116,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 204,
+      "name": "alias-webkit-mask-repeat",
+      "chrome_page_load_percent": 20.443,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 205,
+      "name": "scale",
+      "chrome_page_load_percent": 20.304,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 206,
+      "name": "alias-webkit-filter",
+      "chrome_page_load_percent": 20.1372,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 207,
+      "name": "mask-position",
+      "chrome_page_load_percent": 19.8661,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 208,
+      "name": "alias-webkit-border-radius",
+      "chrome_page_load_percent": 19.7019,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 209,
+      "name": "webkit-box-direction",
+      "chrome_page_load_percent": 19.6606,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 210,
+      "name": "alias-webkit-transform-origin",
+      "chrome_page_load_percent": 19.6579,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 211,
+      "name": "stroke-linecap",
+      "chrome_page_load_percent": 19.6164,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 212,
+      "name": "forced-color-adjust",
+      "chrome_page_load_percent": 19.6134,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 213,
+      "name": "scroll-snap-align",
+      "chrome_page_load_percent": 19.5926,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 214,
+      "name": "grid-template-areas",
+      "chrome_page_load_percent": 19.4643,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 215,
+      "name": "alias-webkit-background-clip",
+      "chrome_page_load_percent": 19.4236,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 216,
+      "name": "inherits",
+      "chrome_page_load_percent": 19.3857,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 217,
+      "name": "syntax",
+      "chrome_page_load_percent": 19.3695,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 218,
+      "name": "mask-size",
+      "chrome_page_load_percent": 19.3659,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 219,
+      "name": "alias-webkit-mask",
+      "chrome_page_load_percent": 19.3368,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 220,
+      "name": "unicode-bidi",
+      "chrome_page_load_percent": 19.081,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 221,
+      "name": "alias-grid-gap",
+      "chrome_page_load_percent": 18.8827,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 222,
+      "name": "text-decoration-color",
+      "chrome_page_load_percent": 18.8212,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 223,
+      "name": "grid-auto-flow",
+      "chrome_page_load_percent": 18.6421,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 224,
+      "name": "inset-inline",
+      "chrome_page_load_percent": 18.4192,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 225,
+      "name": "inline-size",
+      "chrome_page_load_percent": 18.2962,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 226,
+      "name": "background-position-x",
+      "chrome_page_load_percent": 18.156,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 227,
+      "name": "transform-style",
+      "chrome_page_load_percent": 18.1189,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 228,
+      "name": "border-end-end-radius",
+      "chrome_page_load_percent": 18.0873,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 229,
+      "name": "table-layout",
+      "chrome_page_load_percent": 17.9849,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 230,
+      "name": "caret-color",
+      "chrome_page_load_percent": 17.9247,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 231,
+      "name": "block-size",
+      "chrome_page_load_percent": 17.8803,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 232,
+      "name": "fill-opacity",
+      "chrome_page_load_percent": 17.8498,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 233,
+      "name": "justify-items",
+      "chrome_page_load_percent": 17.8208,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 234,
+      "name": "hyphens",
+      "chrome_page_load_percent": 17.7818,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 235,
+      "name": "border-top-style",
+      "chrome_page_load_percent": 17.7506,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 236,
+      "name": "initial-value",
+      "chrome_page_load_percent": 17.6592,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 237,
+      "name": "inset-block-start",
+      "chrome_page_load_percent": 17.5913,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 238,
+      "name": "rotate",
+      "chrome_page_load_percent": 17.4565,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 239,
+      "name": "border-start-end-radius",
+      "chrome_page_load_percent": 17.3946,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 240,
+      "name": "alias-webkit-flex-direction",
+      "chrome_page_load_percent": 17.3709,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 241,
+      "name": "animation-play-state",
+      "chrome_page_load_percent": 17.3377,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 242,
+      "name": "alias-webkit-mask-size",
+      "chrome_page_load_percent": 16.9665,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 243,
+      "name": "place-items",
+      "chrome_page_load_percent": 16.7438,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 244,
+      "name": "text-decoration-style",
+      "chrome_page_load_percent": 16.6499,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 245,
+      "name": "webkit-text-fill-color",
+      "chrome_page_load_percent": 16.6296,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 246,
+      "name": "mask-repeat",
+      "chrome_page_load_percent": 16.6277,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 247,
+      "name": "scrollbar-gutter",
+      "chrome_page_load_percent": 16.6151,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 248,
+      "name": "text-decoration-thickness",
+      "chrome_page_load_percent": 16.5127,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 249,
+      "name": "alias-webkit-mask-position",
+      "chrome_page_load_percent": 16.358,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 250,
+      "name": "border-start-start-radius",
+      "chrome_page_load_percent": 16.3427,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 251,
+      "name": "border-end-start-radius",
+      "chrome_page_load_percent": 16.3307,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 252,
+      "name": "alias-webkit-margin-end",
+      "chrome_page_load_percent": 16.3133,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 253,
+      "name": "alias-webkit-backface-visibility",
+      "chrome_page_load_percent": 16.0706,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 254,
+      "name": "place-content",
+      "chrome_page_load_percent": 15.9519,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 255,
+      "name": "min-inline-size",
+      "chrome_page_load_percent": 15.7514,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 256,
+      "name": "overscroll-behavior-y",
+      "chrome_page_load_percent": 15.6325,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 257,
+      "name": "word-spacing",
+      "chrome_page_load_percent": 15.6025,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 258,
+      "name": "inset-block",
+      "chrome_page_load_percent": 15.2911,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 259,
+      "name": "padding-block-end",
+      "chrome_page_load_percent": 15.2407,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 260,
+      "name": "alias-webkit-margin-start",
+      "chrome_page_load_percent": 15.1908,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 261,
+      "name": "all",
+      "chrome_page_load_percent": 15.1877,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 262,
+      "name": "max-inline-size",
+      "chrome_page_load_percent": 15.1667,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 263,
+      "name": "mask-composite",
+      "chrome_page_load_percent": 14.8387,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 264,
+      "name": "min-block-size",
+      "chrome_page_load_percent": 14.8307,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 265,
+      "name": "padding-block-start",
+      "chrome_page_load_percent": 14.7913,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 266,
+      "name": "writing-mode",
+      "chrome_page_load_percent": 14.7544,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 267,
+      "name": "alias-webkit-padding-end",
+      "chrome_page_load_percent": 14.5738,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 268,
+      "name": "overflow-anchor",
+      "chrome_page_load_percent": 14.4191,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 269,
+      "name": "grid-auto-rows",
+      "chrome_page_load_percent": 14.2293,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 270,
+      "name": "view-transition-name",
+      "chrome_page_load_percent": 14.2035,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 271,
+      "name": "tab-size",
+      "chrome_page_load_percent": 14.0332,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 272,
+      "name": "alias-webkit-mask-composite",
+      "chrome_page_load_percent": 13.759,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 273,
+      "name": "alias-webkit-animation-timing-function",
+      "chrome_page_load_percent": 13.7435,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 274,
+      "name": "alias-webkit-padding-start",
+      "chrome_page_load_percent": 13.5359,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 275,
+      "name": "max-block-size",
+      "chrome_page_load_percent": 13.5285,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 276,
+      "name": "container-name",
+      "chrome_page_load_percent": 13.2647,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 277,
+      "name": "font-variant-numeric",
+      "chrome_page_load_percent": 13.2629,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 278,
+      "name": "alias-webkit-clip-path",
+      "chrome_page_load_percent": 13.2539,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 279,
+      "name": "alias-webkit-flex",
+      "chrome_page_load_percent": 13.2431,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 280,
+      "name": "animation-direction",
+      "chrome_page_load_percent": 13.2209,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 281,
+      "name": "inset-block-end",
+      "chrome_page_load_percent": 13.1649,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 282,
+      "name": "alias-webkit-flex-shrink",
+      "chrome_page_load_percent": 12.8832,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 283,
+      "name": "alias-webkit-animation-name",
+      "chrome_page_load_percent": 12.5787,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 284,
+      "name": "alias-webkit-margin-before",
+      "chrome_page_load_percent": 12.5413,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 285,
+      "name": "text-decoration-skip-ink",
+      "chrome_page_load_percent": 12.3215,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 286,
+      "name": "alias-webkit-animation-duration",
+      "chrome_page_load_percent": 12.299,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 287,
+      "name": "content-visibility",
+      "chrome_page_load_percent": 12.2528,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 288,
+      "name": "overscroll-behavior-x",
+      "chrome_page_load_percent": 12.2084,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 289,
+      "name": "alias-grid-column-gap",
+      "chrome_page_load_percent": 12.0345,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 290,
+      "name": "counter-increment",
+      "chrome_page_load_percent": 11.9815,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 291,
+      "name": "mix-blend-mode",
+      "chrome_page_load_percent": 11.9409,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 292,
+      "name": "contain-intrinsic-size",
+      "chrome_page_load_percent": 11.6718,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 293,
+      "name": "navigation",
+      "chrome_page_load_percent": 11.4682,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 294,
+      "name": "border-block-end",
+      "chrome_page_load_percent": 11.3435,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 295,
+      "name": "list-style-position",
+      "chrome_page_load_percent": 11.2173,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 296,
+      "name": "container",
+      "chrome_page_load_percent": 11.1922,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 297,
+      "name": "perspective",
+      "chrome_page_load_percent": 11.0802,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 298,
+      "name": "border-left-style",
+      "chrome_page_load_percent": 10.9689,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 299,
+      "name": "grid-row-start",
+      "chrome_page_load_percent": 10.9142,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 300,
+      "name": "alias-webkit-flex-grow",
+      "chrome_page_load_percent": 10.8902,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 301,
+      "name": "alias-grid-row-gap",
+      "chrome_page_load_percent": 10.8122,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 302,
+      "name": "alias-webkit-margin-after",
+      "chrome_page_load_percent": 10.7627,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 303,
+      "name": "anchor-name",
+      "chrome_page_load_percent": 10.7262,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 304,
+      "name": "border-right-style",
+      "chrome_page_load_percent": 10.6555,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 305,
+      "name": "alias-webkit-background-size",
+      "chrome_page_load_percent": 10.6255,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 306,
+      "name": "background-origin",
+      "chrome_page_load_percent": 10.4378,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 307,
+      "name": "alias-webkit-transition-duration",
+      "chrome_page_load_percent": 10.2019,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 308,
+      "name": "grid-template",
+      "chrome_page_load_percent": 10.1816,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 309,
+      "name": "text-underline-position",
+      "chrome_page_load_percent": 10.1254,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 310,
+      "name": "scroll-padding-top",
+      "chrome_page_load_percent": 10.0243,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 311,
+      "name": "background-attachment",
+      "chrome_page_load_percent": 9.9386,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 312,
+      "name": "border-block-start",
+      "chrome_page_load_percent": 9.8963,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 313,
+      "name": "border-inline-end",
+      "chrome_page_load_percent": 9.8877,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 314,
+      "name": "r",
+      "chrome_page_load_percent": 9.8764,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 315,
+      "name": "fill-rule",
+      "chrome_page_load_percent": 9.8167,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 316,
+      "name": "background-position-y",
+      "chrome_page_load_percent": 9.7034,
+      "tier": "P0",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 317,
+      "name": "alias-webkit-flex-wrap",
+      "chrome_page_load_percent": 9.6728,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 318,
+      "name": "box-decoration-break",
+      "chrome_page_load_percent": 9.625,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 319,
+      "name": "alias-webkit-transition-property",
+      "chrome_page_load_percent": 9.5179,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 320,
+      "name": "animation-timeline",
+      "chrome_page_load_percent": 9.3264,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 321,
+      "name": "alias-webkit-align-self",
+      "chrome_page_load_percent": 9.2979,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 322,
+      "name": "stroke-miterlimit",
+      "chrome_page_load_percent": 9.2131,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 323,
+      "name": "speak",
+      "chrome_page_load_percent": 9.1945,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 324,
+      "name": "alias-webkit-animation-iteration-count",
+      "chrome_page_load_percent": 9.1758,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 325,
+      "name": "cx",
+      "chrome_page_load_percent": 9.1143,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 326,
+      "name": "grid-auto-columns",
+      "chrome_page_load_percent": 9.1122,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 327,
+      "name": "scroll-padding-inline",
+      "chrome_page_load_percent": 9.0694,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 328,
+      "name": "cy",
+      "chrome_page_load_percent": 9.0398,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 329,
+      "name": "border-inline-start",
+      "chrome_page_load_percent": 9.0119,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 330,
+      "name": "border-block-end-color",
+      "chrome_page_load_percent": 8.9107,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 331,
+      "name": "alias-webkit-flex-basis",
+      "chrome_page_load_percent": 8.9004,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 332,
+      "name": "scroll-padding",
+      "chrome_page_load_percent": 8.8564,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 333,
+      "name": "interpolate-size",
+      "chrome_page_load_percent": 8.8112,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 334,
+      "name": "webkit-box-decoration-break",
+      "chrome_page_load_percent": 8.811,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 335,
+      "name": "alias-webkit-transition-timing-function",
+      "chrome_page_load_percent": 8.7751,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 336,
+      "name": "field-sizing",
+      "chrome_page_load_percent": 8.6284,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 337,
+      "name": "webkit-user-drag",
+      "chrome_page_load_percent": 8.5597,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 338,
+      "name": "stroke-linejoin",
+      "chrome_page_load_percent": 8.5116,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 339,
+      "name": "counter-reset",
+      "chrome_page_load_percent": 8.4848,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 340,
+      "name": "grid-column-start",
+      "chrome_page_load_percent": 8.4138,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 341,
+      "name": "position-anchor",
+      "chrome_page_load_percent": 8.3606,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 342,
+      "name": "alias-webkit-padding-after",
+      "chrome_page_load_percent": 8.3027,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 343,
+      "name": "quotes",
+      "chrome_page_load_percent": 8.1983,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 344,
+      "name": "alias-webkit-padding-before",
+      "chrome_page_load_percent": 8.0679,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 345,
+      "name": "alias-webkit-font-feature-settings",
+      "chrome_page_load_percent": 8.053,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 346,
+      "name": "alias-webkit-animation-fill-mode",
+      "chrome_page_load_percent": 8.0417,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 347,
+      "name": "position-visibility",
+      "chrome_page_load_percent": 7.9172,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 348,
+      "name": "stroke-opacity",
+      "chrome_page_load_percent": 7.839,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 349,
+      "name": "font-optical-sizing",
+      "chrome_page_load_percent": 7.767,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 350,
+      "name": "image-rendering",
+      "chrome_page_load_percent": 7.7658,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 351,
+      "name": "anchor-scope",
+      "chrome_page_load_percent": 7.7502,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 352,
+      "name": "offset-distance",
+      "chrome_page_load_percent": 7.6558,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 353,
+      "name": "timeline-scope",
+      "chrome_page_load_percent": 7.6177,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 354,
+      "name": "animation-range",
+      "chrome_page_load_percent": 7.4721,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 355,
+      "name": "border-inline-end-width",
+      "chrome_page_load_percent": 7.438,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 356,
+      "name": "scroll-margin-top",
+      "chrome_page_load_percent": 7.4064,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 357,
+      "name": "border-inline-start-width",
+      "chrome_page_load_percent": 7.3356,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 358,
+      "name": "font-variant-ligatures",
+      "chrome_page_load_percent": 7.3253,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 359,
+      "name": "line-break",
+      "chrome_page_load_percent": 7.2005,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 360,
+      "name": "view-timeline",
+      "chrome_page_load_percent": 7.1291,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 361,
+      "name": "position-try-fallbacks",
+      "chrome_page_load_percent": 7.0505,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 362,
+      "name": "alias-webkit-border-after",
+      "chrome_page_load_percent": 7.0371,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 363,
+      "name": "stop-opacity",
+      "chrome_page_load_percent": 7.0215,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 364,
+      "name": "alias-webkit-column-gap",
+      "chrome_page_load_percent": 6.9952,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 365,
+      "name": "scroll-margin-block-start",
+      "chrome_page_load_percent": 6.9946,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 366,
+      "name": "border-image",
+      "chrome_page_load_percent": 6.967,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 367,
+      "name": "column-count",
+      "chrome_page_load_percent": 6.9576,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 368,
+      "name": "alias-webkit-animation-delay",
+      "chrome_page_load_percent": 6.9386,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 369,
+      "name": "border-block",
+      "chrome_page_load_percent": 6.8087,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 370,
+      "name": "caption-side",
+      "chrome_page_load_percent": 6.7419,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 371,
+      "name": "alias-webkit-border-before",
+      "chrome_page_load_percent": 6.6372,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 372,
+      "name": "alias-webkit-flex-flow",
+      "chrome_page_load_percent": 6.5634,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 373,
+      "name": "scroll-margin-block-end",
+      "chrome_page_load_percent": 6.5268,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 374,
+      "name": "border-image-source",
+      "chrome_page_load_percent": 6.4619,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 375,
+      "name": "border-image-slice",
+      "chrome_page_load_percent": 6.3939,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 376,
+      "name": "view-timeline-inset",
+      "chrome_page_load_percent": 6.2677,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 377,
+      "name": "transform-box",
+      "chrome_page_load_percent": 6.0247,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 378,
+      "name": "scroll-snap-stop",
+      "chrome_page_load_percent": 6.0232,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 379,
+      "name": "webkit-writing-mode",
+      "chrome_page_load_percent": 5.9843,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 380,
+      "name": "accent-color",
+      "chrome_page_load_percent": 5.941,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 381,
+      "name": "break-inside",
+      "chrome_page_load_percent": 5.7761,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 382,
+      "name": "alias-webkit-transition-delay",
+      "chrome_page_load_percent": 5.7613,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 383,
+      "name": "border-inline-end-color",
+      "chrome_page_load_percent": 5.6157,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 384,
+      "name": "size",
+      "chrome_page_load_percent": 5.5237,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 385,
+      "name": "webkit-box-ordinal-group",
+      "chrome_page_load_percent": 5.4718,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 386,
+      "name": "grid-column-end",
+      "chrome_page_load_percent": 5.2715,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 387,
+      "name": "grid-row-end",
+      "chrome_page_load_percent": 5.2262,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 388,
+      "name": "page-break-inside",
+      "chrome_page_load_percent": 5.1774,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 389,
+      "name": "text-wrap-mode",
+      "chrome_page_load_percent": 5.1767,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 390,
+      "name": "list-style-image",
+      "chrome_page_load_percent": 5.0376,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 391,
+      "name": "overflow-clip-margin",
+      "chrome_page_load_percent": 5.0293,
+      "tier": "P1",
+      "tier_basis": "usage >= 5% of page loads (heuristic)"
+    },
+    {
+      "rank": 392,
+      "name": "font-kerning",
+      "chrome_page_load_percent": 4.9918,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 393,
+      "name": "scroll-timeline",
+      "chrome_page_load_percent": 4.9673,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 394,
+      "name": "alias-webkit-align-content",
+      "chrome_page_load_percent": 4.9103,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 395,
+      "name": "place-self",
+      "chrome_page_load_percent": 4.8594,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 396,
+      "name": "alias-webkit-border-end",
+      "chrome_page_load_percent": 4.7616,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 397,
+      "name": "alias-webkit-order",
+      "chrome_page_load_percent": 4.6895,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 398,
+      "name": "font-size-adjust",
+      "chrome_page_load_percent": 4.642,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 399,
+      "name": "border-inline-start-color",
+      "chrome_page_load_percent": 4.635,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 400,
+      "name": "perspective-origin",
+      "chrome_page_load_percent": 4.594,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 401,
+      "name": "columns",
+      "chrome_page_load_percent": 4.4986,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 402,
+      "name": "alias-webkit-border-bottom-left-radius",
+      "chrome_page_load_percent": 4.4734,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 403,
+      "name": "stop-color",
+      "chrome_page_load_percent": 4.4589,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 404,
+      "name": "alias-webkit-border-bottom-right-radius",
+      "chrome_page_load_percent": 4.4211,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 405,
+      "name": "border-block-end-width",
+      "chrome_page_load_percent": 4.1767,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 406,
+      "name": "background-blend-mode",
+      "chrome_page_load_percent": 4.16,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 407,
+      "name": "mask-type",
+      "chrome_page_load_percent": 4.0873,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 408,
+      "name": "text-align-last",
+      "chrome_page_load_percent": 4.0636,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 409,
+      "name": "alias-webkit-print-color-adjust",
+      "chrome_page_load_percent": 4.0415,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 410,
+      "name": "font-synthesis",
+      "chrome_page_load_percent": 4.0371,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 411,
+      "name": "transition-behavior",
+      "chrome_page_load_percent": 4.0335,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 412,
+      "name": "page-break-after",
+      "chrome_page_load_percent": 4.0306,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 413,
+      "name": "size-adjust",
+      "chrome_page_load_percent": 4.0233,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 414,
+      "name": "border-block-start-width",
+      "chrome_page_load_percent": 4.0144,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 415,
+      "name": "text-box",
+      "chrome_page_load_percent": 4.0009,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 416,
+      "name": "alias-webkit-border-start",
+      "chrome_page_load_percent": 3.9822,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 417,
+      "name": "flood-opacity",
+      "chrome_page_load_percent": 3.9796,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 418,
+      "name": "ascent-override",
+      "chrome_page_load_percent": 3.9191,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 419,
+      "name": "descent-override",
+      "chrome_page_load_percent": 3.8403,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 420,
+      "name": "webkit-text-stroke",
+      "chrome_page_load_percent": 3.7131,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 421,
+      "name": "empty-cells",
+      "chrome_page_load_percent": 3.6961,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 422,
+      "name": "column-width",
+      "chrome_page_load_percent": 3.6902,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 423,
+      "name": "border-inline-start-style",
+      "chrome_page_load_percent": 3.6177,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 424,
+      "name": "alias-webkit-transform-style",
+      "chrome_page_load_percent": 3.5533,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 425,
+      "name": "print-color-adjust",
+      "chrome_page_load_percent": 3.5315,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 426,
+      "name": "alias-webkit-perspective",
+      "chrome_page_load_percent": 3.5314,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 427,
+      "name": "line-gap-override",
+      "chrome_page_load_percent": 3.5265,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 428,
+      "name": "alias-webkit-border-top-right-radius",
+      "chrome_page_load_percent": 3.491,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 429,
+      "name": "border-inline-end-style",
+      "chrome_page_load_percent": 3.4452,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 430,
+      "name": "alias-webkit-border-top-left-radius",
+      "chrome_page_load_percent": 3.3466,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 431,
+      "name": "border-image-width",
+      "chrome_page_load_percent": 3.2387,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 432,
+      "name": "orphans",
+      "chrome_page_load_percent": 3.1656,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 433,
+      "name": "border-image-repeat",
+      "chrome_page_load_percent": 3.1495,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 434,
+      "name": "widows",
+      "chrome_page_load_percent": 3.1448,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 435,
+      "name": "font-language-override",
+      "chrome_page_load_percent": 3.1234,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 436,
+      "name": "paint-order",
+      "chrome_page_load_percent": 3.0637,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 437,
+      "name": "scroll-padding-bottom",
+      "chrome_page_load_percent": 3.0463,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 438,
+      "name": "mask-mode",
+      "chrome_page_load_percent": 3.0325,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 439,
+      "name": "column-rule",
+      "chrome_page_load_percent": 2.93,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 440,
+      "name": "vector-effect",
+      "chrome_page_load_percent": 2.8565,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 441,
+      "name": "border-image-outset",
+      "chrome_page_load_percent": 2.8444,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 442,
+      "name": "text-anchor",
+      "chrome_page_load_percent": 2.8403,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 443,
+      "name": "text-orientation",
+      "chrome_page_load_percent": 2.8008,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 444,
+      "name": "column-fill",
+      "chrome_page_load_percent": 2.7606,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 445,
+      "name": "margin-trim",
+      "chrome_page_load_percent": 2.7063,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 446,
+      "name": "border-block-start-color",
+      "chrome_page_load_percent": 2.6525,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 447,
+      "name": "page-break-before",
+      "chrome_page_load_percent": 2.6072,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 448,
+      "name": "overflow-block",
+      "chrome_page_load_percent": 2.481,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 449,
+      "name": "scroll-margin",
+      "chrome_page_load_percent": 2.4506,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 450,
+      "name": "column-rule-color",
+      "chrome_page_load_percent": 2.3555,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 451,
+      "name": "column-rule-style",
+      "chrome_page_load_percent": 2.3106,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 452,
+      "name": "y",
+      "chrome_page_load_percent": 2.2599,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 453,
+      "name": "mask-origin",
+      "chrome_page_load_percent": 2.2428,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 454,
+      "name": "x",
+      "chrome_page_load_percent": 2.2394,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 455,
+      "name": "border-block-end-style",
+      "chrome_page_load_percent": 2.2185,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 456,
+      "name": "clip-rule",
+      "chrome_page_load_percent": 2.204,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 457,
+      "name": "corner-shape",
+      "chrome_page_load_percent": 2.1733,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 458,
+      "name": "border-block-start-style",
+      "chrome_page_load_percent": 2.1581,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 459,
+      "name": "alias-webkit-animation-play-state",
+      "chrome_page_load_percent": 2.1434,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 460,
+      "name": "scroll-padding-left",
+      "chrome_page_load_percent": 2.1405,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 461,
+      "name": "border-block-width",
+      "chrome_page_load_percent": 2.0988,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 462,
+      "name": "font-variant-caps",
+      "chrome_page_load_percent": 2.0786,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 463,
+      "name": "mask-clip",
+      "chrome_page_load_percent": 2.0599,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 464,
+      "name": "border-inline-width",
+      "chrome_page_load_percent": 2.0461,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 465,
+      "name": "ruby-align",
+      "chrome_page_load_percent": 2.0431,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 466,
+      "name": "alias-webkit-app-region",
+      "chrome_page_load_percent": 2.0392,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 467,
+      "name": "shape-rendering",
+      "chrome_page_load_percent": 2.0303,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 468,
+      "name": "rx",
+      "chrome_page_load_percent": 2.0112,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 469,
+      "name": "position-area",
+      "chrome_page_load_percent": 1.9771,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 470,
+      "name": "break-after",
+      "chrome_page_load_percent": 1.9631,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 471,
+      "name": "text-justify",
+      "chrome_page_load_percent": 1.9575,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 472,
+      "name": "scroll-margin-bottom",
+      "chrome_page_load_percent": 1.955,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 473,
+      "name": "border-block-style",
+      "chrome_page_load_percent": 1.8818,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 474,
+      "name": "border-inline-style",
+      "chrome_page_load_percent": 1.8653,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 475,
+      "name": "scroll-padding-block-end",
+      "chrome_page_load_percent": 1.8614,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 476,
+      "name": "text-box-trim",
+      "chrome_page_load_percent": 1.8536,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 477,
+      "name": "column-span",
+      "chrome_page_load_percent": 1.8418,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 478,
+      "name": "border-inline",
+      "chrome_page_load_percent": 1.8394,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 479,
+      "name": "scroll-padding-inline-start",
+      "chrome_page_load_percent": 1.8269,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 480,
+      "name": "contain-intrinsic-height",
+      "chrome_page_load_percent": 1.8135,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 481,
+      "name": "text-wrap-style",
+      "chrome_page_load_percent": 1.7961,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 482,
+      "name": "alias-webkit-opacity",
+      "chrome_page_load_percent": 1.7871,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 483,
+      "name": "scroll-padding-block",
+      "chrome_page_load_percent": 1.7831,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 484,
+      "name": "view-timeline-name",
+      "chrome_page_load_percent": 1.779,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 485,
+      "name": "contain-intrinsic-block-size",
+      "chrome_page_load_percent": 1.7764,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 486,
+      "name": "ry",
+      "chrome_page_load_percent": 1.7646,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 487,
+      "name": "dominant-baseline",
+      "chrome_page_load_percent": 1.7444,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 488,
+      "name": "view-timeline-axis",
+      "chrome_page_load_percent": 1.7281,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 489,
+      "name": "grid",
+      "chrome_page_load_percent": 1.7042,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 490,
+      "name": "font-synthesis-weight",
+      "chrome_page_load_percent": 1.7014,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 491,
+      "name": "font-variant-east-asian",
+      "chrome_page_load_percent": 1.6702,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 492,
+      "name": "alias-webkit-column-count",
+      "chrome_page_load_percent": 1.6671,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 493,
+      "name": "reading-flow",
+      "chrome_page_load_percent": 1.6659,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 494,
+      "name": "view-transition-group",
+      "chrome_page_load_percent": 1.6618,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 495,
+      "name": "break-before",
+      "chrome_page_load_percent": 1.6596,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 496,
+      "name": "white-space-collapse",
+      "chrome_page_load_percent": 1.6453,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 497,
+      "name": "dynamic-range-limit",
+      "chrome_page_load_percent": 1.6342,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 498,
+      "name": "font-variant-emoji",
+      "chrome_page_load_percent": 1.6073,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 499,
+      "name": "font-variant-alternates",
+      "chrome_page_load_percent": 1.5868,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 500,
+      "name": "font-variant-position",
+      "chrome_page_load_percent": 1.5862,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 501,
+      "name": "scroll-margin-inline-start",
+      "chrome_page_load_percent": 1.5851,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 502,
+      "name": "webkit-text-stroke-width",
+      "chrome_page_load_percent": 1.5799,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 503,
+      "name": "scroll-padding-right",
+      "chrome_page_load_percent": 1.5641,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 504,
+      "name": "view-transition-class",
+      "chrome_page_load_percent": 1.5553,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 505,
+      "name": "d",
+      "chrome_page_load_percent": 1.5346,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 506,
+      "name": "shape-outside",
+      "chrome_page_load_percent": 1.5329,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 507,
+      "name": "scroll-padding-inline-end",
+      "chrome_page_load_percent": 1.5221,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 508,
+      "name": "text-box-edge",
+      "chrome_page_load_percent": 1.5132,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 509,
+      "name": "initial-letter",
+      "chrome_page_load_percent": 1.5132,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 510,
+      "name": "offset-path",
+      "chrome_page_load_percent": 1.4942,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 511,
+      "name": "scroll-margin-left",
+      "chrome_page_load_percent": 1.4742,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 512,
+      "name": "scroll-margin-block",
+      "chrome_page_load_percent": 1.4618,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 513,
+      "name": "text-spacing-trim",
+      "chrome_page_load_percent": 1.4491,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 514,
+      "name": "shape-image-threshold",
+      "chrome_page_load_percent": 1.4487,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 515,
+      "name": "webkit-text-stroke-color",
+      "chrome_page_load_percent": 1.4362,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 516,
+      "name": "column-rule-width",
+      "chrome_page_load_percent": 1.4182,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 517,
+      "name": "interactivity",
+      "chrome_page_load_percent": 1.4148,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 518,
+      "name": "shape-margin",
+      "chrome_page_load_percent": 1.4131,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 519,
+      "name": "text-emphasis-color",
+      "chrome_page_load_percent": 1.4121,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 520,
+      "name": "overscroll-behavior-inline",
+      "chrome_page_load_percent": 1.4097,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 521,
+      "name": "hyphenate-character",
+      "chrome_page_load_percent": 1.4056,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 522,
+      "name": "scroll-padding-block-start",
+      "chrome_page_load_percent": 1.3869,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 523,
+      "name": "border-inline-color",
+      "chrome_page_load_percent": 1.3786,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 524,
+      "name": "trigger-scope",
+      "chrome_page_load_percent": 1.372,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 525,
+      "name": "frame-sizing",
+      "chrome_page_load_percent": 1.3667,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 526,
+      "name": "alignment-baseline",
+      "chrome_page_load_percent": 1.3589,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 527,
+      "name": "animation-composition",
+      "chrome_page_load_percent": 1.3546,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 528,
+      "name": "hyphenate-limit-chars",
+      "chrome_page_load_percent": 1.3529,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 529,
+      "name": "app-region",
+      "chrome_page_load_percent": 1.3502,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 530,
+      "name": "text-emphasis-position",
+      "chrome_page_load_percent": 1.3452,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 531,
+      "name": "webkit-mask-position-y",
+      "chrome_page_load_percent": 1.3344,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 532,
+      "name": "offset-rotate",
+      "chrome_page_load_percent": 1.3214,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 533,
+      "name": "flood-color",
+      "chrome_page_load_percent": 1.3205,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 534,
+      "name": "baseline-shift",
+      "chrome_page_load_percent": 1.3202,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 535,
+      "name": "counter-set",
+      "chrome_page_load_percent": 1.3172,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 536,
+      "name": "text-emphasis-style",
+      "chrome_page_load_percent": 1.3149,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 537,
+      "name": "text-autospace",
+      "chrome_page_load_percent": 1.3131,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 538,
+      "name": "overflow-inline",
+      "chrome_page_load_percent": 1.3019,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 539,
+      "name": "scroll-target-group",
+      "chrome_page_load_percent": 1.2946,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 540,
+      "name": "font-palette",
+      "chrome_page_load_percent": 1.292,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 541,
+      "name": "scroll-axis-lock",
+      "chrome_page_load_percent": 1.2896,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 542,
+      "name": "window-drag",
+      "chrome_page_load_percent": 1.2878,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 543,
+      "name": "position-try",
+      "chrome_page_load_percent": 1.2762,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 544,
+      "name": "animation-range-start",
+      "chrome_page_load_percent": 1.2703,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 545,
+      "name": "text-combine-upright",
+      "chrome_page_load_percent": 1.2641,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 546,
+      "name": "border-block-color",
+      "chrome_page_load_percent": 1.2542,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 547,
+      "name": "alias-webkit-mask-origin",
+      "chrome_page_load_percent": 1.2498,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 548,
+      "name": "ruby-overhang",
+      "chrome_page_load_percent": 1.2432,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 549,
+      "name": "page",
+      "chrome_page_load_percent": 1.2331,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 550,
+      "name": "marker-end",
+      "chrome_page_load_percent": 1.2298,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 551,
+      "name": "color-interpolation-filters",
+      "chrome_page_load_percent": 1.2296,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 552,
+      "name": "color-rendering",
+      "chrome_page_load_percent": 1.2258,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 553,
+      "name": "contain-intrinsic-width",
+      "chrome_page_load_percent": 1.2248,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 554,
+      "name": "offset",
+      "chrome_page_load_percent": 1.2237,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 555,
+      "name": "color-interpolation",
+      "chrome_page_load_percent": 1.2171,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 556,
+      "name": "ruby-position",
+      "chrome_page_load_percent": 1.2168,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 557,
+      "name": "lighting-color",
+      "chrome_page_load_percent": 1.2161,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 558,
+      "name": "buffered-rendering",
+      "chrome_page_load_percent": 1.2148,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 559,
+      "name": "scroll-margin-inline",
+      "chrome_page_load_percent": 1.2106,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 560,
+      "name": "caret-animation",
+      "chrome_page_load_percent": 1.1997,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 561,
+      "name": "marker-start",
+      "chrome_page_load_percent": 1.1946,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 562,
+      "name": "marker-mid",
+      "chrome_page_load_percent": 1.1899,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 563,
+      "name": "image-orientation",
+      "chrome_page_load_percent": 1.1882,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 564,
+      "name": "scroll-margin-right",
+      "chrome_page_load_percent": 1.1599,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 565,
+      "name": "scroll-initial-target",
+      "chrome_page_load_percent": 1.1598,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 566,
+      "name": "scroll-marker-group",
+      "chrome_page_load_percent": 1.1415,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 567,
+      "name": "border-shape",
+      "chrome_page_load_percent": 1.1361,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 568,
+      "name": "caret-shape",
+      "chrome_page_load_percent": 1.1354,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 569,
+      "name": "animation-trigger",
+      "chrome_page_load_percent": 1.1307,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 570,
+      "name": "text-emphasis",
+      "chrome_page_load_percent": 1.126,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 571,
+      "name": "text-decoration-inset",
+      "chrome_page_load_percent": 1.1257,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 572,
+      "name": "webkit-border-image",
+      "chrome_page_load_percent": 1.1175,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 573,
+      "name": "scroll-timeline-name",
+      "chrome_page_load_percent": 1.1155,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 574,
+      "name": "overscroll-behavior-block",
+      "chrome_page_load_percent": 1.1048,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 575,
+      "name": "reading-order",
+      "chrome_page_load_percent": 1.1004,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 576,
+      "name": "overlay",
+      "chrome_page_load_percent": 1.0985,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 577,
+      "name": "animation-range-end",
+      "chrome_page_load_percent": 1.0972,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 578,
+      "name": "view-transition-scope",
+      "chrome_page_load_percent": 1.0972,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 579,
+      "name": "column-height",
+      "chrome_page_load_percent": 1.0954,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 580,
+      "name": "column-rule-break",
+      "chrome_page_load_percent": 1.0935,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 581,
+      "name": "text-fit",
+      "chrome_page_load_percent": 1.0877,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 582,
+      "name": "scroll-margin-inline-end",
+      "chrome_page_load_percent": 1.0856,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 583,
+      "name": "timeline-trigger",
+      "chrome_page_load_percent": 1.0806,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 584,
+      "name": "math-depth",
+      "chrome_page_load_percent": 1.0805,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 585,
+      "name": "page-orientation",
+      "chrome_page_load_percent": 1.0778,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 586,
+      "name": "object-view-box",
+      "chrome_page_load_percent": 1.071,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 587,
+      "name": "contain-intrinsic-inline-size",
+      "chrome_page_load_percent": 1.0684,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 588,
+      "name": "font-synthesis-style",
+      "chrome_page_load_percent": 1.0673,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 589,
+      "name": "position-try-order",
+      "chrome_page_load_percent": 1.0528,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 590,
+      "name": "row-rule",
+      "chrome_page_load_percent": 1.0516,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 591,
+      "name": "scroll-timeline-axis",
+      "chrome_page_load_percent": 1.0507,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 592,
+      "name": "baseline-source",
+      "chrome_page_load_percent": 1.0465,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 593,
+      "name": "offset-anchor",
+      "chrome_page_load_percent": 1.0432,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 594,
+      "name": "math-shift",
+      "chrome_page_load_percent": 1.0418,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 595,
+      "name": "math-style",
+      "chrome_page_load_percent": 1.0403,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 596,
+      "name": "flex-line-count",
+      "chrome_page_load_percent": 1.0344,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 597,
+      "name": "rule-overlap",
+      "chrome_page_load_percent": 1.0342,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 598,
+      "name": "marker",
+      "chrome_page_load_percent": 1.0238,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 599,
+      "name": "font-synthesis-small-caps",
+      "chrome_page_load_percent": 1.0221,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 600,
+      "name": "row-rule-color",
+      "chrome_page_load_percent": 1.0217,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 601,
+      "name": "corner-bottom-left-shape",
+      "chrome_page_load_percent": 1.0205,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 602,
+      "name": "corner-bottom-right-shape",
+      "chrome_page_load_percent": 1.0204,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 603,
+      "name": "corner-top-left-shape",
+      "chrome_page_load_percent": 1.0194,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 604,
+      "name": "corner-end-end-shape",
+      "chrome_page_load_percent": 1.0183,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 605,
+      "name": "corner-start-start-shape",
+      "chrome_page_load_percent": 1.0182,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 606,
+      "name": "corner-end-start-shape",
+      "chrome_page_load_percent": 1.0182,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 607,
+      "name": "corner-start-end-shape",
+      "chrome_page_load_percent": 1.018,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 608,
+      "name": "corner-top-right-shape",
+      "chrome_page_load_percent": 1.0179,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 609,
+      "name": "column-wrap",
+      "chrome_page_load_percent": 1.0176,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 610,
+      "name": "offset-position",
+      "chrome_page_load_percent": 1.0166,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 611,
+      "name": "row-rule-width",
+      "chrome_page_load_percent": 1.0159,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 612,
+      "name": "interest-delay-start",
+      "chrome_page_load_percent": 1.0155,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 613,
+      "name": "row-rule-style",
+      "chrome_page_load_percent": 1.0154,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 614,
+      "name": "row-rule-break",
+      "chrome_page_load_percent": 1.0154,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 615,
+      "name": "interest-delay-end",
+      "chrome_page_load_percent": 1.0153,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 616,
+      "name": "column-rule-visibility-items",
+      "chrome_page_load_percent": 1.0147,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 617,
+      "name": "timeline-trigger-name",
+      "chrome_page_load_percent": 1.0146,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 618,
+      "name": "row-rule-visibility-items",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 619,
+      "name": "timeline-trigger-activation-range-start",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 620,
+      "name": "timeline-trigger-activation-range-end",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 621,
+      "name": "column-rule-inset-cap-end",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 622,
+      "name": "column-rule-inset-cap-start",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 623,
+      "name": "row-rule-inset-cap-start",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 624,
+      "name": "row-rule-inset-junction-end",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 625,
+      "name": "column-rule-inset-junction-end",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 626,
+      "name": "row-rule-inset-junction-start",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 627,
+      "name": "column-rule-inset-junction-start",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 628,
+      "name": "row-rule-inset-cap-end",
+      "chrome_page_load_percent": 1.0143,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 629,
+      "name": "timeline-trigger-source",
+      "chrome_page_load_percent": 1.014,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 630,
+      "name": "timeline-trigger-active-range-start",
+      "chrome_page_load_percent": 1.014,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 631,
+      "name": "timeline-trigger-active-range-end",
+      "chrome_page_load_percent": 1.014,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 632,
+      "name": "rule-inset",
+      "chrome_page_load_percent": 1.0098,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 633,
+      "name": "rule",
+      "chrome_page_load_percent": 1.0014,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 634,
+      "name": "rule-visibility-items",
+      "chrome_page_load_percent": 0.9912,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 635,
+      "name": "interest-delay",
+      "chrome_page_load_percent": 0.9909,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 636,
+      "name": "corner-block-start-shape",
+      "chrome_page_load_percent": 0.9894,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 637,
+      "name": "corner-block-end-shape",
+      "chrome_page_load_percent": 0.9894,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 638,
+      "name": "rule-break",
+      "chrome_page_load_percent": 0.9889,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 639,
+      "name": "alias-webkit-mask-clip",
+      "chrome_page_load_percent": 0.9887,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 640,
+      "name": "page-margin-safety",
+      "chrome_page_load_percent": 0.9828,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 641,
+      "name": "rule-color",
+      "chrome_page_load_percent": 0.969,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 642,
+      "name": "column-rule-inset",
+      "chrome_page_load_percent": 0.9686,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 643,
+      "name": "corner-inline-start-shape",
+      "chrome_page_load_percent": 0.9681,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 644,
+      "name": "corner-inline-end-shape",
+      "chrome_page_load_percent": 0.9681,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 645,
+      "name": "corner-bottom-shape",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 646,
+      "name": "corner-top-shape",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 647,
+      "name": "timeline-trigger-activation-range",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 648,
+      "name": "corner-right-shape",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 649,
+      "name": "rule-width",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 650,
+      "name": "corner-left-shape",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 651,
+      "name": "timeline-trigger-active-range",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 652,
+      "name": "rule-style",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 653,
+      "name": "row-rule-inset-cap",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 654,
+      "name": "column-rule-inset-cap",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 655,
+      "name": "row-rule-inset",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 656,
+      "name": "rule-inset-cap",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 657,
+      "name": "row-rule-inset-start",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 658,
+      "name": "column-rule-inset-end",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 659,
+      "name": "row-rule-inset-end",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 660,
+      "name": "rule-inset-end",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 661,
+      "name": "rule-inset-junction",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 662,
+      "name": "rule-inset-start",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 663,
+      "name": "column-rule-inset-junction",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 664,
+      "name": "column-rule-inset-start",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 665,
+      "name": "row-rule-inset-junction",
+      "chrome_page_load_percent": 0.968,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 666,
+      "name": "text-decoration-skip-spaces",
+      "chrome_page_load_percent": 0.9298,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 667,
+      "name": "alias-webkit-background-origin",
+      "chrome_page_load_percent": 0.9277,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 668,
+      "name": "corner",
+      "chrome_page_load_percent": 0.8909,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 669,
+      "name": "alias-webkit-animation-direction",
+      "chrome_page_load_percent": 0.8886,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 670,
+      "name": "corner-block-end",
+      "chrome_page_load_percent": 0.8759,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 671,
+      "name": "corner-block-start",
+      "chrome_page_load_percent": 0.8759,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 672,
+      "name": "corner-bottom",
+      "chrome_page_load_percent": 0.8588,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 673,
+      "name": "corner-start-start",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 674,
+      "name": "corner-left",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 675,
+      "name": "corner-inline-start",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 676,
+      "name": "corner-bottom-left",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 677,
+      "name": "corner-bottom-right",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 678,
+      "name": "corner-right",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 679,
+      "name": "corner-end-start",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 680,
+      "name": "corner-end-end",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 681,
+      "name": "corner-start-end",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 682,
+      "name": "corner-inline-end",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 683,
+      "name": "corner-top-right",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 684,
+      "name": "corner-top",
+      "chrome_page_load_percent": 0.8586,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 685,
+      "name": "alias-webkit-column-width",
+      "chrome_page_load_percent": 0.8553,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 686,
+      "name": "webkit-mask-box-image",
+      "chrome_page_load_percent": 0.8544,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 687,
+      "name": "corner-top-left",
+      "chrome_page_load_percent": 0.7255,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 688,
+      "name": "webkit-user-modify",
+      "chrome_page_load_percent": 0.7164,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 689,
+      "name": "alias-webkit-column-rule",
+      "chrome_page_load_percent": 0.6654,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 690,
+      "name": "alias-webkit-perspective-origin",
+      "chrome_page_load_percent": 0.6532,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 691,
+      "name": "webkit-line-break",
+      "chrome_page_load_percent": 0.6058,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 692,
+      "name": "webkit-locale",
+      "chrome_page_load_percent": 0.5563,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 693,
+      "name": "alias-webkit-columns",
+      "chrome_page_load_percent": 0.5455,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 694,
+      "name": "webkit-text-security",
+      "chrome_page_load_percent": 0.5312,
+      "tier": "P2",
+      "tier_basis": "usage >= 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 695,
+      "name": "webkit-column-break-inside",
+      "chrome_page_load_percent": 0.4704,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 696,
+      "name": "alias-webkit-text-emphasis-color",
+      "chrome_page_load_percent": 0.4334,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 697,
+      "name": "system",
+      "chrome_page_load_percent": 0.4005,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 698,
+      "name": "suffix",
+      "chrome_page_load_percent": 0.3918,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 699,
+      "name": "symbols",
+      "chrome_page_load_percent": 0.3854,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 700,
+      "name": "webkit-mask-position-x",
+      "chrome_page_load_percent": 0.366,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 701,
+      "name": "alias-webkit-text-emphasis-position",
+      "chrome_page_load_percent": 0.3459,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 702,
+      "name": "alias-webkit-text-emphasis-style",
+      "chrome_page_load_percent": 0.3401,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 703,
+      "name": "webkit-rtl-ordering",
+      "chrome_page_load_percent": 0.3329,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 704,
+      "name": "webkit-text-orientation",
+      "chrome_page_load_percent": 0.2829,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 705,
+      "name": "webkit-text-decorations-in-effect",
+      "chrome_page_load_percent": 0.278,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 706,
+      "name": "webkit-border-horizontal-spacing",
+      "chrome_page_load_percent": 0.2704,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 707,
+      "name": "webkit-border-vertical-spacing",
+      "chrome_page_load_percent": 0.2671,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 708,
+      "name": "webkit-text-combine",
+      "chrome_page_load_percent": 0.2641,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 709,
+      "name": "alias-webkit-hyphenate-character",
+      "chrome_page_load_percent": 0.2482,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 710,
+      "name": "webkit-mask-box-image-source",
+      "chrome_page_load_percent": 0.2295,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 711,
+      "name": "webkit-mask-box-image-slice",
+      "chrome_page_load_percent": 0.2291,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 712,
+      "name": "webkit-mask-box-image-width",
+      "chrome_page_load_percent": 0.2273,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 713,
+      "name": "webkit-mask-box-image-repeat",
+      "chrome_page_load_percent": 0.227,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 714,
+      "name": "webkit-mask-box-image-outset",
+      "chrome_page_load_percent": 0.2264,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 715,
+      "name": "webkit-highlight (obsolete)",
+      "chrome_page_load_percent": 0.2135,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 716,
+      "name": "webkit-box-reflect",
+      "chrome_page_load_percent": 0.213,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 717,
+      "name": "alias-webkit-border-before-color",
+      "chrome_page_load_percent": 0.1289,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 718,
+      "name": "alias-webkit-border-before-width",
+      "chrome_page_load_percent": 0.1287,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 719,
+      "name": "alias-webkit-border-before-style",
+      "chrome_page_load_percent": 0.1253,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 720,
+      "name": "webkit-ruby-position",
+      "chrome_page_load_percent": 0.1173,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 721,
+      "name": "background-repeat-x (obsolete)",
+      "chrome_page_load_percent": 0.0815,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 722,
+      "name": "webkit-column-break-after",
+      "chrome_page_load_percent": 0.0666,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 723,
+      "name": "background-repeat-y (obsolete)",
+      "chrome_page_load_percent": 0.0644,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 724,
+      "name": "inset-area (obsolete)",
+      "chrome_page_load_percent": 0.0621,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 725,
+      "name": "types",
+      "chrome_page_load_percent": 0.0564,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 726,
+      "name": "alias-webkit-column-rule-color",
+      "chrome_page_load_percent": 0.0492,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 727,
+      "name": "alias-webkit-column-rule-style",
+      "chrome_page_load_percent": 0.0485,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 728,
+      "name": "webkit-perspective-origin-x",
+      "chrome_page_load_percent": 0.0421,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 729,
+      "name": "webkit-perspective-origin-y",
+      "chrome_page_load_percent": 0.042,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 730,
+      "name": "alias-webkit-text-emphasis",
+      "chrome_page_load_percent": 0.0392,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 731,
+      "name": "webkit-transform-origin-x",
+      "chrome_page_load_percent": 0.0347,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 732,
+      "name": "alias-webkit-column-span",
+      "chrome_page_load_percent": 0.0325,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 733,
+      "name": "webkit-column-break-before",
+      "chrome_page_load_percent": 0.0255,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 734,
+      "name": "webkit-transform-origin-y",
+      "chrome_page_load_percent": 0.0212,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 735,
+      "name": "webkit-margin-collapse",
+      "chrome_page_load_percent": 0.0174,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 736,
+      "name": "alias-webkit-shape-outside",
+      "chrome_page_load_percent": 0.0156,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 737,
+      "name": "alias-webkit-column-rule-width",
+      "chrome_page_load_percent": 0.0149,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 738,
+      "name": "alias-webkit-min-logical-width",
+      "chrome_page_load_percent": 0.0124,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 739,
+      "name": "position-try-options (obsolete)",
+      "chrome_page_load_percent": 0.0084,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 740,
+      "name": "prefix",
+      "chrome_page_load_percent": 0.0076,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 741,
+      "name": "alias-webkit-border-end-width",
+      "chrome_page_load_percent": 0.0074,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 742,
+      "name": "alias-webkit-border-start-width",
+      "chrome_page_load_percent": 0.0074,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 743,
+      "name": "alias-webkit-border-end-color",
+      "chrome_page_load_percent": 0.0073,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 744,
+      "name": "alias-webkit-border-after-color",
+      "chrome_page_load_percent": 0.0073,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 745,
+      "name": "alias-webkit-border-after-width",
+      "chrome_page_load_percent": 0.0073,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 746,
+      "name": "alias-webkit-border-start-color",
+      "chrome_page_load_percent": 0.0073,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 747,
+      "name": "alias-webkit-logical-height",
+      "chrome_page_load_percent": 0.0072,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 748,
+      "name": "alias-webkit-logical-width",
+      "chrome_page_load_percent": 0.007,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 749,
+      "name": "webkit-margin-top-collapse",
+      "chrome_page_load_percent": 0.0065,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 750,
+      "name": "alias-webkit-min-logical-height",
+      "chrome_page_load_percent": 0.0059,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 751,
+      "name": "alias-webkit-max-logical-height",
+      "chrome_page_load_percent": 0.0059,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 752,
+      "name": "alias-webkit-border-end-style",
+      "chrome_page_load_percent": 0.0058,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 753,
+      "name": "additive-symbols",
+      "chrome_page_load_percent": 0.0056,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 754,
+      "name": "alias-webkit-max-logical-width",
+      "chrome_page_load_percent": 0.0053,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 755,
+      "name": "base-palette",
+      "chrome_page_load_percent": 0.0052,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 756,
+      "name": "fallback",
+      "chrome_page_load_percent": 0.0048,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 757,
+      "name": "range",
+      "chrome_page_load_percent": 0.0043,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 758,
+      "name": "alias-webkit-shape-margin",
+      "chrome_page_load_percent": 0.0041,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 759,
+      "name": "alias-webkit-shape-image-threshold",
+      "chrome_page_load_percent": 0.004,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 760,
+      "name": "alias-webkit-border-start-style",
+      "chrome_page_load_percent": 0.004,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 761,
+      "name": "alias-webkit-border-after-style",
+      "chrome_page_load_percent": 0.0039,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 762,
+      "name": "webkit-transform-origin-z",
+      "chrome_page_load_percent": 0.0037,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 763,
+      "name": "line-clamp",
+      "chrome_page_load_percent": 0.0032,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 764,
+      "name": "webkit-font-size-delta (obsolete)",
+      "chrome_page_load_percent": 0.0029,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 765,
+      "name": "pad",
+      "chrome_page_load_percent": 0.0025,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 766,
+      "name": "override-colors",
+      "chrome_page_load_percent": 0.0018,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 767,
+      "name": "timeline-trigger-entry-range (obsolete)",
+      "chrome_page_load_percent": 0.0005,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 768,
+      "name": "continue",
+      "chrome_page_load_percent": 0.0005,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 769,
+      "name": "max-lines",
+      "chrome_page_load_percent": 0.0005,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 770,
+      "name": "block-ellipsis",
+      "chrome_page_load_percent": 0.0005,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 771,
+      "name": "timeline-trigger-entry-range-end (obsolete)",
+      "chrome_page_load_percent": 0.0003,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 772,
+      "name": "timeline-trigger-entry-range-start (obsolete)",
+      "chrome_page_load_percent": 0.0003,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 773,
+      "name": "speak-as",
+      "chrome_page_load_percent": 0.0003,
+      "tier": "P3",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 774,
+      "name": "border-left-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 775,
+      "name": "fit-tolerance",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 776,
+      "name": "grid-lanes-direction",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 777,
+      "name": "grid-lanes-pack",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 778,
+      "name": "animation-navigation-behavior",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P2",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 779,
+      "name": "link-parameters",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 780,
+      "name": "path-length",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 781,
+      "name": "overscroll-container-type",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 782,
+      "name": "border-top-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 783,
+      "name": "border-bottom-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 784,
+      "name": "corners (obsolete)",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 785,
+      "name": "border-right-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 786,
+      "name": "border-inline-end-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 787,
+      "name": "border-block-end-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 788,
+      "name": "border-inline-start-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 789,
+      "name": "grid-lanes",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 790,
+      "name": "border-block-start-radius",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 791,
+      "name": "result",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 792,
+      "name": "alias-epub-writing-mode",
+      "chrome_page_load_percent": 0.0002,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 793,
+      "name": "toggle (obsolete)",
+      "chrome_page_load_percent": 0.0001,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 794,
+      "name": "alias-epub-word-break",
+      "chrome_page_load_percent": 0.0001,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 795,
+      "name": "alias-epub-text-orientation",
+      "chrome_page_load_percent": 0.0001,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 796,
+      "name": "alias-epub-text-emphasis-style",
+      "chrome_page_load_percent": 0.0001,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 797,
+      "name": "alias-epub-text-transform",
+      "chrome_page_load_percent": 0.0001,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 798,
+      "name": "alias-epub-text-combine",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 799,
+      "name": "negative",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 800,
+      "name": "alias-epub-text-emphasis-color",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 801,
+      "name": "alias-epub-text-emphasis",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 802,
+      "name": "alias-epub-caption-side",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 803,
+      "name": "timeline-trigger-exit-range (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 804,
+      "name": "grid-lanes-flow (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P1",
+      "tier_basis": "SPEC §5 feature group"
+    },
+    {
+      "rank": 805,
+      "name": "timeline-trigger-range (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 806,
+      "name": "webkit-mask-repeat-x (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 807,
+      "name": "webkit-mask-repeat-y (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 808,
+      "name": "line-height-step (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 809,
+      "name": "scroll-start-target-block (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 810,
+      "name": "scroll-start-target-inline (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 811,
+      "name": "scroll-start-target-x (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    },
+    {
+      "rank": 812,
+      "name": "scroll-start-target-y (obsolete)",
+      "chrome_page_load_percent": 0.0,
+      "tier": "P3",
+      "tier_basis": "usage < 0.5% of page loads (heuristic)"
+    }
+  ],
+  "html_elements": {
+    "source": "almanac-markup-2024",
+    "measured": {
+      "element_frequency_mobile_percent_of_all_elements": {
+        "div": 28.7,
+        "a": 12.6,
+        "span": 11.2,
+        "li": 7.7,
+        "script": 3.9
+      },
+      "page_coverage_mobile_percent": {
+        "html": 99.8,
+        "head": 99.8,
+        "body": 99.7,
+        "meta": 99.2,
+        "title": 99.1
+      },
+      "note": "The chapter gives the remaining top-15 elements (img, p, link, path, meta, i, option, ul, br, td) only as a range of 3.3%-1.3% of all elements, and div, link, a, script, img, span, p, li, ul, style only as a range of 98.8%-86.2% of pages; no per-element value is invented here.",
+      "obsolete_mobile_page_percent": {
+        "font": 4.5,
+        "center": 4.5
+      },
+      "custom_elements_mobile_site_percent": {
+        "2022": 3.6,
+        "2023": 5.4,
+        "2024": 7.9
+      },
+      "button_types_mobile_page_percent": {
+        "button (no type)": 47,
+        "type=button": 45,
+        "type=submit": 34,
+        "type=reset": 1
+      },
+      "top_attributes_mobile_page_percent": {
+        "href": 99,
+        "src": 99,
+        "content": 99,
+        "name": 99,
+        "class": 99
+      }
+    },
+    "tiers": {
+      "P0": [
+        "html",
+        "head",
+        "body",
+        "title",
+        "meta",
+        "link",
+        "style",
+        "div",
+        "span",
+        "a",
+        "p",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "ul",
+        "ol",
+        "li",
+        "img",
+        "br",
+        "hr",
+        "button",
+        "input",
+        "strong",
+        "em",
+        "b",
+        "i",
+        "u",
+        "small",
+        "code",
+        "pre",
+        "section",
+        "article",
+        "nav",
+        "header",
+        "footer",
+        "main",
+        "aside"
+      ],
+      "P1": [
+        "select",
+        "option",
+        "optgroup",
+        "textarea",
+        "label",
+        "form",
+        "fieldset",
+        "legend",
+        "table",
+        "thead",
+        "tbody",
+        "tfoot",
+        "tr",
+        "td",
+        "th",
+        "caption",
+        "colgroup",
+        "col",
+        "dl",
+        "dt",
+        "dd",
+        "blockquote",
+        "figure",
+        "figcaption",
+        "sub",
+        "sup",
+        "abbr",
+        "cite",
+        "q",
+        "address"
+      ],
+      "P2": [
+        "svg",
+        "dialog",
+        "details",
+        "summary",
+        "progress",
+        "meter",
+        "output",
+        "picture",
+        "source",
+        "mark",
+        "kbd",
+        "samp",
+        "var",
+        "time",
+        "template",
+        "slot"
+      ],
+      "P3": [
+        "datalist",
+        "ruby",
+        "rt",
+        "rp",
+        "bdi",
+        "bdo",
+        "wbr",
+        "map",
+        "area"
+      ],
+      "diagnostic-only": [
+        "script (KWEB1001)"
+      ],
+      "not-supported-v1": [
+        "video",
+        "audio",
+        "iframe",
+        "canvas",
+        "embed",
+        "object",
+        "track"
+      ]
+    },
+    "tier_basis": "SPEC §5 and SPEC §1 non-goals; the Almanac figures above confirm div/a/span/li/img/p/ul as the dominant elements."
+  },
+  "selectors": {
+    "source": "almanac-css-2022",
+    "pseudo_classes_mobile_page_percent": {
+      "hover": 91,
+      "focus": 76,
+      "active": 73,
+      "first-child": 63,
+      "last-child": 60,
+      "not": 59,
+      "visited": 48,
+      "root": 45,
+      "nth-child": 39,
+      "link": 34,
+      "disabled": 29,
+      "checked": 22
+    },
+    "pseudo_elements_mobile_page_percent": {
+      "before": 41,
+      "after": 38,
+      "placeholder": 11,
+      "selection": 9,
+      "root": 2,
+      "first-letter": 2,
+      "marker": 1
+    },
+    "pseudo_class_note": "The Almanac pseudo-class chart also lists before (77%) and after (75%) because single-colon pseudo-elements are counted there.",
+    "attribute_selectors_mobile_page_percent": {
+      "type": 54,
+      "class": 37,
+      "disabled": 24,
+      "dir": 17,
+      "role": 11,
+      "title": 11,
+      "hidden": 10,
+      "href": 10
+    },
+    "tiers": {
+      "P0": [
+        ":hover",
+        ":focus",
+        ":first-child",
+        ":not()",
+        ":root",
+        "attribute selectors",
+        "combinators (descendant, child, adjacent, general sibling)",
+        "class and id selectors",
+        "type and universal selectors"
+      ],
+      "P1": [
+        "::before",
+        "::after",
+        ":active",
+        ":last-child",
+        ":nth-child()",
+        ":disabled",
+        ":checked",
+        ":link",
+        ":visited",
+        ":focus-visible",
+        "::placeholder",
+        "::selection",
+        "::first-letter",
+        "::marker"
+      ],
+      "P2": [
+        ":is()",
+        ":where()",
+        ":has()",
+        "::first-line",
+        ":required",
+        ":valid",
+        ":invalid",
+        ":focus-within",
+        "nesting (&)"
+      ],
+      "P3": [
+        ":target",
+        ":fullscreen",
+        "::backdrop",
+        "::view-transition"
+      ]
+    },
+    "tier_note": "SPEC §5 lists ::before/::after as P1 although 2022 usage (41%/38% of pages) is high; revisit when prompt 07 plans pseudo-element work."
+  },
+  "units_and_functions": {
+    "source": "almanac-css-2022",
+    "length_units_mobile_page_percent": {
+      "px": 71,
+      "%": 18,
+      "em": 8,
+      "rem": 2
+    },
+    "calc_units_mobile_page_percent": {
+      "%": 42,
+      "px": 42,
+      "vw": 8,
+      "vh": 8,
+      "em": 8,
+      "rem": 6
+    },
+    "calc_operators_mobile_page_percent": {
+      "-": 42,
+      "+": 18,
+      "/": 11,
+      "*": 10
+    },
+    "custom_properties_mobile_page_percent": {
+      "2022": 42
+    },
+    "var_function_mobile_page_percent": {
+      "2022": 43
+    },
+    "color_formats_mobile_page_percent": {
+      "#RRGGBB": 49,
+      "#RGB": 25,
+      "rgba()": 14,
+      "transparent": 8,
+      "named": 2,
+      "rgb()": 1
+    },
+    "gradient_functions_mobile_page_percent": {
+      "linear-gradient": 76,
+      "radial-gradient": 15,
+      "repeating-linear-gradient": 4
+    },
+    "tiers": {
+      "P0": [
+        "px",
+        "em",
+        "rem",
+        "%",
+        "vw",
+        "vh",
+        "calc()",
+        "var()",
+        "custom properties",
+        "#hex colours",
+        "rgb()/rgba()",
+        "named colours",
+        "transparent",
+        "currentColor"
+      ],
+      "P1": [
+        "hsl()/hsla()",
+        "linear-gradient()",
+        "radial-gradient()",
+        "min()",
+        "max()",
+        "clamp()",
+        "ch",
+        "vmin",
+        "vmax"
+      ],
+      "P2": [
+        "conic-gradient()",
+        "color-mix()",
+        "oklch()/oklab()/lab()/lch()",
+        "dvh/svh/lvh",
+        "env()",
+        "container query units"
+      ],
+      "P3": [
+        "relative colour syntax",
+        "anchor positioning functions"
+      ]
+    }
+  },
+  "layout": {
+    "source": "almanac-css-2022",
+    "layout_methods_mobile_page_percent": {
+      "block": 92,
+      "absolute": 92,
+      "inline-block": 90,
+      "floats": 89,
+      "fixed": 84,
+      "inline": 82,
+      "css-tables": 79,
+      "flex": 77,
+      "box (legacy)": 51
+    },
+    "flexbox_mobile_page_percent_by_year": {
+      "2019": 49,
+      "2020": 63,
+      "2021": 71,
+      "2022": 74
+    },
+    "grid_mobile_page_percent_by_year": {
+      "2019": 2,
+      "2020": 5,
+      "2021": 8,
+      "2022": 12
+    },
+    "tiers": {
+      "P0": [
+        "block",
+        "inline",
+        "inline-block",
+        "flex",
+        "absolute",
+        "fixed",
+        "relative",
+        "float",
+        "overflow"
+      ],
+      "P1": [
+        "grid",
+        "tables",
+        "sticky",
+        "multicol-basic",
+        "scrolling"
+      ],
+      "P2": [
+        "multi-column",
+        "container queries",
+        "subgrid",
+        "anchor positioning"
+      ],
+      "P3": [
+        "scroll-snap",
+        "view transitions",
+        "print/paged media"
+      ]
+    }
+  },
+  "at_rules_and_queries": {
+    "source": "almanac-css-2022",
+    "media_features_mobile_page_percent": {
+      "max-width": 83,
+      "min-width": 79,
+      "-webkit-min-device-pixel-ratio": 35,
+      "prefers-reduced-motion": 34,
+      "orientation": 30,
+      "max-device-width": 26,
+      "max-height": 23,
+      "min-resolution": 19,
+      "min-height": 11
+    },
+    "prefers_mobile_page_percent": {
+      "prefers-reduced-motion": 34,
+      "prefers-color-scheme": 8,
+      "prefers-contrast": 1
+    },
+    "transition_properties_mobile_page_percent": {
+      "all": 53,
+      "opacity": 50,
+      "transform": 38,
+      "height": 22,
+      "color": 21,
+      "background-color": 20,
+      "box-shadow": 13
+    },
+    "tiers": {
+      "P0": [
+        "@media (width, min/max-width)",
+        "@font-face",
+        "@import"
+      ],
+      "P1": [
+        "@media (prefers-color-scheme, prefers-reduced-motion, orientation, resolution, height)",
+        "@keyframes (with transitions)",
+        "@charset"
+      ],
+      "P2": [
+        "@supports",
+        "@container",
+        "@layer",
+        "@keyframes (animation)",
+        "@namespace"
+      ],
+      "P3": [
+        "@property",
+        "@page",
+        "@scope",
+        "@starting-style",
+        "@view-transition",
+        "@font-feature-values",
+        "@counter-style"
+      ]
+    },
+    "measured_here": "Only media-feature, prefers-* and transition figures were taken from the Almanac; usage of the other at-rules was not measured in this prompt (null, not estimated)."
+  }
+}

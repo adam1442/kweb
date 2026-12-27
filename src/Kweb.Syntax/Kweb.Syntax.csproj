@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kweb.Syntax</RootNamespace>
+    <Description>Text primitives, source text, spans and diagnostics shared by all kweb tools.</Description>
+    <PackageTags>kweb;html;css;syntax</PackageTags>
+  </PropertyGroup>
+</Project>
