@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout.margin-collapse.parent-first-child</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout.margin-collapse.parent-first-child",
+  "title": "Parent and first/last child margins collapse; padding or border prevents it",
+  "kind": "layout",
+  "features": [
+    "css:margin#collapse-parent-child",
+    "html:div"
+  ],
+  "probes": [
+    "#p1",
+    "#c1",
+    "#p2",
+    "#c2",
+    "#p3",
+    "#c3"
+  ],
+  "styles": [
+    "margin-top",
+    "margin-bottom",
+    "height",
+    "padding-top",
+    "border-top-width"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    .p { background: #ddd; }
+    .c { height: 20px; background: #36c; }
+    #p1 { margin-top: 10px; margin-bottom: 10px; }
+    #c1 { margin-top: 30px; margin-bottom: 30px; }
+    #p2 { margin-top: 10px; padding-top: 1px; padding-bottom: 1px; }
+    #c2 { margin-top: 30px; margin-bottom: 30px; }
+    #p3 { margin-top: 10px; border-top: 1px solid #444; }
+    #c3 { margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="p" id="p1"><div class="c" id="c1"></div></div>
+<div class="p" id="p2"><div class="c" id="c2"></div></div>
+<div class="p" id="p3"><div class="c" id="c3"></div></div>
+</body>
+</html>

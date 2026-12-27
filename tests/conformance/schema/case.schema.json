@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/adam1442/kweb/tests/conformance/schema/case.schema.json",
+  "title": "kweb conformance case metadata",
+  "description": "Contents of <script type=\"application/json\" id=\"kweb-case\"> in a case HTML file. See docs/reference/conformance-format.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "features", "viewport", "probes", "styles", "wpt"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$", "description": "Unique case id; also the artefact file name." },
+    "title": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["layout", "style", "paint", "mixed"] },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[^\\s#]+(#[a-z0-9][a-z0-9-]*)?$", "description": "Feature id such as css:display or html:div; an optional #behaviour suffix names a documented behaviour." }
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["w", "h", "dpr"],
+      "properties": {
+        "w": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "h": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "dpr": { "type": "number", "minimum": 1, "maximum": 4 }
+      }
+    },
+    "probes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "CSS selectors; every match is measured." },
+    "styles": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^-?[a-z][a-z0-9-]*$" }, "description": "Computed properties compared as normalised strings." },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "minProperties": 2,
+      "properties": {
+        "boxPx": { "type": "number", "minimum": 0 },
+        "pixelFraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "channelDelta": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "reason": { "type": "string", "minLength": 10 },
+        "adr": { "type": "string", "pattern": "^ADR-[0-9]{4}$", "description": "Mandatory when any value is looser than the SPEC §4 default." }
+      }
+    },
+    "wpt": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["path", "commit"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      },
+      "description": "null for authored cases; origin file and commit for cases imported from web-platform-tests."
+    },
+    "animations": { "type": "boolean", "default": false, "description": "true leaves CSS animations and transitions running; the case must then be time independent." },
+    "expectedFailure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "issue"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 10 },
+        "issue": { "type": "string", "minLength": 1 }
+      },
+      "description": "SPEC §6: the case is expected to fail against kweb; it fails the build if it passes unexpectedly."
+    }
+  }
+}

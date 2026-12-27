@@ -13,6 +13,8 @@
     <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
     <!-- SkiaSharp: the version declared as dependency of Avalonia.Skia 12.2.2 (not the newest on NuGet). -->
     <PackageVersion Include="SkiaSharp" Version="3.119.4" />
+    <!-- Native libSkiaSharp for Linux without fontconfig dependency; same version as SkiaSharp (nuget.org checked 2026-12-27). -->
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.4" />
   </ItemGroup>
   <ItemGroup Label="Tooling">
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />

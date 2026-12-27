@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout.margin-collapse.empty-block</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout.margin-collapse.empty-block",
+  "title": "Top and bottom margins of an empty block collapse through it",
+  "kind": "layout",
+  "features": [
+    "css:margin#collapse-empty-block",
+    "html:div"
+  ],
+  "probes": [
+    "#before",
+    "#empty",
+    "#after",
+    "#last-empty",
+    "#tail"
+  ],
+  "styles": [
+    "margin-top",
+    "margin-bottom",
+    "height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    .b { height: 30px; background: #36c; }
+    #before { margin-bottom: 10px; }
+    #empty { margin-top: 20px; margin-bottom: 40px; }
+    #after { margin-top: 15px; background: #c63; }
+    #last-empty { margin-top: 5px; margin-bottom: 25px; }
+    #tail { background: #6c3; }
+</style>
+</head>
+<body>
+<div class="b" id="before"></div>
+<div id="empty"></div>
+<div class="b" id="after"></div>
+<div id="last-empty"></div>
+<div class="b" id="tail"></div>
+</body>
+</html>

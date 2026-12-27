@@ -40,6 +40,10 @@ jobs:
       # One test project per step; add a step for each new test project.
       - name: test Kweb.Syntax.Tests
         run: dotnet test --project tests/Kweb.Syntax.Tests -c Release --no-build
+      - name: test Kweb.Conformance.Compare.Tests
+        run: dotnet test --project tests/Kweb.Conformance.Compare.Tests -c Release --no-build
+      - name: test Kweb.Matrix.Tests
+        run: dotnet test --project tests/Kweb.Matrix.Tests -c Release --no-build
 
   secret-scan:
     runs-on: ubuntu-latest

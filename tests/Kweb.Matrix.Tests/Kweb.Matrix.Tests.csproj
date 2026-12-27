@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\matrix\Kweb.Matrix.csproj" />
+  </ItemGroup>
+</Project>

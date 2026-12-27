@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout.block.explicit-size</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout.block.explicit-size",
+  "title": "Block with explicit width and height",
+  "kind": "layout",
+  "features": [
+    "html:div",
+    "css:width#length",
+    "css:height#length",
+    "css:display#block"
+  ],
+  "probes": [
+    "#a",
+    "#b"
+  ],
+  "styles": [
+    "display",
+    "width",
+    "height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    #a { width: 200px; height: 100px; background: #3366cc; }
+    #b { width: 120px; height: 40px; margin-top: 10px; background: #cc6633; }
+</style>
+</head>
+<body>
+<div id="a"></div>
+<div id="b"></div>
+</body>
+</html>

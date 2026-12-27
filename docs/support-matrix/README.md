@@ -1,11 +1,17 @@
 # Support matrix
 
-The matrix is **computed**, never hand-promoted ([SPEC §5–6](../SPEC.md)). Status values: `supported`, `partial`, `not-supported`. At this stage no feature has a conformance case, so no feature is `supported`; the generator (`tools/matrix`, prompt 02) does not exist yet and no matrix rows have been generated.
+The matrix is **computed**, never hand-promoted ([SPEC §5–6](../SPEC.md), [ADR-0019](../decisions/0019-conformance-harness.md)). Status values: `supported`, `partial`, `not-supported`.
 
-## Inputs that exist
+## Files
 
-- [`priority.json`](priority.json): ranked tiers P0–P3 for CSS properties (812 Chrome use counters), HTML elements, selectors, units, layout methods and at-rules, with cited sources. Method, limits and licences: [ADR-0003](../decisions/0003-usage-priority.md).
+- [`features.json`](features.json): one row per HTML element, CSS property, pseudo-class, pseudo-element, combinator and at-rule of the w3c/webref snapshot, with `tier` (from [`priority.json`](priority.json)), `status`, linked `tests[]`, generated `notes`, `lastVerified`.
+- [`behaviours.json`](behaviours.json): documented behaviour ids per feature (input; added by feature prompts).
+- Generated tables: [matrix.md](matrix.md), [html-elements.md](html-elements.md), [css-properties.md](css-properties.md), [css-selectors.md](css-selectors.md), [css-at-rules.md](css-at-rules.md).
 
-## Planned feature ids
+## Feature ids
 
-`html:<element>`, `css:<property>`, `css-selector:<name>`, `css-at-rule:<name>`, `dom-event:<name>`; each row will link to conformance case ids (see [ARCHITECTURE §5](../ARCHITECTURE.md)).
+`html:<element>`, `css:<property>`, `css-pseudo-class:<name>`, `css-pseudo-element:<name>`, `css-combinator:<symbol>`, `css-at-rule:<name>`. A conformance case links a feature in `features[]`; `id#behaviour` links a documented behaviour.
+
+## Commands
+
+`dotnet run --project tools/matrix -- import-webref | compute [--reports r.json...] | render | verify [--reports r.json...]`. Only reports whose candidate engine is `kweb` count. At the end of prompt 02 no kweb run exists, so every row is `not-supported`; the seed cases only appear in `tests[]` as linked, not run.

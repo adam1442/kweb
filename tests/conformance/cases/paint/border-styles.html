@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.border-style.basic</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.border-style.basic",
+  "title": "Border styles solid, dashed, dotted, double, none, hidden and mixed widths/colours",
+  "kind": "mixed",
+  "features": [
+    "css:border-style#solid",
+    "css:border-style#dashed",
+    "css:border-style#dotted",
+    "css:border-style#double",
+    "css:border-style#none",
+    "css:border-width#length",
+    "css:border-color#color"
+  ],
+  "viewport": {
+    "w": 400,
+    "h": 480,
+    "dpr": 1
+  },
+  "probes": [
+    ".b"
+  ],
+  "styles": [
+    "border-top-style",
+    "border-top-width",
+    "border-top-color",
+    "border-right-style",
+    "border-bottom-style",
+    "border-left-style",
+    "border-left-width",
+    "border-left-color"
+  ],
+  "wpt": null
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    .b { width: 120px; height: 36px; margin: 0 0 12px 12px; border-color: #222; border-width: 4px; background: #eef; }
+    #solid { border-style: solid; }
+    #dashed { border-style: dashed; }
+    #dotted { border-style: dotted; border-width: 5px; }
+    #double { border-style: double; border-width: 9px; }
+    #none { border-style: none; }
+    #hidden { border-style: hidden; border-width: 8px; }
+    #mixed { border-style: solid dashed dotted double; border-width: 3px 6px 9px 12px; border-color: #c00 #0a0 #00c #a0a; }
+</style>
+</head>
+<body>
+<div class="b" id="solid"></div>
+<div class="b" id="dashed"></div>
+<div class="b" id="dotted"></div>
+<div class="b" id="double"></div>
+<div class="b" id="none"></div>
+<div class="b" id="hidden"></div>
+<div class="b" id="mixed"></div>
+</body>
+</html>

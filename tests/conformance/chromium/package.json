@@ -1,0 +1,17 @@
+{
+  "name": "kweb-conformance-chromium",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Chromium capture and schema validation for the kweb conformance harness (runs in GitHub Actions).",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node validate.mjs",
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "ajv": "8.21.0"
+  }
+}

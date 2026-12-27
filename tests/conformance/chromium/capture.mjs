@@ -1,0 +1,121 @@
+// Chromium reference capture for the kweb conformance harness. Runs in GitHub Actions (see .github/workflows/conformance.yml).
+// Usage: node capture.mjs [--cases <dir>] [--out <dir>] [--only <id>[,<id>...]]
+import { createServer } from 'node:http';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { extname, join, normalize, relative, resolve, sep } from 'node:path';
+import { chromium } from '@playwright/test';
+import { conformanceRoot, formatErrors, here, loadCases, loadSchemas, parseArgs } from './lib.mjs';
+import { extractInPage } from './extract.mjs';
+
+// Deterministic rendering flags. Sources: Chromium switches as documented by Chromium's own
+// (headless) code base and the Playwright launch-args mechanism; the reasoning is in docs/decisions/0019-conformance-harness.md.
+// --hide-scrollbars is deliberately NOT used: scrollbar geometry is part of the box model that kweb must match.
+export const LAUNCH_ARGS = [
+  '--font-render-hinting=none',
+  '--disable-lcd-text',
+  '--force-color-profile=srgb',
+  '--disable-gpu',
+  '--disable-skia-runtime-opts',
+  '--disable-field-trial-config',
+  '--disable-background-networking',
+];
+
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json' };
+
+function startServer(root) {
+  const server = createServer((req, res) => {
+    const url = new URL(req.url ?? '/', 'http://127.0.0.1');
+    const file = normalize(join(root, decodeURIComponent(url.pathname)));
+    if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
+    if (!existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(readFileSync(file));
+  });
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
+}
+
+const freezeCss = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}';
+const twoFrames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
+async function settle(page) {
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.evaluate(twoFrames);
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const casesDir = resolve(String(args.cases ?? join(conformanceRoot, 'cases')));
+  const outDir = resolve(String(args.out ?? join(conformanceRoot, '..', '..', 'artifacts', 'chromium')));
+  const only = typeof args.only === 'string' ? new Set(args.only.split(',')) : null;
+  const pkg = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8'));
+  const { validateResult } = loadSchemas();
+
+  let cases = loadCases(casesDir);
+  if (only) cases = cases.filter((c) => only.has(c.meta.id));
+  if (cases.length === 0) throw new Error('no cases selected');
+  mkdirSync(outDir, { recursive: true });
+
+  const server = await startServer(conformanceRoot);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ args: LAUNCH_ARGS });
+  const engine = { name: 'chromium', version: browser.version(), driver: `playwright ${pkg.dependencies['@playwright/test']}` };
+  console.log(`chromium ${engine.version} via ${engine.driver}; ${cases.length} case(s) -> ${outDir}`);
+
+  let failures = 0;
+  try {
+    for (const { file, meta } of cases) {
+      const { w, h, dpr } = meta.viewport;
+      const context = await browser.newContext({
+        viewport: { width: w, height: h },
+        deviceScaleFactor: dpr,
+        colorScheme: 'light',
+        reducedMotion: 'no-preference',
+        locale: 'en-US',
+        timezoneId: 'UTC',
+        serviceWorkers: 'block',
+      });
+      try {
+        const page = await context.newPage();
+        const pageErrors = [];
+        page.on('pageerror', (e) => pageErrors.push(e.message));
+        const rel = relative(conformanceRoot, file).split(sep).join('/');
+        await page.goto(`${base}/${rel}`, { waitUntil: 'load' });
+        await settle(page);
+        if (!meta.animations) {
+          await page.addStyleTag({ content: freezeCss });
+          await settle(page);
+        }
+        const extracted = await page.evaluate(extractInPage, meta);
+        const empty = extracted.probes.filter((p) => p.elements.length === 0).map((p) => p.selector);
+        if (empty.length > 0) throw new Error(`probe(s) matched no element: ${empty.join(', ')}`);
+        if (pageErrors.length > 0) throw new Error(`page error: ${pageErrors.join(' | ')}`);
+        const pngName = `${meta.id}.png`;
+        await page.screenshot({ path: join(outDir, pngName), animations: 'disabled', caret: 'hide', scale: 'device', fullPage: false });
+        const result = {
+          schema: 1,
+          caseId: meta.id,
+          engine,
+          viewport: meta.viewport,
+          case: meta,
+          document: extracted.document,
+          probes: extracted.probes,
+          screenshot: { file: pngName, width: Math.round(w * dpr), height: Math.round(h * dpr) },
+        };
+        if (!validateResult(result)) throw new Error(`result violates result.schema.json: ${formatErrors(validateResult.errors)}`);
+        writeFileSync(join(outDir, `${meta.id}.json`), JSON.stringify(result, null, 2) + '\n');
+        console.log(`ok   ${meta.id}`);
+      } catch (e) {
+        failures++;
+        console.error(`FAIL ${meta.id}: ${e.message}`);
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  if (failures > 0) { console.error(`${failures} case(s) failed to capture`); process.exit(1); }
+}
+
+main().catch((e) => { console.error(e.stack ?? String(e)); process.exit(1); });

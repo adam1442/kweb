@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout.box-sizing.content-vs-border</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout.box-sizing.content-vs-border",
+  "title": "content-box and border-box sizing with padding and border",
+  "kind": "layout",
+  "features": [
+    "css:box-sizing#content-box",
+    "css:box-sizing#border-box",
+    "css:padding#length",
+    "css:border-width#length"
+  ],
+  "probes": [
+    "#cb",
+    "#bb",
+    "#bb-inner"
+  ],
+  "styles": [
+    "box-sizing",
+    "width",
+    "height",
+    "padding-left",
+    "padding-top",
+    "border-left-width",
+    "border-top-width"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    .box { width: 200px; height: 80px; padding: 10px 20px 5px 15px; border: 4px solid #333; margin-bottom: 12px; background: #9cf; }
+    #cb { box-sizing: content-box; }
+    #bb { box-sizing: border-box; }
+    #bb-inner { height: 20px; background: #f96; }
+</style>
+</head>
+<body>
+<div class="box" id="cb"></div>
+<div class="box" id="bb"><div id="bb-inner"></div></div>
+</body>
+</html>

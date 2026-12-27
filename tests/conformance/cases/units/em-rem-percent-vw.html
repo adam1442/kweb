@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>units.em-rem-percent-vw</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "units.em-rem-percent-vw",
+  "title": "em, rem, percentage and vw lengths resolve to the same pixels",
+  "kind": "layout",
+  "features": [
+    "css-unit:em",
+    "css-unit:rem",
+    "css-unit:%",
+    "css-unit:vw",
+    "css:width#length",
+    "css:height#length",
+    "html:div"
+  ],
+  "probes": [
+    "#em",
+    "#rem",
+    "#pct",
+    "#vw",
+    "#nested"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "font-size",
+    "margin-left",
+    "padding-top"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    html { font-size: 20px; }
+    body { font-size: 10px; }
+    .b { background: #36c; margin-bottom: 8px; }
+    #em { width: 12em; height: 2em; margin-left: 1.5em; }
+    #rem { width: 12rem; height: 2rem; margin-left: 1.5rem; }
+    #wrap { width: 300px; padding: 10px; background: #ddd; }
+    #pct { width: 50%; height: 30px; margin-left: 10%; padding-top: 5%; }
+    #vw { width: 25vw; height: 5vw; }
+    #nested { font-size: 2em; width: 5em; height: 1em; margin-left: 0.5rem; }
+</style>
+</head>
+<body>
+<div class="b" id="em"></div>
+<div class="b" id="rem"></div>
+<div id="wrap"><div class="b" id="pct"></div></div>
+<div class="b" id="vw"></div>
+<div class="b" id="nested"></div>
+</body>
+</html>

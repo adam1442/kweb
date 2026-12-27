@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/adam1442/kweb/tests/conformance/schema/result.schema.json",
+  "title": "kweb conformance result (one per case and engine)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "caseId", "engine", "viewport", "case", "document", "probes", "screenshot"],
+  "properties": {
+    "schema": { "const": 1 },
+    "caseId": { "type": "string", "minLength": 1 },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "driver": { "type": "string" }
+      }
+    },
+    "viewport": { "$ref": "#/$defs/viewport" },
+    "case": { "type": "object", "description": "Verbatim copy of the case metadata (validated by case.schema.json)." },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scrollWidth", "scrollHeight"],
+      "properties": { "scrollWidth": { "type": "number" }, "scrollHeight": { "type": "number" } }
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["selector", "elements"],
+        "properties": {
+          "selector": { "type": "string" },
+          "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+        }
+      }
+    },
+    "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "width", "height"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*\\.png$" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["w", "h", "dpr"],
+      "properties": { "w": { "type": "integer" }, "h": { "type": "integer" }, "dpr": { "type": "number" } }
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } }
+    },
+    "offset": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["width", "height", "left", "top"],
+      "properties": { "width": { "type": "number" }, "height": { "type": "number" }, "left": { "type": "number" }, "top": { "type": "number" } }
+    },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "left", "top"],
+      "properties": { "width": { "type": "number" }, "height": { "type": "number" }, "left": { "type": "number" }, "top": { "type": "number" } }
+    },
+    "scroll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "left", "top"],
+      "properties": { "width": { "type": "number" }, "height": { "type": "number" }, "left": { "type": "number" }, "top": { "type": "number" } }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "tag", "hasBox", "rect", "clientRects", "offset", "client", "scroll", "styles", "textFragments"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "tag": { "type": "string" },
+        "hasBox": { "type": "boolean", "description": "false when getClientRects() is empty (display:none, display:contents)." },
+        "rect": { "$ref": "#/$defs/rect" },
+        "clientRects": { "type": "array", "items": { "$ref": "#/$defs/rect" } },
+        "offset": { "$ref": "#/$defs/offset" },
+        "client": { "$ref": "#/$defs/client" },
+        "scroll": { "$ref": "#/$defs/scroll" },
+        "styles": { "type": "object", "additionalProperties": { "type": "string" } },
+        "textFragments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["node", "text", "rect"],
+            "properties": {
+              "node": { "type": "integer", "minimum": 0, "description": "Index of the text node among the probe's descendant text nodes." },
+              "text": { "type": "string" },
+              "rect": { "$ref": "#/$defs/rect" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

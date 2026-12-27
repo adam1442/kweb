@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "description": "Documented behaviour ids per feature id. A feature can only become 'supported' when every id listed here has a passing kweb conformance case whose features[] entry is '<feature id>#<behaviour id>'. Feature prompts add their lists together with their cases; an empty list means the feature cannot be supported yet.",
+  "behaviours": {}
+}

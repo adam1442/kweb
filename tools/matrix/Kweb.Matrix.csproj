@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Kweb.Matrix</RootNamespace>
+    <Description>Generates the kweb support matrix from w3c/webref data and computes statuses from conformance results.</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kweb.Matrix.Tests" />
+  </ItemGroup>
+</Project>

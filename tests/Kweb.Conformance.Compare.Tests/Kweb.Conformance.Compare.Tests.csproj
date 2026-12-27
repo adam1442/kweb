@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kweb.Conformance.Compare\Kweb.Conformance.Compare.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+{
+  "retrieved": "2026-12-27",
+  "licence": "MIT (w3c/webref LICENSE, copied to LICENSE-webref.txt)",
+  "packages": {
+    "@webref/css": { "version": "8.8.4", "integrity": "sha512-LPQjIPnD+ThecXKrFfebxj3nwRyCGo1u/ktvqrXu3UzBnyrYG8+dhdvp2cx43XE/K+n5rkC7zHbpWDm49GQZjw==", "files": ["css.json"] },
+    "@webref/elements": { "version": "2.9.2", "integrity": "sha512-NjGr2/UMDsHc4yBYTLoXOxmt+hQW1YcsBZTX+w1SrEKA0fHJtapqMoFXWYrE4MhtZOjh7PjwKNgE+7w9qVxA9Q==", "files": ["html.json", "html-ruby-extensions.json"] }
+  }
+}

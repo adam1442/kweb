@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text.noto-sans.one-line</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "text.noto-sans.one-line",
+  "title": "One line of Noto Sans text with bold and italic inline runs",
+  "kind": "mixed",
+  "features": [
+    "css:font-family#web-font",
+    "css:font-size#length",
+    "css:line-height#length",
+    "css:font-weight#numeric",
+    "css:font-style#italic",
+    "html:p",
+    "html:strong",
+    "html:em"
+  ],
+  "probes": [
+    "#p",
+    "#p strong",
+    "#p em"
+  ],
+  "styles": [
+    "font-family",
+    "font-size",
+    "font-weight",
+    "font-style",
+    "line-height",
+    "color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: "Noto Sans", sans-serif; font-size: 16px; line-height: 24px; color: #111; }
+    p { margin: 12px; }
+</style>
+</head>
+<body>
+<p id="p">Hello, <strong>kweb</strong> and <em>Chromium</em> agree.</p>
+</body>
+</html>

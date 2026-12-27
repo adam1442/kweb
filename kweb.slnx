@@ -1,8 +1,14 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Kweb.Conformance.Compare/Kweb.Conformance.Compare.csproj" />
     <Project Path="src/Kweb.Syntax/Kweb.Syntax.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Kweb.Conformance.Compare.Tests/Kweb.Conformance.Compare.Tests.csproj" />
+    <Project Path="tests/Kweb.Matrix.Tests/Kweb.Matrix.Tests.csproj" />
     <Project Path="tests/Kweb.Syntax.Tests/Kweb.Syntax.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/matrix/Kweb.Matrix.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.background-color.basic</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.background-color.basic",
+  "title": "Opaque, translucent and transparent background colours",
+  "kind": "paint",
+  "features": [
+    "css:background-color#opaque",
+    "css:background-color#alpha",
+    "css:background-color#transparent",
+    "css:background-clip#border-box"
+  ],
+  "probes": [
+    ".sw"
+  ],
+  "styles": [
+    "background-color",
+    "background-clip"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 480,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    .sw { width: 80px; height: 60px; margin: 0 0 10px 10px; display: block; }
+    #red { background-color: #d32f2f; }
+    #green { background-color: rgb(46, 125, 50); }
+    #blue { background-color: hsl(210, 80%, 45%); }
+    #half { background-color: rgba(0, 0, 0, 0.5); }
+    #none { background-color: transparent; border: 2px solid #999; }
+    #named { background-color: rebeccapurple; padding: 6px; border: 6px solid rgba(255, 165, 0, 0.5); }
+</style>
+</head>
+<body>
+<div class="sw" id="red"></div>
+<div class="sw" id="green"></div>
+<div class="sw" id="blue"></div>
+<div class="sw" id="half"></div>
+<div class="sw" id="none"></div>
+<div class="sw" id="named"></div>
+</body>
+</html>

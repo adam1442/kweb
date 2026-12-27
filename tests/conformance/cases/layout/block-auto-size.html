@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout.block.auto-size</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout.block.auto-size",
+  "title": "Auto width fills the container, auto height wraps children",
+  "kind": "layout",
+  "features": [
+    "html:div",
+    "css:width#auto",
+    "css:height#auto",
+    "css:display#block"
+  ],
+  "probes": [
+    "#outer",
+    "#inner",
+    "#c1",
+    "#c2"
+  ],
+  "styles": [
+    "display",
+    "width",
+    "height",
+    "padding-left",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    html, body { margin: 0; padding: 0; }
+    #outer { margin: 10px 20px; padding: 5px; background: #ddd; }
+    #inner { margin-left: 15px; background: #9c9; }
+    #c1 { height: 30px; background: #36c; }
+    #c2 { height: 45px; background: #c63; }
+</style>
+</head>
+<body>
+<div id="outer">
+  <div id="inner">
+    <div id="c1"></div>
+    <div id="c2"></div>
+  </div>
+</div>
+</body>
+</html>

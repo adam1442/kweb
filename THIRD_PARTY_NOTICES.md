@@ -21,3 +21,16 @@ Avalonia family 12.2.2, SkiaSharp 3.119.4, StreamJsonRpc 2.26.154, BenchmarkDotN
 - HtmlML / SceneTech WebScene: MIT with a Restricted Party Clause naming AvaloniaUI OÜ. **No code, tests or text copied** ([ADR-0002](docs/decisions/0002-htmlml-study-copy-nothing.md)).
 - Chrome Platform Status use counters and the HTTP Archive Web Almanac (Apache-2.0): only numeric facts and property names are reproduced in `docs/support-matrix/priority.json`, with attribution ([ADR-0003](docs/decisions/0003-usage-priority.md)).
 - w3c/webref (MIT per GitHub) and mdn/browser-compat-data (CC0-1.0 per GitHub): not imported yet ([ADR-0005](docs/decisions/0005-data-driven-registries.md)).
+
+## Conformance harness (prompt 02)
+
+| Component | Version | Licence | Use |
+|---|---|---|---|
+| @playwright/test (Playwright) | 1.66.1 | Apache-2.0 | Chromium capture in CI and local runs; not redistributed |
+| ajv | 8.21.0 | MIT | JSON schema validation of cases/results; not redistributed |
+| SkiaSharp + SkiaSharp.NativeAssets.Linux.NoDependencies | 3.119.4 | MIT | PNG decode/encode in `Kweb.Conformance.Compare` (internal tool) |
+| Noto Sans (Regular, Bold, Italic), Noto Sans Mono (Regular) | NotoSans-v2.015, NotoSansMono-v2.015 (notofonts/latin-greek-cyrillic) | SIL OFL 1.1 | test fonts in `tests/conformance/fonts/` (licence files `OFL-*.txt` next to them) |
+| Vazirmatn Regular | v33.003 (rastikerdar/vazirmatn) | SIL OFL 1.1 | test font in `tests/conformance/fonts/` |
+| w3c/webref data via @webref/css 8.8.4 and @webref/elements 2.9.2 | snapshot in `tools/matrix/snapshot/` | MIT (`LICENSE-webref.txt`) | feature inventory of the support matrix |
+
+Licence expressions are those declared by the packages/repositories (npm manifests, GitHub licence API) and the licence files shipped with the fonts, read on 2026-12-27. Playwright and ajv licences are from their npm manifests and were not re-read in their repositories.

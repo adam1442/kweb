@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Kweb.Conformance.Compare</RootNamespace>
+    <Description>Compares two conformance result directories (Chromium vs kweb, or run vs run) with the SPEC section 4 tolerances.</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+    <InternalsVisibleTo Include="Kweb.Conformance.Compare.Tests" />
+  </ItemGroup>
+</Project>

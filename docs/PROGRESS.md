@@ -208,3 +208,46 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 ## Audit (prompt 99) — Reusable audit: verify PROGRESS.md against reality, finish partials, refresh support matrix
 
 - State: `not-started`
+
+## Prompt 02 — Conformance harness: Chromium capture, comparer, matrix tool
+
+- State: `partial` (CI result of the final commit not yet recorded; see "Verified")
+
+### Implemented
+
+- Case/result formats: `tests/conformance/schema/{case,result}.schema.json`, [reference](reference/conformance-format.md); 12 seed cases under `tests/conformance/cases/` (block explicit/auto size, three margin-collapsing situations, box-sizing with padding+border, background colours, border styles, Noto Sans one line and wrapped, `display:none`, em/rem/%/vw units).
+- `tests/conformance/chromium/`: `capture.mjs` (Playwright 1.66.1 pinned + lockfile, deterministic flags, loopback server, font/two-frame wait, animation freeze, JSON + PNG), `extract.mjs` (in-page extraction incl. per-line text fragments), `validate.mjs` (schema validation of cases and results).
+- `tools/fetch-fonts.sh` (+ `--check`), fonts and OFL files in `tests/conformance/fonts/` pinned by SHA-256; `THIRD_PARTY_NOTICES.md` updated.
+- `src/Kweb.Conformance.Compare`: tolerance policy (SPEC §4, ADR-required loosening), style normaliser, box/clientRects/scroll/text comparer, own YIQ + anti-aliasing-aware pixel comparer, `report.json`, `report.html`, step-summary markdown, expected-failure handling, strict mode, exit codes.
+- `tools/matrix` (`Kweb.Matrix`): `import-webref` (snapshot of `@webref/css` 8.8.4 / `@webref/elements` 2.9.2, MIT), `compute`, `render`, `verify`; `docs/support-matrix/features.json` with 1201 rows (142 HTML elements, 842 properties, 108 pseudo-classes, 49 pseudo-elements, 5 combinators, 55 at-rules), generated Markdown tables, `behaviours.json` (empty on purpose).
+- `.github/workflows/conformance.yml` (`validate-cases`, `chromium-capture`, `determinism`, `matrix-verify`); `ci.yml` runs the two new test projects.
+- Docs: [guide](guide/conformance.md), [reference](reference/conformance-format.md), [ADR-0019](decisions/0019-conformance-harness.md), support-matrix README.
+
+### Verified
+
+- Local (SDK 11.0.101): `dotnet build` with warnings as errors for Compare, Matrix and both test projects; `Kweb.Conformance.Compare.Tests` 42/42 and `Kweb.Matrix.Tests` 26/26 passed (synthetic PNG pairs: identical, 1 px shift, AA-only, colour change, channel-delta edge; box delta exactly at tolerance; statuses from fabricated reports; hand-edited `supported` rejected; unexpected pass is an error).
+- Local (sandbox, Chrome Headless Shell 161.0.8219.4 from Playwright 1.66.1 after installing system libraries with `apt`): capture of all 12 cases twice, `validate.mjs` on both result sets (0 invalid), comparer `--strict` run-a vs run-b: 12/12 pass; screenshot of the wrapped text case inspected (Noto Sans, 4 lines). This is a local check, not the CI proof.
+- `node validate.mjs`: 12 cases valid; `tools/fetch-fonts.sh --check`: 8 files match; `tools/check_doc_links.py`: 0 broken links.
+- CI: pending at the time of writing this section.
+
+### Not done / not verified
+
+- No kweb run exists (prompt 09): the matrix is entirely `not-supported`; nothing was promoted. Compare has never seen a kweb result.
+- Determinism is proven on one machine only; cross-machine pixel identity is not claimed.
+- The YIQ weights and anti-aliasing rules were written from memory of the publications and not re-fetched in this session (consistency test only); listed in MANUAL_CHECKS.
+- `behaviours.json` is empty: no feature can become `supported` until feature prompts document behaviours.
+- Cases for SVG/MathML elements, DOM events and value keywords are not in the matrix inventory yet; units have no matrix rows (`css-unit:*` ids are accepted in cases but ignored).
+- DPR 2 cases, bidi/vertical text fragments and WPT import are not implemented.
+
+### Known divergences / traps
+
+- `html:` rows only come from `html.json` and `html-ruby-extensions.json`; 7 elements carry tier `not-supported-v1` from `priority.json`.
+- Properties missing from `priority.json` default to tier P3 (`tierBasis` says so).
+
+### Decisions
+
+ADR-0019 (capture flags, comparer algorithm, fonts, webref snapshot, status rules, feature id prefixes).
+
+### Next prompt prerequisites
+
+Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, producing result files in the same format with `engine.name = "kweb"`; then `compute`/`verify` with its `report.json`. Feature prompts add cases plus behaviour lists.

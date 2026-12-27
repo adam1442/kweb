@@ -11,3 +11,11 @@ Things a human must look at. Agents never tick these and never claim the feature
 - [ ] **Legal read of ADR-0002.** The owner should confirm the conclusion "study only, copy nothing" about the HtmlML/WebScene licence (MIT with a Restricted Party Clause naming AvaloniaUI OÜ). The ADR records the licence text; it is not legal advice.
 - [ ] **CI on Windows.** Open the latest `ci` run and confirm the `build-test (windows-latest)` job is green and that the test count equals the Ubuntu job.
 - [ ] **Licence of `Microsoft.VisualStudio.LanguageServer.Protocol`.** The package nuspec carries no licence expression; read the licence on nuget.org before prompt 22 references it.
+
+## Prompt 02 — Conformance harness
+
+- [ ] **Read a determinism report.** Open the `determinism-report` artifact of the latest `conformance` run, open `report.html`, confirm 12 cases, all `pass`, zero findings. Look at two or three images (e.g. `text.noto-sans.wrapped`, `paint.border-style.basic`) and confirm the text is Noto Sans (not a fallback) and the borders look like the named styles.
+- [ ] **Font licences.** Skim `tests/conformance/fonts/OFL-*.txt` against the upstream repositories named in ADR-0019; the SHA-256 values were pinned on first download (trust on first use).
+- [ ] **Anti-aliasing heuristic.** Once kweb output exists (prompt 09), look at `diff` images of text cases and confirm yellow (ignored) pixels are only glyph edges, not missing strokes. The heuristic is an own implementation; its quality is judged visually.
+- [ ] **Cross-machine behaviour.** The harness proves same-machine stability only. Run the capture on a second OS image/runner type and inspect how many pixels differ before relying on committed pixel baselines anywhere.
+- [ ] **Paper constants.** Re-read Kotsarenko & Ramos (2010) and Vysniauskas (2009) and confirm the weights and the anti-aliasing rules quoted in ADR-0019.
