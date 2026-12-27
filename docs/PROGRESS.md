@@ -151,7 +151,7 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ### CI
 
-- (filled in after the push, see below)
+- Commit `0331608`: run https://github.com/adam1442/kweb/actions/runs/52172964501 (`ci`) — `build-test (ubuntu-latest)` success, `build-test (windows-latest)` success, `secret-scan` success, `docs-check` success; the `conformance` run 52172964487 also succeeded. CI runs `tools/fetch-testdata.sh` (now including css-parsing-tests) before the tests, so the corpus suites ran there too.
 
 ## Prompt 05 — Kweb.Dom: DOM, selector matching, event dispatch
 
