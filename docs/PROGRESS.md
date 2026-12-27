@@ -62,7 +62,7 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 03 — Kweb.Syntax: error-tolerant HTML5 tokenizer and tree builder
 
-- State: `partial` (everything in scope is implemented and locally verified; CI result, pathological-nesting performance and a WPT cross-check are open, see "Not done")
+- State: `partial` (everything in scope is implemented, locally and CI verified; only a WPT cross-check, error line/column comparison and an incremental API are open, see "Not done")
 - Depends on: 01
 
 ### Implemented
@@ -79,9 +79,15 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 - Performance (sandbox, noisy): `Kweb.Syntax.Bench --quick` median 48–103 ms, min 40–50 ms for a 1 000 555-character document (budget 150 ms); tokenizer alone 14 ms. Under `DOTNET_GCHeapHardLimit=0x60000000` (sandbox setting) the median is 201 ms, i.e. the budget is missed in that constrained configuration (see PERF.md).
 - CI, commit `9723d52`: run https://github.com/adam1442/kweb/actions/runs/52162977735 — `build-test (ubuntu-latest)` success (Kweb.Syntax.Tests 748/748), `build-test (windows-latest)` success (748/748), `docs-check` success, `secret-scan` success; the Linux perf step printed parse median 120.9 ms / min 101.5 ms / max 157.1 ms for the 1 MB document (budget 150 ms: met by median, thin margin; the gate was then changed to the best of 15 runs because of runner noise). A later commit (allocation tweaks, GC/PGO settings of the bench) is verified by its own CI run, see the final message of the prompt.
 
+### Handoff fix (second agent session)
+
+- Found that `<div>`×100 000 took 65 s, `<div><p>`×80 000 41 s, `<b></i>`×100 000 104 s (quadratic: scope scans, `StackContains`, "any other end tag"). Added `OpenElementStack` (per-name counts of HTML elements + reference-equality membership set) and O(1) early exits in `InScope`, `NodeInScope`, `HeadingInScope`, `InTableScopeAny`, `HasHtmlOnStack`, `AnyOtherEndTag`, `LastIndexOf`. Afterwards (sandbox, 2 CPUs): `<div>`×400 000 0.48 s, `<div><p>`×80 000 0.17 s, `<a><div>`×160 000 0.74 s, `<b></i>`×400 000 0.75 s, `<p><b>`×400 000 2.5 s (roughly linear; `<p><b>`/`<div><b>x</div>` are the slowest, 6–8 µs per unit, allocation bound).
+- Hostile-repetition tests raised to 30 000–100 000 repetitions and extended with `<div>`, `<div><span>`, `<ul><li>`, `<a><b>`, `<a><div>`, `<b></i>`, `<span></div>`, `<noscript><a>`; suite now 756 tests, all passing locally (html5lib results unchanged); `Kweb.Syntax.Bench --quick` min 38 ms (unchanged).
+- CI of the previous commit `3df26b1`: run https://github.com/adam1442/kweb/actions/runs/52163363703 green on ubuntu and windows (748/748); the Linux perf step printed parse median 68.6 ms / min 36.2 ms / max 88.7 ms for the 1 MB document.
+
 ### Not done / not verified
 
-- Pathological nesting (`<div><p>` × 10 000+) is quadratic (scope scans are O(depth)); no depth limit like Blink's 512 yet. Hostile repetition tests cover only sizes that finish in seconds.
+- No depth limit like Blink's 512 (changes trees for deep input; ADR-0020 item 9). Pathological nesting is now handled without a limit (see "Handoff fix" below); very deep trees must be walked iteratively by consumers.
 - Tree-construction expectations come from the last upstream commit with `.dat` files (`9329e64`); newer tests live in web-platform-tests and are **not** integrated. Exclusion `tree:webkit02.dat#48` rests on my reading of the current spec text and is not cross-checked with a browser (MANUAL_CHECKS).
 - Tokenizer error line/column and tree-construction error counts are not compared; only tokenizer error codes (as a multiset) are.
 - No incremental parsing API (the tree shape allows it, see ADR-0021); `template` in foreign content is treated as an HTML template; customizable-select `selectedcontent` cloning is not implemented (DOM algorithm).

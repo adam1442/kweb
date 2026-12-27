@@ -42,7 +42,7 @@ internal sealed partial class HtmlTreeBuilder
     private readonly HtmlErrorLog _errors;
     private readonly int _sourceLength;
     private readonly HtmlNode _document = new(HtmlSyntaxKind.Document);
-    private readonly List<HtmlNode> _stack = [];
+    private readonly OpenElementStack _stack = new();
     private readonly List<HtmlNode?> _afe = [];
     private readonly List<InsertionMode> _templateModes = [];
     private readonly List<HtmlToken> _pendingTableText = [];
@@ -426,10 +426,15 @@ internal sealed partial class HtmlTreeBuilder
         return n;
     }
 
-    private bool StackContains(HtmlNode n) => _stack.LastIndexOf(n) >= 0;
+    private bool StackContains(HtmlNode n) => _stack.Contains(n);
 
     private bool HasHtmlOnStack(string name)
     {
+        if (_stack.HtmlCount(name) == 0)
+        {
+            return false;
+        }
+
         for (int i = _stack.Count - 1; i >= 0; i--)
         {
             if (_stack[i].IsHtml(name))
@@ -470,6 +475,11 @@ internal sealed partial class HtmlTreeBuilder
 
     private bool InScope(string name, ScopeKind kind = ScopeKind.Default)
     {
+        if (_stack.HtmlCount(name) == 0)
+        {
+            return false;
+        }
+
         for (int i = _stack.Count - 1; i >= 0; i--)
         {
             HtmlNode n = _stack[i];
@@ -489,6 +499,11 @@ internal sealed partial class HtmlTreeBuilder
 
     private bool NodeInScope(HtmlNode target)
     {
+        if (target.Kind == HtmlSyntaxKind.Element && target.Namespace == HtmlNamespace.Html && target.Name is not null && _stack.HtmlCount(target.Name) == 0)
+        {
+            return false;
+        }
+
         for (int i = _stack.Count - 1; i >= 0; i--)
         {
             HtmlNode n = _stack[i];
@@ -508,6 +523,11 @@ internal sealed partial class HtmlTreeBuilder
 
     private bool HeadingInScope()
     {
+        if (_stack.HtmlCount("h1") + _stack.HtmlCount("h2") + _stack.HtmlCount("h3") + _stack.HtmlCount("h4") + _stack.HtmlCount("h5") + _stack.HtmlCount("h6") == 0)
+        {
+            return false;
+        }
+
         for (int i = _stack.Count - 1; i >= 0; i--)
         {
             HtmlNode n = _stack[i];
@@ -527,6 +547,17 @@ internal sealed partial class HtmlTreeBuilder
 
     private bool InTableScopeAny(params string[] names)
     {
+        bool any = false;
+        foreach (string name in names)
+        {
+            any |= _stack.HtmlCount(name) > 0;
+        }
+
+        if (!any)
+        {
+            return false;
+        }
+
         for (int i = _stack.Count - 1; i >= 0; i--)
         {
             HtmlNode n = _stack[i];
@@ -1084,6 +1115,13 @@ internal sealed partial class HtmlTreeBuilder
 
     private void AnyOtherEndTag(HtmlToken t)
     {
+        if (_stack.HtmlCount(t.Name) == 0)
+        {
+            // No element with this name is open, so the walk below could only end at a special element.
+            Err(HtmlParseError.UnexpectedEndTag);
+            return;
+        }
+
         for (int i = _stack.Count - 1; i >= 0; i--)
         {
             HtmlNode node = _stack[i];
