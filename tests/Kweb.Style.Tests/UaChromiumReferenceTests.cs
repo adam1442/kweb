@@ -151,7 +151,8 @@ public partial class UaChromiumReferenceTests
         {
             foreach (JsonProperty p in expected[i].EnumerateObject())
             {
-                if (!styles.Contains(p.Name))
+                // Chromium answers "" for elements outside the flat tree (<source>, <track> below a media element): nothing to compare.
+                if (!styles.Contains(p.Name) || p.Value.GetString()!.Length == 0)
                 {
                     continue;
                 }

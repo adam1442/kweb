@@ -72,6 +72,12 @@ jobs:
       - name: results validate against result.schema.json
         working-directory: tests/conformance/chromium
         run: node validate.mjs --results ../../../artifacts/run-a/chromium --results ../../../artifacts/run-b/chromium
+      - name: checked-in Chromium expectations equal this capture
+        # Kweb.Style.Tests compares kweb with these files; this step proves they are Chromium's output and not edited by hand.
+        run: |
+          python3 tools/extract-chromium-styles.py artifacts/run-a/chromium ua. selectors. conditional. lists.
+          changes="$(git status --porcelain tests/conformance/expected-chromium)"
+          if [ -n "$changes" ]; then echo "$changes"; git diff tests/conformance/expected-chromium | head -100; exit 1; fi
       - name: summary
         run: |
           {

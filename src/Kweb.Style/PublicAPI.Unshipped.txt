@@ -516,3 +516,4 @@ virtual Kweb.Style.GeneratedPart.EqualityContract.get -> System.Type!
 virtual Kweb.Style.GeneratedPart.Equals(Kweb.Style.GeneratedPart? other) -> bool
 virtual Kweb.Style.GeneratedPart.PrintMembers(System.Text.StringBuilder! builder) -> bool
 ~override Kweb.Style.CssColor.Equals(object obj) -> bool
+Kweb.Style.IContainerQueryEvaluator.GetContainerSize(Kweb.Dom.Element! subject) -> (double? Width, double? Height)

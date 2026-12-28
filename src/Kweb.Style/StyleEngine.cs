@@ -46,6 +46,14 @@ public interface IContainerQueryEvaluator
     /// <param name="query">The container query.</param>
     /// <returns>True/false, or null when there is no matching container.</returns>
     bool? Evaluate(Element subject, CssContainerQuery query);
+
+    /// <summary>
+    /// The content-box size of the query containers of <paramref name="subject"/> used by the <c>cq*</c> units; an axis is null
+    /// when no ancestor provides size containment for it (the small viewport is then used).
+    /// </summary>
+    /// <param name="subject">The element whose values are computed.</param>
+    /// <returns>Width and height in CSS pixels.</returns>
+    (double? Width, double? Height) GetContainerSize(Element subject) => (null, null);
 }
 
 /// <summary>The resource loader abstraction used for <c>@import</c> (and later fonts and images).</summary>
@@ -767,13 +775,15 @@ public sealed partial class StyleEngine : IDomObserver
         }
 
         ComputedStyle parent = parentStyle ?? Initial();
-        var key = new CacheKey(parent, rootStyle, [.. ordered.Select(a => a.Declarations)]);
+        // cq* units depend on the element's query containers, so their size is part of the sharing key.
+        (double? Width, double? Height) container = _options.ContainerQueries?.GetContainerSize(element) ?? default;
+        var key = new CacheKey(parent, rootStyle, [.. ordered.Select(a => a.Declarations)], container);
         if (rootStyle is not null && _matched.TryGetValue(key, out ComputedStyle? cached))
         {
             return cached;
         }
 
-        ComputedStyle result = new Resolution(this, parent, parentStyle is null, rootStyle, ordered).Run();
+        ComputedStyle result = new Resolution(this, parent, parentStyle is null, rootStyle, ordered, container).Run();
         _matched[key] = result;
         return result;
     }
@@ -850,14 +860,15 @@ public sealed partial class StyleEngine : IDomObserver
 
     private readonly record struct Applied(List<Declaration> Declarations, CssOrigin Origin, int Layer);
 
-    private sealed class CacheKey(ComputedStyle parent, ComputedStyle? root, List<Declaration>[] blocks) : IEquatable<CacheKey>
+    private sealed class CacheKey(ComputedStyle parent, ComputedStyle? root, List<Declaration>[] blocks, (double? Width, double? Height) container) : IEquatable<CacheKey>
     {
         private readonly ComputedStyle _parent = parent;
         private readonly ComputedStyle? _root = root;
         private readonly List<Declaration>[] _blocks = blocks;
+        private readonly (double? Width, double? Height) _container = container;
 
         public bool Equals(CacheKey? other) => other is not null && ReferenceEquals(_parent, other._parent) && ReferenceEquals(_root, other._root)
-            && _blocks.AsSpan().SequenceEqual(other._blocks);
+            && _container == other._container && _blocks.AsSpan().SequenceEqual(other._blocks);
 
         public override bool Equals(object? obj) => Equals(obj as CacheKey);
 
@@ -865,6 +876,7 @@ public sealed partial class StyleEngine : IDomObserver
         {
             var h = default(HashCode);
             h.Add(_parent);
+            h.Add(_container);
             foreach (List<Declaration> b in _blocks)
             {
                 h.Add(b);
@@ -902,8 +914,12 @@ public sealed partial class StyleEngine : IDomObserver
         private FrozenDictionary<string, CssValue> _custom = FrozenDictionary<string, CssValue>.Empty;
         private Dictionary<string, string> _customText = new(StringComparer.Ordinal);
 
-        public Resolution(StyleEngine engine, ComputedStyle parent, bool isRoot, ComputedStyle? root, List<Applied> ordered)
+        private readonly (double? Width, double? Height) _container;
+
+
+        public Resolution(StyleEngine engine, ComputedStyle parent, bool isRoot, ComputedStyle? root, List<Applied> ordered, (double? Width, double? Height) container)
         {
+            _container = container;
             _engine = engine;
             _parent = parent;
             _isRoot = isRoot;
@@ -991,7 +1007,7 @@ public sealed partial class StyleEngine : IDomObserver
 
             var inherited = (CssValue[])_parent.InheritedValues.Clone();
             var reset = (CssValue[])_engine.Initial().ResetValues.Clone();
-            LengthContext context = _engine._options.Lengths;
+            LengthContext context = _engine._options.Lengths with { ContainerWidth = _container.Width, ContainerHeight = _container.Height };
             double parentSize = _parent.FontSize;
             double rootSize = _root?.FontSize ?? 16;
             context = context with { FontSize = parentSize, RootFontSize = rootSize };

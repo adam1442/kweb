@@ -7,7 +7,7 @@ data = json.load(open(os.path.join(root, 'docs/support-matrix/features.json')))
 rows = data['features'] if isinstance(data, dict) else data
 elements = sorted(r['name'] for r in rows if r['id'].startswith('html:'))
 # Elements that cannot be put into a normal body (the parser would move or drop them): no case, listed in docs/decisions/0025.
-SKIP = {'marquee', 'track', 'source', 'frame', 'frameset', 'html', 'body', 'head', 'isindex', 'nextid', 'keygen', 'image'}  # html, body and head have hand-written cases (probe html/body/head)
+SKIP = {'html', 'body', 'head'}  # hand-written cases (probe html/body/head)
 CONTEXT = {
     'li': '<ul>{}</ul>', 'dt': '<dl>{}</dl>', 'dd': '<dl>{}</dl>',
     'td': '<table><tbody><tr>{}</tr></tbody></table>', 'th': '<table><tbody><tr>{}</tr></tbody></table>',
@@ -18,7 +18,7 @@ CONTEXT = {
     'source': '<video>{}</video>', 'track': '<video>{}</video>', 'area': '<map>{}</map>', 'param': '<object>{}</object>',
     'menuitem': '<menu>{}</menu>', 'dialog': '{}',
 }
-VOID = {'area', 'base', 'basefont', 'bgsound', 'br', 'col', 'embed', 'frame', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr', 'spacer'}
+VOID = {'area', 'base', 'basefont', 'bgsound', 'br', 'col', 'embed', 'frame', 'hr', 'img', 'input', 'keygen', 'link', 'meta', 'param', 'source', 'track', 'wbr', 'spacer'}
 HEAD = {'base', 'link', 'meta', 'title', 'style', 'script', 'noscript', 'template', 'basefont', 'bgsound', 'noframes'}
 STYLES = ['display', 'position', 'float', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
           'border-top-width', 'border-top-style', 'border-top-color', 'border-left-width', 'border-left-style', 'font-size', 'font-weight', 'font-style',
@@ -46,6 +46,11 @@ for el in elements:
             'wpt': None, 'animations': True, 'viewport': {'w': 400, 'h': 300, 'dpr': 1}}
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>ua.' + el + '</title>\n<script type="application/json" id="kweb-case">\n'
            + json.dumps(meta, indent=2) + '\n</script>\n' + head + '\n</head>\n<body>\n' + body + '\n</body>\n</html>\n')
+    if el in ('frame', 'frameset'):
+        # Frames only exist in a frameset document, which has no body element.
+        inner_frame = '<frame data-p>' if el == 'frame' else '<frame>'
+        attribute = ' data-p' if el == 'frameset' else ''
+        doc = doc[:doc.index('<body>')] + f'<frameset{attribute}>{inner_frame}</frameset>\n</html>\n'
     if el == 'noscript':
         doc = doc.replace('<noscript data-p>', '<noscript data-p>')
     open(os.path.join(root, f'tests/conformance/cases/ua/{el}.case.html'), 'w').write(doc)

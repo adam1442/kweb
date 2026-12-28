@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.input-types</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.input-types",
+  "title": "user agent defaults of form control types",
+  "kind": "style",
+  "features": [
+    "html:input",
+    "html:select",
+    "html:textarea",
+    "html:button"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "display",
+    "margin-top",
+    "margin-right",
+    "margin-bottom",
+    "margin-left",
+    "padding-top",
+    "padding-left",
+    "border-top-width",
+    "border-top-style",
+    "background-color",
+    "box-sizing",
+    "cursor",
+    "font-size",
+    "text-align",
+    "overflow-x",
+    "white-space"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+</head>
+<body>
+<input data-p type="text">
+<input data-p type="password">
+<input data-p type="email">
+<input data-p type="number">
+<input data-p type="search">
+<input data-p type="tel">
+<input data-p type="url">
+<input data-p type="checkbox">
+<input data-p type="radio">
+<input data-p type="button">
+<input data-p type="submit">
+<input data-p type="reset">
+<input data-p><button data-p>b</button><select data-p><option>a</option></select><textarea data-p></textarea><input data-p type="checkbox" disabled><button data-p disabled>d</button>
+</body>
+</html>

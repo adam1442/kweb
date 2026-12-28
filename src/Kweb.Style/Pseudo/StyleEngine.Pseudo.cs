@@ -50,7 +50,8 @@ public sealed partial class StyleEngine
     public void InvalidateContainerQueries(Element container)
     {
         ArgumentNullException.ThrowIfNull(container);
-        if (_hasContainerRules)
+        // Container rules and cq* units both depend on the size.
+        if (_hasContainerRules || _options.ContainerQueries is not null)
         {
             _dirty.UnionWith(container.DescendantElements());
             _generatedValid = false;
