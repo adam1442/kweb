@@ -119,10 +119,10 @@ public static class HtmlSerializer
                 case '"' when attributeMode:
                     sb.Append("&quot;");
                     break;
-                case '<' when !attributeMode:
+                case '<':
                     sb.Append("&lt;");
                     break;
-                case '>' when !attributeMode:
+                case '>':
                     sb.Append("&gt;");
                     break;
                 default:

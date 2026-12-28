@@ -46,6 +46,8 @@ jobs:
       - name: HTML parse budget (1 MB under 150 ms, docs/PERF.md)
         if: runner.os == 'Linux'
         run: dotnet bench/Kweb.Syntax.Bench/bin/Release/net11.0/Kweb.Syntax.Bench.dll --quick
+      - name: test Kweb.Dom.Tests
+        run: dotnet test --project tests/Kweb.Dom.Tests -c Release --no-build
       - name: test Kweb.Conformance.Compare.Tests
         run: dotnet test --project tests/Kweb.Conformance.Compare.Tests -c Release --no-build
       - name: test Kweb.Matrix.Tests

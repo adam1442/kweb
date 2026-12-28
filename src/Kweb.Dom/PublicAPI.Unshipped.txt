@@ -1,0 +1,527 @@
+#nullable enable
+Kweb.Dom.CharacterData
+Kweb.Dom.CharacterData.AppendData(string! data) -> void
+Kweb.Dom.CharacterData.Data.get -> string!
+Kweb.Dom.CharacterData.Data.set -> void
+Kweb.Dom.Comment
+Kweb.Dom.CssStyleDeclaration
+Kweb.Dom.CssStyleDeclaration.CssText.get -> string!
+Kweb.Dom.CssStyleDeclaration.CssText.set -> void
+Kweb.Dom.CustomEvent
+Kweb.Dom.CustomEvent.CustomEvent(string! type) -> void
+Kweb.Dom.CustomEvent.Detail.get -> object?
+Kweb.Dom.CustomEvent.Detail.init -> void
+Kweb.Dom.Document
+Kweb.Dom.Document.AddObserver(Kweb.Dom.IDomObserver! observer) -> void
+Kweb.Dom.Document.Body.get -> Kweb.Dom.Element?
+Kweb.Dom.Document.CreateComment(string! data) -> Kweb.Dom.Comment!
+Kweb.Dom.Document.CreateDocumentFragment() -> Kweb.Dom.DocumentFragment!
+Kweb.Dom.Document.CreateDocumentType(string! name, string! publicId = "", string! systemId = "") -> Kweb.Dom.DocumentType!
+Kweb.Dom.Document.CreateElement(string! localName) -> Kweb.Dom.Element!
+Kweb.Dom.Document.CreateElementNS(Kweb.Syntax.Html.HtmlNamespace ns, string! localName) -> Kweb.Dom.Element!
+Kweb.Dom.Document.CreateTextNode(string! data) -> Kweb.Dom.Text!
+Kweb.Dom.Document.DefaultActions.get -> Kweb.Dom.IDefaultActionHandler?
+Kweb.Dom.Document.DefaultActions.set -> void
+Kweb.Dom.Document.Document(System.TimeProvider? timeProvider = null, Kweb.Syntax.Html.HtmlQuirksMode quirksMode = Kweb.Syntax.Html.HtmlQuirksMode.NoQuirks) -> void
+Kweb.Dom.Document.DocumentElement.get -> Kweb.Dom.Element?
+Kweb.Dom.Document.EventParent.get -> Kweb.Dom.EventTarget?
+Kweb.Dom.Document.EventParent.set -> void
+Kweb.Dom.Document.FlushMutations() -> void
+Kweb.Dom.Document.FocusedElement.get -> Kweb.Dom.Element?
+Kweb.Dom.Document.GetElementById(string! id) -> Kweb.Dom.Element?
+Kweb.Dom.Document.Head.get -> Kweb.Dom.Element?
+Kweb.Dom.Document.ListenerError -> System.EventHandler<Kweb.Dom.ListenerErrorEventArgs!>?
+Kweb.Dom.Document.MutationsPending -> System.EventHandler?
+Kweb.Dom.Document.QuirksMode.get -> Kweb.Syntax.Html.HtmlQuirksMode
+Kweb.Dom.Document.RemoveObserver(Kweb.Dom.IDomObserver! observer) -> void
+Kweb.Dom.Document.TimeProvider.get -> System.TimeProvider!
+Kweb.Dom.DocumentFragment
+Kweb.Dom.DocumentFragment.GetElementById(string! id) -> Kweb.Dom.Element?
+Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.ContainedBy = 16 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.Contains = 8 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.Disconnected = 1 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.Following = 4 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.ImplementationSpecific = 32 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.None = 0 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentPositions.Preceding = 2 -> Kweb.Dom.DocumentPositions
+Kweb.Dom.DocumentType
+Kweb.Dom.DocumentType.Name.get -> string!
+Kweb.Dom.DocumentType.PublicId.get -> string!
+Kweb.Dom.DocumentType.SystemId.get -> string!
+Kweb.Dom.DomAttribute
+Kweb.Dom.DomAttribute.LocalName.get -> string!
+Kweb.Dom.DomAttribute.Name.get -> string!
+Kweb.Dom.DomAttribute.Namespace.get -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Dom.DomAttribute.Prefix.get -> string?
+Kweb.Dom.DomAttribute.Value.get -> string!
+Kweb.Dom.DomBuildResult
+Kweb.Dom.DomBuildResult.<Clone>$() -> Kweb.Dom.DomBuildResult!
+Kweb.Dom.DomBuildResult.Deconstruct(out Kweb.Dom.Document! Document, out Kweb.Dom.SourceMap! SourceMap) -> void
+Kweb.Dom.DomBuildResult.Document.get -> Kweb.Dom.Document!
+Kweb.Dom.DomBuildResult.Document.init -> void
+Kweb.Dom.DomBuildResult.DomBuildResult(Kweb.Dom.Document! Document, Kweb.Dom.SourceMap! SourceMap) -> void
+Kweb.Dom.DomBuildResult.Equals(Kweb.Dom.DomBuildResult? other) -> bool
+Kweb.Dom.DomBuildResult.SourceMap.get -> Kweb.Dom.SourceMap!
+Kweb.Dom.DomBuildResult.SourceMap.init -> void
+Kweb.Dom.DomBuilder
+Kweb.Dom.DomBuilder.Attribute(string! name, string! value) -> Kweb.Dom.DomBuilder!
+Kweb.Dom.DomBuilder.Build() -> Kweb.Dom.DomBuildResult!
+Kweb.Dom.DomBuilder.Close() -> Kweb.Dom.DomBuilder!
+Kweb.Dom.DomBuilder.DomBuilder(System.TimeProvider? timeProvider = null, Kweb.Syntax.Html.HtmlQuirksMode quirksMode = Kweb.Syntax.Html.HtmlQuirksMode.NoQuirks) -> void
+Kweb.Dom.DomBuilder.Open(string! localName, Kweb.Syntax.TextSpan? span = null, Kweb.Syntax.Html.HtmlNamespace ns = Kweb.Syntax.Html.HtmlNamespace.Html) -> Kweb.Dom.DomBuilder!
+Kweb.Dom.DomBuilder.Text(string! data, Kweb.Syntax.TextSpan? span = null) -> Kweb.Dom.DomBuilder!
+Kweb.Dom.DomException
+Kweb.Dom.DomException.DomException() -> void
+Kweb.Dom.DomException.DomException(string! message) -> void
+Kweb.Dom.DomException.DomException(string! message, System.Exception! innerException) -> void
+Kweb.Dom.DomException.DomException(string! name, string! message) -> void
+Kweb.Dom.DomException.Name.get -> string!
+Kweb.Dom.DomMutation
+Kweb.Dom.DomMutation.<Clone>$() -> Kweb.Dom.DomMutation!
+Kweb.Dom.DomMutation.AddedNode.get -> Kweb.Dom.Node?
+Kweb.Dom.DomMutation.AddedNode.init -> void
+Kweb.Dom.DomMutation.AttributeName.get -> string?
+Kweb.Dom.DomMutation.AttributeName.init -> void
+Kweb.Dom.DomMutation.Deconstruct(out Kweb.Dom.DomMutationKind Kind, out Kweb.Dom.Node! Target) -> void
+Kweb.Dom.DomMutation.DomMutation(Kweb.Dom.DomMutationKind Kind, Kweb.Dom.Node! Target) -> void
+Kweb.Dom.DomMutation.Equals(Kweb.Dom.DomMutation? other) -> bool
+Kweb.Dom.DomMutation.Kind.get -> Kweb.Dom.DomMutationKind
+Kweb.Dom.DomMutation.Kind.init -> void
+Kweb.Dom.DomMutation.NextSibling.get -> Kweb.Dom.Node?
+Kweb.Dom.DomMutation.NextSibling.init -> void
+Kweb.Dom.DomMutation.OldState.get -> Kweb.Dom.ElementState
+Kweb.Dom.DomMutation.OldState.init -> void
+Kweb.Dom.DomMutation.OldValue.get -> string?
+Kweb.Dom.DomMutation.OldValue.init -> void
+Kweb.Dom.DomMutation.PreviousSibling.get -> Kweb.Dom.Node?
+Kweb.Dom.DomMutation.PreviousSibling.init -> void
+Kweb.Dom.DomMutation.RemovedNode.get -> Kweb.Dom.Node?
+Kweb.Dom.DomMutation.RemovedNode.init -> void
+Kweb.Dom.DomMutation.Target.get -> Kweb.Dom.Node!
+Kweb.Dom.DomMutation.Target.init -> void
+Kweb.Dom.DomMutationKind
+Kweb.Dom.DomMutationKind.Attributes = 1 -> Kweb.Dom.DomMutationKind
+Kweb.Dom.DomMutationKind.CharacterData = 2 -> Kweb.Dom.DomMutationKind
+Kweb.Dom.DomMutationKind.ChildList = 0 -> Kweb.Dom.DomMutationKind
+Kweb.Dom.DomMutationKind.State = 3 -> Kweb.Dom.DomMutationKind
+Kweb.Dom.DomStringMap
+Kweb.Dom.DomStringMap.Keys.get -> System.Collections.Generic.IEnumerable<string!>!
+Kweb.Dom.DomStringMap.Remove(string! name) -> void
+Kweb.Dom.DomStringMap.this[string! name].get -> string?
+Kweb.Dom.DomStringMap.this[string! name].set -> void
+Kweb.Dom.DomTokenList
+Kweb.Dom.DomTokenList.Add(params string![]! tokens) -> void
+Kweb.Dom.DomTokenList.Contains(string! token) -> bool
+Kweb.Dom.DomTokenList.Count.get -> int
+Kweb.Dom.DomTokenList.GetEnumerator() -> System.Collections.Generic.IEnumerator<string!>!
+Kweb.Dom.DomTokenList.Remove(params string![]! tokens) -> void
+Kweb.Dom.DomTokenList.Replace(string! token, string! newToken) -> bool
+Kweb.Dom.DomTokenList.Toggle(string! token, bool? force = null) -> bool
+Kweb.Dom.DomTokenList.Value.get -> string!
+Kweb.Dom.DomTokenList.Value.set -> void
+Kweb.Dom.DomTokenList.this[int index].get -> string!
+Kweb.Dom.Element
+Kweb.Dom.Element.Attributes.get -> System.Collections.Generic.IReadOnlyList<Kweb.Dom.DomAttribute!>!
+Kweb.Dom.Element.ClassList.get -> Kweb.Dom.DomTokenList!
+Kweb.Dom.Element.ClassName.get -> string!
+Kweb.Dom.Element.ClassName.set -> void
+Kweb.Dom.Element.Closest(string! selectors) -> Kweb.Dom.Element?
+Kweb.Dom.Element.Dataset.get -> Kweb.Dom.DomStringMap!
+Kweb.Dom.Element.Directionality.get -> Kweb.Dom.TextDirectionality
+Kweb.Dom.Element.GetAttribute(string! name) -> string?
+Kweb.Dom.Element.HasAttribute(string! name) -> bool
+Kweb.Dom.Element.Id.get -> string!
+Kweb.Dom.Element.Id.set -> void
+Kweb.Dom.Element.InnerHtml.get -> string!
+Kweb.Dom.Element.InnerHtml.set -> void
+Kweb.Dom.Element.IsHtml.get -> bool
+Kweb.Dom.Element.Kind.get -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.Element.Language.get -> string!
+Kweb.Dom.Element.LocalName.get -> string!
+Kweb.Dom.Element.Matches(string! selectors) -> bool
+Kweb.Dom.Element.Namespace.get -> Kweb.Syntax.Html.HtmlNamespace
+Kweb.Dom.Element.OuterHtml.get -> string!
+Kweb.Dom.Element.OuterHtml.set -> void
+Kweb.Dom.Element.Prefix.get -> string?
+Kweb.Dom.Element.RemoveAttribute(string! name) -> void
+Kweb.Dom.Element.SetAttribute(string! name, string! value) -> void
+Kweb.Dom.Element.SetChecked(bool value) -> void
+Kweb.Dom.Element.SetState(Kweb.Dom.ElementState flags, bool value) -> void
+Kweb.Dom.Element.State.get -> Kweb.Dom.ElementState
+Kweb.Dom.Element.Style.get -> Kweb.Dom.CssStyleDeclaration!
+Kweb.Dom.Element.TabIndex.get -> int
+Kweb.Dom.Element.TabIndex.set -> void
+Kweb.Dom.Element.TagName.get -> string!
+Kweb.Dom.Element.TemplateContent.get -> Kweb.Dom.DocumentFragment?
+Kweb.Dom.Element.ToggleAttribute(string! name, bool? force = null) -> bool
+Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Active = 2 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Checked = 32 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.CheckedDirty = 64 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Defined = 16384 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Disabled = 128 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Focus = 4 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.FocusVisible = 8 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.FocusWithin = 16 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Hover = 1 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.InRange = 131072 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Indeterminate = 2048 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Invalid = 1024 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.None = 0 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.OutOfRange = 262144 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.PlaceholderShown = 4096 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Required = 256 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Target = 8192 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.UserInvalid = 65536 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.UserValid = 32768 -> Kweb.Dom.ElementState
+Kweb.Dom.ElementState.Valid = 512 -> Kweb.Dom.ElementState
+Kweb.Dom.Event
+Kweb.Dom.Event.Bubbles.get -> bool
+Kweb.Dom.Event.Bubbles.init -> void
+Kweb.Dom.Event.Cancelable.get -> bool
+Kweb.Dom.Event.Cancelable.init -> void
+Kweb.Dom.Event.Composed.get -> bool
+Kweb.Dom.Event.Composed.init -> void
+Kweb.Dom.Event.ComposedPath() -> System.Collections.Generic.IReadOnlyList<Kweb.Dom.EventTarget!>!
+Kweb.Dom.Event.CurrentTarget.get -> Kweb.Dom.EventTarget?
+Kweb.Dom.Event.DefaultPrevented.get -> bool
+Kweb.Dom.Event.Event(string! type) -> void
+Kweb.Dom.Event.EventPhase.get -> Kweb.Dom.EventPhase
+Kweb.Dom.Event.IsTrusted.get -> bool
+Kweb.Dom.Event.PreventDefault() -> void
+Kweb.Dom.Event.StopImmediatePropagation() -> void
+Kweb.Dom.Event.StopPropagation() -> void
+Kweb.Dom.Event.Target.get -> Kweb.Dom.EventTarget?
+Kweb.Dom.Event.TimeStamp.get -> double?
+Kweb.Dom.Event.TimeStamp.set -> void
+Kweb.Dom.Event.Type.get -> string!
+Kweb.Dom.EventListenerOptions
+Kweb.Dom.EventListenerOptions.Capture.get -> bool
+Kweb.Dom.EventListenerOptions.Capture.init -> void
+Kweb.Dom.EventListenerOptions.Deconstruct(out bool Capture, out bool Once, out bool? Passive) -> void
+Kweb.Dom.EventListenerOptions.Equals(Kweb.Dom.EventListenerOptions other) -> bool
+Kweb.Dom.EventListenerOptions.EventListenerOptions() -> void
+Kweb.Dom.EventListenerOptions.EventListenerOptions(bool Capture = false, bool Once = false, bool? Passive = null) -> void
+Kweb.Dom.EventListenerOptions.Once.get -> bool
+Kweb.Dom.EventListenerOptions.Once.init -> void
+Kweb.Dom.EventListenerOptions.Passive.get -> bool?
+Kweb.Dom.EventListenerOptions.Passive.init -> void
+Kweb.Dom.EventPhase
+Kweb.Dom.EventPhase.AtTarget = 2 -> Kweb.Dom.EventPhase
+Kweb.Dom.EventPhase.Bubbling = 3 -> Kweb.Dom.EventPhase
+Kweb.Dom.EventPhase.Capturing = 1 -> Kweb.Dom.EventPhase
+Kweb.Dom.EventPhase.None = 0 -> Kweb.Dom.EventPhase
+Kweb.Dom.EventTarget
+Kweb.Dom.EventTarget.ActivationBehavior.get -> Kweb.Dom.IActivationBehavior?
+Kweb.Dom.EventTarget.ActivationBehavior.set -> void
+Kweb.Dom.EventTarget.AddEventListener<TEvent>(string! type, System.Action<TEvent!>! handler) -> void
+Kweb.Dom.EventTarget.AddEventListener<TEvent>(string! type, System.Action<TEvent!>! handler, Kweb.Dom.EventListenerOptions options) -> void
+Kweb.Dom.EventTarget.AddEventListener<TEvent>(string! type, System.Func<TEvent!, System.Threading.Tasks.ValueTask>! handler) -> void
+Kweb.Dom.EventTarget.AddEventListener<TEvent>(string! type, System.Func<TEvent!, System.Threading.Tasks.ValueTask>! handler, Kweb.Dom.EventListenerOptions options) -> void
+Kweb.Dom.EventTarget.DispatchEvent(Kweb.Dom.Event! e) -> bool
+Kweb.Dom.EventTarget.DispatchEventAsync(Kweb.Dom.Event! e) -> System.Threading.Tasks.ValueTask<bool>
+Kweb.Dom.EventTarget.EventTarget() -> void
+Kweb.Dom.EventTarget.RemoveEventListener(string! type, System.Delegate! handler, bool capture = false) -> void
+Kweb.Dom.FocusEvent
+Kweb.Dom.FocusEvent.FocusEvent(string! type) -> void
+Kweb.Dom.FocusEvent.RelatedTarget.get -> Kweb.Dom.EventTarget?
+Kweb.Dom.FocusEvent.RelatedTarget.init -> void
+Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Anchor = 1 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Area = 2 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Bdi = 20 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Body = 3 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Button = 4 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Details = 5 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Dialog = 6 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.FieldSet = 7 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Form = 8 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Head = 9 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Html = 10 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Input = 11 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Label = 12 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Legend = 13 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.OptGroup = 14 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Option = 15 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Other = 0 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Select = 16 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Summary = 17 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.Template = 18 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.HtmlElementKind.TextArea = 19 -> Kweb.Dom.HtmlElementKind
+Kweb.Dom.IActivationBehavior
+Kweb.Dom.IActivationBehavior.Activate(Kweb.Dom.EventTarget! target, Kweb.Dom.Event! e) -> void
+Kweb.Dom.IActivationBehavior.Cancel(Kweb.Dom.EventTarget! target) -> void
+Kweb.Dom.IActivationBehavior.PreActivate(Kweb.Dom.EventTarget! target) -> void
+Kweb.Dom.IDefaultActionHandler
+Kweb.Dom.IDefaultActionHandler.Handle(Kweb.Dom.Event! e) -> void
+Kweb.Dom.IDomObserver
+Kweb.Dom.IDomObserver.OnMutations(System.Collections.Generic.IReadOnlyList<Kweb.Dom.DomMutation!>! mutations) -> void
+Kweb.Dom.InputEvent
+Kweb.Dom.InputEvent.Data.get -> string?
+Kweb.Dom.InputEvent.Data.init -> void
+Kweb.Dom.InputEvent.InputEvent(string! type) -> void
+Kweb.Dom.InputEvent.InputType.get -> string!
+Kweb.Dom.InputEvent.InputType.init -> void
+Kweb.Dom.InputEvent.IsComposing.get -> bool
+Kweb.Dom.InputEvent.IsComposing.init -> void
+Kweb.Dom.KeyboardEvent
+Kweb.Dom.KeyboardEvent.AltKey.get -> bool
+Kweb.Dom.KeyboardEvent.AltKey.init -> void
+Kweb.Dom.KeyboardEvent.Code.get -> string!
+Kweb.Dom.KeyboardEvent.Code.init -> void
+Kweb.Dom.KeyboardEvent.CtrlKey.get -> bool
+Kweb.Dom.KeyboardEvent.CtrlKey.init -> void
+Kweb.Dom.KeyboardEvent.IsComposing.get -> bool
+Kweb.Dom.KeyboardEvent.IsComposing.init -> void
+Kweb.Dom.KeyboardEvent.Key.get -> string!
+Kweb.Dom.KeyboardEvent.Key.init -> void
+Kweb.Dom.KeyboardEvent.KeyboardEvent(string! type) -> void
+Kweb.Dom.KeyboardEvent.Location.get -> uint
+Kweb.Dom.KeyboardEvent.Location.init -> void
+Kweb.Dom.KeyboardEvent.MetaKey.get -> bool
+Kweb.Dom.KeyboardEvent.MetaKey.init -> void
+Kweb.Dom.KeyboardEvent.Repeat.get -> bool
+Kweb.Dom.KeyboardEvent.Repeat.init -> void
+Kweb.Dom.KeyboardEvent.ShiftKey.get -> bool
+Kweb.Dom.KeyboardEvent.ShiftKey.init -> void
+Kweb.Dom.ListenerErrorEventArgs
+Kweb.Dom.ListenerErrorEventArgs.Event.get -> Kweb.Dom.Event!
+Kweb.Dom.ListenerErrorEventArgs.Exception.get -> System.Exception!
+Kweb.Dom.MouseEvent
+Kweb.Dom.MouseEvent.AltKey.get -> bool
+Kweb.Dom.MouseEvent.AltKey.init -> void
+Kweb.Dom.MouseEvent.Button.get -> short
+Kweb.Dom.MouseEvent.Button.init -> void
+Kweb.Dom.MouseEvent.Buttons.get -> ushort
+Kweb.Dom.MouseEvent.Buttons.init -> void
+Kweb.Dom.MouseEvent.ClientX.get -> double
+Kweb.Dom.MouseEvent.ClientX.init -> void
+Kweb.Dom.MouseEvent.ClientY.get -> double
+Kweb.Dom.MouseEvent.ClientY.init -> void
+Kweb.Dom.MouseEvent.CtrlKey.get -> bool
+Kweb.Dom.MouseEvent.CtrlKey.init -> void
+Kweb.Dom.MouseEvent.MetaKey.get -> bool
+Kweb.Dom.MouseEvent.MetaKey.init -> void
+Kweb.Dom.MouseEvent.MouseEvent(string! type) -> void
+Kweb.Dom.MouseEvent.RelatedTarget.get -> Kweb.Dom.EventTarget?
+Kweb.Dom.MouseEvent.RelatedTarget.init -> void
+Kweb.Dom.MouseEvent.ScreenX.get -> double
+Kweb.Dom.MouseEvent.ScreenX.init -> void
+Kweb.Dom.MouseEvent.ScreenY.get -> double
+Kweb.Dom.MouseEvent.ScreenY.init -> void
+Kweb.Dom.MouseEvent.ShiftKey.get -> bool
+Kweb.Dom.MouseEvent.ShiftKey.init -> void
+Kweb.Dom.Node
+Kweb.Dom.Node.After(params Kweb.Dom.NodeOrText[]! nodes) -> void
+Kweb.Dom.Node.Append(params Kweb.Dom.NodeOrText[]! nodes) -> void
+Kweb.Dom.Node.AppendChild<T>(T! node) -> T!
+Kweb.Dom.Node.Before(params Kweb.Dom.NodeOrText[]! nodes) -> void
+Kweb.Dom.Node.ChildNodeCount.get -> int
+Kweb.Dom.Node.ChildNodes.get -> System.Collections.Generic.IEnumerable<Kweb.Dom.Node!>!
+Kweb.Dom.Node.Children.get -> System.Collections.Generic.IEnumerable<Kweb.Dom.Element!>!
+Kweb.Dom.Node.CloneNode(bool deep = false) -> Kweb.Dom.Node!
+Kweb.Dom.Node.CompareDocumentPosition(Kweb.Dom.Node! other) -> Kweb.Dom.DocumentPositions
+Kweb.Dom.Node.Contains(Kweb.Dom.Node? other) -> bool
+Kweb.Dom.Node.DescendantElements() -> System.Collections.Generic.IEnumerable<Kweb.Dom.Element!>!
+Kweb.Dom.Node.Descendants() -> System.Collections.Generic.IEnumerable<Kweb.Dom.Node!>!
+Kweb.Dom.Node.FirstChild.get -> Kweb.Dom.Node?
+Kweb.Dom.Node.FirstElementChild.get -> Kweb.Dom.Element?
+Kweb.Dom.Node.HasChildNodes.get -> bool
+Kweb.Dom.Node.InsertBefore<T>(T! node, Kweb.Dom.Node? child) -> T!
+Kweb.Dom.Node.IsConnected.get -> bool
+Kweb.Dom.Node.LastChild.get -> Kweb.Dom.Node?
+Kweb.Dom.Node.NextElementSibling.get -> Kweb.Dom.Element?
+Kweb.Dom.Node.NextSibling.get -> Kweb.Dom.Node?
+Kweb.Dom.Node.NodeDocument.get -> Kweb.Dom.Document!
+Kweb.Dom.Node.OwnerDocument.get -> Kweb.Dom.Document?
+Kweb.Dom.Node.ParentElement.get -> Kweb.Dom.Element?
+Kweb.Dom.Node.ParentNode.get -> Kweb.Dom.Node?
+Kweb.Dom.Node.Prepend(params Kweb.Dom.NodeOrText[]! nodes) -> void
+Kweb.Dom.Node.PreviousElementSibling.get -> Kweb.Dom.Element?
+Kweb.Dom.Node.PreviousSibling.get -> Kweb.Dom.Node?
+Kweb.Dom.Node.Remove() -> void
+Kweb.Dom.Node.RemoveChild<T>(T! child) -> T!
+Kweb.Dom.Node.ReplaceChild(Kweb.Dom.Node! node, Kweb.Dom.Node! child) -> Kweb.Dom.Node!
+Kweb.Dom.Node.ReplaceChildren(params Kweb.Dom.NodeOrText[]! nodes) -> void
+Kweb.Dom.Node.ReplaceWith(params Kweb.Dom.NodeOrText[]! nodes) -> void
+Kweb.Dom.Node.RootNode.get -> Kweb.Dom.Node!
+Kweb.Dom.NodeOrText
+Kweb.Dom.NodeOrText.Equals(Kweb.Dom.NodeOrText other) -> bool
+Kweb.Dom.NodeOrText.Node.get -> Kweb.Dom.Node?
+Kweb.Dom.NodeOrText.NodeOrText() -> void
+Kweb.Dom.NodeOrText.Text.get -> string?
+Kweb.Dom.NodeSource
+Kweb.Dom.NodeSource.Deconstruct(out Kweb.Syntax.TextSpan Span, out Kweb.Syntax.TextSpan NameSpan, out Kweb.Syntax.TextSpan StartTagSpan, out Kweb.Syntax.TextSpan? EndTagSpan, out bool IsImplied) -> void
+Kweb.Dom.NodeSource.EndTagSpan.get -> Kweb.Syntax.TextSpan?
+Kweb.Dom.NodeSource.EndTagSpan.init -> void
+Kweb.Dom.NodeSource.Equals(Kweb.Dom.NodeSource other) -> bool
+Kweb.Dom.NodeSource.IsImplied.get -> bool
+Kweb.Dom.NodeSource.IsImplied.init -> void
+Kweb.Dom.NodeSource.NameSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Dom.NodeSource.NameSpan.init -> void
+Kweb.Dom.NodeSource.NodeSource() -> void
+Kweb.Dom.NodeSource.NodeSource(Kweb.Syntax.TextSpan Span, Kweb.Syntax.TextSpan NameSpan, Kweb.Syntax.TextSpan StartTagSpan, Kweb.Syntax.TextSpan? EndTagSpan, bool IsImplied) -> void
+Kweb.Dom.NodeSource.Span.get -> Kweb.Syntax.TextSpan
+Kweb.Dom.NodeSource.Span.init -> void
+Kweb.Dom.NodeSource.StartTagSpan.get -> Kweb.Syntax.TextSpan
+Kweb.Dom.NodeSource.StartTagSpan.init -> void
+Kweb.Dom.NodeType
+Kweb.Dom.NodeType.Comment = 8 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.Document = 9 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.DocumentFragment = 11 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.DocumentType = 10 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.Element = 1 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.None = 0 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.ProcessingInstruction = 7 -> Kweb.Dom.NodeType
+Kweb.Dom.NodeType.Text = 3 -> Kweb.Dom.NodeType
+Kweb.Dom.PointerEvent
+Kweb.Dom.PointerEvent.Height.get -> double
+Kweb.Dom.PointerEvent.Height.init -> void
+Kweb.Dom.PointerEvent.IsPrimary.get -> bool
+Kweb.Dom.PointerEvent.IsPrimary.init -> void
+Kweb.Dom.PointerEvent.PointerEvent(string! type) -> void
+Kweb.Dom.PointerEvent.PointerId.get -> int
+Kweb.Dom.PointerEvent.PointerId.init -> void
+Kweb.Dom.PointerEvent.PointerType.get -> string!
+Kweb.Dom.PointerEvent.PointerType.init -> void
+Kweb.Dom.PointerEvent.Pressure.get -> float
+Kweb.Dom.PointerEvent.Pressure.init -> void
+Kweb.Dom.PointerEvent.Width.get -> double
+Kweb.Dom.PointerEvent.Width.init -> void
+Kweb.Dom.ProcessingInstruction
+Kweb.Dom.ProcessingInstruction.Target.get -> string!
+Kweb.Dom.Selectors.AncestorFilter
+Kweb.Dom.Selectors.AncestorFilter.AncestorFilter() -> void
+Kweb.Dom.Selectors.AncestorFilter.Pop() -> void
+Kweb.Dom.Selectors.AncestorFilter.Push(Kweb.Dom.Element! element) -> void
+Kweb.Dom.Selectors.InvalidationSets
+Kweb.Dom.Selectors.InvalidationSets.Add(Kweb.Syntax.Css.CssSelectorList! selectors, Kweb.Syntax.Css.CssSelectorList? parent = null) -> void
+Kweb.Dom.Selectors.InvalidationSets.For(Kweb.Dom.DomMutation! mutation) -> System.Collections.Generic.IReadOnlySet<Kweb.Dom.Element!>!
+Kweb.Dom.Selectors.InvalidationSets.ForAttribute(Kweb.Dom.Element! element, string! name, string? oldValue) -> System.Collections.Generic.IReadOnlySet<Kweb.Dom.Element!>!
+Kweb.Dom.Selectors.InvalidationSets.ForChildList(Kweb.Dom.Node! parent) -> System.Collections.Generic.IReadOnlySet<Kweb.Dom.Element!>!
+Kweb.Dom.Selectors.InvalidationSets.ForState(Kweb.Dom.Element! element, Kweb.Dom.ElementState changed) -> System.Collections.Generic.IReadOnlySet<Kweb.Dom.Element!>!
+Kweb.Dom.Selectors.InvalidationSets.InvalidationSets() -> void
+Kweb.Dom.NodeSelectorExtensions
+Kweb.Dom.Selectors.RuleIndex<T>
+Kweb.Dom.Selectors.RuleIndex<T>.Add(Kweb.Syntax.Css.CssSelectorList! selectors, T data, Kweb.Syntax.Css.CssSelectorList? parent = null) -> void
+Kweb.Dom.Selectors.RuleIndex<T>.Count.get -> int
+Kweb.Dom.Selectors.RuleIndex<T>.Match(Kweb.Dom.Element! element, System.Collections.Generic.IList<Kweb.Dom.Selectors.RuleMatch<T>>! results, Kweb.Dom.Selectors.SelectorContext? context = null, Kweb.Dom.Selectors.AncestorFilter? filter = null) -> void
+Kweb.Dom.Selectors.RuleIndex<T>.MatchTree(Kweb.Dom.Node! root, System.Action<Kweb.Dom.Element!, System.Collections.Generic.IReadOnlyList<Kweb.Dom.Selectors.RuleMatch<T>>!>! visit, Kweb.Dom.Selectors.SelectorContext? context = null) -> void
+Kweb.Dom.Selectors.RuleIndex<T>.RuleIndex() -> void
+Kweb.Dom.Selectors.RuleMatch<T>
+Kweb.Dom.Selectors.RuleMatch<T>.Data.get -> T
+Kweb.Dom.Selectors.RuleMatch<T>.Data.init -> void
+Kweb.Dom.Selectors.RuleMatch<T>.Deconstruct(out T Data, out Kweb.Syntax.Css.CssSpecificity Specificity, out int Order, out string? PseudoElement) -> void
+Kweb.Dom.Selectors.RuleMatch<T>.Equals(Kweb.Dom.Selectors.RuleMatch<T> other) -> bool
+Kweb.Dom.Selectors.RuleMatch<T>.Order.get -> int
+Kweb.Dom.Selectors.RuleMatch<T>.Order.init -> void
+Kweb.Dom.Selectors.RuleMatch<T>.PseudoElement.get -> string?
+Kweb.Dom.Selectors.RuleMatch<T>.PseudoElement.init -> void
+Kweb.Dom.Selectors.RuleMatch<T>.RuleMatch() -> void
+Kweb.Dom.Selectors.RuleMatch<T>.RuleMatch(T Data, Kweb.Syntax.Css.CssSpecificity Specificity, int Order, string? PseudoElement) -> void
+Kweb.Dom.Selectors.RuleMatch<T>.Specificity.get -> Kweb.Syntax.Css.CssSpecificity
+Kweb.Dom.Selectors.RuleMatch<T>.Specificity.init -> void
+Kweb.Dom.Selectors.SelectorContext
+Kweb.Dom.Selectors.SelectorContext.<Clone>$() -> Kweb.Dom.Selectors.SelectorContext!
+Kweb.Dom.Selectors.SelectorContext.Equals(Kweb.Dom.Selectors.SelectorContext? other) -> bool
+Kweb.Dom.Selectors.SelectorContext.Namespaces.get -> System.Collections.Generic.IReadOnlyDictionary<string!, Kweb.Syntax.Html.HtmlNamespace>?
+Kweb.Dom.Selectors.SelectorContext.Namespaces.init -> void
+Kweb.Dom.Selectors.SelectorContext.Scope.get -> Kweb.Dom.Element?
+Kweb.Dom.Selectors.SelectorContext.Scope.init -> void
+Kweb.Dom.Selectors.SelectorContext.SelectorContext() -> void
+Kweb.Dom.Selectors.SelectorQuery
+Kweb.Dom.Selectors.SelectorQuery.Matches(Kweb.Dom.Element! element, Kweb.Dom.Element? scope) -> bool
+Kweb.Dom.Selectors.SelectorQuery.Matches(Kweb.Dom.Element! element, Kweb.Dom.Selectors.SelectorContext! context) -> bool
+Kweb.Dom.Selectors.SelectorQuery.QueryAll(Kweb.Dom.Node! root) -> System.Collections.Generic.IReadOnlyList<Kweb.Dom.Element!>!
+Kweb.Dom.Selectors.SelectorQuery.QueryFirst(Kweb.Dom.Node! root) -> Kweb.Dom.Element?
+Kweb.Dom.SourceMap
+Kweb.Dom.SourceMap.Count.get -> int
+Kweb.Dom.SourceMap.FindElement(int offset) -> Kweb.Dom.Element?
+Kweb.Dom.SourceMap.SourceMap() -> void
+Kweb.Dom.SourceMap.TryGetSource(Kweb.Dom.Node! node, out Kweb.Dom.NodeSource source) -> bool
+Kweb.Dom.Text
+Kweb.Dom.TextDirectionality
+Kweb.Dom.TextDirectionality.Ltr = 0 -> Kweb.Dom.TextDirectionality
+Kweb.Dom.TextDirectionality.Rtl = 1 -> Kweb.Dom.TextDirectionality
+Kweb.Dom.UIEvent
+Kweb.Dom.UIEvent.Detail.get -> int
+Kweb.Dom.UIEvent.Detail.init -> void
+Kweb.Dom.UIEvent.UIEvent(string! type) -> void
+Kweb.Dom.WheelEvent
+Kweb.Dom.WheelEvent.DeltaMode.get -> uint
+Kweb.Dom.WheelEvent.DeltaMode.init -> void
+Kweb.Dom.WheelEvent.DeltaX.get -> double
+Kweb.Dom.WheelEvent.DeltaX.init -> void
+Kweb.Dom.WheelEvent.DeltaY.get -> double
+Kweb.Dom.WheelEvent.DeltaY.init -> void
+Kweb.Dom.WheelEvent.DeltaZ.get -> double
+Kweb.Dom.WheelEvent.DeltaZ.init -> void
+Kweb.Dom.WheelEvent.WheelEvent(string! type) -> void
+abstract Kweb.Dom.Node.NodeName.get -> string!
+abstract Kweb.Dom.Node.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.CharacterData.TextContent.get -> string?
+override Kweb.Dom.CharacterData.TextContent.set -> void
+override Kweb.Dom.Comment.NodeName.get -> string!
+override Kweb.Dom.Comment.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.Document.NodeName.get -> string!
+override Kweb.Dom.Document.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.Document.TextContent.get -> string?
+override Kweb.Dom.Document.TextContent.set -> void
+override Kweb.Dom.DocumentFragment.NodeName.get -> string!
+override Kweb.Dom.DocumentFragment.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.DocumentType.NodeName.get -> string!
+override Kweb.Dom.DocumentType.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.DocumentType.TextContent.get -> string?
+override Kweb.Dom.DocumentType.TextContent.set -> void
+override Kweb.Dom.DomBuildResult.Equals(object? obj) -> bool
+override Kweb.Dom.DomBuildResult.GetHashCode() -> int
+override Kweb.Dom.DomBuildResult.ToString() -> string!
+override Kweb.Dom.DomMutation.Equals(object? obj) -> bool
+override Kweb.Dom.DomMutation.GetHashCode() -> int
+override Kweb.Dom.DomMutation.ToString() -> string!
+override Kweb.Dom.Element.NodeName.get -> string!
+override Kweb.Dom.Element.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.EventListenerOptions.GetHashCode() -> int
+override Kweb.Dom.NodeOrText.Equals(object? obj) -> bool
+override Kweb.Dom.NodeOrText.GetHashCode() -> int
+override Kweb.Dom.NodeSource.GetHashCode() -> int
+override Kweb.Dom.ProcessingInstruction.NodeName.get -> string!
+override Kweb.Dom.ProcessingInstruction.NodeType.get -> Kweb.Dom.NodeType
+override Kweb.Dom.Selectors.RuleMatch<T>.GetHashCode() -> int
+override Kweb.Dom.Selectors.SelectorContext.Equals(object? obj) -> bool
+override Kweb.Dom.Selectors.SelectorContext.GetHashCode() -> int
+override Kweb.Dom.Selectors.SelectorContext.ToString() -> string!
+override Kweb.Dom.Text.NodeName.get -> string!
+override Kweb.Dom.Text.NodeType.get -> Kweb.Dom.NodeType
+static Kweb.Dom.DomBuildResult.operator !=(Kweb.Dom.DomBuildResult? left, Kweb.Dom.DomBuildResult? right) -> bool
+static Kweb.Dom.DomBuildResult.operator ==(Kweb.Dom.DomBuildResult? left, Kweb.Dom.DomBuildResult? right) -> bool
+static Kweb.Dom.DomBuilder.FromSyntax(Kweb.Syntax.Html.HtmlDocumentSyntax! syntax, System.TimeProvider? timeProvider = null) -> Kweb.Dom.DomBuildResult!
+static Kweb.Dom.DomMutation.operator !=(Kweb.Dom.DomMutation? left, Kweb.Dom.DomMutation? right) -> bool
+static Kweb.Dom.DomMutation.operator ==(Kweb.Dom.DomMutation? left, Kweb.Dom.DomMutation? right) -> bool
+static Kweb.Dom.EventListenerOptions.operator !=(Kweb.Dom.EventListenerOptions left, Kweb.Dom.EventListenerOptions right) -> bool
+static Kweb.Dom.EventListenerOptions.operator ==(Kweb.Dom.EventListenerOptions left, Kweb.Dom.EventListenerOptions right) -> bool
+static Kweb.Dom.NodeOrText.FromNode(Kweb.Dom.Node! node) -> Kweb.Dom.NodeOrText
+static Kweb.Dom.NodeOrText.FromString(string! text) -> Kweb.Dom.NodeOrText
+static Kweb.Dom.NodeOrText.implicit operator Kweb.Dom.NodeOrText(Kweb.Dom.Node! node) -> Kweb.Dom.NodeOrText
+static Kweb.Dom.NodeOrText.implicit operator Kweb.Dom.NodeOrText(string! text) -> Kweb.Dom.NodeOrText
+static Kweb.Dom.NodeOrText.operator !=(Kweb.Dom.NodeOrText left, Kweb.Dom.NodeOrText right) -> bool
+static Kweb.Dom.NodeOrText.operator ==(Kweb.Dom.NodeOrText left, Kweb.Dom.NodeOrText right) -> bool
+static Kweb.Dom.NodeSource.operator !=(Kweb.Dom.NodeSource left, Kweb.Dom.NodeSource right) -> bool
+static Kweb.Dom.NodeSource.operator ==(Kweb.Dom.NodeSource left, Kweb.Dom.NodeSource right) -> bool
+static Kweb.Dom.NodeSelectorExtensions.QuerySelector(this Kweb.Dom.Node! root, string! selectors) -> Kweb.Dom.Element?
+static Kweb.Dom.NodeSelectorExtensions.QuerySelectorAll(this Kweb.Dom.Node! root, string! selectors) -> System.Collections.Generic.IReadOnlyList<Kweb.Dom.Element!>!
+static Kweb.Dom.Selectors.RuleMatch<T>.operator !=(Kweb.Dom.Selectors.RuleMatch<T> left, Kweb.Dom.Selectors.RuleMatch<T> right) -> bool
+static Kweb.Dom.Selectors.RuleMatch<T>.operator ==(Kweb.Dom.Selectors.RuleMatch<T> left, Kweb.Dom.Selectors.RuleMatch<T> right) -> bool
+static Kweb.Dom.Selectors.SelectorContext.operator !=(Kweb.Dom.Selectors.SelectorContext? left, Kweb.Dom.Selectors.SelectorContext? right) -> bool
+static Kweb.Dom.Selectors.SelectorContext.operator ==(Kweb.Dom.Selectors.SelectorContext? left, Kweb.Dom.Selectors.SelectorContext? right) -> bool
+static Kweb.Dom.Selectors.SelectorQuery.Compile(Kweb.Syntax.Css.CssSelectorList! selectors, Kweb.Syntax.Css.CssSelectorList? parent = null) -> Kweb.Dom.Selectors.SelectorQuery!
+static Kweb.Dom.Selectors.SelectorQuery.Compile(string! selectors) -> Kweb.Dom.Selectors.SelectorQuery!
+virtual Kweb.Dom.Node.TextContent.get -> string?
+virtual Kweb.Dom.Node.TextContent.set -> void
+~override Kweb.Dom.EventListenerOptions.Equals(object obj) -> bool
+~override Kweb.Dom.EventListenerOptions.ToString() -> string
+~override Kweb.Dom.NodeSource.Equals(object obj) -> bool
+~override Kweb.Dom.NodeSource.ToString() -> string
+~override Kweb.Dom.Selectors.RuleMatch<T>.Equals(object obj) -> bool
+~override Kweb.Dom.Selectors.RuleMatch<T>.ToString() -> string

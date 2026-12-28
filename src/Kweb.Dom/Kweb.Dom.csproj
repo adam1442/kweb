@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kweb.Dom</RootNamespace>
+    <Description>kweb DOM subset: node tree, attributes, selector matching and event dispatch.</Description>
+    <PackageTags>kweb;html;dom;selectors</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kweb.Syntax\Kweb.Syntax.csproj" />
+    <InternalsVisibleTo Include="Kweb.Dom.Tests" />
+    <InternalsVisibleTo Include="Kweb.Dom.Bench" />
+  </ItemGroup>
+</Project>
