@@ -38,3 +38,13 @@ Things a human must look at. Agents never tick these and never claim the feature
 - [ ] **Encodings.** Legacy multi-byte encodings (Shift_JIS, GBK, EUC-KR, Big5) are not mapped by `CssEncoding`; decide whether a product needs them.
 - [ ] **Performance on real hardware.** Run `Two_megabyte_stylesheet_benchmark` (`dotnet test --project tests/Kweb.Syntax.Tests -c Release`) on a developer laptop and read `bin/Release/net11.0/css-perf.txt`; the PERF.md figure is from the sandbox only.
 
+
+## Prompt 05 — DOM, selectors, events
+
+None of these was run: no browser is available in the sandbox and there is no Chromium selector job in CI.
+
+- [ ] **`:empty`.** In current Chrome, `<p> </p>` must not match `p:empty`; `<p><!--x--></p>` must (ADR-0023 item 3).
+- [ ] **Selector matching against Chromium.** Run `document.querySelectorAll` in Chrome on the page and selector table in `tests/Kweb.Dom.Tests/SelectorTests.cs` and compare the ids. Pay attention to `:read-write`, `:disabled` with `<legend>`, `:checked`/`option`, `:lang()` wildcards, `:dir()` and `:defined`.
+- [ ] **Event order.** Run the scenarios of `EventTests.cs` in Chrome (capture/bubble at target, listeners added or removed during dispatch, activation with `preventDefault` on a checkbox).
+- [ ] **`dir=auto` with Persian text.** Compare `Directionality` for mixed Persian/Latin content, digits first and punctuation first with Chrome.
+- [ ] **Matching performance.** Run `dotnet run -c Release --project bench/Kweb.Dom.Bench -- --quick` on a developer laptop and compare with `docs/PERF.md`.

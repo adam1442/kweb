@@ -4,7 +4,7 @@ namespace Kweb.Dom.Selectors;
 public sealed class AncestorFilter
 {
     private const int Size = 4096;
-    private readonly ushort[] _counts = new ushort[Size];
+    private readonly int[] _counts = new int[Size];
     private readonly Stack<uint[]> _stack = new();
 
     /// <summary>Adds an element before visiting its children.</summary>
@@ -69,7 +69,7 @@ public sealed class AncestorFilter
 
     private void Update(uint h, int delta)
     {
-        _counts[h % Size] = (ushort)(_counts[h % Size] + delta);
-        _counts[(h >> 16) % Size] = (ushort)(_counts[(h >> 16) % Size] + delta);
+        _counts[h % Size] += delta;
+        _counts[(h >> 16) % Size] += delta;
     }
 }

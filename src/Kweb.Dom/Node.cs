@@ -122,7 +122,13 @@ public abstract class Node : EventTarget
     private Node? _next;
     private Dictionary<Element, int>? _elementIndex;
 
-    private protected Node(Document? document) => NodeDocument = document ?? (Document)this;
+    private bool _connected;
+
+    private protected Node(Document? document)
+    {
+        NodeDocument = document ?? (Document)this;
+        _connected = document is null;
+    }
 
     /// <summary>The node type.</summary>
     public abstract NodeType NodeType { get; }
@@ -238,7 +244,7 @@ public abstract class Node : EventTarget
     }
 
     /// <summary>Whether the node is in a document tree.</summary>
-    public bool IsConnected => RootNode is Document;
+    public bool IsConnected => _connected;
 
     /// <summary>The <c>textContent</c> of the node (null for documents and doctypes).</summary>
     public virtual string? TextContent
@@ -588,6 +594,11 @@ public abstract class Node : EventTarget
 
         ChildNodeCount++;
         _elementIndex = null;
+        if (_connected)
+        {
+            SetConnected(node, true);
+        }
+
         NodeDocument.NodeInserted(this, node);
     }
 
@@ -609,6 +620,15 @@ public abstract class Node : EventTarget
         }
 
         return fromEnd ? _elementIndex.Count + 1 - _elementIndex[child] : _elementIndex[child];
+    }
+
+    // Cached so that building a tree stays linear however deep it is.
+    private static void SetConnected(Node root, bool value)
+    {
+        for (Node? n = root; n is not null; n = n.NextInTree(root))
+        {
+            n._connected = value;
+        }
     }
 
     private static List<Node> Chain(Node node)
@@ -705,6 +725,11 @@ public abstract class Node : EventTarget
         child._parent = null;
         child._previous = null;
         child._next = null;
+        if (child._connected)
+        {
+            SetConnected(child, false);
+        }
+
         ChildNodeCount--;
         _elementIndex = null;
         NodeDocument.NodeRemoved(this, child, previous, next);

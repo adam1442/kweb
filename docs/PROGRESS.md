@@ -155,8 +155,43 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 05 — Kweb.Dom: DOM, selector matching, event dispatch
 
-- State: `not-started`
+- State: `done` for the scope below (verified by tests; **not** compared with Chromium)
 - Depends on: 03, 04
+
+### Implemented
+
+- `src/Kweb.Dom`: node tree with DOM pre-insertion validity, mutation methods, clone, tree order, id index; attributes with HTML case rules, `classList`, `dataset`, `style` holder, `tabindex`, language and directionality helpers; `InnerHtml`/`OuterHtml`; `DomBuilder` with `SourceMap`; compiled right-to-left selector matcher, ancestor Bloom filter, `RuleIndex`, `InvalidationSets`; DOM event dispatch with activation and default-action hooks, async handlers, injected clock; batched mutation observers.
+- `tests/Kweb.Dom.Tests` (added to CI), `bench/Kweb.Dom.Bench` (built in CI, not run there).
+- `Kweb.Syntax`: `HtmlSerializer` now escapes `<` and `>` in attribute values (current HTML standard).
+- Docs: `reference/dom.md`, `guide/dom.md`, [ADR-0023](decisions/0023-dom-selector-events.md), PERF row, MANUAL_CHECKS.
+
+### Verified
+
+- Local, SDK 11.0.101, Release, warnings as errors: `Kweb.Dom.Tests` 302/302 (includes a 100 000-deep nesting test); `Kweb.Syntax.Tests` 1117/1117 after the serializer change. Includes the differential test (100 seeds x 5 trees x 20 selectors = 10 000 pairs, naive matcher vs matcher and `RuleIndex` with filter), the invalidation oracle (100 seeds x 60 mutations), and random id-index consistency.
+- CI, commit `49070dd`: run https://github.com/adam1442/kweb/actions/runs/52234251794 (`ci`) succeeded.
+- Benchmark: 5 000 x 5 000 in 124.5 ms median with the filter (sandbox).
+
+### Not done / not verified
+
+- **No Chromium comparison of selectors or events.** No conformance case or matrix row was added: the harness compares a kweb rendering, which does not exist before prompt 09. All matrix statuses stay computed (`not-supported`), including shadow DOM.
+- The DOM Standard §2 text contains no listing of dispatch-order examples to copy; `EventTests.cs` derives its orderings from the §2.7 and §2.9 algorithms.
+- Shadow DOM, `AbortSignal`, public `MutationObserver`, `Normalize`, `isEqualNode`, live collections: not implemented.
+- `CssStyleDeclaration` only exposes `CssText`; property access belongs to prompt 06.
+- Selector and state limitations: see ADR-0023 "Consequences".
+- Invalidation for child-list changes is deliberately coarse (whole tree with `:has()`/`:dir()`).
+- `QuerySelector(All)` does not use the ancestor filter, so a non-matching descendant selector on an extremely deep tree is O(elements x depth).
+- `SourceMap.FindElement` is a linear scan; index it if the language server needs it on large files.
+- `:nth-child(of S)` and `:nth-of-type` are O(siblings) per element (quadratic for very wide parents); `GetElementById` with many duplicate ids is quadratic.
+
+### Decisions (ADR ids)
+
+- ADR-0023.
+
+### Next prompt's prerequisites
+
+- Prompt 06: build the cascade on `RuleIndex<T>` (`MatchTree`; add origin/layer to the payload; `Order` is insertion order) and `InvalidationSets` (feed the same selector lists, consume `IDomObserver` batches with `For(mutation)`). Nested rules need the parent `CssSelectorList` in both. Wire `CssStyleDeclaration` to the property registry.
+- Prompt 16: set `ElementState` flags, implement activation behaviour for form controls, radio groups and `<select>` default selectedness.
+- Prompt 19: generate documents through `DomBuilder`.
 
 ## Prompt 06 — Kweb.Style: property registry, values, cascade, computed style
 

@@ -225,6 +225,25 @@ public sealed class DomTests
     }
 
     [Fact]
+    public void Hostile_nesting_builds_and_matches_in_linear_time()
+    {
+        const int Depth = 100_000;
+        long start = TimeProvider.System.GetTimestamp();
+        Document d = Load(string.Concat(Enumerable.Repeat("<div>", Depth)) + "<p id=deep>x</p>");
+        var index = new Selectors.RuleIndex<int>();
+        index.Add(Kweb.Syntax.Css.CssSelectors.Parse("section div, div > p, body p")!, 0);
+        int matched = 0;
+        index.MatchTree(d, (_, m) => matched += m.Count);
+        Assert.Equal(2, matched);
+        Element deep = d.GetElementById("deep")!;
+        Assert.True(deep.IsConnected);
+        d.Body!.FirstChild!.Remove();
+        Assert.False(deep.IsConnected);
+        Assert.Null(d.GetElementById("deep"));
+        Assert.True(TimeProvider.System.GetElapsedTime(start) < TimeSpan.FromSeconds(30), "Expected linear behaviour.");
+    }
+
+    [Fact]
     public void Mutations_are_delivered_in_one_batch()
     {
         var d = new Document();
