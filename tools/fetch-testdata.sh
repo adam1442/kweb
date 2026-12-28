@@ -34,3 +34,11 @@ fetch_css() {
   echo "fetched $dir @ $commit"
 }
 fetch_css "$root/tests/testdata/css-parsing-tests" "$CSS_PARSING_COMMIT"
+
+# Unicode LineBreakTest.txt (Unicode License v3, https://www.unicode.org/license.txt). Version = ICU 78 used by Chromium (ADR-0029).
+UCD=17.0.0
+mkdir -p "$root/tests/testdata/ucd"
+if [ ! -f "$root/tests/testdata/ucd/LineBreakTest-$UCD.txt" ]; then
+  curl -fsSL --retry 3 "https://www.unicode.org/Public/$UCD/ucd/auxiliary/LineBreakTest.txt" -o "$root/tests/testdata/ucd/LineBreakTest-$UCD.txt"
+  echo "fetched LineBreakTest $UCD"
+fi

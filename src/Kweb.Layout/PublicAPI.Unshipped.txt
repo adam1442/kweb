@@ -331,3 +331,23 @@ static Kweb.Layout.Viewport.operator ==(Kweb.Layout.Viewport left, Kweb.Layout.V
 ~override Kweb.Layout.Text.TextMetrics.ToString() -> string
 ~override Kweb.Layout.Viewport.Equals(object obj) -> bool
 ~override Kweb.Layout.Viewport.ToString() -> string
+Kweb.Layout.Text.LineBreakOptions
+Kweb.Layout.Text.LineBreakOptions.Anywhere.get -> bool
+Kweb.Layout.Text.LineBreakOptions.Anywhere.init -> void
+Kweb.Layout.Text.LineBreakOptions.BreakAll.get -> bool
+Kweb.Layout.Text.LineBreakOptions.BreakAll.init -> void
+Kweb.Layout.Text.LineBreakOptions.Equals(Kweb.Layout.Text.LineBreakOptions other) -> bool
+Kweb.Layout.Text.LineBreakOptions.KeepAll.get -> bool
+Kweb.Layout.Text.LineBreakOptions.KeepAll.init -> void
+Kweb.Layout.Text.LineBreakOptions.LineBreakOptions() -> void
+Kweb.Layout.Text.LineBreaker
+override Kweb.Layout.Text.LineBreakOptions.GetHashCode() -> int
+static Kweb.Layout.Text.LineBreakOptions.operator !=(Kweb.Layout.Text.LineBreakOptions left, Kweb.Layout.Text.LineBreakOptions right) -> bool
+static Kweb.Layout.Text.LineBreakOptions.operator ==(Kweb.Layout.Text.LineBreakOptions left, Kweb.Layout.Text.LineBreakOptions right) -> bool
+static Kweb.Layout.Text.LineBreaker.Opportunities(System.ReadOnlySpan<char> text, Kweb.Layout.Text.LineBreakOptions? options = null) -> bool[]!
+~override Kweb.Layout.Text.LineBreakOptions.Equals(object obj) -> bool
+~override Kweb.Layout.Text.LineBreakOptions.ToString() -> string
+Kweb.Layout.Text.LineBreakOptions.Deconstruct(out bool IdeographicCj, out bool BreakAll, out bool KeepAll, out bool Anywhere) -> void
+Kweb.Layout.Text.LineBreakOptions.IdeographicCj.get -> bool
+Kweb.Layout.Text.LineBreakOptions.IdeographicCj.init -> void
+Kweb.Layout.Text.LineBreakOptions.LineBreakOptions(bool IdeographicCj = false, bool BreakAll = false, bool KeepAll = false, bool Anywhere = false) -> void
