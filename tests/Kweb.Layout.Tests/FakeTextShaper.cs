@@ -9,7 +9,7 @@ internal sealed class FakeTextShaper : ITextShaper
 
     public FontFace Match(FontDescription font, int codePoint) => Face;
 
-    public FontMetricsData Metrics(FontFace face, double size) => new(size * 0.8, size * 0.2, 0, size * 0.5, size * 0.1, 1, size * 0.3);
+    public FontMetricsData Metrics(FontFace face, double size) => new(size * 0.8, size * 0.2, 0, size * 0.5, size * 0.1, 1, size * 0.3) { EmAscent = size * 0.8, EmDescent = size * 0.2 };
 
     public IReadOnlyList<ShapedGlyph> Shape(string text, FontFace face, double size, IReadOnlyList<string> features) =>
         [.. text.Select((c, i) => new ShapedGlyph(c, i, size / 2))];

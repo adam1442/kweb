@@ -152,4 +152,52 @@ public sealed class InlineTests
         Assert.Equal((10, 10), (rects[0].X.ToDouble(), rects[0].Width.ToDouble()));
         Assert.Equal((0, 10), (rects[1].X.ToDouble(), rects[1].Width.ToDouble()));
     }
+
+    private static string Rect(string body, string selector)
+    {
+        (Document document, LayoutTree tree) = Run(body);
+        LayoutRect r = new Dump.ElementGeometry(tree).BoundingRect(document.QuerySelector(selector)!);
+        return FormattableString.Invariant($"{r.X.Round()} {r.Y.Round()} {r.Width.Round()} {r.Height.Round()}");
+    }
+
+    // text-align: -webkit-* moves block children unless one of their inline margins is auto.
+    [Theory]
+    [InlineData("-webkit-center", "", 150)]
+    [InlineData("-webkit-right", "", 300)]
+    [InlineData("-webkit-center", "margin-right:auto", 0)]
+    [InlineData("center", "", 0)]
+    public void Webkit_text_align_moves_block_children(string align, string style, int x) =>
+        Assert.Equal($"{x} 0 100 10", Rect($"<div style='text-align:{align}'><p id=p style='margin:0;width:100px;height:10px;{style}'></p></div>", "#p"));
+
+    [Fact]
+    public void Center_element_uses_webkit_center() =>
+        Assert.Equal("350 0 100 10", Rect("<center><p id=p style='margin:0;width:100px;height:10px'></p></center>", "#p"));
+
+    [Fact]
+    public void An_inline_without_a_line_box_keeps_an_empty_box()
+    {
+        (Document document, LayoutTree tree) = Run("<div><span></span></div>");
+        var geometry = new Dump.ElementGeometry(tree);
+        Assert.Single(geometry.ClientRects(document.QuerySelector("span")!));
+        Assert.Equal(0, geometry.BoundingRect(document.QuerySelector("div")!).Height.Round());
+    }
+
+    [Fact]
+    public void A_line_break_has_no_scrolling_area()
+    {
+        (Document document, LayoutTree tree) = Run("<div>a<br></div>");
+        Assert.Equal(default, new Dump.ElementGeometry(tree).ScrollSizeRaw(document.QuerySelector("br")!));
+    }
+
+    [Theory]
+    [InlineData("<details id=d><p>x</p></details>", "[\u25B8 ][Details]")]
+    [InlineData("<details id=d open>x</details>", "[\u25BE ][Details][x]")]
+    public void Details_without_summary_shows_a_default_one(string body, string expected) => Assert.Equal(expected, Lines(body));
+
+    // A mark half the font size does not fit a line without half leading; the free space of a roomy line absorbs it.
+    [Theory]
+    [InlineData("20px", 30)]
+    [InlineData("60px", 60)]
+    public void Emphasis_marks_make_room_in_the_line(string lineHeight, int height) =>
+        Assert.Equal($"0 0 400 {height}", Rect($"<div id=d style='line-height:{lineHeight};text-emphasis-style:dot'>ab</div>", "#d"));
 }
