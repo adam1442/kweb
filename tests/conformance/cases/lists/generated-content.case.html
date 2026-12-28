@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lists.generated-content</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "lists.generated-content",
+  "title": "content strings, attr(), quotes, alt text and pseudo-element styles",
+  "kind": "style",
+  "features": [
+    "css-property:content",
+    "css-property:quotes",
+    "css-pseudo-element:before",
+    "css-pseudo-element:after"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "display",
+    "color",
+    "font-weight",
+    "content"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  },
+  "generated": true,
+  "pseudo": [
+    "::before",
+    "::after"
+  ]
+}
+</script>
+<style>
+.a::before { content: attr(data-x) "-" attr(missing) "\41 " / "alt" }
+.a::after { content: "end"; color: rgb(1, 2, 3); font-weight: bold }
+.n::before { content: none } .n::after { content: normal }
+.h::before { content: "hidden"; display: none }
+.fr { quotes: "\AB" "\BB" "\2039" "\203A" }
+.noq { quotes: none }
+.sk::before { content: no-open-quote } .sk::after { content: no-close-quote }
+</style>
+</head>
+<body>
+<p data-p class="a" data-x="X">a</p><p data-p class="n">n</p><p data-p class="h">h</p>
+<p><q data-p>one <q data-p>two <q data-p>three</q></q></q></p>
+<p class="fr"><q data-p>un <q data-p>deux <q data-p>trois</q></q></q></p>
+<p class="noq"><q data-p>none</q></p>
+<div data-p class="sk"><q data-p>skipped level</q></div>
+</body>
+</html>

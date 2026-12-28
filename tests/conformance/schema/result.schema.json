@@ -38,6 +38,7 @@
         }
       }
     },
+    "generated": { "type": "array", "description": "One entry per probed element, only for cases with generated: true.", "items": { "type": "object", "additionalProperties": false, "required": ["text", "styles"], "properties": { "text": { "type": "object", "additionalProperties": { "type": "string" } }, "styles": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } } } },
     "screenshot": {
       "type": "object",
       "additionalProperties": false,

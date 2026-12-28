@@ -1,0 +1,1385 @@
+{
+ "caseId": "lists.counter-style-rules",
+ "elements": [
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cyc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "fix"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "sym"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "num"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "add"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ext"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "extr"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "nope"
+  }
+ ],
+ "engine": "chromium 161.0.8219.4",
+ "generated": [
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "+ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "+ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "* "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "+ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "* "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "+ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "+ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "* "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cyc"
+    }
+   },
+   "text": {
+    "marker": "* "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "-4) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "0) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "1) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "2) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "A) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "B) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "6) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "17) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "fix"
+    }
+   },
+   "text": {
+    "marker": "31) "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "-4. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "0. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "x. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "y. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "xx. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "yy. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "yyy. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "xxxxxxxxx. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "sym"
+    }
+   },
+   "text": {
+    "marker": "xxxxxxxxxxxxxxxx. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "-4. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "0. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "a. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "b. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "c. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "aa. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "ac. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "abb. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "alpha"
+    }
+   },
+   "text": {
+    "marker": "caa. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "(11). "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "___0. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "___1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "___2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "__10. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "__11. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "__20. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "_122. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "num"
+    }
+   },
+   "text": {
+    "marker": "1011. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "+. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "+. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "I. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "II. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "III. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "IIII. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "VI. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "XVII. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "add"
+    }
+   },
+   "text": {
+    "marker": "*. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<-4> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<0> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<1> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<2> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<3> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<4> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<6> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<17> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ext"
+    }
+   },
+   "text": {
+    "marker": "<31> "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "-4. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "0. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "b. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "c. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "d. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "6. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "17. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "extr"
+    }
+   },
+   "text": {
+    "marker": "31. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "-4. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "0. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "3. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "4. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "6. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "17. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "nope"
+    }
+   },
+   "text": {
+    "marker": "31. "
+   }
+  }
+ ]
+}

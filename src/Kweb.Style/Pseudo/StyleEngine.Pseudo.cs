@@ -190,11 +190,11 @@ public sealed partial class StyleEngine
 
         Counter? Innermost(string name) => names.TryGetValue(name, out List<Counter>? l) && l.Count > 0 ? l[^1] : null;
 
-        void Instantiate(string name, long value, bool inParentFrame)
+        void Instantiate(string name, long value)
         {
             // The element's own counters live in the frame of its parent (siblings share the scope).
-            List<Counter> frame = inParentFrame ? frames.Peek() : frames.Peek();
-            List<string> frameName = inParentFrame ? frameNames.Peek() : frameNames.Peek();
+            List<Counter> frame = frames.Peek();
+            List<string> frameName = frameNames.Peek();
             if (!names.TryGetValue(name, out List<Counter>? list))
             {
                 names[name] = list = [];
@@ -221,7 +221,7 @@ public sealed partial class StyleEngine
             List<(string Name, long Value)> reset = ParseCounters(style.GetPropertyValue("counter-reset"), 0);
             List<(string Name, long Value)> increment = ParseCounters(style.GetPropertyValue("counter-increment"), 1);
             List<(string Name, long Value)> set = ParseCounters(style.GetPropertyValue("counter-set"), 0);
-            bool reversed = e.ParentElement is { LocalName: "ol" } po && po.HasAttribute("reversed");
+            bool reversed = ListOwner(e) is { LocalName: "ol" } po && po.HasAttribute("reversed");
             // Lists own a list-item counter implicitly (Chromium reports counter-reset: none for them).
             if (e.IsHtml && e.LocalName is "ol" or "ul" or "menu" or "dir" && !reset.Exists(r => r.Name == "list-item"))
             {
@@ -235,14 +235,14 @@ public sealed partial class StyleEngine
                 {
                     long? start = e.GetAttribute("start") is { } sa && long.TryParse(sa.Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out long sv) ? sv : null;
                     bool rev = e.HasAttribute("reversed");
-                    long first = start ?? (rev ? e.ChildNodes.OfType<Element>().Count(c => c.LocalName == "li") : 1);
+                    long first = start ?? (rev ? OwnedItems(e) : 1);
                     reset[at] = ("list-item", rev ? first + 1 : first - 1);
                 }
             }
 
             foreach ((string name, long value) in reset)
             {
-                Instantiate(name, value, inParentFrame: true);
+                Instantiate(name, value);
             }
 
             if (IsListItem() && !increment.Any(i => i.Name == "list-item"))
@@ -267,7 +267,7 @@ public sealed partial class StyleEngine
 
             Counter Make(string name)
             {
-                Instantiate(name, 0, inParentFrame: true);
+                Instantiate(name, 0);
                 return Innermost(name)!;
             }
         }
@@ -289,14 +289,14 @@ public sealed partial class StyleEngine
             // The pseudo-element is the first or last child of e: its own counters live in e's child frame.
             foreach ((string name, long value) in ParseCounters(ps.GetPropertyValue("counter-reset"), 0))
             {
-                Instantiate(name, value, inParentFrame: false);
+                Instantiate(name, value);
             }
 
             foreach ((string name, long value) in ParseCounters(ps.GetPropertyValue("counter-increment"), 1))
             {
                 if (Innermost(name) is null)
                 {
-                    Instantiate(name, 0, inParentFrame: false);
+                    Instantiate(name, 0);
                 }
 
                 Innermost(name)!.Value += value;
@@ -306,7 +306,7 @@ public sealed partial class StyleEngine
             {
                 if (Innermost(name) is null)
                 {
-                    Instantiate(name, 0, inParentFrame: false);
+                    Instantiate(name, 0);
                 }
 
                 Innermost(name)!.Value = value;
@@ -355,6 +355,23 @@ public sealed partial class StyleEngine
             _generated[(e, PseudoElementKind.Marker)] = new GeneratedBox(e, PseudoElementKind.Marker, ms, result, null);
         }
     }
+
+    // The list an item belongs to is its nearest ol, ul or menu ancestor (HTML Standard, "the li element").
+    private static Element? ListOwner(Element item)
+    {
+        for (Element? p = item.ParentElement; p is not null; p = p.ParentElement)
+        {
+            if (p.IsHtml && p.LocalName is "ol" or "ul" or "menu")
+            {
+                return p;
+            }
+        }
+
+        return null;
+    }
+
+    private int OwnedItems(Element list) => list.DescendantElements()
+        .Count(c => c.IsHtml && c.LocalName == "li" && ReferenceEquals(ListOwner(c), list) && _styles.GetValueOrDefault(c)?.GetPropertyValue("display") != "none");
 
     private static List<(string Name, long Value)> ParseCounters(string text, long defaultValue)
     {
@@ -476,7 +493,7 @@ public sealed partial class StyleEngine
                             break;
                         case "counters" when split.Count is 2 or 3 && Name(split[0]) is { } csn && split[1] is [CssToken { Kind: CssTokenKind.QuotedString } sep]:
                             string style2 = StyleName(split, 2);
-                            Add(string.Join(sep.Value, (names.TryGetValue(csn, out List<Counter>? list) ? list : []).Select(c => _registered.CounterStyles.Format(style2, c.Value))));
+                            Add(string.Join(sep.Value, (names.TryGetValue(csn, out List<Counter>? list) && list.Count > 0 ? list.Select(c => c.Value) : [0L]).Select(v => _registered.CounterStyles.Format(style2, v))));
                             break;
                         case "attr" when Name(split[0]) is { } an:
                             Add(element.GetAttribute(an) ?? string.Empty);

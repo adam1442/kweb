@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.state-active</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.state-active",
+  "title": ":active while the pointer button is held",
+  "kind": "style",
+  "features": [
+    "css-pseudo-class:active",
+    "css-pseudo-class:hover"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "color",
+    "background-color"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  },
+  "actions": [
+    {
+      "type": "mousedown",
+      "selector": "#b"
+    }
+  ]
+}
+</script>
+<style>
+button:active { color: rgb(1,0,0) } button:hover { background-color: rgb(2,0,0) }
+</style>
+</head>
+<body>
+<button data-p id="b" type="button">b</button><button data-p type="button">other</button>
+</body>
+</html>

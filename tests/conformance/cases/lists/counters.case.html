@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lists.counters</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "lists.counters",
+  "title": "counter-reset, counter-increment, counter-set and scoping",
+  "kind": "style",
+  "features": [
+    "css-property:counter-reset",
+    "css-property:counter-increment",
+    "css-property:counter-set",
+    "css-pseudo-element:before",
+    "css-pseudo-element:after"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "display",
+    "counter-reset",
+    "counter-increment",
+    "counter-set"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  },
+  "generated": true
+}
+</script>
+<style>
+body { counter-reset: chapter }
+h1 { counter-reset: section; counter-increment: chapter }
+h1::before { content: "Chapter " counter(chapter) ". " }
+h2 { counter-increment: section }
+h2::before { content: counter(chapter) "." counter(section, lower-alpha) " " }
+.tree { counter-reset: item }
+.tree div { counter-increment: item; counter-reset: none }
+.tree div::before { content: counters(item, ".") " " }
+.tree section { counter-reset: item }
+.set { counter-set: s 10 }
+.inc { counter-increment: s 3 }
+.show::after { content: "[" counters(s, "/", upper-roman) "]" }
+.p::before { counter-increment: q 2; content: counter(q) }
+.p::after { counter-increment: q; content: counter(q) }
+.none { display: none; counter-increment: s 100 }
+.contents { display: contents; counter-increment: s 100 }
+.implicit { counter-increment: fresh }
+.implicit::after { content: counter(fresh) }
+.sib { counter-reset: z 5 }
+.read::before { content: counter(z) ":" counter(missing) ":" counters(z, "-") }
+</style>
+</head>
+<body>
+<h1 data-p>A</h1><h2 data-p>a</h2><h2 data-p>b</h2><h1 data-p>B</h1><h2 data-p>c</h2>
+<div class="tree"><div data-p>1</div><div data-p>2<section><div data-p>2.1</div><div data-p>2.2<section><div data-p>2.2.1</div></section></div></section></div><div data-p>3</div></div>
+<p data-p class="inc show">implicit</p><p data-p class="set show">set</p><p data-p class="inc show">inc</p><p class="none">n</p><p class="contents">c</p><p data-p class="show">after</p>
+<p data-p class="p">x</p><p data-p class="p">y</p>
+<p data-p class="implicit">i</p><p data-p class="implicit">i</p>
+<div><span data-p class="sib read">r</span><span data-p class="read">r</span><div><span data-p class="sib read">r</span></div><span data-p class="read">r</span></div><p data-p class="read">outside</p>
+</body>
+</html>

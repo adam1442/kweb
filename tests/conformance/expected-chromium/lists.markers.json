@@ -1,0 +1,1844 @@
+{
+ "caseId": "lists.markers",
+ "elements": [
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal-leading-zero"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal-leading-zero"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "arabic-indic"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "arabic-indic"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "armenian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "armenian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-armenian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-armenian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-armenian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-armenian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "bengali"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "bengali"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cambodian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cambodian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "khmer"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "khmer"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cjk-decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cjk-decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "devanagari"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "devanagari"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "georgian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "georgian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "gujarati"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "gujarati"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "gurmukhi"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "gurmukhi"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "hebrew"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "hebrew"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "kannada"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "kannada"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lao"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lao"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "malayalam"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "malayalam"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "mongolian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "mongolian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "myanmar"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "myanmar"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "oriya"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "oriya"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "persian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "persian"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-roman"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-roman"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-roman"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-roman"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "tamil"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "tamil"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "telugu"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "telugu"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "thai"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "thai"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "tibetan"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "tibetan"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-latin"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-latin"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-latin"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-latin"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-greek"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-greek"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "hiragana"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "hiragana"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "hiragana-iroha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "hiragana-iroha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "katakana"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "katakana"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "katakana-iroha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "katakana-iroha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "circle"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "circle"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "square"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "square"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disclosure-open"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disclosure-open"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disclosure-closed"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disclosure-closed"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cjk-earthly-branch"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cjk-earthly-branch"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cjk-heavenly-stem"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "cjk-heavenly-stem"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "japanese-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "japanese-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "japanese-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "japanese-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "korean-hangul-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "korean-hangul-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "korean-hanja-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "korean-hanja-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "korean-hanja-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "korean-hanja-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "simp-chinese-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "simp-chinese-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "simp-chinese-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "simp-chinese-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "trad-chinese-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "trad-chinese-informal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "trad-chinese-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "trad-chinese-formal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ethiopic-numeric"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "ethiopic-numeric"
+  }
+ ],
+ "engine": "chromium 161.0.8219.4",
+ "generated": [
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "7. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal-leading-zero"
+    }
+   },
+   "text": {
+    "marker": "07. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal-leading-zero"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "arabic-indic"
+    }
+   },
+   "text": {
+    "marker": "٧. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "arabic-indic"
+    }
+   },
+   "text": {
+    "marker": "-٢. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "armenian"
+    }
+   },
+   "text": {
+    "marker": "Է. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "armenian"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-armenian"
+    }
+   },
+   "text": {
+    "marker": "Է. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-armenian"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-armenian"
+    }
+   },
+   "text": {
+    "marker": "է. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-armenian"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "bengali"
+    }
+   },
+   "text": {
+    "marker": "৭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "bengali"
+    }
+   },
+   "text": {
+    "marker": "-২. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cambodian"
+    }
+   },
+   "text": {
+    "marker": "៧. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cambodian"
+    }
+   },
+   "text": {
+    "marker": "-២. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "khmer"
+    }
+   },
+   "text": {
+    "marker": "៧. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "khmer"
+    }
+   },
+   "text": {
+    "marker": "-២. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cjk-decimal"
+    }
+   },
+   "text": {
+    "marker": "七、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cjk-decimal"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "devanagari"
+    }
+   },
+   "text": {
+    "marker": "७. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "devanagari"
+    }
+   },
+   "text": {
+    "marker": "-२. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "georgian"
+    }
+   },
+   "text": {
+    "marker": "ზ. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "georgian"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "gujarati"
+    }
+   },
+   "text": {
+    "marker": "૭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "gujarati"
+    }
+   },
+   "text": {
+    "marker": "-૨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "gurmukhi"
+    }
+   },
+   "text": {
+    "marker": "੭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "gurmukhi"
+    }
+   },
+   "text": {
+    "marker": "-੨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "hebrew"
+    }
+   },
+   "text": {
+    "marker": "ז. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "hebrew"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "kannada"
+    }
+   },
+   "text": {
+    "marker": "೭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "kannada"
+    }
+   },
+   "text": {
+    "marker": "-೨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lao"
+    }
+   },
+   "text": {
+    "marker": "໗. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lao"
+    }
+   },
+   "text": {
+    "marker": "-໒. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "malayalam"
+    }
+   },
+   "text": {
+    "marker": "൭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "malayalam"
+    }
+   },
+   "text": {
+    "marker": "-൨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "mongolian"
+    }
+   },
+   "text": {
+    "marker": "᠗. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "mongolian"
+    }
+   },
+   "text": {
+    "marker": "-᠒. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "myanmar"
+    }
+   },
+   "text": {
+    "marker": "၇. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "myanmar"
+    }
+   },
+   "text": {
+    "marker": "-၂. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "oriya"
+    }
+   },
+   "text": {
+    "marker": "୭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "oriya"
+    }
+   },
+   "text": {
+    "marker": "-୨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "persian"
+    }
+   },
+   "text": {
+    "marker": "۷. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "persian"
+    }
+   },
+   "text": {
+    "marker": "-۲. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-roman"
+    }
+   },
+   "text": {
+    "marker": "vii. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-roman"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-roman"
+    }
+   },
+   "text": {
+    "marker": "VII. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-roman"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "tamil"
+    }
+   },
+   "text": {
+    "marker": "௭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "tamil"
+    }
+   },
+   "text": {
+    "marker": "-௨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "telugu"
+    }
+   },
+   "text": {
+    "marker": "౭. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "telugu"
+    }
+   },
+   "text": {
+    "marker": "-౨. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "thai"
+    }
+   },
+   "text": {
+    "marker": "๗. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "thai"
+    }
+   },
+   "text": {
+    "marker": "-๒. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "tibetan"
+    }
+   },
+   "text": {
+    "marker": "༧. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "tibetan"
+    }
+   },
+   "text": {
+    "marker": "-༢. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-alpha"
+    }
+   },
+   "text": {
+    "marker": "g. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-alpha"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-latin"
+    }
+   },
+   "text": {
+    "marker": "g. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-latin"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-alpha"
+    }
+   },
+   "text": {
+    "marker": "G. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-alpha"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-latin"
+    }
+   },
+   "text": {
+    "marker": "G. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-latin"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-greek"
+    }
+   },
+   "text": {
+    "marker": "η. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-greek"
+    }
+   },
+   "text": {
+    "marker": "-2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "hiragana"
+    }
+   },
+   "text": {
+    "marker": "き、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "hiragana"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "hiragana-iroha"
+    }
+   },
+   "text": {
+    "marker": "と、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "hiragana-iroha"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "katakana"
+    }
+   },
+   "text": {
+    "marker": "キ、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "katakana"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "katakana-iroha"
+    }
+   },
+   "text": {
+    "marker": "ト、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "katakana-iroha"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disc"
+    }
+   },
+   "text": {
+    "marker": "• "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disc"
+    }
+   },
+   "text": {
+    "marker": "• "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "circle"
+    }
+   },
+   "text": {
+    "marker": "◦ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "circle"
+    }
+   },
+   "text": {
+    "marker": "◦ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "square"
+    }
+   },
+   "text": {
+    "marker": "■ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "square"
+    }
+   },
+   "text": {
+    "marker": "■ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disclosure-open"
+    }
+   },
+   "text": {
+    "marker": "▾ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disclosure-open"
+    }
+   },
+   "text": {
+    "marker": "▾ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disclosure-closed"
+    }
+   },
+   "text": {
+    "marker": "▸ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disclosure-closed"
+    }
+   },
+   "text": {
+    "marker": "▸ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cjk-earthly-branch"
+    }
+   },
+   "text": {
+    "marker": "午、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cjk-earthly-branch"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cjk-heavenly-stem"
+    }
+   },
+   "text": {
+    "marker": "庚、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "cjk-heavenly-stem"
+    }
+   },
+   "text": {
+    "marker": "-2、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "japanese-informal"
+    }
+   },
+   "text": {
+    "marker": "七、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "japanese-informal"
+    }
+   },
+   "text": {
+    "marker": "マイナス二、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "japanese-formal"
+    }
+   },
+   "text": {
+    "marker": "七、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "japanese-formal"
+    }
+   },
+   "text": {
+    "marker": "マイナス弐、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "korean-hangul-formal"
+    }
+   },
+   "text": {
+    "marker": "칠, "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "korean-hangul-formal"
+    }
+   },
+   "text": {
+    "marker": "마이너스 이, "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "korean-hanja-informal"
+    }
+   },
+   "text": {
+    "marker": "七, "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "korean-hanja-informal"
+    }
+   },
+   "text": {
+    "marker": "마이너스 二, "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "korean-hanja-formal"
+    }
+   },
+   "text": {
+    "marker": "七, "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "korean-hanja-formal"
+    }
+   },
+   "text": {
+    "marker": "마이너스 貳, "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "simp-chinese-informal"
+    }
+   },
+   "text": {
+    "marker": "七、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "simp-chinese-informal"
+    }
+   },
+   "text": {
+    "marker": "负二、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "simp-chinese-formal"
+    }
+   },
+   "text": {
+    "marker": "柒、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "simp-chinese-formal"
+    }
+   },
+   "text": {
+    "marker": "负贰、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "trad-chinese-informal"
+    }
+   },
+   "text": {
+    "marker": "七、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "trad-chinese-informal"
+    }
+   },
+   "text": {
+    "marker": "負二、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "trad-chinese-formal"
+    }
+   },
+   "text": {
+    "marker": "柒、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "trad-chinese-formal"
+    }
+   },
+   "text": {
+    "marker": "負貳、"
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ethiopic-numeric"
+    }
+   },
+   "text": {
+    "marker": "፯/ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "ethiopic-numeric"
+    }
+   },
+   "text": {
+    "marker": "-2/ "
+   }
+  }
+ ]
+}

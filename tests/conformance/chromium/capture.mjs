@@ -42,6 +42,49 @@ async function settle(page) {
   await page.evaluate(twoFrames);
 }
 
+// Generated content has no DOM or CSSOM representation; the rendered text of ::before, ::after and ::marker is read from
+// the layout tree with the DevTools protocol method DOMSnapshot.captureSnapshot
+// (https://chromedevtools.github.io/devtools-protocol/tot/DOMSnapshot/#method-captureSnapshot).
+async function captureGenerated(context, page, meta) {
+  const styles = await page.evaluate(({ probes, styles: names, pseudo }) => {
+    const elements = probes.flatMap((p) => [...document.querySelectorAll(p)]);
+    return elements.map((e, i) => {
+      e.setAttribute('data-kweb-probe', String(i));
+      return Object.fromEntries((pseudo ?? []).map((p) => {
+        const computed = getComputedStyle(e, p);
+        return [p, Object.fromEntries(names.map((n) => [n, computed.getPropertyValue(n)]))];
+      }));
+    });
+  }, meta);
+  const session = await context.newCDPSession(page);
+  const { documents, strings } = await session.send('DOMSnapshot.captureSnapshot', { computedStyles: [] });
+  const { nodes, layout } = documents[0];
+  const result = styles.map((s) => ({ text: {}, styles: s }));
+  const probeOf = new Map();
+  nodes.attributes.forEach((attributes, node) => {
+    for (let i = 0; i + 1 < attributes.length; i += 2) {
+      if (strings[attributes[i]] === 'data-kweb-probe') probeOf.set(node, Number(strings[attributes[i + 1]]));
+    }
+  });
+  const pseudoNodes = new Map();
+  nodes.pseudoType.index.forEach((node, i) => {
+    const probe = probeOf.get(nodes.parentIndex[node]);
+    if (probe !== undefined) pseudoNodes.set(node, { probe, name: strings[nodes.pseudoType.value[i]] });
+  });
+  layout.nodeIndex.forEach((node, i) => {
+    if (layout.text[i] < 0) return;
+    for (let n = node; n >= 0; n = nodes.parentIndex[n]) {
+      const owner = pseudoNodes.get(n);
+      if (!owner) continue;
+      if (['before', 'after', 'marker'].includes(owner.name)) {
+        result[owner.probe].text[owner.name] = (result[owner.probe].text[owner.name] ?? '') + strings[layout.text[i]];
+      }
+      break;
+    }
+  });
+  return result;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const casesDir = resolve(String(args.cases ?? join(conformanceRoot, 'cases')));
@@ -90,6 +133,7 @@ async function main() {
           else if (action.type === 'focus') await page.focus(action.selector);
           else if (action.type === 'click') await page.click(action.selector);
           else if (action.type === 'type') await page.type(action.selector, action.text ?? '');
+          else if (action.type === 'mousedown') { await page.hover(action.selector); await page.mouse.down(); }
           await settle(page);
         }
         if ((meta.actions ?? []).length > 0) {
@@ -100,6 +144,7 @@ async function main() {
         const empty = extracted.probes.filter((p) => p.elements.length === 0).map((p) => p.selector);
         if (empty.length > 0) throw new Error(`probe(s) matched no element: ${empty.join(', ')}`);
         if (pageErrors.length > 0) throw new Error(`page error: ${pageErrors.join(' | ')}`);
+        const generated = meta.generated ? await captureGenerated(context, page, meta) : null;
         const pngName = `${meta.id}.png`;
         await page.screenshot({ path: join(outDir, pngName), animations: 'disabled', caret: 'hide', scale: 'device', fullPage: false });
         const result = {
@@ -110,6 +155,7 @@ async function main() {
           case: meta,
           document: extracted.document,
           probes: extracted.probes,
+          ...(generated ? { generated } : {}),
           screenshot: { file: pngName, width: Math.round(w * dpr), height: Math.round(h * dpr) },
         };
         if (!validateResult(result)) throw new Error(`result violates result.schema.json: ${formatErrors(validateResult.errors)}`);

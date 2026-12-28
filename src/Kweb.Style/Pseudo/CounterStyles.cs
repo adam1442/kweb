@@ -179,6 +179,11 @@ public sealed class CounterStyleSet
 
     private string Format(CounterStyle style, long value, int depth)
     {
+        if (Algorithmic.TryFormat(style.Name, value, out string algorithmic))
+        {
+            return algorithmic;
+        }
+
         CounterStyle? owner = Algorithm(style);
         if (owner is null || depth > 16)
         {

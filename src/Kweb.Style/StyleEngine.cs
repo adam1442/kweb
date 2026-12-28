@@ -421,18 +421,19 @@ public sealed partial class StyleEngine : IDomObserver
 
     private const int MaxImportDepth = 8;
 
+    // Text of the sheet whose rules are being collected; @counter-style is parsed from its own slice of it.
+    private string _sheetSource = string.Empty;
+
     // Rules of one sheet, with @import rules (which must precede other rules) replaced by the imported sheet's rules.
     private void CollectSheet(CssStyleSheet sheet, Layer layer, List<(CssSelectorList, CssSelectorList?, Rule)> pending, int depth)
     {
         foreach (CssRule r in sheet.CssRules)
         {
+            _sheetSource = r.Source;
             switch (r.Syntax)
             {
                 case CssImportRuleSyntax import:
                     Import(import, sheet.Origin, layer, pending, depth);
-                    break;
-                case CssAtRuleSyntax { Name: var n } at when n.Equals("counter-style", StringComparison.OrdinalIgnoreCase):
-                    _registered.AddCounterStyle(r.Source, Report);
                     break;
                 default:
                     Collect(r.Syntax, sheet.Origin, layer, null, pending);
@@ -518,6 +519,9 @@ public sealed partial class StyleEngine : IDomObserver
                 break;
             case CssDeclarationBlockRuleSyntax { Kind: CssDeclarationBlockKind.FontFace } face:
                 _registered.AddFontFace(face);
+                break;
+            case CssAtRuleSyntax { Name: var atName } at when atName.Equals("counter-style", StringComparison.OrdinalIgnoreCase):
+                _registered.AddCounterStyle(_sheetSource.Substring(at.Span.Start, at.Span.Length), Report);
                 break;
             case CssKeyframesRuleSyntax keyframes:
                 _registered.Keyframes[keyframes.AnimationName] = keyframes;

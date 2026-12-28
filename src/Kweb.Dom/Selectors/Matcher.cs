@@ -411,11 +411,49 @@ internal static class SelectorMatcher
             case PseudoKind.Open:
                 return e.Kind is HtmlElementKind.Details or HtmlElementKind.Dialog && e.HasAttribute("open");
             case PseudoKind.Indeterminate:
-                return Flag(e, ElementState.Indeterminate) || (e.IsHtml && e.LocalName == "progress" && !e.HasAttribute("value"));
+                return Flag(e, ElementState.Indeterminate) || (e.IsHtml && e.LocalName == "progress" && !e.HasAttribute("value"))
+                    || IsInUncheckedRadioGroup(e);
             case PseudoKind.State:
                 return Flag(e, p.State);
             default:
                 return false;
+        }
+    }
+
+    // HTML Standard, pseudo-classes: a radio button whose group contains no checked radio button is :indeterminate.
+    private static bool IsInUncheckedRadioGroup(Element e)
+    {
+        if (!IsRadio(e) || IsChecked(e))
+        {
+            return false;
+        }
+
+        string? name = e.GetAttribute("name");
+        if (string.IsNullOrEmpty(name))
+        {
+            return true;
+        }
+
+        Element? form = FormOwner(e);
+        Element root = e;
+        while (root.ParentElement is { } parent)
+        {
+            root = parent;
+        }
+
+        return !root.DescendantElements().Any(o => IsRadio(o) && o.GetAttribute("name") == name && IsChecked(o) && ReferenceEquals(FormOwner(o), form));
+
+        static bool IsRadio(Element x) => x.IsHtml && x.LocalName == "input" && string.Equals(x.GetAttribute("type"), "radio", StringComparison.OrdinalIgnoreCase);
+
+        static Element? FormOwner(Element x)
+        {
+            Element? p = x.ParentElement;
+            while (p is not null && !(p.IsHtml && p.LocalName == "form"))
+            {
+                p = p.ParentElement;
+            }
+
+            return p;
         }
     }
 

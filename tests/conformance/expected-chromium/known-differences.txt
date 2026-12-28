@@ -20,3 +20,12 @@ ua.center 0 text-align  # Chromium keeps the non-standard value -webkit-center; 
 selectors.state-form 11 text-decoration-line  # Chromium matches :optional on <button>; the HTML Standard lists only input, select and textarea
 selectors.state-form 12 text-decoration-line  # Chromium matches :optional on <button>; the HTML Standard lists only input, select and textarea
 selectors.state-form 5 background-color  # :placeholder-shown needs the form control value state (prompt 16); the state flag is never set by the engine
+lists.generated-content 0 ::before/content  # Chromium substitutes attr() in the value getComputedStyle returns; kweb keeps the specified function and resolves it in the generated box (the rendered text is compared and equal)
+lists.generated-content 1 ::after/content  # CSS Content 3: normal computes to none on ::before/::after; kweb reports normal (no box either way)
+lists.counter-styles 46 ::before  # korean-hangul-formal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands
+lists.counter-styles 47 ::before  # korean-hanja-informal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands
+lists.counter-styles 48 ::before  # korean-hanja-formal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands
+lists.counter-styles 49 ::before  # simp-chinese-informal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands
+lists.counter-styles 50 ::before  # simp-chinese-formal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands
+lists.counter-styles 51 ::before  # trad-chinese-informal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands
+lists.counter-styles 52 ::before  # trad-chinese-formal: CSS Counter Styles 3 defines the range -9999..9999 (10001 falls back to cjk-decimal); Chromium 161 extends it to ten-thousands

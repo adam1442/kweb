@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lists.counter-style-rules</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "lists.counter-style-rules",
+  "title": "@counter-style systems and descriptors",
+  "kind": "style",
+  "features": [
+    "css-at-rule:counter-style",
+    "css-pseudo-element:marker",
+    "css-pseudo-element:before"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "display",
+    "list-style-type",
+    "list-style-position"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  },
+  "generated": true,
+  "pseudo": [
+    "::marker"
+  ]
+}
+</script>
+<style>
+@counter-style cyc { system: cyclic; symbols: "*" "+"; suffix: " " }
+@counter-style fix { system: fixed 3; symbols: A B C; suffix: ") " }
+@counter-style sym { system: symbolic; symbols: x y }
+@counter-style alpha { system: alphabetic; symbols: a b c }
+@counter-style num { system: numeric; symbols: "0" "1" "2"; negative: "(" ")"; pad: 4 "_" }
+@counter-style add { system: additive; additive-symbols: 10 X, 5 V, 1 I; range: 1 30; fallback: cyc }
+@counter-style ext { system: extends decimal; prefix: "<"; suffix: "> " }
+@counter-style extr { system: extends lower-alpha; range: 2 4 }
+.cyc { list-style-type: cyc } .fix { list-style-type: fix } .sym { list-style-type: sym } .alpha { list-style-type: alpha }
+.num { list-style-type: num } .add { list-style-type: add } .ext { list-style-type: ext } .extr { list-style-type: extr } .unknown { list-style-type: nope }
+</style>
+</head>
+<body>
+<ol class="cyc"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="fix"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="sym"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="alpha"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="num"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="add"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="ext"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="extr"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+<ol class="unknown"><li data-p value="-4">v</li><li data-p value="0">v</li><li data-p value="1">v</li><li data-p value="2">v</li><li data-p value="3">v</li><li data-p value="4">v</li><li data-p value="6">v</li><li data-p value="17">v</li><li data-p value="31">v</li></ol>
+</body>
+</html>

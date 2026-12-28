@@ -1,0 +1,16 @@
+{
+ "caseId": "selectors.state-click",
+ "elements": [
+  {
+   "background-color": "rgb(255, 255, 0)",
+   "color": "rgb(0, 0, 255)",
+   "outline-style": "none"
+  },
+  {
+   "background-color": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 128, 0)",
+   "outline-style": "none"
+  }
+ ],
+ "engine": "chromium 161.0.8219.4"
+}

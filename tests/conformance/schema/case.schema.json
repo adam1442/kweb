@@ -142,6 +142,8 @@
       },
       "description": "null for authored cases; origin file and commit for cases imported from web-platform-tests."
     },
+    "generated": { "type": "boolean", "default": false, "description": "true also captures the text of ::before, ::after and ::marker of every probed element (CDP DOMSnapshot)." },
+    "pseudo": { "type": "array", "items": { "enum": ["::before", "::after", "::marker", "::first-line", "::first-letter", "::placeholder", "::selection", "::backdrop"] }, "uniqueItems": true, "description": "Pseudo-elements whose computed values (the styles list) are captured when generated is true." },
     "animations": {
       "type": "boolean",
       "default": false,
@@ -182,7 +184,7 @@
               "hover",
               "focus",
               "click",
-              "type"
+              "type", "mousedown"
             ]
           },
           "selector": {

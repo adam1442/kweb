@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.state-target</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.state-target",
+  "title": "target, indeterminate and focus-within",
+  "kind": "style",
+  "features": [
+    "css-pseudo-class:target",
+    "css-pseudo-class:indeterminate",
+    "css-pseudo-class:focus-within",
+    "css-pseudo-class:checked"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "color",
+    "background-color"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  },
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#go"
+    },
+    {
+      "type": "focus",
+      "selector": "#f"
+    }
+  ]
+}
+</script>
+<style>
+:target { color: rgb(1,0,0) } :indeterminate { background-color: rgb(2,0,0) } div:focus-within { color: rgb(3,0,0) } input:checked { background-color: rgb(4,0,0) }
+</style>
+</head>
+<body>
+<a id="go" href="#t">go</a><p data-p id="t">target</p><p data-p id="u">other</p>
+<form><input data-p type="radio" name="a"><input data-p type="radio" name="a"></form>
+<input data-p type="radio" name="b"><input data-p type="radio" name="b" checked>
+<form><input data-p type="radio" name="b"></form><input data-p type="radio"><progress data-p></progress><progress data-p value="0.5"></progress>
+<div data-p><span><input data-p type="text" id="f"></span></div><div data-p>no focus</div>
+</body>
+</html>

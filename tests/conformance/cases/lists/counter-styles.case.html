@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lists.counter-styles</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "lists.counter-styles",
+  "title": "predefined counter styles formatted by counter()",
+  "kind": "style",
+  "features": [
+    "css-property:list-style-type",
+    "css-pseudo-element:before"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "display"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  },
+  "generated": true
+}
+</script>
+<style>
+body { counter-reset: c0 0 c1 1 c2 2 c3 9 c4 10 c5 11 c6 27 c7 100 c8 101 c9 1010 c10 1999 c11 -3 c12 5000 c13 10001 }
+.s0::before { content: "decimal: " counter(c0, decimal) " | " counter(c1, decimal) " | " counter(c2, decimal) " | " counter(c3, decimal) " | " counter(c4, decimal) " | " counter(c5, decimal) " | " counter(c6, decimal) " | " counter(c7, decimal) " | " counter(c8, decimal) " | " counter(c9, decimal) " | " counter(c10, decimal) " | " counter(c11, decimal) " | " counter(c12, decimal) " | " counter(c13, decimal) }
+.s1::before { content: "decimal-leading-zero: " counter(c0, decimal-leading-zero) " | " counter(c1, decimal-leading-zero) " | " counter(c2, decimal-leading-zero) " | " counter(c3, decimal-leading-zero) " | " counter(c4, decimal-leading-zero) " | " counter(c5, decimal-leading-zero) " | " counter(c6, decimal-leading-zero) " | " counter(c7, decimal-leading-zero) " | " counter(c8, decimal-leading-zero) " | " counter(c9, decimal-leading-zero) " | " counter(c10, decimal-leading-zero) " | " counter(c11, decimal-leading-zero) " | " counter(c12, decimal-leading-zero) " | " counter(c13, decimal-leading-zero) }
+.s2::before { content: "arabic-indic: " counter(c0, arabic-indic) " | " counter(c1, arabic-indic) " | " counter(c2, arabic-indic) " | " counter(c3, arabic-indic) " | " counter(c4, arabic-indic) " | " counter(c5, arabic-indic) " | " counter(c6, arabic-indic) " | " counter(c7, arabic-indic) " | " counter(c8, arabic-indic) " | " counter(c9, arabic-indic) " | " counter(c10, arabic-indic) " | " counter(c11, arabic-indic) " | " counter(c12, arabic-indic) " | " counter(c13, arabic-indic) }
+.s3::before { content: "armenian: " counter(c0, armenian) " | " counter(c1, armenian) " | " counter(c2, armenian) " | " counter(c3, armenian) " | " counter(c4, armenian) " | " counter(c5, armenian) " | " counter(c6, armenian) " | " counter(c7, armenian) " | " counter(c8, armenian) " | " counter(c9, armenian) " | " counter(c10, armenian) " | " counter(c11, armenian) " | " counter(c12, armenian) " | " counter(c13, armenian) }
+.s4::before { content: "upper-armenian: " counter(c0, upper-armenian) " | " counter(c1, upper-armenian) " | " counter(c2, upper-armenian) " | " counter(c3, upper-armenian) " | " counter(c4, upper-armenian) " | " counter(c5, upper-armenian) " | " counter(c6, upper-armenian) " | " counter(c7, upper-armenian) " | " counter(c8, upper-armenian) " | " counter(c9, upper-armenian) " | " counter(c10, upper-armenian) " | " counter(c11, upper-armenian) " | " counter(c12, upper-armenian) " | " counter(c13, upper-armenian) }
+.s5::before { content: "lower-armenian: " counter(c0, lower-armenian) " | " counter(c1, lower-armenian) " | " counter(c2, lower-armenian) " | " counter(c3, lower-armenian) " | " counter(c4, lower-armenian) " | " counter(c5, lower-armenian) " | " counter(c6, lower-armenian) " | " counter(c7, lower-armenian) " | " counter(c8, lower-armenian) " | " counter(c9, lower-armenian) " | " counter(c10, lower-armenian) " | " counter(c11, lower-armenian) " | " counter(c12, lower-armenian) " | " counter(c13, lower-armenian) }
+.s6::before { content: "bengali: " counter(c0, bengali) " | " counter(c1, bengali) " | " counter(c2, bengali) " | " counter(c3, bengali) " | " counter(c4, bengali) " | " counter(c5, bengali) " | " counter(c6, bengali) " | " counter(c7, bengali) " | " counter(c8, bengali) " | " counter(c9, bengali) " | " counter(c10, bengali) " | " counter(c11, bengali) " | " counter(c12, bengali) " | " counter(c13, bengali) }
+.s7::before { content: "cambodian: " counter(c0, cambodian) " | " counter(c1, cambodian) " | " counter(c2, cambodian) " | " counter(c3, cambodian) " | " counter(c4, cambodian) " | " counter(c5, cambodian) " | " counter(c6, cambodian) " | " counter(c7, cambodian) " | " counter(c8, cambodian) " | " counter(c9, cambodian) " | " counter(c10, cambodian) " | " counter(c11, cambodian) " | " counter(c12, cambodian) " | " counter(c13, cambodian) }
+.s8::before { content: "khmer: " counter(c0, khmer) " | " counter(c1, khmer) " | " counter(c2, khmer) " | " counter(c3, khmer) " | " counter(c4, khmer) " | " counter(c5, khmer) " | " counter(c6, khmer) " | " counter(c7, khmer) " | " counter(c8, khmer) " | " counter(c9, khmer) " | " counter(c10, khmer) " | " counter(c11, khmer) " | " counter(c12, khmer) " | " counter(c13, khmer) }
+.s9::before { content: "cjk-decimal: " counter(c0, cjk-decimal) " | " counter(c1, cjk-decimal) " | " counter(c2, cjk-decimal) " | " counter(c3, cjk-decimal) " | " counter(c4, cjk-decimal) " | " counter(c5, cjk-decimal) " | " counter(c6, cjk-decimal) " | " counter(c7, cjk-decimal) " | " counter(c8, cjk-decimal) " | " counter(c9, cjk-decimal) " | " counter(c10, cjk-decimal) " | " counter(c11, cjk-decimal) " | " counter(c12, cjk-decimal) " | " counter(c13, cjk-decimal) }
+.s10::before { content: "devanagari: " counter(c0, devanagari) " | " counter(c1, devanagari) " | " counter(c2, devanagari) " | " counter(c3, devanagari) " | " counter(c4, devanagari) " | " counter(c5, devanagari) " | " counter(c6, devanagari) " | " counter(c7, devanagari) " | " counter(c8, devanagari) " | " counter(c9, devanagari) " | " counter(c10, devanagari) " | " counter(c11, devanagari) " | " counter(c12, devanagari) " | " counter(c13, devanagari) }
+.s11::before { content: "georgian: " counter(c0, georgian) " | " counter(c1, georgian) " | " counter(c2, georgian) " | " counter(c3, georgian) " | " counter(c4, georgian) " | " counter(c5, georgian) " | " counter(c6, georgian) " | " counter(c7, georgian) " | " counter(c8, georgian) " | " counter(c9, georgian) " | " counter(c10, georgian) " | " counter(c11, georgian) " | " counter(c12, georgian) " | " counter(c13, georgian) }
+.s12::before { content: "gujarati: " counter(c0, gujarati) " | " counter(c1, gujarati) " | " counter(c2, gujarati) " | " counter(c3, gujarati) " | " counter(c4, gujarati) " | " counter(c5, gujarati) " | " counter(c6, gujarati) " | " counter(c7, gujarati) " | " counter(c8, gujarati) " | " counter(c9, gujarati) " | " counter(c10, gujarati) " | " counter(c11, gujarati) " | " counter(c12, gujarati) " | " counter(c13, gujarati) }
+.s13::before { content: "gurmukhi: " counter(c0, gurmukhi) " | " counter(c1, gurmukhi) " | " counter(c2, gurmukhi) " | " counter(c3, gurmukhi) " | " counter(c4, gurmukhi) " | " counter(c5, gurmukhi) " | " counter(c6, gurmukhi) " | " counter(c7, gurmukhi) " | " counter(c8, gurmukhi) " | " counter(c9, gurmukhi) " | " counter(c10, gurmukhi) " | " counter(c11, gurmukhi) " | " counter(c12, gurmukhi) " | " counter(c13, gurmukhi) }
+.s14::before { content: "hebrew: " counter(c0, hebrew) " | " counter(c1, hebrew) " | " counter(c2, hebrew) " | " counter(c3, hebrew) " | " counter(c4, hebrew) " | " counter(c5, hebrew) " | " counter(c6, hebrew) " | " counter(c7, hebrew) " | " counter(c8, hebrew) " | " counter(c9, hebrew) " | " counter(c10, hebrew) " | " counter(c11, hebrew) " | " counter(c12, hebrew) " | " counter(c13, hebrew) }
+.s15::before { content: "kannada: " counter(c0, kannada) " | " counter(c1, kannada) " | " counter(c2, kannada) " | " counter(c3, kannada) " | " counter(c4, kannada) " | " counter(c5, kannada) " | " counter(c6, kannada) " | " counter(c7, kannada) " | " counter(c8, kannada) " | " counter(c9, kannada) " | " counter(c10, kannada) " | " counter(c11, kannada) " | " counter(c12, kannada) " | " counter(c13, kannada) }
+.s16::before { content: "lao: " counter(c0, lao) " | " counter(c1, lao) " | " counter(c2, lao) " | " counter(c3, lao) " | " counter(c4, lao) " | " counter(c5, lao) " | " counter(c6, lao) " | " counter(c7, lao) " | " counter(c8, lao) " | " counter(c9, lao) " | " counter(c10, lao) " | " counter(c11, lao) " | " counter(c12, lao) " | " counter(c13, lao) }
+.s17::before { content: "malayalam: " counter(c0, malayalam) " | " counter(c1, malayalam) " | " counter(c2, malayalam) " | " counter(c3, malayalam) " | " counter(c4, malayalam) " | " counter(c5, malayalam) " | " counter(c6, malayalam) " | " counter(c7, malayalam) " | " counter(c8, malayalam) " | " counter(c9, malayalam) " | " counter(c10, malayalam) " | " counter(c11, malayalam) " | " counter(c12, malayalam) " | " counter(c13, malayalam) }
+.s18::before { content: "mongolian: " counter(c0, mongolian) " | " counter(c1, mongolian) " | " counter(c2, mongolian) " | " counter(c3, mongolian) " | " counter(c4, mongolian) " | " counter(c5, mongolian) " | " counter(c6, mongolian) " | " counter(c7, mongolian) " | " counter(c8, mongolian) " | " counter(c9, mongolian) " | " counter(c10, mongolian) " | " counter(c11, mongolian) " | " counter(c12, mongolian) " | " counter(c13, mongolian) }
+.s19::before { content: "myanmar: " counter(c0, myanmar) " | " counter(c1, myanmar) " | " counter(c2, myanmar) " | " counter(c3, myanmar) " | " counter(c4, myanmar) " | " counter(c5, myanmar) " | " counter(c6, myanmar) " | " counter(c7, myanmar) " | " counter(c8, myanmar) " | " counter(c9, myanmar) " | " counter(c10, myanmar) " | " counter(c11, myanmar) " | " counter(c12, myanmar) " | " counter(c13, myanmar) }
+.s20::before { content: "oriya: " counter(c0, oriya) " | " counter(c1, oriya) " | " counter(c2, oriya) " | " counter(c3, oriya) " | " counter(c4, oriya) " | " counter(c5, oriya) " | " counter(c6, oriya) " | " counter(c7, oriya) " | " counter(c8, oriya) " | " counter(c9, oriya) " | " counter(c10, oriya) " | " counter(c11, oriya) " | " counter(c12, oriya) " | " counter(c13, oriya) }
+.s21::before { content: "persian: " counter(c0, persian) " | " counter(c1, persian) " | " counter(c2, persian) " | " counter(c3, persian) " | " counter(c4, persian) " | " counter(c5, persian) " | " counter(c6, persian) " | " counter(c7, persian) " | " counter(c8, persian) " | " counter(c9, persian) " | " counter(c10, persian) " | " counter(c11, persian) " | " counter(c12, persian) " | " counter(c13, persian) }
+.s22::before { content: "lower-roman: " counter(c0, lower-roman) " | " counter(c1, lower-roman) " | " counter(c2, lower-roman) " | " counter(c3, lower-roman) " | " counter(c4, lower-roman) " | " counter(c5, lower-roman) " | " counter(c6, lower-roman) " | " counter(c7, lower-roman) " | " counter(c8, lower-roman) " | " counter(c9, lower-roman) " | " counter(c10, lower-roman) " | " counter(c11, lower-roman) " | " counter(c12, lower-roman) " | " counter(c13, lower-roman) }
+.s23::before { content: "upper-roman: " counter(c0, upper-roman) " | " counter(c1, upper-roman) " | " counter(c2, upper-roman) " | " counter(c3, upper-roman) " | " counter(c4, upper-roman) " | " counter(c5, upper-roman) " | " counter(c6, upper-roman) " | " counter(c7, upper-roman) " | " counter(c8, upper-roman) " | " counter(c9, upper-roman) " | " counter(c10, upper-roman) " | " counter(c11, upper-roman) " | " counter(c12, upper-roman) " | " counter(c13, upper-roman) }
+.s24::before { content: "tamil: " counter(c0, tamil) " | " counter(c1, tamil) " | " counter(c2, tamil) " | " counter(c3, tamil) " | " counter(c4, tamil) " | " counter(c5, tamil) " | " counter(c6, tamil) " | " counter(c7, tamil) " | " counter(c8, tamil) " | " counter(c9, tamil) " | " counter(c10, tamil) " | " counter(c11, tamil) " | " counter(c12, tamil) " | " counter(c13, tamil) }
+.s25::before { content: "telugu: " counter(c0, telugu) " | " counter(c1, telugu) " | " counter(c2, telugu) " | " counter(c3, telugu) " | " counter(c4, telugu) " | " counter(c5, telugu) " | " counter(c6, telugu) " | " counter(c7, telugu) " | " counter(c8, telugu) " | " counter(c9, telugu) " | " counter(c10, telugu) " | " counter(c11, telugu) " | " counter(c12, telugu) " | " counter(c13, telugu) }
+.s26::before { content: "thai: " counter(c0, thai) " | " counter(c1, thai) " | " counter(c2, thai) " | " counter(c3, thai) " | " counter(c4, thai) " | " counter(c5, thai) " | " counter(c6, thai) " | " counter(c7, thai) " | " counter(c8, thai) " | " counter(c9, thai) " | " counter(c10, thai) " | " counter(c11, thai) " | " counter(c12, thai) " | " counter(c13, thai) }
+.s27::before { content: "tibetan: " counter(c0, tibetan) " | " counter(c1, tibetan) " | " counter(c2, tibetan) " | " counter(c3, tibetan) " | " counter(c4, tibetan) " | " counter(c5, tibetan) " | " counter(c6, tibetan) " | " counter(c7, tibetan) " | " counter(c8, tibetan) " | " counter(c9, tibetan) " | " counter(c10, tibetan) " | " counter(c11, tibetan) " | " counter(c12, tibetan) " | " counter(c13, tibetan) }
+.s28::before { content: "lower-alpha: " counter(c0, lower-alpha) " | " counter(c1, lower-alpha) " | " counter(c2, lower-alpha) " | " counter(c3, lower-alpha) " | " counter(c4, lower-alpha) " | " counter(c5, lower-alpha) " | " counter(c6, lower-alpha) " | " counter(c7, lower-alpha) " | " counter(c8, lower-alpha) " | " counter(c9, lower-alpha) " | " counter(c10, lower-alpha) " | " counter(c11, lower-alpha) " | " counter(c12, lower-alpha) " | " counter(c13, lower-alpha) }
+.s29::before { content: "lower-latin: " counter(c0, lower-latin) " | " counter(c1, lower-latin) " | " counter(c2, lower-latin) " | " counter(c3, lower-latin) " | " counter(c4, lower-latin) " | " counter(c5, lower-latin) " | " counter(c6, lower-latin) " | " counter(c7, lower-latin) " | " counter(c8, lower-latin) " | " counter(c9, lower-latin) " | " counter(c10, lower-latin) " | " counter(c11, lower-latin) " | " counter(c12, lower-latin) " | " counter(c13, lower-latin) }
+.s30::before { content: "upper-alpha: " counter(c0, upper-alpha) " | " counter(c1, upper-alpha) " | " counter(c2, upper-alpha) " | " counter(c3, upper-alpha) " | " counter(c4, upper-alpha) " | " counter(c5, upper-alpha) " | " counter(c6, upper-alpha) " | " counter(c7, upper-alpha) " | " counter(c8, upper-alpha) " | " counter(c9, upper-alpha) " | " counter(c10, upper-alpha) " | " counter(c11, upper-alpha) " | " counter(c12, upper-alpha) " | " counter(c13, upper-alpha) }
+.s31::before { content: "upper-latin: " counter(c0, upper-latin) " | " counter(c1, upper-latin) " | " counter(c2, upper-latin) " | " counter(c3, upper-latin) " | " counter(c4, upper-latin) " | " counter(c5, upper-latin) " | " counter(c6, upper-latin) " | " counter(c7, upper-latin) " | " counter(c8, upper-latin) " | " counter(c9, upper-latin) " | " counter(c10, upper-latin) " | " counter(c11, upper-latin) " | " counter(c12, upper-latin) " | " counter(c13, upper-latin) }
+.s32::before { content: "lower-greek: " counter(c0, lower-greek) " | " counter(c1, lower-greek) " | " counter(c2, lower-greek) " | " counter(c3, lower-greek) " | " counter(c4, lower-greek) " | " counter(c5, lower-greek) " | " counter(c6, lower-greek) " | " counter(c7, lower-greek) " | " counter(c8, lower-greek) " | " counter(c9, lower-greek) " | " counter(c10, lower-greek) " | " counter(c11, lower-greek) " | " counter(c12, lower-greek) " | " counter(c13, lower-greek) }
+.s33::before { content: "hiragana: " counter(c0, hiragana) " | " counter(c1, hiragana) " | " counter(c2, hiragana) " | " counter(c3, hiragana) " | " counter(c4, hiragana) " | " counter(c5, hiragana) " | " counter(c6, hiragana) " | " counter(c7, hiragana) " | " counter(c8, hiragana) " | " counter(c9, hiragana) " | " counter(c10, hiragana) " | " counter(c11, hiragana) " | " counter(c12, hiragana) " | " counter(c13, hiragana) }
+.s34::before { content: "hiragana-iroha: " counter(c0, hiragana-iroha) " | " counter(c1, hiragana-iroha) " | " counter(c2, hiragana-iroha) " | " counter(c3, hiragana-iroha) " | " counter(c4, hiragana-iroha) " | " counter(c5, hiragana-iroha) " | " counter(c6, hiragana-iroha) " | " counter(c7, hiragana-iroha) " | " counter(c8, hiragana-iroha) " | " counter(c9, hiragana-iroha) " | " counter(c10, hiragana-iroha) " | " counter(c11, hiragana-iroha) " | " counter(c12, hiragana-iroha) " | " counter(c13, hiragana-iroha) }
+.s35::before { content: "katakana: " counter(c0, katakana) " | " counter(c1, katakana) " | " counter(c2, katakana) " | " counter(c3, katakana) " | " counter(c4, katakana) " | " counter(c5, katakana) " | " counter(c6, katakana) " | " counter(c7, katakana) " | " counter(c8, katakana) " | " counter(c9, katakana) " | " counter(c10, katakana) " | " counter(c11, katakana) " | " counter(c12, katakana) " | " counter(c13, katakana) }
+.s36::before { content: "katakana-iroha: " counter(c0, katakana-iroha) " | " counter(c1, katakana-iroha) " | " counter(c2, katakana-iroha) " | " counter(c3, katakana-iroha) " | " counter(c4, katakana-iroha) " | " counter(c5, katakana-iroha) " | " counter(c6, katakana-iroha) " | " counter(c7, katakana-iroha) " | " counter(c8, katakana-iroha) " | " counter(c9, katakana-iroha) " | " counter(c10, katakana-iroha) " | " counter(c11, katakana-iroha) " | " counter(c12, katakana-iroha) " | " counter(c13, katakana-iroha) }
+.s37::before { content: "disc: " counter(c0, disc) " | " counter(c1, disc) " | " counter(c2, disc) " | " counter(c3, disc) " | " counter(c4, disc) " | " counter(c5, disc) " | " counter(c6, disc) " | " counter(c7, disc) " | " counter(c8, disc) " | " counter(c9, disc) " | " counter(c10, disc) " | " counter(c11, disc) " | " counter(c12, disc) " | " counter(c13, disc) }
+.s38::before { content: "circle: " counter(c0, circle) " | " counter(c1, circle) " | " counter(c2, circle) " | " counter(c3, circle) " | " counter(c4, circle) " | " counter(c5, circle) " | " counter(c6, circle) " | " counter(c7, circle) " | " counter(c8, circle) " | " counter(c9, circle) " | " counter(c10, circle) " | " counter(c11, circle) " | " counter(c12, circle) " | " counter(c13, circle) }
+.s39::before { content: "square: " counter(c0, square) " | " counter(c1, square) " | " counter(c2, square) " | " counter(c3, square) " | " counter(c4, square) " | " counter(c5, square) " | " counter(c6, square) " | " counter(c7, square) " | " counter(c8, square) " | " counter(c9, square) " | " counter(c10, square) " | " counter(c11, square) " | " counter(c12, square) " | " counter(c13, square) }
+.s40::before { content: "disclosure-open: " counter(c0, disclosure-open) " | " counter(c1, disclosure-open) " | " counter(c2, disclosure-open) " | " counter(c3, disclosure-open) " | " counter(c4, disclosure-open) " | " counter(c5, disclosure-open) " | " counter(c6, disclosure-open) " | " counter(c7, disclosure-open) " | " counter(c8, disclosure-open) " | " counter(c9, disclosure-open) " | " counter(c10, disclosure-open) " | " counter(c11, disclosure-open) " | " counter(c12, disclosure-open) " | " counter(c13, disclosure-open) }
+.s41::before { content: "disclosure-closed: " counter(c0, disclosure-closed) " | " counter(c1, disclosure-closed) " | " counter(c2, disclosure-closed) " | " counter(c3, disclosure-closed) " | " counter(c4, disclosure-closed) " | " counter(c5, disclosure-closed) " | " counter(c6, disclosure-closed) " | " counter(c7, disclosure-closed) " | " counter(c8, disclosure-closed) " | " counter(c9, disclosure-closed) " | " counter(c10, disclosure-closed) " | " counter(c11, disclosure-closed) " | " counter(c12, disclosure-closed) " | " counter(c13, disclosure-closed) }
+.s42::before { content: "cjk-earthly-branch: " counter(c0, cjk-earthly-branch) " | " counter(c1, cjk-earthly-branch) " | " counter(c2, cjk-earthly-branch) " | " counter(c3, cjk-earthly-branch) " | " counter(c4, cjk-earthly-branch) " | " counter(c5, cjk-earthly-branch) " | " counter(c6, cjk-earthly-branch) " | " counter(c7, cjk-earthly-branch) " | " counter(c8, cjk-earthly-branch) " | " counter(c9, cjk-earthly-branch) " | " counter(c10, cjk-earthly-branch) " | " counter(c11, cjk-earthly-branch) " | " counter(c12, cjk-earthly-branch) " | " counter(c13, cjk-earthly-branch) }
+.s43::before { content: "cjk-heavenly-stem: " counter(c0, cjk-heavenly-stem) " | " counter(c1, cjk-heavenly-stem) " | " counter(c2, cjk-heavenly-stem) " | " counter(c3, cjk-heavenly-stem) " | " counter(c4, cjk-heavenly-stem) " | " counter(c5, cjk-heavenly-stem) " | " counter(c6, cjk-heavenly-stem) " | " counter(c7, cjk-heavenly-stem) " | " counter(c8, cjk-heavenly-stem) " | " counter(c9, cjk-heavenly-stem) " | " counter(c10, cjk-heavenly-stem) " | " counter(c11, cjk-heavenly-stem) " | " counter(c12, cjk-heavenly-stem) " | " counter(c13, cjk-heavenly-stem) }
+.s44::before { content: "japanese-informal: " counter(c0, japanese-informal) " | " counter(c1, japanese-informal) " | " counter(c2, japanese-informal) " | " counter(c3, japanese-informal) " | " counter(c4, japanese-informal) " | " counter(c5, japanese-informal) " | " counter(c6, japanese-informal) " | " counter(c7, japanese-informal) " | " counter(c8, japanese-informal) " | " counter(c9, japanese-informal) " | " counter(c10, japanese-informal) " | " counter(c11, japanese-informal) " | " counter(c12, japanese-informal) " | " counter(c13, japanese-informal) }
+.s45::before { content: "japanese-formal: " counter(c0, japanese-formal) " | " counter(c1, japanese-formal) " | " counter(c2, japanese-formal) " | " counter(c3, japanese-formal) " | " counter(c4, japanese-formal) " | " counter(c5, japanese-formal) " | " counter(c6, japanese-formal) " | " counter(c7, japanese-formal) " | " counter(c8, japanese-formal) " | " counter(c9, japanese-formal) " | " counter(c10, japanese-formal) " | " counter(c11, japanese-formal) " | " counter(c12, japanese-formal) " | " counter(c13, japanese-formal) }
+.s46::before { content: "korean-hangul-formal: " counter(c0, korean-hangul-formal) " | " counter(c1, korean-hangul-formal) " | " counter(c2, korean-hangul-formal) " | " counter(c3, korean-hangul-formal) " | " counter(c4, korean-hangul-formal) " | " counter(c5, korean-hangul-formal) " | " counter(c6, korean-hangul-formal) " | " counter(c7, korean-hangul-formal) " | " counter(c8, korean-hangul-formal) " | " counter(c9, korean-hangul-formal) " | " counter(c10, korean-hangul-formal) " | " counter(c11, korean-hangul-formal) " | " counter(c12, korean-hangul-formal) " | " counter(c13, korean-hangul-formal) }
+.s47::before { content: "korean-hanja-informal: " counter(c0, korean-hanja-informal) " | " counter(c1, korean-hanja-informal) " | " counter(c2, korean-hanja-informal) " | " counter(c3, korean-hanja-informal) " | " counter(c4, korean-hanja-informal) " | " counter(c5, korean-hanja-informal) " | " counter(c6, korean-hanja-informal) " | " counter(c7, korean-hanja-informal) " | " counter(c8, korean-hanja-informal) " | " counter(c9, korean-hanja-informal) " | " counter(c10, korean-hanja-informal) " | " counter(c11, korean-hanja-informal) " | " counter(c12, korean-hanja-informal) " | " counter(c13, korean-hanja-informal) }
+.s48::before { content: "korean-hanja-formal: " counter(c0, korean-hanja-formal) " | " counter(c1, korean-hanja-formal) " | " counter(c2, korean-hanja-formal) " | " counter(c3, korean-hanja-formal) " | " counter(c4, korean-hanja-formal) " | " counter(c5, korean-hanja-formal) " | " counter(c6, korean-hanja-formal) " | " counter(c7, korean-hanja-formal) " | " counter(c8, korean-hanja-formal) " | " counter(c9, korean-hanja-formal) " | " counter(c10, korean-hanja-formal) " | " counter(c11, korean-hanja-formal) " | " counter(c12, korean-hanja-formal) " | " counter(c13, korean-hanja-formal) }
+.s49::before { content: "simp-chinese-informal: " counter(c0, simp-chinese-informal) " | " counter(c1, simp-chinese-informal) " | " counter(c2, simp-chinese-informal) " | " counter(c3, simp-chinese-informal) " | " counter(c4, simp-chinese-informal) " | " counter(c5, simp-chinese-informal) " | " counter(c6, simp-chinese-informal) " | " counter(c7, simp-chinese-informal) " | " counter(c8, simp-chinese-informal) " | " counter(c9, simp-chinese-informal) " | " counter(c10, simp-chinese-informal) " | " counter(c11, simp-chinese-informal) " | " counter(c12, simp-chinese-informal) " | " counter(c13, simp-chinese-informal) }
+.s50::before { content: "simp-chinese-formal: " counter(c0, simp-chinese-formal) " | " counter(c1, simp-chinese-formal) " | " counter(c2, simp-chinese-formal) " | " counter(c3, simp-chinese-formal) " | " counter(c4, simp-chinese-formal) " | " counter(c5, simp-chinese-formal) " | " counter(c6, simp-chinese-formal) " | " counter(c7, simp-chinese-formal) " | " counter(c8, simp-chinese-formal) " | " counter(c9, simp-chinese-formal) " | " counter(c10, simp-chinese-formal) " | " counter(c11, simp-chinese-formal) " | " counter(c12, simp-chinese-formal) " | " counter(c13, simp-chinese-formal) }
+.s51::before { content: "trad-chinese-informal: " counter(c0, trad-chinese-informal) " | " counter(c1, trad-chinese-informal) " | " counter(c2, trad-chinese-informal) " | " counter(c3, trad-chinese-informal) " | " counter(c4, trad-chinese-informal) " | " counter(c5, trad-chinese-informal) " | " counter(c6, trad-chinese-informal) " | " counter(c7, trad-chinese-informal) " | " counter(c8, trad-chinese-informal) " | " counter(c9, trad-chinese-informal) " | " counter(c10, trad-chinese-informal) " | " counter(c11, trad-chinese-informal) " | " counter(c12, trad-chinese-informal) " | " counter(c13, trad-chinese-informal) }
+.s52::before { content: "trad-chinese-formal: " counter(c0, trad-chinese-formal) " | " counter(c1, trad-chinese-formal) " | " counter(c2, trad-chinese-formal) " | " counter(c3, trad-chinese-formal) " | " counter(c4, trad-chinese-formal) " | " counter(c5, trad-chinese-formal) " | " counter(c6, trad-chinese-formal) " | " counter(c7, trad-chinese-formal) " | " counter(c8, trad-chinese-formal) " | " counter(c9, trad-chinese-formal) " | " counter(c10, trad-chinese-formal) " | " counter(c11, trad-chinese-formal) " | " counter(c12, trad-chinese-formal) " | " counter(c13, trad-chinese-formal) }
+.s53::before { content: "ethiopic-numeric: " counter(c0, ethiopic-numeric) " | " counter(c1, ethiopic-numeric) " | " counter(c2, ethiopic-numeric) " | " counter(c3, ethiopic-numeric) " | " counter(c4, ethiopic-numeric) " | " counter(c5, ethiopic-numeric) " | " counter(c6, ethiopic-numeric) " | " counter(c7, ethiopic-numeric) " | " counter(c8, ethiopic-numeric) " | " counter(c9, ethiopic-numeric) " | " counter(c10, ethiopic-numeric) " | " counter(c11, ethiopic-numeric) " | " counter(c12, ethiopic-numeric) " | " counter(c13, ethiopic-numeric) }
+</style>
+</head>
+<body>
+<div data-p class="s0">x</div>
+<div data-p class="s1">x</div>
+<div data-p class="s2">x</div>
+<div data-p class="s3">x</div>
+<div data-p class="s4">x</div>
+<div data-p class="s5">x</div>
+<div data-p class="s6">x</div>
+<div data-p class="s7">x</div>
+<div data-p class="s8">x</div>
+<div data-p class="s9">x</div>
+<div data-p class="s10">x</div>
+<div data-p class="s11">x</div>
+<div data-p class="s12">x</div>
+<div data-p class="s13">x</div>
+<div data-p class="s14">x</div>
+<div data-p class="s15">x</div>
+<div data-p class="s16">x</div>
+<div data-p class="s17">x</div>
+<div data-p class="s18">x</div>
+<div data-p class="s19">x</div>
+<div data-p class="s20">x</div>
+<div data-p class="s21">x</div>
+<div data-p class="s22">x</div>
+<div data-p class="s23">x</div>
+<div data-p class="s24">x</div>
+<div data-p class="s25">x</div>
+<div data-p class="s26">x</div>
+<div data-p class="s27">x</div>
+<div data-p class="s28">x</div>
+<div data-p class="s29">x</div>
+<div data-p class="s30">x</div>
+<div data-p class="s31">x</div>
+<div data-p class="s32">x</div>
+<div data-p class="s33">x</div>
+<div data-p class="s34">x</div>
+<div data-p class="s35">x</div>
+<div data-p class="s36">x</div>
+<div data-p class="s37">x</div>
+<div data-p class="s38">x</div>
+<div data-p class="s39">x</div>
+<div data-p class="s40">x</div>
+<div data-p class="s41">x</div>
+<div data-p class="s42">x</div>
+<div data-p class="s43">x</div>
+<div data-p class="s44">x</div>
+<div data-p class="s45">x</div>
+<div data-p class="s46">x</div>
+<div data-p class="s47">x</div>
+<div data-p class="s48">x</div>
+<div data-p class="s49">x</div>
+<div data-p class="s50">x</div>
+<div data-p class="s51">x</div>
+<div data-p class="s52">x</div>
+<div data-p class="s53">x</div>
+</body>
+</html>

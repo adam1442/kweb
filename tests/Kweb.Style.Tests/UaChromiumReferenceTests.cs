@@ -31,6 +31,66 @@ public partial class UaChromiumReferenceTests
         return File.Exists(withSuffix) ? withSuffix : Path.Combine(dir, name + ".html");
     }
 
+    // The host contract for :hover and :active (Selectors 4, section 9): the element and all its ancestors carry the flag.
+    private static void SetOnChain(Element element, ElementState state)
+    {
+        for (Element? e = element; e is not null; e = e.ParentElement)
+        {
+            e.SetState(state, true);
+        }
+    }
+
+    // Generated text and pseudo-element styles (cases with "generated": true).
+    private static int CompareGenerated(string id, StyleEngine engine, List<Element> elements, JsonElement generated, SortedDictionary<string, string> differences)
+    {
+        int compared = 0;
+        int i = 0;
+        foreach (JsonElement entry in generated.EnumerateArray())
+        {
+            Element element = elements[i];
+            foreach (PseudoElementKind kind in (PseudoElementKind[])[PseudoElementKind.Before, PseudoElementKind.After, PseudoElementKind.Marker])
+            {
+                string name = PseudoElementNames.Of(kind);
+                string expected = entry.GetProperty("text").TryGetProperty(name, out JsonElement e) ? e.GetString()! : string.Empty;
+                string actual = string.Concat(engine.GetGeneratedBox(element, kind)?.Parts.OfType<GeneratedText>().Select(p => p.Text) ?? []);
+                compared++;
+                if (actual != expected)
+                {
+                    differences[$"{id} {i} ::{name}"] = $"chromium '{expected}' kweb '{actual}'";
+                }
+            }
+
+            foreach (JsonProperty pseudo in entry.GetProperty("styles").EnumerateObject())
+            {
+                Assert.True(PseudoElementNames.TryParse(pseudo.Name, out PseudoElementKind kind));
+                if (engine.GetPseudoStyle(element, kind) is not { } style)
+                {
+                    continue;
+                }
+
+                foreach (JsonProperty p in pseudo.Value.EnumerateObject())
+                {
+                    // display does not apply to ::marker (CSS Lists 3, section 3.1); Chromium reports an internal layout value.
+                    if (kind == PseudoElementKind.Marker && p.Name == "display")
+                    {
+                        continue;
+                    }
+
+                    compared++;
+                    string actual = style.GetPropertyValue(p.Name);
+                    if (actual != p.Value.GetString())
+                    {
+                        differences[$"{id} {i} {pseudo.Name}/{p.Name}"] = $"chromium '{p.Value.GetString()}' kweb '{actual}'";
+                    }
+                }
+            }
+
+            i++;
+        }
+
+        return compared;
+    }
+
     [Theory]
     [MemberData(nameof(Cases))]
     public void Computed_values_match_chromium(string id)
@@ -47,7 +107,7 @@ public partial class UaChromiumReferenceTests
                 switch (a.GetProperty("type").GetString())
                 {
                     case "hover":
-                        target.SetState(ElementState.Hover, true);
+                        SetOnChain(target, ElementState.Hover);
                         break;
                     case "focus":
                         target.SetState(ElementState.Focus, true);
@@ -55,13 +115,23 @@ public partial class UaChromiumReferenceTests
                         break;
                     case "click":
                         // The pointer moves to the element, the element takes focus (without :focus-visible) and a checkbox toggles.
-                        target.SetState(ElementState.Hover, true);
+                        SetOnChain(target, ElementState.Hover);
                         target.SetState(ElementState.Focus, true);
                         if (target.GetAttribute("type") == "checkbox")
                         {
                             target.SetChecked(!target.HasAttribute("checked"));
                         }
 
+                        // Following a fragment link makes its destination the :target.
+                        if (target.LocalName == "a" && target.GetAttribute("href") is ['#', .. var fragment])
+                        {
+                            d.QuerySelector("#" + fragment)?.SetState(ElementState.Target, true);
+                        }
+
+                        break;
+                    case "mousedown":
+                        SetOnChain(target, ElementState.Hover | ElementState.Active);
+                        target.SetState(ElementState.Focus, true);
                         break;
                     default:
                         throw new InvalidOperationException("unsupported action in test runner");
@@ -100,6 +170,11 @@ public partial class UaChromiumReferenceTests
                     differences[$"{id} {i} {p.Name}"] = $"chromium '{p.Value.GetString()}' kweb '{actual}'";
                 }
             }
+        }
+
+        if (reference.RootElement.TryGetProperty("generated", out JsonElement generated))
+        {
+            compared += CompareGenerated(id, engine, elements, generated, differences);
         }
 
         var known = File.ReadAllLines(Path.Combine(Expected, "known-differences.txt"))

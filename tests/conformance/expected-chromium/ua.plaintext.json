@@ -21,7 +21,6 @@
    "font-size": "13px",
    "font-style": "normal",
    "font-weight": "400",
-   "height": "45px",
    "letter-spacing": "normal",
    "list-style-position": "outside",
    "list-style-type": "disc",
@@ -47,7 +46,6 @@
    "vertical-align": "baseline",
    "visibility": "visible",
    "white-space": "pre",
-   "width": "384px",
    "word-spacing": "0px"
   }
  ],

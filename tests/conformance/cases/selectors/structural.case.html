@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.structural</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.structural",
+  "title": "structural, logical and linguistic pseudo-classes",
+  "kind": "style",
+  "features": [
+    "css-pseudo-class:root",
+    "css-pseudo-class:empty",
+    "css-pseudo-class:first-child",
+    "css-pseudo-class:last-child",
+    "css-pseudo-class:only-child",
+    "css-pseudo-class:first-of-type",
+    "css-pseudo-class:last-of-type",
+    "css-pseudo-class:only-of-type",
+    "css-pseudo-class:nth-child",
+    "css-pseudo-class:nth-last-child",
+    "css-pseudo-class:nth-of-type",
+    "css-pseudo-class:nth-last-of-type",
+    "css-pseudo-class:is",
+    "css-pseudo-class:where",
+    "css-pseudo-class:not",
+    "css-pseudo-class:has",
+    "css-pseudo-class:lang",
+    "css-pseudo-class:dir",
+    "css-pseudo-class:open",
+    "css-pseudo-class:defined",
+    "css-pseudo-class:link",
+    "css-pseudo-class:any-link",
+    "css-pseudo-class:visited",
+    "css-pseudo-class:scope"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "color",
+    "background-color",
+    "font-style",
+    "font-weight",
+    "text-indent",
+    "text-transform",
+    "letter-spacing",
+    "word-spacing"
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+:root { letter-spacing: 1px }
+p:empty { color: rgb(1,0,0) } li:first-child { color: rgb(2,0,0) } li:last-child { background-color: rgb(3,0,0) } li:only-child { font-style: italic }
+span:first-of-type { color: rgb(4,0,0) } span:last-of-type { background-color: rgb(5,0,0) } em:only-of-type { color: rgb(6,0,0) }
+li:nth-child(2n+1 of .n) { font-weight: bold } li:nth-last-child(2) { text-indent: 2px } span:nth-of-type(2) { text-indent: 3px } span:nth-last-of-type(1) { font-style: italic }
+:is(.i, #none) { color: rgb(7,0,0) } :where(.w) { color: rgb(8,0,0) } div:not(.i):not(.w) { background-color: rgb(9,0,0) } div:has(> em) { text-indent: 4px }
+:lang(fa) { color: rgb(10,0,0) } :dir(rtl) { background-color: rgb(11,0,0) } details:open { color: rgb(12,0,0) } :defined { text-transform: uppercase }
+a:any-link { color: rgb(13,0,0) } a:visited { color: rgb(14,0,0) } :scope > body { word-spacing: 2px }
+</style>
+</head>
+<body>
+<p data-p></p><p data-p> </p><p data-p><!--c--></p>
+<ul><li data-p class="n">1</li><li data-p>2</li><li data-p class="n">3</li><li data-p class="n">4</li></ul><ul><li data-p>only</li></ul>
+<div data-p><span data-p>a</span><em data-p>b</em><span data-p>c</span></div>
+<div data-p class="i">i</div><div data-p class="w">w</div>
+<div data-p lang="fa-IR" dir="rtl"><span data-p>fa</span></div><div data-p lang="en" dir="ltr">en</div>
+<details data-p open><summary>s</summary></details><details data-p><summary>s</summary></details>
+<a data-p href="#x">l</a><a data-p>n</a>
+</body>
+</html>

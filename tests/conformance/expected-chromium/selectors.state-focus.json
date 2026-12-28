@@ -1,0 +1,24 @@
+{
+ "caseId": "selectors.state-focus",
+ "elements": [
+  {
+   "background-color": "rgb(255, 255, 0)",
+   "color": "rgb(0, 0, 0)",
+   "outline-style": "none",
+   "text-decoration-line": "none"
+  },
+  {
+   "background-color": "rgb(255, 255, 255)",
+   "color": "rgb(0, 0, 255)",
+   "outline-style": "auto",
+   "text-decoration-line": "underline"
+  },
+  {
+   "background-color": "rgb(255, 255, 255)",
+   "color": "rgb(0, 0, 0)",
+   "outline-style": "none",
+   "text-decoration-line": "none"
+  }
+ ],
+ "engine": "chromium 161.0.8219.4"
+}

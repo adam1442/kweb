@@ -30,7 +30,7 @@ public class CounterStyleTests
     [InlineData("lower-greek", 1, "\u03B1")]
     [InlineData("disc", 5, "\u2022")]
     [InlineData("circle", 1, "\u25E6")]
-    [InlineData("square", 1, "\u25AA")]
+    [InlineData("square", 1, "\u25A0")]
     [InlineData("arabic-indic", 123, "\u0661\u0662\u0663")]
     [InlineData("persian", 1234567890, "\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9\u06F0")]
     [InlineData("persian", -5, "-\u06F5")]

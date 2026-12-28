@@ -76,6 +76,9 @@ internal static class Computer
 
         switch (name)
         {
+            // The computed value of the counter properties always carries the integer (CSS Lists 3, section 4).
+            case "counter-reset" or "counter-increment" or "counter-set" when result is not CssKeyword:
+                return WithCounterDefaults(result, name == "counter-increment" ? 1 : 0);
             case "box-shadow" when result is CssShadow or CssList:
                 static CssValue Spread(CssValue x) => x is CssShadow { Spread: null } s ? new CssShadow(s.Color, s.X, s.Y, s.Blur, new CssLength(0), s.Inset) : x;
                 return result is CssList shadows ? new CssList([.. shadows.Items.Select(Spread)], CssSeparator.Comma) : Spread(result);
@@ -110,6 +113,37 @@ internal static class Computer
             default:
                 return result;
         }
+    }
+
+    private static CssValue WithCounterDefaults(CssValue value, long defaultValue)
+    {
+        static IEnumerable<CssValue> Flatten(CssValue v) => v is CssList list ? list.Items.SelectMany(Flatten) : [v];
+        var items = ImmutableArray.CreateBuilder<CssValue>();
+        CssValue[] flat = [.. Flatten(value)];
+        if (flat is [{ Text: "none" }])
+        {
+            return value;
+        }
+
+        for (int i = 0; i < flat.Length; i++)
+        {
+            items.Add(flat[i]);
+            if (flat[i] is not CssIdent)
+            {
+                continue;
+            }
+
+            if (i + 1 < flat.Length && flat[i + 1] is not CssIdent)
+            {
+                items.Add(flat[++i]);
+            }
+            else
+            {
+                items.Add(new CssInteger(defaultValue));
+            }
+        }
+
+        return new CssList(items.ToImmutable(), CssSeparator.Space);
     }
 
     private static CssValue Position(CssValue v)

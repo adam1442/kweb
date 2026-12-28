@@ -1,0 +1,494 @@
+{
+ "caseId": "lists.counter-styles",
+ "elements": [
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  },
+  {
+   "display": "block"
+  }
+ ],
+ "engine": "chromium 161.0.8219.4",
+ "generated": [
+  {
+   "styles": {},
+   "text": {
+    "before": "decimal: 0 | 1 | 2 | 9 | 10 | 11 | 27 | 100 | 101 | 1010 | 1999 | -3 | 5000 | 10001"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "decimal-leading-zero: 00 | 01 | 02 | 09 | 10 | 11 | 27 | 100 | 101 | 1010 | 1999 | -3 | 5000 | 10001"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "arabic-indic: ٠ | ١ | ٢ | ٩ | ١٠ | ١١ | ٢٧ | ١٠٠ | ١٠١ | ١٠١٠ | ١٩٩٩ | -٣ | ٥٠٠٠ | ١٠٠٠١"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "armenian: 0 | Ա | Բ | Թ | Ժ | ԺԱ | ԻԷ | Ճ | ՃԱ | ՌԺ | ՌՋՂԹ | -3 | Ր | Ա̂Ա"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "upper-armenian: 0 | Ա | Բ | Թ | Ժ | ԺԱ | ԻԷ | Ճ | ՃԱ | ՌԺ | ՌՋՂԹ | -3 | Ր | Ա̂Ա"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "lower-armenian: 0 | ա | բ | թ | ժ | ժա | իէ | ճ | ճա | ռժ | ռջղթ | -3 | ր | ա̂ա"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "bengali: ০ | ১ | ২ | ৯ | ১০ | ১১ | ২৭ | ১০০ | ১০১ | ১০১০ | ১৯৯৯ | -৩ | ৫০০০ | ১০০০১"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "cambodian: ០ | ១ | ២ | ៩ | ១០ | ១១ | ២៧ | ១០០ | ១០១ | ១០១០ | ១៩៩៩ | -៣ | ៥០០០ | ១០០០១"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "khmer: ០ | ១ | ២ | ៩ | ១០ | ១១ | ២៧ | ១០០ | ១០១ | ១០១០ | ១៩៩៩ | -៣ | ៥០០០ | ១០០០១"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "cjk-decimal: 〇 | 一 | 二 | 九 | 一〇 | 一一 | 二七 | 一〇〇 | 一〇一 | 一〇一〇 | 一九九九 | -3 | 五〇〇〇 | 一〇〇〇一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "devanagari: ० | १ | २ | ९ | १० | ११ | २७ | १०० | १०१ | १०१० | १९९९ | -३ | ५००० | १०००१"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "georgian: 0 | ა | ბ | თ | ი | ია | კზ | რ | რა | ჩი | ჩშჟთ | -3 | ჭ | ჵა"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "gujarati: ૦ | ૧ | ૨ | ૯ | ૧૦ | ૧૧ | ૨૭ | ૧૦૦ | ૧૦૧ | ૧૦૧૦ | ૧૯૯૯ | -૩ | ૫૦૦૦ | ૧૦૦૦૧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "gurmukhi: ੦ | ੧ | ੨ | ੯ | ੧੦ | ੧੧ | ੨੭ | ੧੦੦ | ੧੦੧ | ੧੦੧੦ | ੧੯੯੯ | -੩ | ੫੦੦੦ | ੧੦੦੦੧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "hebrew: אפס | א | ב | ט | י | יא | כז | ק | קא | א׳י | א׳תתקצט | -3 | ה׳ | י׳א"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "kannada: ೦ | ೧ | ೨ | ೯ | ೧೦ | ೧೧ | ೨೭ | ೧೦೦ | ೧೦೧ | ೧೦೧೦ | ೧೯೯೯ | -೩ | ೫೦೦೦ | ೧೦೦೦೧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "lao: ໐ | ໑ | ໒ | ໙ | ໑໐ | ໑໑ | ໒໗ | ໑໐໐ | ໑໐໑ | ໑໐໑໐ | ໑໙໙໙ | -໓ | ໕໐໐໐ | ໑໐໐໐໑"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "malayalam: ൦ | ൧ | ൨ | ൯ | ൧൦ | ൧൧ | ൨൭ | ൧൦൦ | ൧൦൧ | ൧൦൧൦ | ൧൯൯൯ | -൩ | ൫൦൦൦ | ൧൦൦൦൧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "mongolian: ᠐ | ᠑ | ᠒ | ᠙ | ᠑᠐ | ᠑᠑ | ᠒᠗ | ᠑᠐᠐ | ᠑᠐᠑ | ᠑᠐᠑᠐ | ᠑᠙᠙᠙ | -᠓ | ᠕᠐᠐᠐ | ᠑᠐᠐᠐᠑"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "myanmar: ၀ | ၁ | ၂ | ၉ | ၁၀ | ၁၁ | ၂၇ | ၁၀၀ | ၁၀၁ | ၁၀၁၀ | ၁၉၉၉ | -၃ | ၅၀၀၀ | ၁၀၀၀၁"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "oriya: ୦ | ୧ | ୨ | ୯ | ୧୦ | ୧୧ | ୨୭ | ୧୦୦ | ୧୦୧ | ୧୦୧୦ | ୧୯୯୯ | -୩ | ୫୦୦୦ | ୧୦୦୦୧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "persian: ۰ | ۱ | ۲ | ۹ | ۱۰ | ۱۱ | ۲۷ | ۱۰۰ | ۱۰۱ | ۱۰۱۰ | ۱۹۹۹ | -۳ | ۵۰۰۰ | ۱۰۰۰۱"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "lower-roman: 0 | i | ii | ix | x | xi | xxvii | c | ci | mx | mcmxcix | -3 | 5000 | 10001"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "upper-roman: 0 | I | II | IX | X | XI | XXVII | C | CI | MX | MCMXCIX | -3 | 5000 | 10001"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "tamil: ௦ | ௧ | ௨ | ௯ | ௧௦ | ௧௧ | ௨௭ | ௧௦௦ | ௧௦௧ | ௧௦௧௦ | ௧௯௯௯ | -௩ | ௫௦௦௦ | ௧௦௦௦௧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "telugu: ౦ | ౧ | ౨ | ౯ | ౧౦ | ౧౧ | ౨౭ | ౧౦౦ | ౧౦౧ | ౧౦౧౦ | ౧౯౯౯ | -౩ | ౫౦౦౦ | ౧౦౦౦౧"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "thai: ๐ | ๑ | ๒ | ๙ | ๑๐ | ๑๑ | ๒๗ | ๑๐๐ | ๑๐๑ | ๑๐๑๐ | ๑๙๙๙ | -๓ | ๕๐๐๐ | ๑๐๐๐๑"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "tibetan: ༠ | ༡ | ༢ | ༩ | ༡༠ | ༡༡ | ༢༧ | ༡༠༠ | ༡༠༡ | ༡༠༡༠ | ༡༩༩༩ | -༣ | ༥༠༠༠ | ༡༠༠༠༡"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "lower-alpha: 0 | a | b | i | j | k | aa | cv | cw | alv | bxw | -3 | gjh | ntq"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "lower-latin: 0 | a | b | i | j | k | aa | cv | cw | alv | bxw | -3 | gjh | ntq"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "upper-alpha: 0 | A | B | I | J | K | AA | CV | CW | ALV | BXW | -3 | GJH | NTQ"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "upper-latin: 0 | A | B | I | J | K | AA | CV | CW | ALV | BXW | -3 | GJH | NTQ"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "lower-greek: 0 | α | β | ι | κ | λ | αγ | δδ | δε | ασβ | γλη | -3 | θπθ | ρθρ"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "hiragana: 0 | あ | い | け | こ | さ | ひ | いえ | いお | ない | るま | -3 | いくく | えたち"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "hiragana-iroha: 0 | い | ろ | り | ぬ | る | お | ろへ | ろと | なむ | しゐ | -3 | ろをそ | にうさ"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "katakana: 0 | ア | イ | ケ | コ | サ | ヒ | イエ | イオ | ナイ | ルマ | -3 | イクク | エタチ"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "katakana-iroha: 0 | イ | ロ | リ | ヌ | ル | オ | ロヘ | ロト | ナム | シヰ | -3 | ロヲソ | ニウサ"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "disc: • | • | • | • | • | • | • | • | • | • | • | • | • | •"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "circle: ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦ | ◦"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "square: ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "disclosure-open: ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾ | ▾"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "disclosure-closed: ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸ | ▸"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "cjk-earthly-branch: 〇 | 子 | 丑 | 申 | 酉 | 戌 | 二七 | 一〇〇 | 一〇一 | 一〇一〇 | 一九九九 | -3 | 五〇〇〇 | 一〇〇〇一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "cjk-heavenly-stem: 〇 | 甲 | 乙 | 壬 | 癸 | 一一 | 二七 | 一〇〇 | 一〇一 | 一〇一〇 | 一九九九 | -3 | 五〇〇〇 | 一〇〇〇一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "japanese-informal: 〇 | 一 | 二 | 九 | 十 | 十一 | 二十七 | 百 | 百一 | 千十 | 千九百九十九 | マイナス三 | 五千 | 一〇〇〇一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "japanese-formal: 零 | 壱 | 弐 | 九 | 壱拾 | 壱拾壱 | 弐拾七 | 壱百 | 壱百壱 | 壱阡壱拾 | 壱阡九百九拾九 | マイナス参 | 伍阡 | 一〇〇〇一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "korean-hangul-formal: 영 | 일 | 이 | 구 | 일십 | 일십일 | 이십칠 | 일백 | 일백일 | 일천일십 | 일천구백구십구 | 마이너스 삼 | 오천 | 일만 일"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "korean-hanja-informal: 零 | 一 | 二 | 九 | 十 | 十一 | 二十七 | 百 | 百一 | 千十 | 千九百九十九 | 마이너스 三 | 五千 | 萬 一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "korean-hanja-formal: 零 | 壹 | 貳 | 九 | 壹拾 | 壹拾壹 | 貳拾七 | 壹百 | 壹百壹 | 壹仟壹拾 | 壹仟九百九拾九 | 마이너스 參 | 五仟 | 壹萬 壹"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "simp-chinese-informal: 零 | 一 | 二 | 九 | 十 | 十一 | 二十七 | 一百 | 一百零一 | 一千零一十 | 一千九百九十九 | 负三 | 五千 | 一万零一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "simp-chinese-formal: 零 | 壹 | 贰 | 玖 | 壹拾 | 壹拾壹 | 贰拾柒 | 壹佰 | 壹佰零壹 | 壹仟零壹拾 | 壹仟玖佰玖拾玖 | 负叁 | 伍仟 | 壹万零壹"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "trad-chinese-informal: 零 | 一 | 二 | 九 | 十 | 十一 | 二十七 | 一百 | 一百零一 | 一千零一十 | 一千九百九十九 | 負三 | 五千 | 一萬零一"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "trad-chinese-formal: 零 | 壹 | 貳 | 玖 | 壹拾 | 壹拾壹 | 貳拾柒 | 壹佰 | 壹佰零壹 | 壹仟零壹拾 | 壹仟玖佰玖拾玖 | 負參 | 伍仟 | 壹萬零壹"
+   }
+  },
+  {
+   "styles": {},
+   "text": {
+    "before": "ethiopic-numeric: 0 | ፩ | ፪ | ፱ | ፲ | ፲፩ | ፳፯ | ፻ | ፻፩ | ፲፻፲ | ፲፱፻፺፱ | -3 | ፶፻ | ፼፩"
+   }
+  }
+ ]
+}

@@ -46,6 +46,15 @@ ul, menu, dir { list-style-type: disc }
 :is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: circle }
 :is(dir, menu, ol, ul) :is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: square }
 ol ul, ul ol, ul ul, ol ol { margin-block: 0 }
+ol[type="1" s], li[type="1" s] { list-style-type: decimal }
+ol[type=a s], li[type=a s] { list-style-type: lower-alpha }
+ol[type=A s], li[type=A s] { list-style-type: upper-alpha }
+ol[type=i s], li[type=i s] { list-style-type: lower-roman }
+ol[type=I s], li[type=I s] { list-style-type: upper-roman }
+ul[type=none i], li[type=none i] { list-style-type: none }
+ul[type=disc i], li[type=disc i] { list-style-type: disc }
+ul[type=circle i], li[type=circle i] { list-style-type: circle }
+ul[type=square i], li[type=square i] { list-style-type: square }
 
 b, strong, th { font-weight: bold }
 i, cite, em, var, dfn, address { font-style: italic }
@@ -60,7 +69,6 @@ sup { vertical-align: super; font-size: smaller }
 tt, code, kbd, samp { font-family: monospace }
 pre, xmp, listing, plaintext { font-family: monospace; white-space: pre }
 nobr { white-space: nowrap }
-q { quotes: auto }
 q::before { content: open-quote }
 q::after { content: close-quote }
 a:any-link { color: rgb(0, 0, 238); text-decoration-line: underline; cursor: pointer }
@@ -100,6 +108,9 @@ area:any-link { cursor: pointer }
 input[type=button i], input[type=submit i], input[type=reset i], input[type=color i], input[type=file i], input[type=checkbox i], input[type=radio i], input[type=range i] { cursor: default }
 button, input[type=button i], input[type=submit i], input[type=reset i] { padding: 1px 6px; border-width: 2px; border-style: outset; background-color: rgb(239, 239, 239); color: black; text-align: center; box-sizing: border-box }
 input { padding: 1px 2px; border: 2px inset rgb(118, 118, 118); background-color: white; color: black; overflow: clip }
+input[type=checkbox i], input[type=radio i] { padding: 0; background-color: initial; border: initial; box-sizing: border-box }
+input[type=checkbox i] { margin: 3px 3px 3px 4px }
+input[type=radio i] { margin: 3px 3px 0 5px }
 input:disabled, textarea:disabled, select:disabled, button:disabled { color: rgb(84, 84, 84) }
 textarea { padding: 2px; border: 1px solid rgb(118, 118, 118); background-color: white; color: black; white-space: pre-wrap; resize: both; font-family: monospace; overflow: auto }
 select { border: 1px solid rgb(118, 118, 118); background-color: rgb(239, 239, 239); color: black; white-space: pre; overflow: clip }

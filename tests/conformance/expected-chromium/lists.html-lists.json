@@ -1,0 +1,599 @@
+{
+ "caseId": "lists.html-lists",
+ "elements": [
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-roman"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "upper-alpha"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "lower-roman"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "square"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "circle"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "circle"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "square"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "square"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "none",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "decimal"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "disc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "inside",
+   "list-style-type": "disc"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "none"
+  },
+  {
+   "display": "list-item",
+   "list-style-position": "outside",
+   "list-style-type": "\"→ \""
+  }
+ ],
+ "engine": "chromium 161.0.8219.4",
+ "generated": [
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "5. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "6. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "3. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "10. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "4. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "3. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "3. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "-1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "0. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "20. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "21. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-alpha"
+    }
+   },
+   "text": {
+    "marker": "a. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-roman"
+    }
+   },
+   "text": {
+    "marker": "II. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "upper-alpha"
+    }
+   },
+   "text": {
+    "marker": "A. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "lower-roman"
+    }
+   },
+   "text": {
+    "marker": "i. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "square"
+    }
+   },
+   "text": {
+    "marker": "■ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "circle"
+    }
+   },
+   "text": {
+    "marker": "◦ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disc"
+    }
+   },
+   "text": {
+    "marker": "• "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "circle"
+    }
+   },
+   "text": {
+    "marker": "◦ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "square"
+    }
+   },
+   "text": {
+    "marker": "■ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "square"
+    }
+   },
+   "text": {
+    "marker": "■ "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "1. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {}
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "decimal"
+    }
+   },
+   "text": {
+    "marker": "2. "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disc"
+    }
+   },
+   "text": {
+    "marker": "• "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "disc"
+    }
+   },
+   "text": {
+    "marker": "• "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline",
+     "list-style-position": "inside",
+     "list-style-type": "disc"
+    }
+   },
+   "text": {
+    "marker": "• "
+   }
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "none"
+    }
+   },
+   "text": {}
+  },
+  {
+   "styles": {
+    "::marker": {
+     "display": "inline-block",
+     "list-style-position": "outside",
+     "list-style-type": "\"→ \""
+    }
+   },
+   "text": {
+    "marker": "→ "
+   }
+  }
+ ]
+}
