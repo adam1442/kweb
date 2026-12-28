@@ -438,6 +438,13 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                 }
             }
 
+            // Beside floats, the used value of an auto margin reaches the containing block edge (csswg-drafts#9174).
+            if (beside)
+            {
+                marginLeft = autoLeft ? x - contentLeft : marginLeft;
+                marginRight = autoRight ? cb - (x - contentLeft) - width : marginRight;
+            }
+
             var used = new BoxStrut(margins.Top, marginRight, margins.Bottom, marginLeft);
             return (result.Fragment.MoveTo(x, top, used), result, top);
         }

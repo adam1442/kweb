@@ -301,6 +301,18 @@ internal static class Sizing
         }
 
         LayoutUnit minimum = Fixed(s.MinWidth) ?? (child.Kind == BoxKind.Replaced && s.Width.HasPercent ? LayoutUnit.Zero : sides);
+
+        // css-sizing-4 size transfers: a definite min-height becomes a minimum width, capped by a definite max-width only.
+        if (HasRatio(child) && child.Kind != BoxKind.Replaced && s.Width.IsAuto && !s.Height.IsFixed && s.MinHeight.IsFixed)
+        {
+            LayoutUnit transferred = WidthFromRatio(s, BlockValue(child, s.MinHeight, null, LayoutUnit.Zero, bp.Vertical)!.Value, bp);
+            if (s.MaxWidth.IsFixed)
+            {
+                transferred = LayoutUnit.Min(transferred, ToBorderBox(s, s.MaxWidth.Resolve(null)!.Value, sides));
+            }
+
+            minimum = LayoutUnit.Max(minimum, transferred);
+        }
         return (LayoutUnit.Max(min, minimum) + margins, LayoutUnit.Max(max, minimum) + margins);
     }
 }

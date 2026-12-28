@@ -1,3 +1,4 @@
+using System.Globalization;
 using Kweb.Dom;
 using Kweb.Style;
 
@@ -166,5 +167,38 @@ public sealed class ElementGeometry
         return new LayoutSize(
             LayoutUnit.Max(width, f.ScrollableOverflow.Right - f.Border.Left),
             LayoutUnit.Max(height, f.ScrollableOverflow.Bottom - f.Border.Top));
+    }
+
+    /// <summary>CSSOM resolved values: used lengths for sizes, margins and paddings of elements with a box.</summary>
+    /// <param name="element">The element.</param>
+    /// <param name="name">Property name.</param>
+    /// <returns>The value as <c>getComputedStyle</c> reports it.</returns>
+    public string ResolvedValue(Element element, string name)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        if (Fragment(element) is { } f && f.Kind != BoxKind.Inline)
+        {
+            bool borderBox = _tree.Styles.GetComputedStyle(element)?.GetPropertyValue("box-sizing") == "border-box";
+            LayoutUnit? used = name switch
+            {
+                "width" => borderBox ? f.Rect.Width : f.Rect.Width - f.Border.Horizontal - f.Padding.Horizontal - f.VerticalScrollbarWidth,
+                "height" => borderBox ? f.Rect.Height : f.Rect.Height - f.Border.Vertical - f.Padding.Vertical - f.HorizontalScrollbarHeight,
+                "margin-top" => f.Margin.Top,
+                "margin-right" => f.Margin.Right,
+                "margin-bottom" => f.Margin.Bottom,
+                "margin-left" => f.Margin.Left,
+                "padding-top" => f.Padding.Top,
+                "padding-right" => f.Padding.Right,
+                "padding-bottom" => f.Padding.Bottom,
+                "padding-left" => f.Padding.Left,
+                _ => null,
+            };
+            if (used is { } u)
+            {
+                return u.ToDouble().ToString("G6", CultureInfo.InvariantCulture) + "px";
+            }
+        }
+
+        return _tree.Styles.GetResolvedValue(element, name);
     }
 }

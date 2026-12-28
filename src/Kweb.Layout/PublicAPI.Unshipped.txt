@@ -64,6 +64,7 @@ Kweb.Layout.Dump.ElementGeometry.ClientRects(Kweb.Dom.Element! element) -> Syste
 Kweb.Layout.Dump.ElementGeometry.ElementGeometry(Kweb.Layout.LayoutTree! tree) -> void
 Kweb.Layout.Dump.ElementGeometry.Fragment(Kweb.Dom.Element! element) -> Kweb.Layout.Fragment?
 Kweb.Layout.Dump.ElementGeometry.Offset(Kweb.Dom.Element! element) -> Kweb.Layout.Dump.BoxMetrics
+Kweb.Layout.Dump.ElementGeometry.ResolvedValue(Kweb.Dom.Element! element, string! name) -> string!
 Kweb.Layout.Dump.ElementGeometry.ScrollSizeRaw(Kweb.Dom.Element! element) -> Kweb.Layout.LayoutSize
 Kweb.Layout.Dump.FragmentDump
 Kweb.Layout.Fragment

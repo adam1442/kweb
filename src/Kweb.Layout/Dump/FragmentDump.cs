@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using Kweb.Dom;
@@ -107,7 +106,7 @@ public static class FragmentDump
         json.WriteStartObject("styles");
         foreach (string name in styleNames)
         {
-            json.WriteString(name, ResolvedValue(geometry, tree, element, name));
+            json.WriteString(name, geometry.ResolvedValue(element, name));
         }
 
         json.WriteEndObject();
@@ -134,34 +133,5 @@ public static class FragmentDump
         json.WriteNumber("w", Math.Round(r.Width.ToDouble(), 4));
         json.WriteNumber("h", Math.Round(r.Height.ToDouble(), 4));
         json.WriteEndObject();
-    }
-
-    /// <summary>CSSOM resolved values: used lengths for sizes, margins and paddings of elements with a box.</summary>
-    private static string ResolvedValue(ElementGeometry geometry, LayoutTree tree, Element element, string name)
-    {
-        if (geometry.Fragment(element) is { } f && f.Kind != BoxKind.Inline)
-        {
-            bool borderBox = tree.Styles.GetComputedStyle(element)?.GetPropertyValue("box-sizing") == "border-box";
-            LayoutUnit? used = name switch
-            {
-                "width" => borderBox ? f.Rect.Width : f.Rect.Width - f.Border.Horizontal - f.Padding.Horizontal - f.VerticalScrollbarWidth,
-                "height" => borderBox ? f.Rect.Height : f.Rect.Height - f.Border.Vertical - f.Padding.Vertical - f.HorizontalScrollbarHeight,
-                "margin-top" => f.Margin.Top,
-                "margin-right" => f.Margin.Right,
-                "margin-bottom" => f.Margin.Bottom,
-                "margin-left" => f.Margin.Left,
-                "padding-top" => f.Padding.Top,
-                "padding-right" => f.Padding.Right,
-                "padding-bottom" => f.Padding.Bottom,
-                "padding-left" => f.Padding.Left,
-                _ => null,
-            };
-            if (used is { } u)
-            {
-                return u.ToDouble().ToString("G6", CultureInfo.InvariantCulture) + "px";
-            }
-        }
-
-        return tree.Styles.GetResolvedValue(element, name);
     }
 }
