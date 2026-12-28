@@ -2,75 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>paint.border.styles</title>
+<title>paint.border-style.basic</title>
 <script type="application/json" id="kweb-case">
 {
-  "id": "paint.border.styles",
-  "title": "Every line style at four widths",
-  "kind": "paint",
+  "id": "paint.border-style.basic",
+  "title": "Border styles solid, dashed, dotted, double, none, hidden and mixed widths/colours",
+  "kind": "mixed",
   "features": [
-    "css:border-top-style#solid",
-    "css:border-top-style#dashed",
-    "css:border-top-style#dotted",
-    "css:border-top-style#double",
-    "css:border-top-style#groove",
-    "css:border-top-style#ridge",
-    "css:border-top-style#inset",
-    "css:border-top-style#outset"
+    "css:border-style#solid",
+    "css:border-style#dashed",
+    "css:border-style#dotted",
+    "css:border-style#double",
+    "css:border-style#none",
+    "css:border-width#length",
+    "css:border-color#color"
   ],
+  "viewport": {
+    "w": 400,
+    "h": 480,
+    "dpr": 1
+  },
   "probes": [
-    "[data-p]"
+    ".b"
   ],
   "styles": [
-    "border-top-width",
     "border-top-style",
-    "border-top-color"
+    "border-top-width",
+    "border-top-color",
+    "border-right-style",
+    "border-bottom-style",
+    "border-left-style",
+    "border-left-width",
+    "border-left-color"
   ],
-  "wpt": null,
-  "viewport": {
-    "w": 640,
-    "h": 300,
-    "dpr": 1
-  }
+  "wpt": null
 }
 </script>
 <style>
-html, body { margin: 0; padding: 0; }
-.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; }
+    html, body { margin: 0; padding: 0; }
+    .b { width: 120px; height: 36px; margin: 0 0 12px 12px; border-color: #222; border-width: 4px; background: #eef; }
+    #solid { border-style: solid; }
+    #dashed { border-style: dashed; }
+    #dotted { border-style: dotted; border-width: 5px; }
+    #double { border-style: double; border-width: 9px; }
+    #none { border-style: none; }
+    #hidden { border-style: hidden; border-width: 8px; }
+    #mixed { border-style: solid dashed dotted double; border-width: 3px 6px 9px 12px; border-color: #c00 #0a0 #00c #a0a; }
 </style>
 </head>
 <body>
-<div data-p class="s" style="border: 1px solid #3366cc"></div>
-<div data-p class="s" style="border: 1px dashed #3366cc"></div>
-<div data-p class="s" style="border: 1px dotted #3366cc"></div>
-<div data-p class="s" style="border: 1px double #3366cc"></div>
-<div data-p class="s" style="border: 1px groove #3366cc"></div>
-<div data-p class="s" style="border: 1px ridge #3366cc"></div>
-<div data-p class="s" style="border: 1px inset #3366cc"></div>
-<div data-p class="s" style="border: 1px outset #3366cc"></div>
-<div data-p class="s" style="border: 3px solid #3366cc"></div>
-<div data-p class="s" style="border: 3px dashed #3366cc"></div>
-<div data-p class="s" style="border: 3px dotted #3366cc"></div>
-<div data-p class="s" style="border: 3px double #3366cc"></div>
-<div data-p class="s" style="border: 3px groove #3366cc"></div>
-<div data-p class="s" style="border: 3px ridge #3366cc"></div>
-<div data-p class="s" style="border: 3px inset #3366cc"></div>
-<div data-p class="s" style="border: 3px outset #3366cc"></div>
-<div data-p class="s" style="border: 6px solid #3366cc"></div>
-<div data-p class="s" style="border: 6px dashed #3366cc"></div>
-<div data-p class="s" style="border: 6px dotted #3366cc"></div>
-<div data-p class="s" style="border: 6px double #3366cc"></div>
-<div data-p class="s" style="border: 6px groove #3366cc"></div>
-<div data-p class="s" style="border: 6px ridge #3366cc"></div>
-<div data-p class="s" style="border: 6px inset #3366cc"></div>
-<div data-p class="s" style="border: 6px outset #3366cc"></div>
-<div data-p class="s" style="border: 10px solid #3366cc"></div>
-<div data-p class="s" style="border: 10px dashed #3366cc"></div>
-<div data-p class="s" style="border: 10px dotted #3366cc"></div>
-<div data-p class="s" style="border: 10px double #3366cc"></div>
-<div data-p class="s" style="border: 10px groove #3366cc"></div>
-<div data-p class="s" style="border: 10px ridge #3366cc"></div>
-<div data-p class="s" style="border: 10px inset #3366cc"></div>
-<div data-p class="s" style="border: 10px outset #3366cc"></div>
+<div class="b" id="solid"></div>
+<div class="b" id="dashed"></div>
+<div class="b" id="dotted"></div>
+<div class="b" id="double"></div>
+<div class="b" id="none"></div>
+<div class="b" id="hidden"></div>
+<div class="b" id="mixed"></div>
 </body>
 </html>

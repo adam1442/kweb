@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.border.styles</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.border.styles",
+  "title": "Every line style at four widths",
+  "kind": "paint",
+  "features": [
+    "css:border-top-style#solid",
+    "css:border-top-style#dashed",
+    "css:border-top-style#dotted",
+    "css:border-top-style#double",
+    "css:border-top-style#groove",
+    "css:border-top-style#ridge",
+    "css:border-top-style#inset",
+    "css:border-top-style#outset"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "border-top-width",
+    "border-top-style",
+    "border-top-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 640,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="border: 1px solid #3366cc"></div>
+<div data-p class="s" style="border: 1px dashed #3366cc"></div>
+<div data-p class="s" style="border: 1px dotted #3366cc"></div>
+<div data-p class="s" style="border: 1px double #3366cc"></div>
+<div data-p class="s" style="border: 1px groove #3366cc"></div>
+<div data-p class="s" style="border: 1px ridge #3366cc"></div>
+<div data-p class="s" style="border: 1px inset #3366cc"></div>
+<div data-p class="s" style="border: 1px outset #3366cc"></div>
+<div data-p class="s" style="border: 3px solid #3366cc"></div>
+<div data-p class="s" style="border: 3px dashed #3366cc"></div>
+<div data-p class="s" style="border: 3px dotted #3366cc"></div>
+<div data-p class="s" style="border: 3px double #3366cc"></div>
+<div data-p class="s" style="border: 3px groove #3366cc"></div>
+<div data-p class="s" style="border: 3px ridge #3366cc"></div>
+<div data-p class="s" style="border: 3px inset #3366cc"></div>
+<div data-p class="s" style="border: 3px outset #3366cc"></div>
+<div data-p class="s" style="border: 6px solid #3366cc"></div>
+<div data-p class="s" style="border: 6px dashed #3366cc"></div>
+<div data-p class="s" style="border: 6px dotted #3366cc"></div>
+<div data-p class="s" style="border: 6px double #3366cc"></div>
+<div data-p class="s" style="border: 6px groove #3366cc"></div>
+<div data-p class="s" style="border: 6px ridge #3366cc"></div>
+<div data-p class="s" style="border: 6px inset #3366cc"></div>
+<div data-p class="s" style="border: 6px outset #3366cc"></div>
+<div data-p class="s" style="border: 10px solid #3366cc"></div>
+<div data-p class="s" style="border: 10px dashed #3366cc"></div>
+<div data-p class="s" style="border: 10px dotted #3366cc"></div>
+<div data-p class="s" style="border: 10px double #3366cc"></div>
+<div data-p class="s" style="border: 10px groove #3366cc"></div>
+<div data-p class="s" style="border: 10px ridge #3366cc"></div>
+<div data-p class="s" style="border: 10px inset #3366cc"></div>
+<div data-p class="s" style="border: 10px outset #3366cc"></div>
+</body>
+</html>
