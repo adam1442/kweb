@@ -348,3 +348,5 @@ State: **done** for the block layout scope, with the limits listed below (CI evi
 **Decisions:** ADR-0026 (the prompt's file name 0020 was already used).
 
 **Next (prompt 09):** paint `LayoutTree.Root` (offsets are relative to the parent border box; `Border`, `Padding`, `ScrollableOverflow`, `IsScrollContainer`, `Isolation` are on the fragment); add the kweb runner job using `FragmentDump.Write`, pass the screenshot file name, then run the comparer and matrix compute. Check `LayoutTree.Diagnostics` in the runner. Prompt 10 plugs line layout into `BlockLayout.Contents` (`ChildrenAreInline` branch), `Sizing.Intrinsic` and `ExclusionSpace.Band`.
+
+**CI evidence** (commit `884d768`, all jobs green): ci https://github.com/adam1442/kweb/actions/runs/52338859462 (build and tests on Ubuntu and Windows, including `Kweb.Layout.Tests`), conformance https://github.com/adam1442/kweb/actions/runs/52338859804 (Chromium capture equals the checked-in expectations, kweb dumps validate, determinism).
