@@ -26,7 +26,7 @@ internal static class Sizing
     }
 
     /// <summary>Converts a resolved width/height to a border-box size according to box-sizing.</summary>
-    private static LayoutUnit ToBorderBox(LayoutStyle style, LayoutUnit value, LayoutUnit borderPadding) =>
+    internal static LayoutUnit ToBorderBox(LayoutStyle style, LayoutUnit value, LayoutUnit borderPadding) =>
         style.BorderBox ? LayoutUnit.Max(value, borderPadding) : value.ClampNegativeToZero() + borderPadding;
 
     /// <summary>One of width, min-width or max-width as a border-box width; null when it does not constrain.</summary>
@@ -60,7 +60,7 @@ internal static class Sizing
 
     private static bool HasRatio(LayoutBox box) => box.Style.AspectRatio is > 0;
 
-    private static LayoutUnit WidthFromRatio(LayoutStyle s, LayoutUnit height, BoxStrut bp)
+    internal static LayoutUnit WidthFromRatio(LayoutStyle s, LayoutUnit height, BoxStrut bp)
     {
         bool borderBox = s.BorderBox && !s.AspectRatioAuto;
         LayoutUnit h = borderBox ? height : (height - bp.Vertical).ClampNegativeToZero();
@@ -206,6 +206,10 @@ internal static class Sizing
         {
             LayoutSize size = Replaced(box, new ConstraintSpace(LayoutUnit.Zero, null), default);
             min = max = size.Width;
+        }
+        else if (!box.Style.SizeContainment && box.Style.IsFlexContainer)
+        {
+            (min, max) = Flex.FlexIntrinsic.Of(box);
         }
         else if (!box.Style.SizeContainment && box.ChildrenAreInline && box.Shaper is { } shaper)
         {

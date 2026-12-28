@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flex.text-column-item-height</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "flex.text-column-item-height",
+  "title": "text-column-item-height",
+  "kind": "layout",
+  "features": [
+    "css:flex-direction#column"
+  ],
+  "probes": [
+    "#c",
+    "#a",
+    "#b"
+  ],
+  "styles": [],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    body { margin: 0; }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    
+</style>
+</head>
+<body>
+<div id="c" style="display:flex;flex-direction:column;width:100px;font-family:'Noto Sans';font-size:16px;line-height:20px"><div id="a" style="background:#e57373">Some words here to wrap around</div><div id="b" style="background:#64b5f6;height:30px"></div></div>
+</body>
+</html>

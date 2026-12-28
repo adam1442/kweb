@@ -343,9 +343,11 @@ internal sealed partial class InlineLayout
                 {
                     Fragment fragment = _atomics[atom.Item];
                     LayoutBox box = atom.Item.Box;
-                    bool useLast = box.Kind != BoxKind.Replaced && !box.Style.IsScrollContainer && fragment.LastBaseline is not null;
+                    // An inline-block sits on its last line box; an inline-flex on the first baseline of its flex container.
+                    LayoutUnit? atomBaseline = box.Style.IsFlexContainer ? fragment.Baseline : fragment.LastBaseline;
+                    bool useLast = box.Kind != BoxKind.Replaced && !box.Style.IsScrollContainer && atomBaseline is not null;
                     double height = (fragment.Rect.Height + fragment.Margin.Vertical).ToDouble();
-                    atom.Ascent = useLast ? (fragment.LastBaseline!.Value + fragment.Margin.Top).ToDouble() : height;
+                    atom.Ascent = useLast ? (atomBaseline!.Value + fragment.Margin.Top).ToDouble() : height;
                     atom.Descent = height - atom.Ascent;
                     align = box.Style.TextStyle.VerticalAlign;
                     if (IsLineRelative(align))

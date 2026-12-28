@@ -7,6 +7,12 @@ public readonly record struct ConstraintSpace(LayoutUnit ContainingWidth, Layout
 {
     /// <summary>The collapsed margin above the box being laid out.</summary>
     internal LayoutUnit MarginAbove { get; init; }
+
+    /// <summary>A border-box height decided by the parent (a stretched or flexed flex item); it counts as definite.</summary>
+    internal LayoutUnit? ForcedHeight { get; init; }
+
+    /// <summary>A border-box width decided by the parent; only replaced boxes read it, other boxes get the width as an argument.</summary>
+    internal LayoutUnit? ForcedWidth { get; init; }
 }
 
 /// <summary>A positive and a negative margin that collapse together (CSS 2.1 8.3.1).</summary>

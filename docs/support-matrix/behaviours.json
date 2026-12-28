@@ -2,6 +2,26 @@
   "schema": 1,
   "description": "Documented behaviour ids per feature id. A feature can only become 'supported' when every id listed here has a passing kweb conformance case whose features[] entry is '<feature id>#<behaviour id>'. Feature prompts add their lists together with their cases; an empty list means the feature cannot be supported yet.",
   "behaviours": {
+    "css:align-content": [
+      "center",
+      "flex-end",
+      "flex-start",
+      "space-around",
+      "space-between",
+      "space-evenly",
+      "stretch"
+    ],
+    "css:align-items": [
+      "baseline",
+      "center",
+      "flex-end",
+      "flex-start",
+      "last-baseline",
+      "stretch"
+    ],
+    "css:align-self": [
+      "override"
+    ],
     "css:background-clip": [
       "border-box",
       "content-box",
@@ -83,10 +103,68 @@
       "radius-outer",
       "spread"
     ],
+    "css:column-gap": [
+      "items"
+    ],
+    "css:flex": [
+      "keywords",
+      "numbers",
+      "one-value-basis"
+    ],
+    "css:flex-basis": [
+      "auto",
+      "content",
+      "keywords",
+      "length",
+      "percent"
+    ],
+    "css:flex-direction": [
+      "column",
+      "column-reverse",
+      "row",
+      "row-reverse",
+      "rtl"
+    ],
+    "css:flex-flow": [
+      "direction-wrap"
+    ],
+    "css:flex-grow": [
+      "distribute",
+      "fractional"
+    ],
+    "css:flex-shrink": [
+      "min-content-floor",
+      "weighted",
+      "zero"
+    ],
+    "css:flex-wrap": [
+      "nowrap",
+      "wrap",
+      "wrap-reverse"
+    ],
+    "css:gap": [
+      "shorthand"
+    ],
+    "css:justify-content": [
+      "auto-margins",
+      "center",
+      "flex-end",
+      "flex-start",
+      "left-right",
+      "safe",
+      "space-around",
+      "space-between",
+      "space-evenly",
+      "stretch"
+    ],
     "css:opacity": [
       "group",
       "nested",
       "zero"
+    ],
+    "css:order": [
+      "negative",
+      "reorder"
     ],
     "css:outline": [
       "auto",
@@ -107,6 +185,19 @@
       "scroll-clip",
       "user-scrolling",
       "visible"
+    ],
+    "css:place-content": [
+      "shorthand"
+    ],
+    "css:place-items": [
+      "shorthand"
+    ],
+    "css:place-self": [
+      "shorthand"
+    ],
+    "css:row-gap": [
+      "column-axis",
+      "lines"
     ],
     "css:visibility": [
       "collapse",

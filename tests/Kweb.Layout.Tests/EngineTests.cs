@@ -65,8 +65,8 @@ public sealed class EngineTests
     [Fact]
     public void Unimplemented_features_are_reported()
     {
-        var lay = new Lay("<!doctype html><div style='display:flex'></div><div style='position:relative'></div>");
-        Assert.Contains("unsupported-display:flex", lay.Tree.Diagnostics);
+        var lay = new Lay("<!doctype html><div style='display:grid'></div><div style='position:relative'></div>");
+        Assert.Contains("unsupported-display:grid", lay.Tree.Diagnostics);
         Assert.Contains("unsupported-position:relative", lay.Tree.Diagnostics);
     }
 

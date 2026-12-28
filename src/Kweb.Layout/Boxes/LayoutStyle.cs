@@ -105,6 +105,39 @@ internal sealed record LayoutStyle
 
     public bool IsOutOfFlow => Position is "absolute" or "fixed";
 
+    /// <summary>Whether the box is a flex container (<c>display: flex | inline-flex</c>).</summary>
+    public bool IsFlexContainer => Display is "flex" or "inline-flex";
+
+    public string FlexDirection { get; init; } = "row";
+
+    public string FlexWrap { get; init; } = "nowrap";
+
+    public int Order { get; init; }
+
+    public double FlexGrow { get; init; }
+
+    public double FlexShrink { get; init; } = 1;
+
+    public CssSize FlexBasis { get; init; } = CssSize.Auto;
+
+    /// <summary><c>flex-basis: content</c>.</summary>
+    public bool FlexBasisContent { get; init; }
+
+    public string JustifyContent { get; init; } = "normal";
+
+    public string AlignItems { get; init; } = "normal";
+
+    public string AlignSelf { get; init; } = "auto";
+
+    public string AlignContent { get; init; } = "normal";
+
+    public CssSize RowGap { get; init; } = CssSize.Zero;
+
+    public CssSize ColumnGap { get; init; } = CssSize.Zero;
+
+    /// <summary><c>visibility: collapse</c>.</summary>
+    public bool VisibilityCollapse { get; init; }
+
     public bool IsScrollContainer => OverflowX is OverflowMode.Hidden or OverflowMode.Scroll or OverflowMode.Auto
         || OverflowY is OverflowMode.Hidden or OverflowMode.Scroll or OverflowMode.Auto;
 
@@ -196,6 +229,20 @@ internal sealed record LayoutStyle
             PreservesWhiteSpace = whiteSpace is "preserve" or "preserve-spaces" or "break-spaces" || Text("white-space") is "pre" or "pre-wrap" or "break-spaces",
             PreservesNewlines = whiteSpace == "preserve-breaks" || Text("white-space") == "pre-line",
             ListMarkerInside = Text("list-style-position") == "inside",
+            FlexDirection = Text("flex-direction"),
+            FlexWrap = Text("flex-wrap") is { Length: > 0 } wrap ? wrap : "nowrap",
+            Order = int.TryParse(Text("order"), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int order) ? order : 0,
+            FlexGrow = double.TryParse(Text("flex-grow"), NumberStyles.Float, CultureInfo.InvariantCulture, out double grow) ? grow : 0,
+            FlexShrink = double.TryParse(Text("flex-shrink"), NumberStyles.Float, CultureInfo.InvariantCulture, out double shrink) ? shrink : 1,
+            FlexBasisContent = Text("flex-basis") == "content",
+            FlexBasis = Text("flex-basis") == "content" ? CssSize.Auto : Size("flex-basis"),
+            JustifyContent = Text("justify-content"),
+            AlignItems = Text("align-items"),
+            AlignSelf = Text("align-self"),
+            AlignContent = Text("align-content"),
+            RowGap = Text("row-gap") == "normal" ? CssSize.Zero : Size("row-gap"),
+            ColumnGap = Text("column-gap") == "normal" ? CssSize.Zero : Size("column-gap"),
+            VisibilityCollapse = Text("visibility") == "collapse",
         };
     }
 

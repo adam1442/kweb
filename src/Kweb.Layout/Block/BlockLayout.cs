@@ -129,7 +129,8 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
         if (box.Kind == BoxKind.Replaced)
         {
             LayoutSize size = Sizing.Replaced(box, space, s.Border + padding);
-                return new LayoutResult(Create(box, size, padding, [], LayoutUnit.Zero, LayoutUnit.Zero, new LayoutRect(s.Border.Left, s.Border.Top, size.Width - s.Border.Horizontal, size.Height - s.Border.Vertical), null), default, false);
+            size = new LayoutSize(space.ForcedWidth ?? size.Width, space.ForcedHeight ?? size.Height);
+            return new LayoutResult(Create(box, size, padding, [], LayoutUnit.Zero, LayoutUnit.Zero, new LayoutRect(s.Border.Left, s.Border.Top, size.Width - s.Border.Horizontal, size.Height - s.Border.Vertical), null), default, false);
         }
 
         LayoutUnit bar = s.ScrollbarWidth;
@@ -168,7 +169,12 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
         LayoutUnit marginSum = Sizing.Margins(box, space.ContainingWidth).Vertical;
         LayoutUnit? specified = Sizing.BlockValue(box, s.Height, space.ContainingHeight, marginSum, sizingEdges.Vertical);
         LayoutUnit? ratio = specified is null && s.AspectRatio is > 0 ? Sizing.HeightFromRatio(s, width, sizingEdges) : null;
-        LayoutUnit? definite = (specified ?? ratio) is { } h ? LayoutUnit.Max(Sizing.ClampHeight(box, h, space.ContainingHeight, sizingEdges.Vertical, null), edges.Vertical) : null;
+        LayoutUnit? definite = space.ForcedHeight ?? ((specified ?? ratio) is { } h ? LayoutUnit.Max(Sizing.ClampHeight(box, h, space.ContainingHeight, sizingEdges.Vertical, null), edges.Vertical) : null);
+        if (s.IsFlexContainer)
+        {
+            return FlexContents(box, space, width, padding, barWidth, barHeight, edges, definite);
+        }
+
         var childSpace = new ConstraintSpace(contentWidth, definite is { } d ? (d - edges.Vertical).ClampNegativeToZero() : null);
 
         var children = new List<Fragment>(box.Children.Count);
@@ -353,7 +359,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
     private static LayoutUnit? FirstBaselineOf(List<Fragment> children) =>
         children.Select(c => c.Baseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).FirstOrDefault(b => b is not null);
 
-    private static LayoutRect Overflow(LayoutBox box, LayoutSize size, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, List<Fragment> children, LayoutUnit endContent)
+    internal static LayoutRect Overflow(LayoutBox box, LayoutSize size, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, List<Fragment> children, LayoutUnit endContent)
     {
         LayoutStyle s = box.Style;
         var paddingBox = new LayoutRect(
@@ -393,7 +399,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
         : fragment.IsCulled ? fragment.Children.SelectMany(Scrollable).Select(c => c.MoveTo(c.Rect.X + fragment.Rect.X, c.Rect.Y + fragment.Rect.Y, c.Margin))
         : [fragment];
 
-    private static Fragment Create(LayoutBox box, LayoutSize size, BoxStrut padding, ImmutableArray<Fragment> children, LayoutUnit barWidth, LayoutUnit barHeight, LayoutRect overflow, LayoutUnit? baseline, LayoutUnit? lastBaseline = null) => new()
+    internal static Fragment Create(LayoutBox box, LayoutSize size, BoxStrut padding, ImmutableArray<Fragment> children, LayoutUnit barWidth, LayoutUnit barHeight, LayoutRect overflow, LayoutUnit? baseline, LayoutUnit? lastBaseline = null) => new()
     {
         Element = box.Element,
         Pseudo = box.Pseudo,
@@ -417,7 +423,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
     private void ReportUnsupported(LayoutBox box)
     {
         string d = box.Style.Display;
-        if (d.Contains("flex", StringComparison.Ordinal) || d.Contains("grid", StringComparison.Ordinal) || d.Contains("table", StringComparison.Ordinal))
+        if (d.Contains("grid", StringComparison.Ordinal) || d.Contains("table", StringComparison.Ordinal))
         {
             Report("unsupported-display:" + d);
         }

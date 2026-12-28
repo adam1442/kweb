@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flex.nested-shrink-to-fit-item</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "flex.nested-shrink-to-fit-item",
+  "title": "nested-shrink-to-fit-item",
+  "kind": "layout",
+  "features": [
+    "css:flex-basis#auto"
+  ],
+  "probes": [
+    "#c",
+    "#a",
+    "#a > *",
+    "#b"
+  ],
+  "styles": [],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    body { margin: 0; }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    
+</style>
+</head>
+<body>
+<div id="c" style="display:flex;width:400px;height:100px"><div id="a" style="display:flex;background:#eee"><div style="width:50px;height:20px;background:#64b5f6"></div><div style="width:70px;height:20px;background:#81c784"></div></div><div id="b" style="flex:1;background:#e57373"></div></div>
+</body>
+</html>

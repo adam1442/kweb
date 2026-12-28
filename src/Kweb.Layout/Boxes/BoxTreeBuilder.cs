@@ -329,7 +329,15 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
         else
         {
-            Fill(box, children);
+            if (style.IsFlexContainer)
+            {
+                FillFlex(box, children);
+            }
+            else
+            {
+                Fill(box, children);
+            }
+
             if (style.Display == "list-item" && !style.ListMarkerInside)
             {
                 var marker = new List<LayoutBox>();
@@ -601,6 +609,69 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
 
         Flush();
+    }
+
+    /// <summary>
+    /// css-flexbox-1 4: each in-flow child of a flex container is a flex item, blockified; a contiguous run of text is wrapped in
+    /// an anonymous item, a run of only collapsible white space generates nothing; floats do not float; positioned children
+    /// stay children of the container and do not take part in flex layout.
+    /// </summary>
+    private static void FillFlex(LayoutBox box, List<LayoutBox> children)
+    {
+        var run = new List<LayoutBox>();
+
+        void Flush()
+        {
+            if (run.Exists(c => !IsCollapsibleSpace(c)))
+            {
+                var anonymous = new LayoutBox(BoxKind.Block, box.Style.Anonymous()) { ChildrenAreInline = true };
+                run.ForEach(anonymous.Add);
+                box.Add(anonymous);
+            }
+
+            run.Clear();
+        }
+
+        foreach (LayoutBox child in children)
+        {
+            if (child.Style.IsOutOfFlow)
+            {
+                Flush();
+                box.Add(child);
+            }
+            else if (child.Kind is BoxKind.Text or BoxKind.LineBreak or BoxKind.WordBreak)
+            {
+                run.Add(child);
+            }
+            else
+            {
+                Flush();
+                box.Add(FlexItem(child));
+            }
+        }
+
+        Flush();
+    }
+
+    private static LayoutBox FlexItem(LayoutBox child)
+    {
+        string display = child.Style.Display;
+        string blockified = display.StartsWith("inline-", StringComparison.Ordinal) ? (display == "inline-block" ? "flow-root" : display[7..])
+            : display is "inline" || display.StartsWith("table-", StringComparison.Ordinal) ? "block"
+            : display;
+        child.Style = child.Style with { Float = FloatSide.None, Display = blockified };
+        if (child.Kind != BoxKind.Inline)
+        {
+            return child;
+        }
+
+        var item = new LayoutBox(BoxKind.Block, child.Style, child.Element, child.Pseudo) { ChildrenAreInline = true };
+        foreach (LayoutBox grandchild in child.Children)
+        {
+            item.Add(grandchild);
+        }
+
+        return item;
     }
 
     private static bool IsCollapsibleSpace(LayoutBox box) => box.Kind == BoxKind.Text && !box.Style.PreservesWhiteSpace

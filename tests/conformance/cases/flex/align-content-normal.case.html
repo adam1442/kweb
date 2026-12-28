@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flex.align-content-normal</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "flex.align-content-normal",
+  "title": "align-content-normal",
+  "kind": "layout",
+  "features": [
+    "css:align-content#stretch"
+  ],
+  "probes": [
+    "#c",
+    "#c > *"
+  ],
+  "styles": [
+    "align-content"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    body { margin: 0; }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    
+</style>
+</head>
+<body>
+<div id="c" style="display:flex;flex-wrap:wrap;width:200px;height:240px;align-content:normal"><div id="i1" style="width:90px;height:30px"></div><div id="i2" style="width:90px;height:30px"></div><div id="i3" style="width:90px;height:30px"></div><div id="i4" style="width:90px;height:50px"></div></div>
+</body>
+</html>
