@@ -434,3 +434,12 @@ another font, and the first-letter widens the containing inline's first client r
 
 **Next:** prompt 16 builds selection input on `PositionAt`, `RectsForRange` and `BuildWithHighlights`; prompt 18 adds bidi
 reordering on the per-UTF-16 item list in `InlineItems` and `@font-face` loading.
+
+**Harness change:** the Chromium capture now rebuilds the layout tree after web fonts load (`relayout` in
+`capture.mjs`). Without it Chromium's `getClientRects()` for `text.font.mixed-families` differed between two runs of the
+same commit. No expected value or tolerance was edited by hand.
+
+**CI evidence** (commit `782c2d0`, both workflows green): ci https://github.com/adam1442/kweb/actions/runs/52378477922
+(build and tests on Ubuntu and Windows), conformance https://github.com/adam1442/kweb/actions/runs/52378477947 (capture
+determinism, kweb runs and compare with the known-gaps gate on Ubuntu and Windows, matrix verified). The local numbers
+above were taken against the captures of run 52373526546; the green run repeats the gate on fresh captures.

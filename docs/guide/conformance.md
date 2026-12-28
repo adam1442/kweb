@@ -47,6 +47,11 @@ Download the `chromium-captures` artifact of a CI run of the same cases, then ru
 `docs/reference/painting.md`), the comparer (`--reference <artifact>/run-a/chromium --candidate <dir> --out <report dir>`)
 and `python3 tools/parity-gate.py <report dir>/report.json tests/conformance/known-gaps/kweb.txt`.
 
+## Web fonts and determinism
+
+After `document.fonts.ready` the capture rebuilds the layout tree once, so that no Blink decision made with a fallback
+font survives into the measurements.
+
 ## Updating the committed support matrix
 
 Take `parity/report.json` of a CI `compare` job, run `python3 tools/slim-report.py <report.json>
