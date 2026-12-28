@@ -12,7 +12,6 @@ selectors.state-form form control intrinsic size; prompt 16
 selectors.state-target target state is not applied by the runner actions; prompt 16
 selectors.structural form control baseline shifts a later line by 2px; prompt 16
 style.color color-mix() in lab differs by 0.001: Chromium converts in single precision
-style.math-units ex unit uses the 0.5em fallback: Kweb.Style has no font metrics provider yet
 ua.audio form control / embedded content intrinsic size and painting; prompt 16
 ua.br br offset/client geometry differs
 ua.caption table layout is not implemented
@@ -36,7 +35,6 @@ ua.ruby ruby layout is not implemented
 ua.select form control / embedded content intrinsic size and painting; prompt 16
 ua.source element box generation or rendering differs: background-color: reference , candidate rgba(0, 0, 0, 0)
 ua.spacer element box generation or rendering differs: hasBox differs: True vs False
-ua.summary disclosure triangle marker width is not Blink's symbol width
 ua.table table layout is not implemented
 ua.tbody table layout is not implemented
 ua.td table layout is not implemented

@@ -55,6 +55,9 @@ public sealed class Fragment
     /// <summary>Preserved spaces hanging past the end of a line; they do not add scrollable overflow.</summary>
     public bool IsHanging { get; internal init; }
 
+    /// <summary>The style to paint an element-less box with (the <c>::first-line</c> background); normally null.</summary>
+    public ComputedStyle? PaintStyle { get; internal init; }
+
     // Set on a text fragment cut by text-overflow or line-clamp.
     internal (LayoutUnit Kept, LayoutUnit Ellipsis)? Truncation { get; init; }
 

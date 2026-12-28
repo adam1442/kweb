@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text.white-space.spec-pre-line</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "text.white-space.spec-pre-line",
+  "title": "text.white-space.spec-pre-line",
+  "kind": "mixed",
+  "features": [
+    "css:white-space"
+  ],
+  "probes": [
+    "#a",
+    "#b",
+    "#c",
+    "#s1",
+    "#s2",
+    "#s3"
+  ],
+  "styles": [
+    "font-size",
+    "line-height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+    @font-face { font-family: "Noto Sans Mono"; src: url("../../fonts/NotoSansMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    body { margin: 8px; font-family: "Noto Sans"; font-size: 16px; line-height: 24px; color: #111; }
+    p { margin: 0 0 8px; }
+    div { white-space: pre-line; width: 200px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div id="a"><span id="s1">A </span> <span id="s2"> B</span> C</div>
+<div id="b">   one   
+	 two  
+
+   three   </div>
+<div id="c"><span id="s3">x​
+y</span> end   <br>   next</div>
+</body>
+</html>

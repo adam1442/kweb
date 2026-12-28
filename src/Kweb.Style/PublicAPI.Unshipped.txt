@@ -517,3 +517,7 @@ virtual Kweb.Style.GeneratedPart.Equals(Kweb.Style.GeneratedPart? other) -> bool
 virtual Kweb.Style.GeneratedPart.PrintMembers(System.Text.StringBuilder! builder) -> bool
 ~override Kweb.Style.CssColor.Equals(object obj) -> bool
 Kweb.Style.IContainerQueryEvaluator.GetContainerSize(Kweb.Dom.Element! subject) -> (double? Width, double? Height)
+Kweb.Style.StyleEngine.GetStyleInheritingFrom(Kweb.Dom.Element! element, Kweb.Style.ComputedStyle! parent, Kweb.Style.PseudoElementKind? kind = null) -> Kweb.Style.ComputedStyle!
+Kweb.Style.StyleEngineOptions.FontMetrics.get -> System.Func<string!, int, bool, Kweb.Style.IFontMetrics!>?
+Kweb.Style.StyleEngineOptions.FontMetrics.init -> void
+Kweb.Style.StyleEngine.InvalidateFontMetrics() -> void

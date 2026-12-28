@@ -58,6 +58,20 @@ public sealed partial class StyleEngine
         }
     }
 
+    /// <summary>Marks every style stale after the fonts behind <see cref="StyleEngineOptions.FontMetrics"/> changed.</summary>
+    public void InvalidateFontMetrics()
+    {
+        _matched.Clear();
+        _pseudoCache.Clear();
+        if (_document.DocumentElement is { } root)
+        {
+            _dirty.Add(root);
+            _dirty.UnionWith(root.DescendantElements());
+        }
+
+        _generatedValid = false;
+    }
+
     /// <summary>The computed style of a pseudo-element, or null when no rule of the cascade styles it.</summary>
     /// <param name="element">The originating element.</param>
     /// <param name="kind">The pseudo-element.</param>
@@ -88,6 +102,25 @@ public sealed partial class StyleEngine
 
         _pseudoCache[(element, kind)] = result;
         return result;
+    }
+
+    /// <summary>
+    /// The style <paramref name="element"/> (or one of its pseudo-elements) would have if it inherited from
+    /// <paramref name="parent"/>. Layout uses it for the fictional tag sequence of <c>::first-line</c> (css-pseudo-4).
+    /// </summary>
+    /// <param name="element">A styled element.</param>
+    /// <param name="parent">The style to inherit from.</param>
+    /// <param name="kind">The pseudo-element, or null for the element itself.</param>
+    /// <returns>The style.</returns>
+    public ComputedStyle GetStyleInheritingFrom(Element element, ComputedStyle parent, PseudoElementKind? kind = null)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        ArgumentNullException.ThrowIfNull(parent);
+        Recalc();
+        var matches = new List<RuleMatch<Rule>>();
+        _index.Match(element, matches, new SelectorContext(), null);
+        ComputedStyle? root = _document.DocumentElement is { } r ? _styles.GetValueOrDefault(r) : null;
+        return Cascade(element, parent, root, matches, kind is { } k ? PseudoElementNames.Of(k) : null);
     }
 
     /// <summary>

@@ -60,20 +60,34 @@ internal static class InlineItems
     }
 
     // Blink draws disc, circle and square markers as a symbol box: margin -1px, width (ascent*2/3+1)/2+2, margin 1em.
+    // The disclosure triangles are 0.66em wide with a 0.4em end margin (both in layout units, truncated).
     private static void InsideMarkers(List<Item> items)
     {
         for (int i = 0; i < items.Count; i++)
         {
             LayoutBox box = items[i].Box;
-            if (items[i].Kind == ItemKind.Open && box.Pseudo == Kweb.Style.PseudoElementKind.Marker
-                && string.Concat(box.Children.Select(c => c.Text)).Trim() is "\u2022" or "\u25E6" or "\u25AA" or "\u25FE")
+            if (items[i].Kind != ItemKind.Open || box.Pseudo != Kweb.Style.PseudoElementKind.Marker)
             {
-                bool first = true;
-                for (int k = i + 1; k < items.Count && items[k].Kind != ItemKind.Close; k++)
-                {
-                    items[k].Advance = first ? items[k].Box.Style.TextStyle.Font.Size + 7 : 0;
-                    first = false;
-                }
+                continue;
+            }
+
+            double size = box.Style.TextStyle.Font.Size;
+            double? advance = string.Concat(box.Children.Select(c => c.Text)).Trim() switch
+            {
+                "\u2022" or "\u25E6" or "\u25AA" or "\u25FE" => size + 7,
+                "\u25B8" or "\u25BE" or "\u25C2" => (Math.Floor(size * 0.66 * 64) + Math.Floor(size * 0.4 * 64)) / 64,
+                _ => null,
+            };
+            if (advance is not { } width)
+            {
+                continue;
+            }
+
+            bool first = true;
+            for (int k = i + 1; k < items.Count && items[k].Kind != ItemKind.Close; k++)
+            {
+                items[k].Advance = first ? width : 0;
+                first = false;
             }
         }
     }

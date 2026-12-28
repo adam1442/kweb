@@ -130,7 +130,7 @@ internal sealed partial class InlineLayout
 
     private (LayoutUnit Height, LayoutUnit? Baseline) Place(Line line, List<Item> open, bool clamp)
     {
-        Span root = CreateSpan(shaper, container, null);
+        Span root = CreateSpan(shaper, _firstLine ?? container, null);
         var spans = new List<Span> { root };
         Span current = root;
         var atoms = new List<Atom>();
@@ -442,6 +442,20 @@ internal sealed partial class InlineLayout
 
         LayoutUnit lineTop = line.Top;
         LayoutUnit baseline = lineTop + LayoutUnit.FromDouble(root.Baseline);
+        if (_firstLine is { Style.Computed: { } paint } && HasDecoration(_firstLine))
+        {
+            // The background of ::first-line covers the text of the line, like a fictional inline box.
+            LayoutUnit width = LayoutUnit.FromDoubleCeil(Math.Max(0, visibleRight - line.Indent));
+            LayoutUnit tall = LayoutUnit.FromDouble(root.TextAscent + root.TextDescent);
+            _fragments.Add(new Fragment
+            {
+                Kind = BoxKind.Inline,
+                PaintStyle = paint,
+                Rect = new LayoutRect(LayoutUnit.FromDouble(line.Indent + offset), lineTop + LayoutUnit.FromDouble(root.Baseline - root.TextAscent), width, tall),
+                ScrollableOverflow = new LayoutRect(LayoutUnit.Zero, LayoutUnit.Zero, width, tall),
+            });
+        }
+
         _fragments.AddRange(Emit(root, LayoutUnit.Zero, LayoutUnit.Zero, offset, lineTop));
         foreach ((Item item, double at) in outOfFlow)
         {

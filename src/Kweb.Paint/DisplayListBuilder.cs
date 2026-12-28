@@ -232,6 +232,11 @@ public static class DisplayListBuilder
 
         private ComputedStyle? StyleOf(Fragment fragment)
         {
+            if (fragment.PaintStyle is { } own)
+            {
+                return own;
+            }
+
             if (fragment.Element is not { } element || fragment.Kind is BoxKind.Text)
             {
                 return null;

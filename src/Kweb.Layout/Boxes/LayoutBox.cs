@@ -85,6 +85,15 @@ public sealed class LayoutBox
     /// <summary>The marker of a list item with <c>list-style-position: outside</c>.</summary>
     internal LayoutBox? OutsideMarker { get; set; }
 
+    /// <summary>
+    /// The same inline formatting context styled as the first formatted line (<c>::first-line</c>): a shadow copy of the
+    /// inline boxes and text boxes. Atomic, floated and positioned boxes are shared with the real tree.
+    /// </summary>
+    internal LayoutBox? FirstLine { get; set; }
+
+    /// <summary>For a box of a <see cref="FirstLine"/> copy, the box it was copied from.</summary>
+    internal LayoutBox? Original { get; init; }
+
     /// <summary>Natural size of a replaced box.</summary>
     public ReplacedSize? NaturalSize { get; internal init; }
 

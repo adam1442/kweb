@@ -1,5 +1,6 @@
 using System.Globalization;
 using Kweb.Dom;
+using Kweb.Layout.Text;
 using Kweb.Style;
 
 namespace Kweb.Layout.Boxes;
@@ -26,6 +27,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
 
         var box = new LayoutBox(BoxKind.Block, style with { Float = FloatSide.None, Position = "static", Display = "flow-root" }, root);
         Fill(box, Collect(root, style, 0));
+        FirstLine(box, root);
         Decorate(box, []);
         return box;
     }
@@ -44,6 +46,11 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         AdjustFontSize(box);
         box.Decorations = current;
         box.Shaper = options.TextShaper;
+        if (box.FirstLine is { } firstLine)
+        {
+            Decorate(firstLine, current);
+        }
+
         if (box.OutsideMarker is { } marker)
         {
             Decorate(marker, []);
@@ -54,8 +61,8 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
     }
 
-    // css-fonts-5 font-size-adjust: scale the used size so that the x-height is the requested share of font-size.
-    // Only the ex-height metric is supported; other metrics and from-font leave the size unchanged.
+    // css-fonts-5 font-size-adjust: scale the used size so that the chosen metric is the requested share of font-size.
+    // from-font takes the metric of the primary font, which leaves the size of that font unchanged.
     private void AdjustFontSize(LayoutBox box)
     {
         if (options.TextShaper is not { } shaper || box.Style.Computed is not { } computed)
@@ -63,20 +70,24 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
             return;
         }
 
-        string value = computed.GetPropertyValue("font-size-adjust");
-        if (value.StartsWith("ex-height ", StringComparison.Ordinal))
-        {
-            value = value[10..];
-        }
-
-        if (!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double adjust))
+        string[] value = computed.GetPropertyValue("font-size-adjust").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (value.Length == 0 || !double.TryParse(value[^1], NumberStyles.Float, CultureInfo.InvariantCulture, out double adjust))
         {
             return;
         }
 
         TextStyle text = box.Style.TextStyle;
         double specified = TextStyle.Px(computed.GetPropertyValue("font-size"), 16);
-        double aspect = shaper.Metrics(shaper.Match(text.Font, -1), specified).XHeight / specified;
+        FontFace face = shaper.Match(text.Font, -1);
+        double Advance(string sample) => shaper.Shape(sample, face, specified, []).Sum(g => g.Advance);
+        double measured = (value.Length > 1 ? value[0] : "ex-height") switch
+        {
+            "cap-height" => shaper.Metrics(face, specified).CapHeight,
+            "ch-width" => Advance("0"),
+            "ic-width" => Advance("\u6C34"),
+            _ => shaper.Metrics(face, specified).XHeight,
+        };
+        double aspect = measured / specified;
         if (aspect > 0)
         {
             box.Style = box.Style with { TextStyle = text with { Font = text.Font with { Size = specified * adjust / aspect } } };
@@ -291,8 +302,122 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
                 FirstLetter(box, element, LayoutStyle.From(letter, options.ScrollbarWidth));
             }
 
+            FirstLine(box, element);
             result.Add(box);
         }
+    }
+
+    // css-pseudo-4 2.1: ::first-line applies to the first formatted line, which may be in a descendant block. Descendants
+    // are processed first, so where several blocks style the same line the innermost one wins as a whole.
+    private void FirstLine(LayoutBox box, Element element)
+    {
+        if (styles.GetPseudoStyle(element, PseudoElementKind.FirstLine) is not { } style)
+        {
+            return;
+        }
+
+        var path = new List<LayoutBox>();
+        if (!FirstFormatted(box, path) || path[^1].FirstLine is not null)
+        {
+            return;
+        }
+
+        LayoutBox target = path[^1];
+        foreach (LayoutBox step in path.Skip(1))
+        {
+            if (step.Element is { } own)
+            {
+                style = styles.GetStyleInheritingFrom(own, style, step.Pseudo);
+            }
+        }
+
+        var copy = new LayoutBox(BoxKind.Block, Restyle(target.Style, style) with { Float = FloatSide.None, Position = "static", Display = "block" }, element, PseudoElementKind.FirstLine)
+        {
+            Original = target,
+            ChildrenAreInline = true,
+        };
+        foreach (LayoutBox child in target.Children)
+        {
+            copy.Add(Copy(child, style));
+        }
+
+        target.FirstLine = copy;
+    }
+
+    private static bool FirstFormatted(LayoutBox box, List<LayoutBox> path)
+    {
+        path.Add(box);
+        if (box.ChildrenAreInline)
+        {
+            if (box.Children.Any(c => c.Kind != BoxKind.Text ? c.IsInFlow : !string.IsNullOrWhiteSpace(c.Text)))
+            {
+                return true;
+            }
+        }
+        else
+        {
+            foreach (LayoutBox child in box.Children)
+            {
+                // Only block containers in the same formatting context take part; flex and grid items do not.
+                if (child.Kind == BoxKind.Block && child.IsInFlow && child.Style.Display is "block" or "flow-root" or "list-item"
+                    && FirstFormatted(child, path))
+                {
+                    return true;
+                }
+            }
+        }
+
+        path.RemoveAt(path.Count - 1);
+        return false;
+    }
+
+    // Only the properties that apply to ::first-line change the text style; box properties stay as they are.
+    private static LayoutStyle Restyle(LayoutStyle original, ComputedStyle computed)
+    {
+        TextStyle text = TextStyle.From(computed);
+        return original with
+        {
+            Computed = computed,
+            TextStyle = original.TextStyle with
+            {
+                Font = text.Font,
+                LineHeight = text.LineHeight,
+                LetterSpacing = text.LetterSpacing,
+                WordSpacing = text.WordSpacing,
+                Transform = text.Transform,
+                Features = text.Features,
+            },
+        };
+    }
+
+    private LayoutBox Copy(LayoutBox box, ComputedStyle parent)
+    {
+        bool text = box.Kind == BoxKind.Text;
+        if (!text && box.Kind is not (BoxKind.Inline or BoxKind.LineBreak))
+        {
+            return box;
+        }
+
+        if (!box.IsInFlow)
+        {
+            return box;
+        }
+
+        ComputedStyle style = text || box.Element is not { } element ? parent : styles.GetStyleInheritingFrom(element, parent, box.Pseudo);
+        var copy = new LayoutBox(box.Kind, Restyle(box.Style, style), box.Element, box.Pseudo)
+        {
+            Text = box.Text,
+            Source = box.Source,
+            SourceStart = box.SourceStart,
+            Original = box,
+            ChildrenAreInline = box.ChildrenAreInline,
+        };
+        foreach (LayoutBox child in box.Children)
+        {
+            copy.Add(Copy(child, style));
+        }
+
+        return copy;
     }
 
     private static ReplacedSize DefaultSize(Element element)

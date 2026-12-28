@@ -23,7 +23,8 @@ public sealed record FontFace(string Key, object Handle, bool SyntheticBold = fa
 /// <param name="UnderlinePosition">Top of the underline below the baseline.</param>
 /// <param name="UnderlineThickness">Underline thickness.</param>
 /// <param name="StrikeoutPosition">Top of the strikeout above the baseline.</param>
-public readonly record struct FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition);
+/// <param name="CapHeight">Height of capital letters.</param>
+public readonly record struct FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition, double CapHeight = 0);
 
 /// <summary>One positioned glyph of a shaped run.</summary>
 /// <param name="Id">Glyph id in the face.</param>

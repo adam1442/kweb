@@ -25,6 +25,12 @@ public sealed record StyleEngineOptions
     /// <summary>Overrides how <c>@media</c> rules are decided; by default <see cref="Media"/> is used.</summary>
     public Func<CssMediaRuleSyntax, bool>? MediaEvaluator { get; init; }
 
+    /// <summary>
+    /// Font metrics of a family list, weight and italic flag, for <c>ex ch cap ic lh</c>. When null,
+    /// <see cref="LengthContext.Metrics"/> applies to every font.
+    /// </summary>
+    public Func<string, int, bool, IFontMetrics>? FontMetrics { get; init; }
+
     /// <summary>The host environment that media queries are evaluated against (a default screen when null).</summary>
     public MediaEnvironment? Media { get; init; }
 
@@ -1021,6 +1027,12 @@ public sealed partial class StyleEngine : IDomObserver
             context = context with { Vertical = mode != "horizontal-tb" };
             Gather(n => n.StartsWith("--", StringComparison.Ordinal) ? null : Logical.ToPhysical(n, mode, direction));
 
+            // Font relative units in font-size refer to the parent's font.
+            if (_engine._options.FontMetrics is { } metrics)
+            {
+                context = context with { Metrics = FontMetrics(metrics, _parent.GetValue("font-family"), _parent.GetValue("font-weight"), _parent.GetValue("font-style")) };
+            }
+
             // font-size: lh inside it refers to the parent.
             context = context with { LineHeight = UsedLineHeight(_parent.GetValue("line-height")!, parentSize, context), RootLineHeight = _root is null ? context.Metrics.NormalLineHeight(16) : UsedLineHeight(_root.GetValue("line-height")!, rootSize, context) };
             Apply("font-weight", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
@@ -1031,6 +1043,15 @@ public sealed partial class StyleEngine : IDomObserver
             (size, bool absoluteSize) = DefaultMonospaceSize(size, inherited[PropertyRegistry.Find("font-family")!.Slot]);
             inherited[sizeSlot] = new CssLength(size);
             context = context with { FontSize = size, RootFontSize = _isRoot ? size : rootSize };
+            if (_engine._options.FontMetrics is { } own)
+            {
+                Apply("font-style", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
+                context = context with
+                {
+                    Metrics = FontMetrics(own, inherited[PropertyRegistry.Find("font-family")!.Slot], inherited[PropertyRegistry.Find("font-weight")!.Slot], inherited[PropertyRegistry.Find("font-style")!.Slot]),
+                };
+            }
+
             Apply("line-height", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
             double line = UsedLineHeight(inherited[PropertyRegistry.Find("line-height")!.Slot], size, context);
             context = context with { LineHeight = line, RootLineHeight = _isRoot ? line : context.RootLineHeight };
@@ -1048,6 +1069,13 @@ public sealed partial class StyleEngine : IDomObserver
 
             Adjust(inherited, reset);
             return new ComputedStyle(_engine.Intern(inherited), _engine.Intern(reset), _custom, context.RootFontSize) { AbsoluteFontSize = absoluteSize };
+        }
+
+        private static IFontMetrics FontMetrics(Func<string, int, bool, IFontMetrics> source, CssValue? family, CssValue? weight, CssValue? style)
+        {
+            string w = weight?.Text ?? "400";
+            int value = w == "bold" ? 700 : double.TryParse(w, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double n) ? (int)n : 400;
+            return source(family?.Text ?? "serif", value, style?.Text is { } s && s != "normal");
         }
 
         // Blink FontBuilder: while the size still derives from the default (a keyword, possibly scaled by em or %),

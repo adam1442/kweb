@@ -17,7 +17,8 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
     private const int MaxBalancedLines = 6;
     private const double Epsilon = 1.0 / 128;
 
-    private readonly TextStyle _style = container.Style.TextStyle;
+    private TextStyle _style = container.Style.TextStyle;
+    private LayoutBox? _firstLine;
     private readonly List<Fragment> _fragments = [];
     private readonly Dictionary<Item, Fragment> _atomics = [];
     private List<Item> _items = [];
@@ -39,8 +40,20 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
         bool hasLines = false, previousForced = false;
         int position = 0, number = 0;
         var open = new List<Item>();
-        var placedFloats = new HashSet<Item>();
+        var placedFloats = new HashSet<LayoutBox>();
         LayoutUnit? clamped = null;
+
+        // ::first-line: the first line is built from the restyled copy, the following ones from the real items.
+        List<Item>? rest = null;
+        if (container.FirstLine is { } firstLine)
+        {
+            rest = _items;
+            _firstLine = firstLine;
+            _style = firstLine.Style.TextStyle;
+            _items = InlineItems.Build(firstLine, shaper);
+            LayoutAtomics();
+        }
+
         while (position < _items.Count)
         {
             double indent = Indent(number == 0 || (_style.IndentEachLine && previousForced));
@@ -63,9 +76,47 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
             }
 
             position = line.End;
+            if (rest is not null && baseline is not null)
+            {
+                position = Resume(_items, rest, position);
+                for (int i = 0; i < open.Count; i++)
+                {
+                    LayoutBox box = open[i].Box.Original ?? open[i].Box;
+                    open[i] = rest.Find(item => item.Kind == ItemKind.Open && item.Box == box)!;
+                }
+
+                _items = rest;
+                _firstLine = null;
+                _style = container.Style.TextStyle;
+                rest = null;
+            }
         }
 
         return new InlineResult(_fragments, clamped ?? top, first, last, hasLines);
+    }
+
+    // The item of the real list that corresponds to items[end] of the ::first-line list. Both come from the same DOM, so
+    // items are matched by kind, box and source offset (and ordinal, for generated text without a DOM source).
+    private static int Resume(List<Item> items, List<Item> rest, int end)
+    {
+        if (end >= items.Count)
+        {
+            return rest.Count;
+        }
+
+        Item target = items[end];
+        LayoutBox box = target.Box.Original ?? target.Box;
+        bool Same(Item item) => item.Kind == target.Kind && (item.Box.Original ?? item.Box) == box && item.Source == target.Source;
+        int ordinal = items.Take(end).Count(Same);
+        for (int i = 0; i < rest.Count; i++)
+        {
+            if (Same(rest[i]) && ordinal-- == 0)
+            {
+                return i;
+            }
+        }
+
+        return rest.Count;
     }
 
     private double Indent(bool firstLine)
@@ -124,7 +175,7 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
     private double HyphenWidth(Item item) => shaper.Shape("\u2010", item.Face!, item.Box.Style.TextStyle.Font.Size, []).Sum(g => g.Advance);
 
     /// <summary>Greedy line filling; spaces at the end of a line hang and do not count.</summary>
-    private Line NextLine(int start, ref LayoutUnit top, double width, double indent, HashSet<Item> placedFloats, List<Item>? open = null)
+    private Line NextLine(int start, ref LayoutUnit top, double width, double indent, HashSet<LayoutBox> placedFloats, List<Item>? open = null)
     {
         // As in Blink, continued box-decoration-break: clone boxes take room with their start edges only.
         List<Item> cloned = [.. (open ?? []).Where(i => i.Box.Style.TextStyle.CloneDecorationBreak)];
@@ -163,7 +214,7 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
                 for (int i = k; i < end; i++)
                 {
                     Item item = _items[i];
-                    if (item.Kind == ItemKind.Float && !placedFloats.Contains(item))
+                    if (item.Kind == ItemKind.Float && !placedFloats.Contains(item.Box))
                     {
                         BoxStrut margins = Sizing.Margins(item.Box, space.ContainingWidth);
                         BoxStrut bp = item.Box.Style.Border + Sizing.Padding(item.Box, space.ContainingWidth);
@@ -174,7 +225,7 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
                         // A float goes on the current line when it fits beside what is already there.
                         LayoutUnit y = used + visible + outer <= available + Epsilon || !content ? top : top + probe;
                         _fragments.Add(block.Float(item.Box, space, new BlockLayout.BfcPosition(exclusions, bfcX, bfcY), LayoutUnit.Zero, y));
-                        placedFloats.Add(item);
+                        placedFloats.Add(item.Box);
                         (left, available, next, floats) = Band(top, probe, width);
                     }
                 }
@@ -287,7 +338,7 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
         int Count(double w)
         {
             var top = LayoutUnit.Zero;
-            var floats = new HashSet<Item>();
+            var floats = new HashSet<LayoutBox>();
             int count = 0, position = 0;
             while (position < _items.Count && count <= MaxBalancedLines)
             {
@@ -330,7 +381,7 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
             var inline = new InlineLayout(new BlockLayout([], shaper), shaper, box, space, new ExclusionSpace(), LayoutUnit.Zero, LayoutUnit.Zero);
             inline._items = InlineItems.Build(box, shaper);
             double widest = 0, floats = 0;
-            var placed = new HashSet<Item>(inline._items.Where(i => i.Kind == ItemKind.Float));
+            var placed = new HashSet<LayoutBox>(inline._items.Where(i => i.Kind == ItemKind.Float).Select(i => i.Box));
             foreach (Item item in inline._items.Where(i => i.Kind is ItemKind.Atomic or ItemKind.Float))
             {
                 (LayoutUnit min, LayoutUnit max) = Sizing.Contribution(item.Box);

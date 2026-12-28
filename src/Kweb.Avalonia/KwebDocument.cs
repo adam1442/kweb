@@ -15,7 +15,14 @@ public sealed partial class KwebDocument
     private KwebDocument(Document document, Uri? baseUri)
     {
         Document = document;
-        Styles = new StyleEngine(document, new StyleEngineOptions { Loader = new FileLoader(baseUri), Media = new MediaEnvironment() });
+        Styles = new StyleEngine(document, new StyleEngineOptions
+        {
+            Loader = new FileLoader(baseUri),
+            Media = new MediaEnvironment(),
+            FontMetrics = (family, weight, italic) => new ShaperFontMetrics(TextShaper, family, weight, italic),
+        });
+        // ex, ch and cap units depend on the fonts, which may be added after styles were first computed.
+        TextShaper.FacesChanged += (_, _) => Styles.InvalidateFontMetrics();
         LinkStyleSheets(baseUri);
         Styles.Recalc();
         LoadFontFaces(baseUri);

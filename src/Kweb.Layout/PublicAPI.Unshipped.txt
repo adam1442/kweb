@@ -356,12 +356,12 @@ Kweb.Layout.Text.FontFace.SyntheticOblique.init -> void
 Kweb.Layout.Text.FontMetricsData
 Kweb.Layout.Text.FontMetricsData.Ascent.get -> double
 Kweb.Layout.Text.FontMetricsData.Ascent.init -> void
-Kweb.Layout.Text.FontMetricsData.Deconstruct(out double Ascent, out double Descent, out double LineGap, out double XHeight, out double UnderlinePosition, out double UnderlineThickness, out double StrikeoutPosition) -> void
+Kweb.Layout.Text.FontMetricsData.Deconstruct(out double Ascent, out double Descent, out double LineGap, out double XHeight, out double UnderlinePosition, out double UnderlineThickness, out double StrikeoutPosition, out double CapHeight) -> void
 Kweb.Layout.Text.FontMetricsData.Descent.get -> double
 Kweb.Layout.Text.FontMetricsData.Descent.init -> void
 Kweb.Layout.Text.FontMetricsData.Equals(Kweb.Layout.Text.FontMetricsData other) -> bool
 Kweb.Layout.Text.FontMetricsData.FontMetricsData() -> void
-Kweb.Layout.Text.FontMetricsData.FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition) -> void
+Kweb.Layout.Text.FontMetricsData.FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition, double CapHeight = 0) -> void
 Kweb.Layout.Text.FontMetricsData.LineGap.get -> double
 Kweb.Layout.Text.FontMetricsData.LineGap.init -> void
 Kweb.Layout.Text.FontMetricsData.StrikeoutPosition.get -> double
@@ -474,3 +474,6 @@ Kweb.Layout.Text.TextContent.Symbol.get -> string?
 Kweb.Layout.Fragment.IsCulled.get -> bool
 Kweb.Layout.Fragment.IsHanging.get -> bool
 Kweb.Layout.Dump.ElementGeometry.RectsForRange(Kweb.Dom.Text! node, int start, int end) -> System.Collections.Generic.IReadOnlyList<Kweb.Layout.LayoutRect>!
+Kweb.Layout.Fragment.PaintStyle.get -> Kweb.Style.ComputedStyle?
+Kweb.Layout.Text.FontMetricsData.CapHeight.get -> double
+Kweb.Layout.Text.FontMetricsData.CapHeight.init -> void

@@ -39,10 +39,18 @@ public sealed class AvaloniaTextShaper : ITextShaper
 
         list.Add(new Source(path, weight, italic, stretch));
         _matches.Clear();
+        FacesChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>Raised after <see cref="AddFace"/>; anything computed from font metrics is stale.</summary>
+    public event EventHandler? FacesChanged;
+
     /// <inheritdoc/>
-    public KwebFace Match(FontDescription font, int codePoint)
+    public KwebFace Match(FontDescription font, int codePoint) =>
+        Find(font, codePoint) ?? throw new InvalidOperationException($"No font is available for '{font.Family}'.");
+
+    /// <summary>Like <see cref="Match"/>, but null when neither a registered nor a system font exists.</summary>
+    internal KwebFace? Find(FontDescription font, int codePoint)
     {
         ArgumentNullException.ThrowIfNull(font);
         if (_matches.TryGetValue((font, codePoint), out KwebFace? cached))
@@ -73,8 +81,12 @@ public sealed class AvaloniaTextShaper : ITextShaper
             found = system is null ? null : SystemFace(system.FamilyName, font);
         }
 
-        found ??= primary ?? SystemFace(SKTypeface.Default.FamilyName, font)
-            ?? throw new InvalidOperationException($"No font is available for '{font.Family}'.");
+        found ??= primary ?? SystemFace(SKTypeface.Default.FamilyName, font);
+        if (found is null)
+        {
+            return null;
+        }
+
         _matches[(font, codePoint)] = found;
         return found;
     }
@@ -97,7 +109,8 @@ public sealed class AvaloniaTextShaper : ITextShaper
             m.XHeight,
             m.UnderlinePosition ?? (float)(size / 10),
             m.UnderlineThickness ?? (float)(size / 14),
-            -(m.StrikeoutPosition ?? (float)(-size * 0.3)));
+            -(m.StrikeoutPosition ?? (float)(-size * 0.3)),
+            m.CapHeight);
         _metrics[(face.Key, size)] = result;
         return result;
     }
