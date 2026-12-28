@@ -282,8 +282,54 @@ Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, pro
 
 ## Prompt 07 — UA stylesheet, pseudo-classes/elements, counters, media/supports/container queries
 
-- State: `not-started`
-- Depends on: 06
+- State: `partial` — every scope item has a working implementation; the gaps are listed below.
+- Depends on: 06 (`partial`; its open items did not block this prompt)
+- Done by two agent sessions: the first committed `de1232b` and `c94c058`, the second verified them against Chromium, fixed what differed and finished the rest.
+
+### Implemented
+
+- UA sheet `src/Kweb.Style/ua/html.css`, predefined counter styles `ua/counter-styles.css`, algorithmic Chinese and Ethiopic styles.
+- State pseudo-classes (matcher in `Kweb.Dom`), radio group `:indeterminate` with invalidation, `:default`, `:lang()`, `:dir()`.
+- Pseudo-element styles and the `GeneratedBox` hand-off (`Pseudo/`), `content`, quotes, counters, list markers, `@counter-style`.
+- `MediaEnvironment`, media query evaluator, `@supports`, `@container` size queries, per-element `cq*` units, `@import` through `IStyleResourceLoader`, `@font-face`/`@keyframes`/`@property`/`@counter-style` registration.
+- Cases: `cases/ua/` (all 142 elements; `html`, `body`, `head` hand-written), `cases/selectors/`, `cases/lists/`, `cases/conditional/`. Capture can now read generated text (CDP `DOMSnapshot`), and CI fails when `expected-chromium/` differs from its own capture.
+- Docs: [reference](reference/style-states-and-content.md), [ADR-0025](decisions/0025-ua-stylesheet-chromium-differences.md), diagnostics `KWEB2106`–`2108`, notices.
+
+### Fixed in the second session (found by comparing with Chromium 161)
+
+Only the first `@counter-style` rule of a sheet could be registered; `symbolic`/`fixed` rules were therefore lost; `q` ignored inherited `quotes`; `ol`/`li` `type` attributes had no effect; `reversed` lists counted only direct children; `square` and disclosure markers were wrong; four Chinese styles and `ethiopic-numeric` were missing; counter properties lacked the default integer in computed values; `counters()` of a missing counter printed nothing; checkbox/radio/search/button/disabled/`marquee`/`frame` defaults; `:indeterminate` on radio groups.
+
+### Verified
+
+- Local (SDK 11.0.101): full `kweb.slnx` Release build with 0 warnings; `Kweb.Style.Tests` 716/716, `Kweb.Dom.Tests` 302/302, `Kweb.Matrix.Tests` 26/26, `Kweb.Conformance.Compare.Tests` 42/42; matrix `verify` passes; documentation links ok. These results are for the Debug/Release builds of this session; CI evidence is under "CI".
+- Against Chromium 161.0.8219.4: computed values and generated text of the `ua`, `selectors`, `lists`, `conditional` cases; accepted differences are listed one by one in `tests/conformance/expected-chromium/known-differences.txt`. `persian` markers use Extended Arabic-Indic digits in both.
+- Invalidation oracle: random state changes agree with a fresh engine (4 seeds × 150 steps), including generated content.
+
+### Not done / not verified
+
+- No conformance comparer run for kweb (prompt 09), so no matrix row is `supported`.
+- No Chromium case for `:valid`, `:invalid`, `:user-valid`, `:user-invalid`, `:in-range`, `:out-of-range` (kweb does not compute them; flags only, prompt 16) or for the styles of `::first-line`, `::first-letter`, `::placeholder`, `::selection`, `::backdrop`, `::file-selector-button` (unit tests only, partly).
+- `::-webkit-*` pseudo-elements, `:fullscreen`, `:modal`, `:popover-open` not implemented; `@container style()` partial; `font-tech()`/`font-format()` false; `reversed()` in `counter-reset`, image symbols in `@counter-style`, language dependent `quotes`, RTL disclosure triangle not implemented.
+- `MediaEnvironment` is not filled by any host yet (no Avalonia host before prompt 09).
+- Performance not measured. Generated content is resolved by a walk of the whole document after any change; when `:indeterminate` is used, a change on an `input` recomputes the whole tree.
+
+### Known divergences
+
+See [ADR-0025](decisions/0025-ua-stylesheet-chromium-differences.md) (monospace 13px, `-webkit-center`, `:optional` on buttons, `:placeholder-shown`, computed `content`, CJK counters beyond ±9999).
+
+### Decisions
+
+ADR-0025 (the prompt's file name `0019-…` was already taken).
+
+### CI
+
+- Commit `047bbd5`: `ci` https://github.com/adam1442/kweb/actions/runs/52330821765 success; `conformance` https://github.com/adam1442/kweb/actions/runs/52330821767: `chromium-capture` (incl. the expectation check), `validate-cases`, `matrix-verify` success, `determinism` failed on the scrolling `marquee` text (fixed in the following commit).
+
+### Next prompt prerequisites
+
+Prompt 08: build boxes from `ComputedStyle` and `GetGeneratedBox`; implement `IContainerQueryEvaluator` (`Evaluate`, `GetContainerSize`) and call `InvalidateContainerQueries`; `margin: auto` values are not compared before layout.
+Prompt 09: fill `MediaEnvironment` from Avalonia and run these cases through the kweb runner (apply `actions[]`; `:hover`/`:active` on the ancestor chain).
+Prompt 16: set `:hover`/`:active` on the element and all ancestors, `:focus-visible`, `:target`, validity and placeholder flags.
 
 ## Prompt 08 — Kweb.Layout: box tree, LayoutUnit, block layout, floats
 

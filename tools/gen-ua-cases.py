@@ -34,6 +34,8 @@ for el in elements:
     inner = '' if el in VOID else ('x' if el not in ('table', 'select', 'ul', 'ol', 'menu', 'dl', 'details', 'fieldset', 'ruby', 'map', 'object', 'video', 'audio', 'figure', 'colgroup', 'tr', 'thead', 'tbody', 'tfoot', 'dir', 'datalist', 'optgroup', 'noscript', 'iframe', 'noembed', 'noframes', 'template', 'script', 'style', 'title', 'textarea', 'xmp', 'listing', 'plaintext') else '')
     if el in ('script', 'style', 'title', 'textarea', 'xmp', 'listing', 'plaintext', 'iframe', 'noembed', 'noframes'):
         inner = ''
+    if el == 'marquee':
+        inner = ''  # a marquee scrolls its content by itself, so captures of the text would not be deterministic
     tag = f'<{el}{attrs}>' if el in VOID else f'<{el}{attrs}>{inner}</{el}>'
     if el == 'plaintext':
         tag = f'<{el}{attrs}>'
