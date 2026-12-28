@@ -312,7 +312,13 @@ internal sealed class BlockLayout(List<string> diagnostics)
                 ? new LayoutRect(child.Rect.X, child.Rect.Y, child.Rect.Width, child.Rect.Height)
                 : new LayoutRect(child.Rect.X, child.Rect.Y, child.Rect.Width, child.Rect.Height)
                     .Union(child.ScrollableOverflow.Translate(child.Rect.X, child.Rect.Y));
-            right = LayoutUnit.Max(right, r.Right + (s.IsScrollContainer ? child.Margin.Right.ClampNegativeToZero() + padding.Right : LayoutUnit.Zero));
+            right = LayoutUnit.Max(right, r.Right);
+            if (s.IsScrollContainer)
+            {
+                // The end padding follows the child's margin box (a negative margin pulls it in), not its own overflow.
+                right = LayoutUnit.Max(right, child.Rect.Right + child.Margin.Right + padding.Right);
+            }
+
             bottom = LayoutUnit.Max(bottom, r.Bottom);
         }
 

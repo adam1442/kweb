@@ -40,3 +40,15 @@ To refresh the inventory from webref: change `tools/matrix/snapshot/VERSIONS.jso
 ## Adding the kweb job
 
 Comments at the top of `conformance.yml` show the `kweb-run` job: download `chromium-captures`, run the kweb runner into `artifacts/kweb`, run the comparer with `--reference artifacts/run-a/chromium --candidate artifacts/kweb`, then `compute` and `verify` with the report.
+
+## Local parity without a browser
+
+Download the `chromium-captures` artifact of a CI run of the same cases, then run the runner (see
+`docs/reference/painting.md`), the comparer (`--reference <artifact>/run-a/chromium --candidate <dir> --out <report dir>`)
+and `python3 tools/parity-gate.py <report dir>/report.json tests/conformance/known-gaps/kweb.txt`.
+
+## Updating the committed support matrix
+
+Take `parity/report.json` of a CI `compare` job, run `python3 tools/slim-report.py <report.json>
+tests/conformance/evidence/kweb-parity.json`, then `matrix compute --reports <report.json>` and `matrix render`. CI
+verifies the committed files against its own fresh report; `lastVerified` may be older than that run, never newer.
