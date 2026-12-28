@@ -135,6 +135,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
+      - name: fetch test data (Unicode LineBreakTest, html5lib, css-parsing-tests)
+        run: bash tools/fetch-testdata.sh
       - name: dump the layout-block cases
         run: dotnet test --project tests/Kweb.Layout.Tests -c Release
         env:
