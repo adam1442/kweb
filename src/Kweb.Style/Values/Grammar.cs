@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using Kweb.Syntax.Css;
 
 namespace Kweb.Style;
@@ -198,11 +199,11 @@ internal static class GrammarParser
             bool comma = false;
             if (m == "*")
             {
-                (min, max) = (0, 64);
+                (min, max) = (0, int.MaxValue);
             }
             else if (m == "+")
             {
-                (min, max) = (1, 64);
+                (min, max) = (1, int.MaxValue);
             }
             else if (m == "?")
             {
@@ -210,7 +211,7 @@ internal static class GrammarParser
             }
             else if (m == "#")
             {
-                (min, max, comma) = (1, 64, true);
+                (min, max, comma) = (1, int.MaxValue, true);
                 if (i + 1 < t.Count && t[i + 1][0] == '{')
                 {
                     (min, max) = Counts(t[++i]);
@@ -241,7 +242,7 @@ internal static class GrammarParser
     {
         string[] p = m.Trim('{', '}').Split(',');
         int min = int.Parse(p[0], CultureInfo.InvariantCulture);
-        return (min, p.Length == 1 ? min : p[1].Trim() is "" or "∞" ? 64 : int.Parse(p[1], CultureInfo.InvariantCulture));
+        return (min, p.Length == 1 ? min : p[1].Trim() is "" or "∞" ? int.MaxValue : int.Parse(p[1], CultureInfo.InvariantCulture));
     }
 
     private static double Bound(string s, double fallback)
@@ -265,13 +266,14 @@ internal sealed class GrammarMatcher
 
     private readonly ImmutableArray<CssComponentValue> _tokens;
     private readonly List<(CssToken Token, LeafKind Kind)> _marks;
-    private int _budget = 20000;
+    private int _budget;
     private int _depth;
 
     private GrammarMatcher(ImmutableArray<CssComponentValue> tokens, List<(CssToken, LeafKind)> marks)
     {
         _tokens = tokens;
         _marks = marks;
+        _budget = 20000 + (200 * tokens.Length);
     }
 
     public static ImmutableArray<CssComponentValue> Significant(ImmutableArray<CssComponentValue> v) =>
@@ -286,7 +288,8 @@ internal sealed class GrammarMatcher
 
     private bool Match(GrammarNode n, int p, double low, double high, Func<int, bool> next)
     {
-        if (--_budget < 0 || _depth > 200)
+        // Continuations recurse once per list item, so the guard is the real stack, not a small constant.
+        if (--_budget < 0 || _depth > 4000 || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return false;
         }

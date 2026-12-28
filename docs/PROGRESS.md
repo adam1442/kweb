@@ -371,3 +371,44 @@ ADR-0019 (capture flags, comparer algorithm, fonts, webref snapshot, status rule
 ### Next prompt prerequisites
 
 Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, producing result files in the same format with `engine.name = "kweb"`; then `compute`/`verify` with its `report.json`. Feature prompts add cases plus behaviour lists.
+
+## Prompt 06 — Kweb.Style: property registry, values, cascade, computed style
+
+- State: `partial` — every scope item has a working implementation; the gaps are listed below.
+- Depends on: 04, 05
+
+### Implemented (`src/Kweb.Style/`, `tools/gen-properties/`)
+
+- Generated registry of 842 properties and 602 type grammars from `@webref/css` 8.8.4; 262 names marked supported; CI regenerates and diffs it.
+- Grammar-driven value validation, typed values, CSS Color 4 / `color-mix()` / relative colours, math functions, units.
+- Shorthand expansion (box, border, radius, background, font, flex, grid family, place, list, transition, animation, columns, white-space, logical) and serialization.
+- Cascade (origins, importance, style attribute, `@layer`, specificity, order, nesting, `@supports`, `all`, `revert`, `revert-layer`), custom properties, `env()`, `@property`, inheritance, computed adjustments, interned `ComputedStyle`, incremental `Recalc`, resolved values with `IUsedValueProvider`, CSSOM minimum.
+- Usage: `docs/reference/css-values.md`; decisions: ADR-0024.
+
+### Verified
+
+- `Kweb.Style.Tests`: 352/352 locally (Release, warnings as errors). CI run for the pushed commit is recorded under "CI" below.
+- **Against Chromium 161.0.8219.4** (CI `chromium-captures`, `ChromiumReferenceTests`): 7 style cases, 3 547 computed values; 11 differ and are listed in `tests/Kweb.Style.Tests/chromium/known-differences.txt` (3: `ex` without real font metrics; 8: float32 precision of `color-mix()` in `oklab`/`lab`). All other values are identical, including every colour (other than those two mixes) and cascade row.
+- Test counts: about 220 value/serialization rows (colour 47, math 46, units 23, property values 27, shorthands 67, substitution 22), 33 cascade rows, 47 WPT `css/css-cascade` layer cases (`layer-basic`, `layer-important`, `layer-vs-inline-style`, unmodified at `afc9541`), shorthand expand/serialize/parse property test (1 600 inputs), calc simplification property test (2 000 expressions x 3 samples), fuzz (12 000 declarations).
+- Spec examples: the rows above are written after the behaviour described in the specifications; examples were **not** copied one by one from the spec texts.
+- Performance: see `docs/PERF.md`.
+
+### Not done / not verified
+
+- **Support matrix: everything stays `not-supported`.** The style cases are registered in `tests/conformance/cases/style/` and captured in Chromium, but the kweb-side runner that computes statuses arrives in prompt 09. The unit test comparison above is evidence, not a matrix status.
+- `@media` (07), UA style sheet and pseudo-element styles (07), `@import`, `@scope`, `@container`, `@starting-style`, animations/transitions (15), used values (08+).
+- Typed arithmetic (`10px / 2px`), `calc-size()`, `attr()`, `if()`, CSS custom functions, `image-set()`/`cross-fade()` typing (kept as generic functions), system font keywords in `font`, `font-variant` shorthand, `container` shorthand serialization.
+- Serialization of some shorthands returns "" (`background`, `grid`, `grid-template`, `border-block*`, `border-inline*` as a whole, `container`); their longhands are complete.
+- `element.style` keeps shorthands as written instead of Chromium's longhand-based `cssText`; specified values in `style` are not normalised.
+- Nested `&` two or more levels deep relies on `RuleIndex` parent handling and is not tested; `@media`/`@layer` inside style rules have no dedicated tests.
+- `light-dark()` always takes the light branch; system colours are light-scheme values, mostly not verified.
+- `color-mix()` depending on `currentcolor` is resolved at computed-value time (Chromium may keep the function); not captured.
+- `rem` inside the root element's own `font-size` and `lh` cycles have no dedicated tests. Container units use `StyleEngineOptions`, not real containers.
+- Invalidation recalculates the whole subtree of an element whose style changed.
+- Resolved values are compared with Chromium only for elements without boxes (`display: none` probes).
+
+### Next prompt's prerequisites
+
+- Prompt 07: add the UA sheet with `engine.Add(text, CssOrigin.UserAgent)` (today every element is `display: inline`), supply `StyleEngineOptions.MediaEvaluator`, and compute pseudo-element styles (`RuleMatch.PseudoElement` is currently skipped in `StyleEngine.Cascade`). `StyleEngine.Recalc` collects `<style>` elements but not `<link>`.
+- Prompt 08: implement `IUsedValueProvider` and an `IFontMetrics`.
+- New supported properties: edit `tools/gen-properties/supported.txt` and re-run the generator.

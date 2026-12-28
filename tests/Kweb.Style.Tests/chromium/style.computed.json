@@ -607,7 +607,7 @@
    "text-shadow": "none",
    "transform": "none",
    "transform-origin": "50% 50%",
-   "transition-duration": "0s",
+   "transition-duration": "0.5s",
    "vertical-align": "baseline",
    "width": "auto",
    "word-spacing": "0px",

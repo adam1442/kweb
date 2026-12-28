@@ -1,0 +1,12 @@
+# <case> <element index> <property>  # reason. Unlisted differences and stale entries fail ChromiumReferenceTests.
+style.color 31 background-color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 31 border-top-color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 31 color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 31 outline-color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 34 background-color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 34 border-top-color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 34 color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.color 34 outline-color  # Chromium converts in float32 through XYZ D50; kweb in double (5th-6th significant digit)
+style.math-units 30 margin-left  # ex depends on the metrics of the default font; fallback 0.5em until the text stack exists
+style.math-units 30 text-indent  # ex depends on the metrics of the default font; fallback 0.5em until the text stack exists
+style.math-units 30 width  # ex depends on the metrics of the default font; fallback 0.5em until the text stack exists

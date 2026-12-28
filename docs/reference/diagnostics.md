@@ -106,6 +106,12 @@ formatted with the invariant culture.
 | `KWEB1350` | `css-misplaced-charset` | Warning | `@charset` is only recognised at the very start; dropped elsewhere. |
 | `KWEB2001` | `css-column-combinator-unsupported` | Warning | The column combinator `||` (and `:nth-col()`) is parsed but not supported. |
 | `KWEB2002` | `css-shadow-selector-unsupported` | Warning | `::part()`, `::slotted()`, `:host`, `:host()` are parsed but not supported. |
+| `KWEB2100` | `unknown-property` | Warning | A declaration names a property kweb has no data for; it is ignored. |
+| `KWEB2101` | `property-not-supported` | Warning | A known CSS property that the style engine does not implement; it is ignored. |
+| `KWEB2102` | `invalid-property-value` | Warning | The value does not match the property grammar; the declaration is dropped. |
+| `KWEB2103` | `media-not-evaluated` | Warning | An `@media` rule was skipped because no media evaluator is configured (prompt 07). |
+| `KWEB2104` | `at-rule-not-supported` | Warning | A style sheet at-rule the cascade does not implement was skipped. |
+| `KWEB2105` | `invalid-property-registration` | Warning | An `@property` rule is incomplete or its initial value does not match its syntax. |
 
 ## Reserved by the specification, not yet implemented
 

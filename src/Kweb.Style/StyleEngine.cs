@@ -262,6 +262,12 @@ public sealed class StyleEngine : IDomObserver
             return style.GetPropertyValue(name);
         }
 
+        // Blink reports no transform for an element without a box.
+        if (name == "transform" && !IsRendered(element))
+        {
+            return "none";
+        }
+
         string? Resolve(string n)
         {
             CssValue? v = style.GetValue(n);
@@ -272,12 +278,26 @@ public sealed class StyleEngine : IDomObserver
                 // text-decoration omits a colour that is still currentcolor.
                 CssColorKeyword { Name: "currentcolor" } when name == "text-decoration" => "currentcolor",
                 CssColorKeyword { Name: "currentcolor" } => style.Color.ToString(),
+                CssKeyword { Name: "auto" } when n == "caret-color" => style.Color.ToString(),
                 CssNumber number when n == "line-height" => CssFormat.Number(number.Value * style.FontSize) + "px",
                 _ => v?.Text,
             };
         }
 
         return PropertyRegistry.Find(name) is { IsShorthand: true } ? Shorthands.Serialize(name, Resolve) : Resolve(name) ?? string.Empty;
+    }
+
+    private bool IsRendered(Element element)
+    {
+        for (Element? e = element; e is not null; e = e.ParentElement)
+        {
+            if (_styles.GetValueOrDefault(e)?.GetPropertyValue("display") == "none")
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private bool IsItem(Element element) => element.ParentElement is { } p && _styles.GetValueOrDefault(p)?.GetPropertyValue("display") is "flex" or "inline-flex" or "grid" or "inline-grid";
@@ -891,7 +911,7 @@ public sealed class StyleEngine : IDomObserver
             group[p.Slot] = name switch
             {
                 "font-size" => Computer.FontSize(specified!, context.FontSize, context),
-                "font-weight" => Computer.FontWeight(specified!, ((CssNumber)_parent.GetValue("font-weight")!).Value),
+                "font-weight" => Computer.FontWeight(specified!, (_parent.GetValue("font-weight") as CssNumber)?.Value ?? 400),
                 "color" when specified is CssColorKeyword { Name: "currentcolor" } => Inherit(),
                 _ => Computer.Compute(p, specified!, context, color),
             };

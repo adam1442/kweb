@@ -48,3 +48,10 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] **Event order.** Run the scenarios of `EventTests.cs` in Chrome (capture/bubble at target, listeners added or removed during dispatch, activation with `preventDefault` on a checkbox).
 - [ ] **`dir=auto` with Persian text.** Compare `Directionality` for mixed Persian/Latin content, digits first and punctuation first with Chrome.
 - [ ] **Matching performance.** Run `dotnet run -c Release --project bench/Kweb.Dom.Bench -- --quick` on a developer laptop and compare with `docs/PERF.md`.
+
+## Style engine (prompt 06)
+
+- [ ] **System colours.** In the pinned Chromium, compare `getComputedStyle` of every CSS system colour keyword with the table in `src/Kweb.Style/Values/ColorParser.cs` (only `canvastext`, `linktext`, `buttonface`, `graytext` are covered by a capture), including the dark colour scheme (not modelled).
+- [ ] **Font-relative units.** When the text stack exists, check `ex ch cap ic lh` against Chromium with the bundled fonts (today: fixed fallback ratios).
+- [ ] **Windows.** Chromium values are captured on Linux only.
+- [ ] **Performance.** Run `dotnet run -c Release --project bench/Kweb.Style.Bench` on developer hardware and compare with `docs/PERF.md`.

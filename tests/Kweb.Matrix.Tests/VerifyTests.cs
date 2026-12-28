@@ -42,6 +42,8 @@ public class VerifyTests
     public void A_proven_status_is_accepted_after_compute_and_render_and_stale_files_are_rejected()
     {
         string root = Repo.Scratch();
+        // The synthetic report below proves css:display with the layout cases only; other real cases that link it are left out.
+        Directory.Delete(Path.Combine(root, "tests", "conformance", "cases", "style"), recursive: true);
         MatrixPaths paths = MatrixPaths.ForRoot(root);
         File.WriteAllText(paths.Behaviours, """{ "schema": 1, "behaviours": { "css:display": ["block", "none"] } }""");
         string report = Repo.WriteReport(
