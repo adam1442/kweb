@@ -1,0 +1,22 @@
+# <case id> <element index> <property>   # reason. Entries must stay accurate: a listed difference that disappears fails the test.
+ua.plaintext 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.plaintext 0 margin-top  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.plaintext 0 margin-bottom  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.listing 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.listing 0 margin-top  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.listing 0 margin-bottom  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.xmp 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.xmp 0 margin-top  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.xmp 0 margin-bottom  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.pre 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.pre 0 margin-top  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.pre 0 margin-bottom  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.samp 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.tt 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.kbd 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.code 0 font-size  # Chromium shrinks the default font size to 13px for the generic monospace family (font-size keyword tracking); kweb has no keyword tracking yet
+ua.caption 0 text-align  # Chromium keeps the non-standard value -webkit-center; kweb has no such keyword
+ua.center 0 text-align  # Chromium keeps the non-standard value -webkit-center; kweb has no such keyword
+selectors.state-form 11 text-decoration-line  # Chromium matches :optional on <button>; the HTML Standard lists only input, select and textarea
+selectors.state-form 12 text-decoration-line  # Chromium matches :optional on <button>; the HTML Standard lists only input, select and textarea
+selectors.state-form 5 background-color  # :placeholder-shown needs the form control value state (prompt 16); the state flag is never set by the engine

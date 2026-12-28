@@ -602,9 +602,35 @@ public sealed partial class StyleEngine : IDomObserver
                 }
 
                 var test = new List<Declaration>();
-                Declarations.Add(test, c.Name.StartsWith("--", StringComparison.Ordinal) ? c.Name : c.Name.ToLowerInvariant(), c.Values, false, null);
+                Declarations.Add(test, c.Name.StartsWith("--", StringComparison.Ordinal) ? c.Name : c.Name.ToLowerInvariant(), WithoutImportant(c.Values), false, null);
                 return test.Count > 0;
         }
+    }
+
+    // "(color: red !important)" is a valid @supports test; the priority does not take part in the evaluation.
+    private static ImmutableArray<CssComponentValue> WithoutImportant(ImmutableArray<CssComponentValue> values)
+    {
+        List<CssComponentValue> list = [.. values];
+        while (list.Count > 0 && list[^1] is CssToken { Kind: CssTokenKind.Whitespace })
+        {
+            list.RemoveAt(list.Count - 1);
+        }
+
+        if (list.Count >= 2 && list[^1] is CssToken { Kind: CssTokenKind.Ident } imp && imp.Value.Equals("important", StringComparison.OrdinalIgnoreCase))
+        {
+            int bang = list.Count - 2;
+            while (bang >= 0 && list[bang] is CssToken { Kind: CssTokenKind.Whitespace })
+            {
+                bang--;
+            }
+
+            if (bang >= 0 && list[bang] is CssToken t && t.IsDelim('!'))
+            {
+                list.RemoveRange(bang, list.Count - bang);
+            }
+        }
+
+        return [.. list];
     }
 
     private void RegisterRule(string name, CssDeclarationBlockRuleSyntax block)

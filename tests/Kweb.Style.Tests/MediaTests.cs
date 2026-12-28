@@ -152,4 +152,21 @@ public class MediaTests
         var queries = Kweb.Syntax.Css.CssConditions.ParseMediaQueryList("screen and (min-width: 1px) and (prefers-color-scheme: dark), (400px < height)", null);
         Assert.Equal(["height", "prefers-color-scheme", "type", "width"], MediaQueryEvaluator.FeaturesOf(queries).Order(StringComparer.Ordinal));
     }
+
+    [Theory]
+    [InlineData("(min-width: 300px)", 400, 200, false, true)]
+    [InlineData("(inline-size > 500px)", 400, 200, false, false)]
+    [InlineData("(inline-size > 150px)", 400, 200, true, true)]
+    [InlineData("(block-size = 200px)", 400, 200, false, true)]
+    [InlineData("(300px < width < 500px) and (height <= 200px)", 400, 200, false, true)]
+    [InlineData("(aspect-ratio > 1)", 400, 200, false, true)]
+    [InlineData("(orientation: portrait)", 400, 200, false, false)]
+    [InlineData("not (width < 100px)", 400, 200, false, true)]
+    [InlineData("(prefers-color-scheme: light)", 400, 200, false, false)]
+    [InlineData("(resolution: 1dppx)", 400, 200, false, false)]
+    public void Container_size_queries(string condition, double w, double h, bool vertical, bool expected)
+    {
+        var rule = (Kweb.Syntax.Css.CssContainerRuleSyntax)Kweb.Syntax.Css.CssStylesheetParser.Parse("@container " + condition + " { a { color: red } }").Rules[0];
+        Assert.Equal(expected, MediaQueryEvaluator.EvaluateContainer(rule.Query.Condition!, w, h, vertical) == MediaResult.True);
+    }
 }

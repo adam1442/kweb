@@ -334,4 +334,16 @@ public class UaAndPseudoTests
             Assert.True(expected == (e.GetResolvedValue(t, $"--f{i}") == "y"), names[i] + " expected " + expected);
         }
     }
+
+    [Fact]
+    public void Default_matches_checked_attribute_selected_option_and_first_submit_button()
+    {
+        (Document d, StyleEngine e) = Ua("<form><input id=a type=checkbox checked><input id=b type=checkbox><select><option id=o1>x<option id=o2 selected>y</select>" +
+            "<button id=s1>go</button><button id=s2 type=submit>go</button><button id=r type=reset>r</button></form>", ":default { --d: 1 }");
+        string[] expectedDefault = ["a", "o2", "s1"];
+        foreach (string id in new[] { "a", "b", "o1", "o2", "s1", "s2", "r" })
+        {
+            Assert.Equal(expectedDefault.Contains(id), e.GetResolvedValue(d.GetElementById(id)!, "--d") == "1");
+        }
+    }
 }

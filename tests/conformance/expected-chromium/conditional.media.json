@@ -1,0 +1,57 @@
+{
+ "caseId": "conditional.media",
+ "elements": [
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(255, 0, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(255, 0, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(255, 0, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(255, 0, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(255, 0, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  }
+ ],
+ "engine": "chromium 161.0.8219.4"
+}

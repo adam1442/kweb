@@ -113,19 +113,65 @@ public static class MediaQueryEvaluator
     {
         ArgumentNullException.ThrowIfNull(condition);
         ArgumentNullException.ThrowIfNull(environment);
+        return Evaluate(condition, environment, container: false, vertical: false);
+    }
+
+    /// <summary>
+    /// Evaluates the size conditions of a <c>@container</c> query for a query container of the given content box
+    /// (<c>width</c>, <c>height</c>, <c>inline-size</c>, <c>block-size</c>, <c>aspect-ratio</c>, <c>orientation</c>).
+    /// <c>style()</c> and <c>scroll-state()</c> queries are parsed but evaluate to <see cref="MediaResult.Unknown"/> (not supported yet).
+    /// </summary>
+    /// <param name="condition">The condition of the container query.</param>
+    /// <param name="width">Content-box width of the container in CSS pixels.</param>
+    /// <param name="height">Content-box height of the container in CSS pixels.</param>
+    /// <param name="verticalWritingMode">Whether the container's writing mode is vertical (inline-size is then the height).</param>
+    /// <returns>The result.</returns>
+    public static MediaResult EvaluateContainer(CssCondition condition, double width, double height, bool verticalWritingMode)
+    {
+        ArgumentNullException.ThrowIfNull(condition);
+        return Evaluate(condition, new MediaEnvironment { Width = width, Height = height }, container: true, vertical: verticalWritingMode);
+    }
+
+    private static MediaResult Evaluate(CssCondition condition, MediaEnvironment environment, bool container, bool vertical)
+    {
         switch (condition.Kind)
         {
             case CssConditionKind.Not:
-                return Not(Evaluate(condition.Children[0], environment));
+                return Not(Evaluate(condition.Children[0], environment, container, vertical));
             case CssConditionKind.And:
-                return condition.Children.Aggregate(MediaResult.True, (acc, c) => And(acc, Evaluate(c, environment)));
+                return condition.Children.Aggregate(MediaResult.True, (acc, c) => And(acc, Evaluate(c, environment, container, vertical)));
             case CssConditionKind.Or:
-                return condition.Children.Aggregate(MediaResult.False, (acc, c) => Or(acc, Evaluate(c, environment)));
+                return condition.Children.Aggregate(MediaResult.False, (acc, c) => Or(acc, Evaluate(c, environment, container, vertical)));
             case CssConditionKind.Feature:
-                return EvaluateFeature(condition, environment);
+                return EvaluateFeature(condition, environment, container, vertical);
             default:
                 return MediaResult.Unknown;
         }
+    }
+
+    private static readonly HashSet<string> ContainerFeatures = new(StringComparer.Ordinal) { "width", "height", "inline-size", "block-size", "aspect-ratio", "orientation" };
+
+    // In a container query inline-size and block-size name the container's logical axes.
+    private static string? Normalize(string written, bool container, bool vertical)
+    {
+        if (!container)
+        {
+            return written;
+        }
+
+        string prefix = written.StartsWith("min-", StringComparison.Ordinal) ? "min-" : written.StartsWith("max-", StringComparison.Ordinal) ? "max-" : string.Empty;
+        string bare = written[prefix.Length..];
+        if (!ContainerFeatures.Contains(bare))
+        {
+            return null;
+        }
+
+        return prefix + (bare switch
+        {
+            "inline-size" => vertical ? "height" : "width",
+            "block-size" => vertical ? "width" : "height",
+            _ => bare,
+        });
     }
 
     /// <summary>Collects the names of the features a query list mentions (and <c>type</c> for media types).</summary>
@@ -186,16 +232,21 @@ public static class MediaQueryEvaluator
 
     private static MediaResult Of(bool b) => b ? MediaResult.True : MediaResult.False;
 
-    private static MediaResult EvaluateFeature(CssCondition c, MediaEnvironment env)
+    private static MediaResult EvaluateFeature(CssCondition c, MediaEnvironment env, bool container, bool vertical)
     {
+        if (Normalize(c.Name, container, vertical) is not { } name)
+        {
+            return MediaResult.Unknown;
+        }
+
         switch (c.Form)
         {
             case CssFeatureForm.Boolean:
-                return Boolean(c.Name, env);
+                return Boolean(name, env);
             case CssFeatureForm.Plain:
-                return Plain(c, env);
+                return Plain(c, name, env);
             case CssFeatureForm.Range:
-                return Range(c, env);
+                return Range(c, name, env);
             default:
                 return MediaResult.Unknown;
         }
@@ -260,9 +311,9 @@ public static class MediaQueryEvaluator
         _ => Kind.Integer,
     };
 
-    private static MediaResult Plain(CssCondition c, MediaEnvironment env)
+    private static MediaResult Plain(CssCondition c, string written, MediaEnvironment env)
     {
-        string name = c.Name;
+        string name = written;
         string op = "=";
         if (name.StartsWith("min-", StringComparison.Ordinal))
         {
@@ -421,7 +472,7 @@ public static class MediaQueryEvaluator
     };
 
     // Range syntax: "w >= 400px", "400px <= w", "400px <= w <= 800px", "400px < w < 800px", "w = 400px".
-    private static MediaResult Range(CssCondition c, MediaEnvironment env)
+    private static MediaResult Range(CssCondition c, string name, MediaEnvironment env)
     {
         var operands = new List<List<CssComponentValue>>();
         var ops = new List<string>();
@@ -449,7 +500,7 @@ public static class MediaQueryEvaluator
         }
 
         operands.Add(cur);
-        string name = c.Name;
+        string written = c.Name;
         if (!RangeFeatures.Contains(name))
         {
             return MediaResult.Unknown;
@@ -467,8 +518,8 @@ public static class MediaQueryEvaluator
         {
             List<CssComponentValue> left = operands[i];
             List<CssComponentValue> right = operands[i + 1];
-            bool leftIsName = left is [CssToken { Kind: CssTokenKind.Ident } ln] && ln.Value.Equals(name, StringComparison.OrdinalIgnoreCase);
-            bool rightIsName = right is [CssToken { Kind: CssTokenKind.Ident } rn] && rn.Value.Equals(name, StringComparison.OrdinalIgnoreCase);
+            bool leftIsName = left is [CssToken { Kind: CssTokenKind.Ident } ln] && ln.Value.Equals(written, StringComparison.OrdinalIgnoreCase);
+            bool rightIsName = right is [CssToken { Kind: CssTokenKind.Ident } rn] && rn.Value.Equals(written, StringComparison.OrdinalIgnoreCase);
             MediaResult part;
             if (leftIsName && !rightIsName && TryParseValue(kind, right, out double rv))
             {

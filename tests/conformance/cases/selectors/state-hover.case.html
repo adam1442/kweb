@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.state-hover</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.state-hover",
+  "title": ":hover after moving the pointer over an element",
+  "kind": "style",
+  "features": [
+    "css-pseudo-class:hover"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "color",
+    "background-color"
+  ],
+  "actions": [
+    {
+      "type": "hover",
+      "selector": "#hv"
+    }
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+div { display: block; height: 20px } #hv:hover { color: rgb(0, 128, 0) } #hv-not:hover { color: rgb(255, 0, 0) } #hv:hover + #sib { background-color: rgb(255, 255, 0) } #par:hover { background-color: rgb(0, 0, 255) }
+</style>
+</head>
+<body>
+<div data-p id="par"><div data-p id="hv">hover target</div><div data-p id="sib">sibling</div></div><div data-p id="hv-not">not hovered</div>
+</body>
+</html>

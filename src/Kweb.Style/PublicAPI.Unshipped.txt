@@ -497,6 +497,7 @@ static Kweb.Style.Media.MediaEnvironment.operator !=(Kweb.Style.Media.MediaEnvir
 static Kweb.Style.Media.MediaEnvironment.operator ==(Kweb.Style.Media.MediaEnvironment? left, Kweb.Style.Media.MediaEnvironment? right) -> bool
 static Kweb.Style.Media.MediaQueryEvaluator.Evaluate(Kweb.Syntax.Css.CssCondition! condition, Kweb.Style.Media.MediaEnvironment! environment) -> Kweb.Style.Media.MediaResult
 static Kweb.Style.Media.MediaQueryEvaluator.Evaluate(Kweb.Syntax.Css.CssMediaQuery! query, Kweb.Style.Media.MediaEnvironment! environment) -> Kweb.Style.Media.MediaResult
+static Kweb.Style.Media.MediaQueryEvaluator.EvaluateContainer(Kweb.Syntax.Css.CssCondition! condition, double width, double height, bool verticalWritingMode) -> Kweb.Style.Media.MediaResult
 static Kweb.Style.Media.MediaQueryEvaluator.FeaturesOf(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!> queries) -> System.Collections.Generic.IReadOnlySet<string!>!
 static Kweb.Style.Media.MediaQueryEvaluator.ForEnvironment(Kweb.Style.Media.MediaEnvironment! environment) -> System.Func<Kweb.Syntax.Css.CssMediaRuleSyntax!, bool>!
 static Kweb.Style.Media.MediaQueryEvaluator.Matches(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!> queries, Kweb.Style.Media.MediaEnvironment! environment) -> bool

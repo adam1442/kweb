@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.state-focus</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.state-focus",
+  "title": ":focus, :focus-within and :focus-visible after focusing a text input",
+  "kind": "style",
+  "features": [
+    "css-pseudo-class:focus",
+    "css-pseudo-class:focus-within",
+    "css-pseudo-class:focus-visible"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "color",
+    "background-color",
+    "outline-style",
+    "text-decoration-line"
+  ],
+  "actions": [
+    {
+      "type": "focus",
+      "selector": "#fi"
+    }
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+div { display: block } #fw:focus-within { background-color: rgb(255, 255, 0) } #fi:focus { color: rgb(0, 0, 255) } #fi:focus-visible { text-decoration-line: underline } #other:focus { color: rgb(255, 0, 0) }
+</style>
+</head>
+<body>
+<div data-p id="fw"><input data-p id="fi" type="text"></div><input data-p id="other" type="text">
+</body>
+</html>

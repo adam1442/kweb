@@ -8,13 +8,13 @@ Source: `@webref/css` at-rules.
 |---|---|---|---|---|---|---|
 | [`css-at-rule:font-face`](https://drafts.csswg.org/css-fonts-4/#at-font-face-rule) | P0 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:import`](https://drafts.csswg.org/css-cascade-6/#at-ruledef-import) | P0 | not-supported | 0 |  | no conformance case is linked to this feature |  |
-| [`css-at-rule:media`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-media) | P0 | not-supported | 0 |  | no conformance case is linked to this feature |  |
+| [`css-at-rule:media`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-media) | P0 | not-supported | 1: `conditional.media` |  | 1 linked case(s), 0 passing in kweb runs; not run: conditional.media; no documented behaviour list in behaviours.json, so the feature cannot be supported yet |  |
 | [`css-at-rule:charset`](https://drafts.csswg.org/css-syntax-3/#at-ruledef-charset) | P1 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:keyframes`](https://drafts.csswg.org/css-animations-1/#at-ruledef-keyframes) | P1 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:container`](https://drafts.csswg.org/css-conditional-5/#at-ruledef-container) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:layer`](https://drafts.csswg.org/css-cascade-5/#at-ruledef-layer) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:namespace`](https://drafts.csswg.org/css-namespaces-3/#at-ruledef-namespace) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
-| [`css-at-rule:supports`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-supports) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
+| [`css-at-rule:supports`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-supports) | P2 | not-supported | 1: `conditional.supports` |  | 1 linked case(s), 0 passing in kweb runs; not run: conditional.supports; no documented behaviour list in behaviours.json, so the feature cannot be supported yet |  |
 | [`css-at-rule:-webkit-keyframes`](https://compat.spec.whatwg.org/#at-ruledef--webkit-keyframes) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:annotation`](https://drafts.csswg.org/css-fonts-4/#at-ruledef-font-feature-values-annotation) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:apply`](https://drafts.csswg.org/css-mixins-1/#at-ruledef-apply) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |

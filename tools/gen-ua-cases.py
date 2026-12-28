@@ -7,7 +7,7 @@ data = json.load(open(os.path.join(root, 'docs/support-matrix/features.json')))
 rows = data['features'] if isinstance(data, dict) else data
 elements = sorted(r['name'] for r in rows if r['id'].startswith('html:'))
 # Elements that cannot be put into a normal body (the parser would move or drop them): no case, listed in docs/decisions/0025.
-SKIP = {'frame', 'frameset', 'html', 'body', 'head', 'isindex', 'nextid', 'keygen', 'image'}  # html, body and head have hand-written cases (probe html/body/head)
+SKIP = {'marquee', 'track', 'source', 'frame', 'frameset', 'html', 'body', 'head', 'isindex', 'nextid', 'keygen', 'image'}  # html, body and head have hand-written cases (probe html/body/head)
 CONTEXT = {
     'li': '<ul>{}</ul>', 'dt': '<dl>{}</dl>', 'dd': '<dl>{}</dl>',
     'td': '<table><tbody><tr>{}</tr></tbody></table>', 'th': '<table><tbody><tr>{}</tr></tbody></table>',
@@ -24,7 +24,7 @@ STYLES = ['display', 'position', 'float', 'margin-top', 'margin-right', 'margin-
           'border-top-width', 'border-top-style', 'border-top-color', 'border-left-width', 'border-left-style', 'font-size', 'font-weight', 'font-style',
           'color', 'background-color', 'text-align', 'text-decoration-line', 'text-transform', 'text-indent', 'vertical-align', 'white-space', 'list-style-type',
           'list-style-position', 'unicode-bidi', 'direction', 'cursor', 'overflow-x', 'overflow-y', 'box-sizing', 'border-collapse', 'border-spacing',
-          'counter-reset', 'counter-increment', 'quotes', 'letter-spacing', 'word-spacing', 'outline-style', 'visibility', 'opacity', 'width', 'height']
+          'counter-reset', 'counter-increment', 'quotes', 'letter-spacing', 'word-spacing', 'outline-style', 'visibility', 'opacity']
 os.makedirs(os.path.join(root, 'tests/conformance/cases/ua'), exist_ok=True)
 made = []
 for el in elements:

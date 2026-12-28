@@ -222,6 +222,12 @@ public sealed partial class StyleEngine
             List<(string Name, long Value)> increment = ParseCounters(style.GetPropertyValue("counter-increment"), 1);
             List<(string Name, long Value)> set = ParseCounters(style.GetPropertyValue("counter-set"), 0);
             bool reversed = e.ParentElement is { LocalName: "ol" } po && po.HasAttribute("reversed");
+            // Lists own a list-item counter implicitly (Chromium reports counter-reset: none for them).
+            if (e.IsHtml && e.LocalName is "ol" or "ul" or "menu" or "dir" && !reset.Exists(r => r.Name == "list-item"))
+            {
+                reset.Add(("list-item", 0));
+            }
+
             if (e.LocalName == "ol" && e.IsHtml)
             {
                 int at = reset.FindIndex(r => r.Name == "list-item");
