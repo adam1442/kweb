@@ -71,14 +71,54 @@ internal static partial class CaseRenderer
                 continue;
             }
 
-            foreach (string family in new[] { "Times New Roman", "serif", "sans-serif", "system-ui" })
+            /// <summary>Diagnostic: the unrounded metrics kweb reads for every bundled font, for tracing 1px differences.</summary>
+    /// <param name="file">A case file below the conformance directory.</param>
+    /// <param name="outDirectory">Output directory.</param>
+    /// <returns>True when the bundled fonts were found.</returns>
+    public static bool WriteFontMetrics(string file, string outDirectory)
+    {
+        for (var dir = new DirectoryInfo(Path.GetDirectoryName(Path.GetFullPath(file))!); dir is not null; dir = dir.Parent)
+        {
+            string fonts = Path.Combine(dir.FullName, "fonts");
+            if (!Directory.Exists(fonts))
+            {
+                continue;
+            }
+
+            var shaper = new Kweb.Avalonia.Text.AvaloniaTextShaper();
+            var lines = new List<string> { "font size ascent descent lineGap xHeight" };
+            foreach (string font in Directory.GetFiles(fonts, "*.ttf").Order(StringComparer.Ordinal))
+            {
+                string name = Path.GetFileNameWithoutExtension(font);
+                shaper.AddFace(name, font);
+                var m = shaper.Metrics(shaper.Match(new Kweb.Layout.Text.FontDescription(name, 16), -1), 16);
+                lines.Add(string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{name} 16 {m.Ascent:F3} {m.Descent:F3} {m.LineGap:F3} {m.XHeight:F3}"));
+            }
+
+            File.WriteAllLines(Path.Combine(outDirectory, "font-metrics.txt"), lines);
+            return true;
+        }
+
+        return false;
+    }
+
+    // Chromium on the reference runner resolves its default serif font to Liberation Serif.
+            foreach (string family in new[] { "Times New Roman", "serif" })
+            {
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Regular.ttf"));
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Bold.ttf"), 700);
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Italic.ttf"), italic: true);
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-BoldItalic.ttf"), 700, italic: true);
+            }
+
+            foreach (string family in new[] { "sans-serif", "system-ui" })
             {
                 document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Regular.ttf"));
                 document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Bold.ttf"), 700);
                 document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Italic.ttf"), italic: true);
             }
 
-            document.TextShaper.AddFace("monospace", Path.Combine(fonts, "NotoSansMono-Regular.ttf"));
+            document.TextShaper.AddFace("monospace", Path.Combine(fonts, "LiberationMono-Regular.ttf"));
             return;
         }
     }

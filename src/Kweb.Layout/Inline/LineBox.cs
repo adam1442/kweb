@@ -51,6 +51,8 @@ internal sealed partial class InlineLayout
 
         public required FontFace Face { get; init; }
 
+        public int Kind { get; init; }
+
         public double Left { get; set; }
 
         public double Width { get; set; }
@@ -61,6 +63,8 @@ internal sealed partial class InlineLayout
 
         public StringBuilder Text { get; } = new();
     }
+
+    private sealed record Mark(LayoutBox Box, double X);
 
     private sealed class Atom
     {
@@ -75,19 +79,10 @@ internal sealed partial class InlineLayout
         public double Shift { get; set; }
     }
 
-    // Blink FontMetrics: ascent and descent are rounded separately; on Linux a rounded-down descent borrows from the ascent.
-    private static (double Ascent, double Descent) Round(FontMetricsData metrics)
-    {
-        double ascent = Math.Round(metrics.Ascent, MidpointRounding.AwayFromZero);
-        double descent = Math.Round(metrics.Descent, MidpointRounding.AwayFromZero);
-        if (descent < metrics.Descent && ascent >= 1)
-        {
-            descent++;
-            ascent--;
-        }
-
-        return (ascent, descent);
-    }
+    // Blink FontMetrics rounds ascent and descent separately. Its Linux "borrow 1px from the ascent" rule needs subpixel
+    // positioning, which the reference Chromium does not report (measured with ua.img, ADR-0029).
+    private static (double Ascent, double Descent) Round(FontMetricsData metrics) =>
+        (Math.Round(metrics.Ascent, MidpointRounding.AwayFromZero), Math.Round(metrics.Descent, MidpointRounding.AwayFromZero));
 
     /// <summary>The baseline of an otherwise empty line of a container, from its strut.</summary>
     public static LayoutUnit StrutBaseline(ITextShaper shaper, LayoutBox box)
@@ -162,10 +157,10 @@ internal sealed partial class InlineLayout
 
         foreach (Item item in open)
         {
-            current = Open(item, false);
+            current = Open(item, item.Box.Style.TextStyle.CloneDecorationBreak);
             if (item.Box.Style.TextStyle.CloneDecorationBreak)
             {
-                x += Edge(item.Box, true) - Sizing.Margins(item.Box, space.ContainingWidth).Left.ToDouble();
+                x += Edge(item.Box, true);
             }
         }
 
@@ -178,7 +173,7 @@ internal sealed partial class InlineLayout
 
         double visibleRight = x;
         int spaces = 0, pendingSpaces = 0;
-        bool content = false;
+        bool content = false, inked = false;
         for (int i = line.Start; i < line.End; i++)
         {
             Item item = _items[i];
@@ -200,6 +195,7 @@ internal sealed partial class InlineLayout
                 case ItemKind.Atomic:
                     run = null;
                     real = true;
+                    content = true;
                     var atom = new Atom { Item = item, Left = x };
                     atoms.Add(atom);
                     current.Content.Add(atom);
@@ -210,11 +206,9 @@ internal sealed partial class InlineLayout
                     break;
                 case ItemKind.Break:
                     real = true;
-                    if (item.Box.Kind == BoxKind.LineBreak)
-                    {
-                        // A br has a zero-width box of the current font.
-                        _fragments.Add(BreakFragment(item.Box, x));
-                    }
+                    // A br or preserved newline is a zero-width box of the current font.
+                    current.Content.Add(new Mark(item.Box, x));
+                    run = null;
 
                     break;
                 case ItemKind.Text:
@@ -227,9 +221,11 @@ internal sealed partial class InlineLayout
                     content = true;
                     bool hyphen = item.Char == '\u00AD' && i >= visibleEnd - 1 && line.End < _items.Count;
                     double advance = item.Char == '\t' ? TabAdvance(item, x) : hyphen ? HyphenWidth(item) : item.Advance;
-                    if (run is null || run.Box != item.Box || run.Face != item.Face)
+                    int kind = item.Char == '\t' ? 1 : hyphen ? 2 : i >= visibleEnd && !item.Collapsible ? 3 : item.Char == ' ' && !item.Collapsible && item.Box.Style.TextStyle.Wrap && !inked ? 4 : 0;
+                    inked |= item.Char != ' ';
+                    if (run is null || run.Box != item.Box || run.Face != item.Face || run.Kind != kind || kind is 1 or 2)
                     {
-                        run = new Run { Box = item.Box, Face = item.Face!, Left = x };
+                        run = new Run { Box = item.Box, Face = item.Face!, Left = x, Kind = kind };
                         runs.Add(run);
                         current.Content.Add(run);
                     }
@@ -288,7 +284,7 @@ internal sealed partial class InlineLayout
             if (current.HasEnd)
             {
                 x += Edge(current.Box, false);
-                current.Right = x;
+                current.Right = x - Sizing.Margins(current.Box, space.ContainingWidth).Right.ToDouble();
                 visibleRight = x;
             }
 
@@ -345,6 +341,10 @@ internal sealed partial class InlineLayout
                     double lineHeight = box.Style.TextStyle.LineHeight ?? (CreateSpan(shaper, box, null) is { } own ? own.Ascent + own.Descent : 0);
                     shift = atom.Shift = align == "baseline" ? 0 : Shift(align, span, atom.Ascent, atom.Descent, lineHeight);
                     (childAscent, childDescent) = (atom.Ascent, atom.Descent);
+                }
+                else if (child is Mark)
+                {
+                    continue;
                 }
                 else
                 {
@@ -465,9 +465,8 @@ internal sealed partial class InlineLayout
                 {
                     atom.Left += shift;
                 }
-                else
+                else if (child is Run run)
                 {
-                    var run = (Run)child;
                     run.Left += shift;
                     double inside = 0;
                     var starts = run.Characters.Select(c => c.X).ToList();
@@ -531,16 +530,11 @@ internal sealed partial class InlineLayout
         }
     }
 
-    private Fragment BreakFragment(LayoutBox box, double x)
-    {
-        Span span = CreateSpan(shaper, box, null);
-        return new Fragment
-        {
-            Element = box.Element,
-            Kind = BoxKind.LineBreak,
-            Rect = new LayoutRect(LayoutUnit.FromDouble(x), LayoutUnit.Zero, LayoutUnit.Zero, LayoutUnit.FromDouble(span.TextAscent + span.TextDescent)),
-        };
-    }
+    // Blink creates no box fragment for an inline element without box decorations; its rects are those of its content.
+    private static bool HasDecoration(LayoutBox box) => box.Style.Computed is { } style
+        && (style.GetPropertyValue("background-color") is not ("rgba(0, 0, 0, 0)" or "transparent")
+            || style.GetPropertyValue("background-image") != "none" || style.GetPropertyValue("position") != "static"
+            || style.GetPropertyValue("outline-style") != "none" || style.GetPropertyValue("box-shadow") != "none");
 
     private List<Fragment> Emit(Span span, LayoutUnit originX, LayoutUnit originY, double offset, LayoutUnit lineTop)
     {
@@ -568,7 +562,20 @@ internal sealed partial class InlineLayout
                     Border = border,
                     Padding = padding,
                     Children = [.. Emit(inner, left, top, offset, lineTop)],
+                    IsCulled = border == default && padding == default && margins == default && !HasDecoration(box),
                     ScrollableOverflow = new LayoutRect(LayoutUnit.Zero, LayoutUnit.Zero, width, height),
+                });
+            }
+            else if (child is Mark mark)
+            {
+                Span at = CreateSpan(shaper, mark.Box, null);
+                LayoutUnit left = LayoutUnit.FromDouble(mark.X + offset);
+                LayoutUnit top = lineTop + LayoutUnit.FromDouble(span.Baseline - at.TextAscent);
+                result.Add(new Fragment
+                {
+                    Element = mark.Box.Kind == BoxKind.LineBreak ? mark.Box.Element : null,
+                    Kind = BoxKind.LineBreak,
+                    Rect = new LayoutRect(left - originX, top - originY, LayoutUnit.Zero, LayoutUnit.FromDouble(at.TextAscent + at.TextDescent)),
                 });
             }
             else if (child is Atom atom)
@@ -600,6 +607,7 @@ internal sealed partial class InlineLayout
                     Kind = BoxKind.Text,
                     Rect = new LayoutRect(left - originX, top - originY, width, height),
                     ScrollableOverflow = new LayoutRect(LayoutUnit.Zero, LayoutUnit.Zero, width, height),
+                    IsHanging = run.Kind == 3,
                     Content = new TextContent
                     {
                         Source = run.Box.Source,

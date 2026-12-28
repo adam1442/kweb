@@ -327,7 +327,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
             (size.Width - s.Border.Horizontal - barWidth).ClampNegativeToZero(),
             (size.Height - s.Border.Vertical - barHeight).ClampNegativeToZero());
         LayoutUnit right = paddingBox.Right, bottom = paddingBox.Bottom;
-        foreach (Fragment child in children)
+        foreach (Fragment child in children.SelectMany(Scrollable))
         {
             LayoutRect r = child.IsScrollContainer || child.ContainsPaint
                 ? new LayoutRect(child.Rect.X, child.Rect.Y, child.Rect.Width, child.Rect.Height)
@@ -351,6 +351,11 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
 
         return new LayoutRect(paddingBox.X, paddingBox.Y, right - paddingBox.X, bottom - paddingBox.Y);
     }
+
+    // Culled inline boxes contribute their content; hanging spaces contribute nothing.
+    private static IEnumerable<Fragment> Scrollable(Fragment fragment) => fragment.IsHanging ? []
+        : fragment.IsCulled ? fragment.Children.SelectMany(Scrollable).Select(c => c.MoveTo(c.Rect.X + fragment.Rect.X, c.Rect.Y + fragment.Rect.Y, c.Margin))
+        : [fragment];
 
     private static Fragment Create(LayoutBox box, LayoutSize size, BoxStrut padding, ImmutableArray<Fragment> children, LayoutUnit barWidth, LayoutUnit barHeight, LayoutRect overflow, LayoutUnit? baseline, LayoutUnit? lastBaseline = null) => new()
     {

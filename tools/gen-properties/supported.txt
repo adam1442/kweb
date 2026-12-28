@@ -34,3 +34,5 @@ columns column-width column-count column-height column-fill column-span column-r
 cursor pointer-events user-select caret-color accent-color content quotes counter-reset counter-increment counter-set
 scroll-behavior filter backdrop-filter clip-path mix-blend-mode isolation will-change appearance resize
 container container-type container-name
+text-wrap text-wrap-style -webkit-line-clamp max-lines box-decoration-break font-kerning font-variant-ligatures font-variant-numeric font-feature-settings
+text-underline-position text-decoration-skip-ink -webkit-text-stroke -webkit-text-stroke-width -webkit-text-stroke-color

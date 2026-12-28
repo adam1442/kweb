@@ -167,6 +167,9 @@ jobs:
       - name: render all cases
         run: dotnet run --project src/Kweb.Conformance.Runner -c Release --no-build -- --cases tests/conformance/cases --out artifacts/kweb
         timeout-minutes: 10
+      - name: font metrics diagnostic
+        shell: bash
+        run: cat artifacts/kweb/font-metrics.txt | tee -a "$GITHUB_STEP_SUMMARY"
       - name: render again (determinism)
         run: dotnet run --project src/Kweb.Conformance.Runner -c Release --no-build -- --cases tests/conformance/cases --out artifacts/kweb-again
         timeout-minutes: 10

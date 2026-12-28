@@ -135,28 +135,22 @@ public static class FragmentDump
                 continue;
             }
 
-            var lines = new List<(double Top, double Height, StringBuilder Text, double[] Edges)>();
+            var lines = new List<(double Top, double Height, int[] Source, double[] Edges)>();
             foreach ((Fragment fragment, LayoutUnit x, LayoutUnit y) in geometry.TextFragments(text))
             {
                 double top = y.ToDouble(), height = fragment.Rect.Height.ToDouble();
                 if (lines.Count == 0 || Math.Abs(top - lines[^1].Top) > height / 2)
                 {
-                    lines.Add((top, height, new StringBuilder(), [double.MaxValue, double.MinValue, top, top + height]));
+                    lines.Add((top, height, [int.MaxValue, -1], [double.MaxValue, double.MinValue, top, top + height]));
                 }
 
-                (_, _, StringBuilder content, double[] edges) = lines[^1];
-                int previous = -1;
-                foreach (Text.PlacedCharacter c in fragment.Content!.Characters)
+                (_, _, int[] source, double[] edges) = lines[^1];
+                // Collapsed characters inside a line stay in the range's text, so take the whole source span.
+                foreach (Text.PlacedCharacter c in fragment.Content!.Characters.Where(c => c.SourceOffset >= 0))
                 {
-                    if (c.SourceOffset < 0 || c.SourceOffset == previous)
-                    {
-                        continue;
-                    }
-
-                    previous = c.SourceOffset;
-                    char value = text.Data[c.SourceOffset];
-                    content.Append(value);
-                    if (!char.IsWhiteSpace(value) && c.Width > 0)
+                    source[0] = Math.Min(source[0], c.SourceOffset);
+                    source[1] = Math.Max(source[1], c.SourceOffset);
+                    if (!char.IsWhiteSpace(text.Data[c.SourceOffset]) && c.Width > 0)
                     {
                         double left = x.ToDouble() + c.X;
                         edges[0] = Math.Min(edges[0], left);
@@ -167,11 +161,11 @@ public static class FragmentDump
                 }
             }
 
-            foreach ((_, _, StringBuilder content, double[] e) in lines.Where(l => l.Edges[0] <= l.Edges[1]))
+            foreach ((_, _, int[] span, double[] e) in lines.Where(l => l.Edges[0] <= l.Edges[1]))
             {
                 json.WriteStartObject();
                 json.WriteNumber("node", index);
-                json.WriteString("text", content.ToString().Trim());
+                json.WriteString("text", text.Data[span[0]..(span[1] + 1)].Trim());
                 json.WritePropertyName("rect");
                 json.WriteStartObject();
                 json.WriteNumber("x", Math.Round(e[0], 4));

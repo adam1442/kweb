@@ -78,8 +78,12 @@ public sealed class ElementGeometry
     /// <param name="element">The element.</param>
     /// <returns>The rectangles.</returns>
     public IReadOnlyList<LayoutRect> ClientRects(Element element) => _map.TryGetValue(element, out List<Placed>? list)
-        ? [.. list.Select(p => new LayoutRect(p.X, p.Y, p.Fragment.Rect.Width, p.Fragment.Rect.Height))]
+        ? [.. list.SelectMany(Rects)]
         : [];
+
+    private static IEnumerable<LayoutRect> Rects(Placed p) => p.Fragment.IsCulled && p.Fragment.Children.Length > 0
+        ? p.Fragment.Children.SelectMany(c => Rects(new Placed(c, p.X + c.Rect.X, p.Y + c.Rect.Y)))
+        : [new LayoutRect(p.X, p.Y, p.Fragment.Rect.Width, p.Fragment.Rect.Height)];
 
     /// <summary><c>getBoundingClientRect()</c>.</summary>
     /// <param name="element">The element.</param>
@@ -123,6 +127,11 @@ public sealed class ElementGeometry
         }
 
         Placed p = list[0];
+        if (p.Fragment.Kind == BoxKind.LineBreak)
+        {
+            return default;
+        }
+
         LayoutRect bounds = BoundingRect(element);
         LayoutUnit left = p.X, top = p.Y;
         Element? parent = OffsetParent(element);
@@ -211,6 +220,14 @@ public sealed class ElementGeometry
                 "padding-left" => f.Padding.Left,
                 _ => null,
             };
+            // Specified lengths of margins and paddings are reported unsnapped (21.44px, not the 1/64 layout value).
+            if ((name.StartsWith("margin", StringComparison.Ordinal) || name.StartsWith("padding", StringComparison.Ordinal))
+                && _tree.Styles.GetResolvedValue(element, name) is { } computed && computed.EndsWith("px", StringComparison.Ordinal)
+                && used is { } snapped && Math.Abs(Boxes.TextStyle.Px(computed, double.MaxValue) - snapped.ToDouble()) < 1.0 / 32)
+            {
+                return computed;
+            }
+
             if (used is { } u)
             {
                 return u.ToDouble().ToString("G6", CultureInfo.InvariantCulture) + "px";

@@ -190,7 +190,7 @@ public sealed class AvaloniaTextShaper : ITextShaper
         // Chromium synthesizes bold for requests of 600 and above on a face lighter than that, and oblique for italic.
         bool bold = font.Weight >= 600 && weight < 600, oblique = font.Italic && !italic;
         string key = $"{identity}|{bold}|{oblique}";
-        if (!Typefaces.TryGetValue(key, out Loaded? loaded))
+        if (!Typefaces.TryGetValue(key, out Loaded? loaded) && !Typefaces.TryGetValue(identity, out loaded))
         {
             using Stream? stream = open();
             if (stream is null || skia() is not { } typeface || SharedLoader.Load(stream) is not { } glyphs)
@@ -198,8 +198,10 @@ public sealed class AvaloniaTextShaper : ITextShaper
                 return null;
             }
 
-            Typefaces[key] = loaded = new Loaded(typeface, glyphs);
+            Typefaces[identity] = loaded = new Loaded(typeface, glyphs);
         }
+
+        Typefaces[key] = loaded;
 
         return new KwebFace(key, new SkiaTypeface(loaded.Skia), bold, oblique);
     }

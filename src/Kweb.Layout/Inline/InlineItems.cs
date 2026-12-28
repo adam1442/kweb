@@ -54,8 +54,28 @@ internal static class InlineItems
         var state = new Collapser();
         Append(container, items, state);
         Shape(items, shaper);
+        InsideMarkers(items);
         Breaks(items);
         return items;
+    }
+
+    // Blink draws disc, circle and square markers as a symbol box: margin -1px, width (ascent*2/3+1)/2+2, margin 1em.
+    private static void InsideMarkers(List<Item> items)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            LayoutBox box = items[i].Box;
+            if (items[i].Kind == ItemKind.Open && box.Pseudo == Kweb.Style.PseudoElementKind.Marker
+                && string.Concat(box.Children.Select(c => c.Text)).Trim() is "\u2022" or "\u25E6" or "\u25AA" or "\u25FE")
+            {
+                bool first = true;
+                for (int k = i + 1; k < items.Count && items[k].Kind != ItemKind.Close; k++)
+                {
+                    items[k].Advance = first ? items[k].Box.Style.TextStyle.Font.Size + 7 : 0;
+                    first = false;
+                }
+            }
+        }
     }
 
     private sealed class Collapser
@@ -195,6 +215,7 @@ internal static class InlineItems
                     'i' when turkic => "\u0130",
                     'ß' when transform == "uppercase" => "SS",
                     'ß' => "Ss",
+                    '\u0131' => "I",
                     _ => char.ToUpperInvariant(c).ToString(),
                 };
             case "lowercase":

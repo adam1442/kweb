@@ -40,10 +40,11 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
         int position = 0, number = 0;
         var open = new List<Item>();
         var placedFloats = new HashSet<Item>();
+        LayoutUnit? clamped = null;
         while (position < _items.Count)
         {
             double indent = Indent(number == 0 || (_style.IndentEachLine && previousForced));
-            Line line = NextLine(position, ref top, available, indent, placedFloats);
+            Line line = NextLine(position, ref top, available, indent, placedFloats, open);
             bool clamp = _style.LineClamp > 0 && number + 1 == _style.LineClamp && line.End < _items.Count;
             (LayoutUnit height, LayoutUnit? baseline) = Place(line, open, clamp);
             if (baseline is { } b)
@@ -54,16 +55,17 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
                 top += height;
                 number++;
                 previousForced = line.Forced;
+                if (clamp)
+                {
+                    clamped = top;
+                    last = b;
+                }
             }
 
             position = line.End;
-            if (clamp)
-            {
-                break;
-            }
         }
 
-        return new InlineResult(_fragments, top, first, last, hasLines);
+        return new InlineResult(_fragments, clamped ?? top, first, last, hasLines);
     }
 
     private double Indent(bool firstLine)
@@ -108,19 +110,29 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
         TextStyle style = item.Box.Style.TextStyle;
         double spaceWidth = shaper.Shape(" ", item.Face!, style.Font.Size, []).Sum(g => g.Advance) + style.LetterSpacing + style.WordSpacing;
         double stop = style.TabSizeIsLength ? style.TabSize : style.TabSize * spaceWidth;
-        return stop <= 0 ? 0 : ((Math.Floor((x + Epsilon) / stop) + 1) * stop) - x;
+        if (stop <= 0)
+        {
+            return 0;
+        }
+
+        // css-text-3 4.2: a stop closer than 0.5ch is skipped.
+        double half = shaper.Shape("0", item.Face!, style.Font.Size, []).Sum(g => g.Advance) / 2;
+        double distance = ((Math.Floor((x + Epsilon) / stop) + 1) * stop) - x;
+        return distance < half ? distance + stop : distance;
     }
 
     private double HyphenWidth(Item item) => shaper.Shape("\u2010", item.Face!, item.Box.Style.TextStyle.Font.Size, []).Sum(g => g.Advance);
 
     /// <summary>Greedy line filling; spaces at the end of a line hang and do not count.</summary>
-    private Line NextLine(int start, ref LayoutUnit top, double width, double indent, HashSet<Item> placedFloats)
+    private Line NextLine(int start, ref LayoutUnit top, double width, double indent, HashSet<Item> placedFloats, List<Item>? open = null)
     {
+        // As in Blink, continued box-decoration-break: clone boxes take room with their start edges only.
+        List<Item> cloned = [.. (open ?? []).Where(i => i.Box.Style.TextStyle.CloneDecorationBreak)];
         LayoutUnit probe = LayoutUnit.FromDouble(StrutLineHeight());
         while (true)
         {
             (double left, double available, LayoutUnit next, bool floats) = Band(top, probe, width);
-            double used = indent;
+            double used = indent + cloned.Sum(i => Edge(i.Box, true));
             bool content = false, restart = false;
             int k = start;
             while (k < _items.Count)

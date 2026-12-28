@@ -118,6 +118,12 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
             return;
         }
 
+        // An embed without a resource has no box, as in Chromium.
+        if (name == "embed" && !element.HasAttribute("src") && !element.HasAttribute("type"))
+        {
+            return;
+        }
+
         if (name is "br" or "wbr")
         {
             result.Add(new LayoutBox(name == "br" ? BoxKind.LineBreak : BoxKind.WordBreak, style, element));
@@ -133,7 +139,8 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
 
         bool inline = style.Display is "inline" or "inline flow" or "ruby" or "ruby-text";
         var box = new LayoutBox(inline ? BoxKind.Inline : BoxKind.Block, style, element);
-        List<LayoutBox> children = Collect(element, style, depth);
+        // The options of a select live in its widget, not in the box tree (form control rendering is prompt 16).
+        List<LayoutBox> children = name == "select" ? [] : Collect(element, style, depth);
         if (inline)
         {
             SplitInline(box, children, result);

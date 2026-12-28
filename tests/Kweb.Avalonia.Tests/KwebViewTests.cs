@@ -26,7 +26,7 @@ public sealed class TestApp : Application
 public sealed class KwebViewTests
 {
     // Not disposed: see ADR-0027.
-    private static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(TestApp));
+    internal static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(TestApp));
 
     private static readonly Dictionary<string, string> Primitives = new(StringComparer.Ordinal)
     {

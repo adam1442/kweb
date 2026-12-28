@@ -46,6 +46,11 @@ internal static class Program
 #pragma warning restore CA1031
         }
 
+        if (files.Length > 0)
+        {
+            await session.Dispatch(() => CaseRenderer.WriteFontMetrics(files[0], output), CancellationToken.None).ConfigureAwait(false);
+        }
+
         await Console.Out.WriteLineAsync($"{files.Length} case(s), {failures} failure(s)").ConfigureAwait(false);
         await Console.Out.FlushAsync().ConfigureAwait(false);
         Environment.Exit(failures == 0 && files.Length > 0 ? 0 : 1);

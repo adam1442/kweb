@@ -471,3 +471,5 @@ static Kweb.Layout.Text.TextDecoration.operator ==(Kweb.Layout.Text.TextDecorati
 ~override Kweb.Layout.Text.ShapedGlyph.ToString() -> string
 Kweb.Layout.Dump.ElementGeometry.TextFragments(Kweb.Dom.Text! node) -> System.Collections.Generic.IReadOnlyList<(Kweb.Layout.Fragment! Fragment, Kweb.Layout.LayoutUnit X, Kweb.Layout.LayoutUnit Y)>!
 Kweb.Layout.Text.TextContent.Symbol.get -> string?
+Kweb.Layout.Fragment.IsCulled.get -> bool
+Kweb.Layout.Fragment.IsHanging.get -> bool

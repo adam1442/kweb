@@ -137,6 +137,11 @@ internal static class Shorthands
             "transition" => Layers(longhands, v, ["transition-duration", "transition-delay", "transition-timing-function", "transition-behavior", "transition-property"]),
             "animation" => Layers(longhands, v, ["animation-duration", "animation-delay", "animation-timing-function", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-name", "animation-timeline"]),
             "white-space" => WhiteSpace(longhands, v),
+
+            // Only the line count of the legacy property is kept; block-ellipsis and continue stay initial.
+            "-webkit-line-clamp" => v is [CssToken { Kind: CssTokenKind.Number or CssTokenKind.Ident }]
+                ? new(StringComparer.Ordinal) { ["max-lines"] = v[0] is CssToken { Kind: CssTokenKind.Number } ? v : Tokens("auto") }
+                : null,
             "grid-row" or "grid-column" => GridLines(longhands, v, 2),
             "grid-area" => GridLines(longhands, v, 4),
             "grid-template" => GridTemplate(v),

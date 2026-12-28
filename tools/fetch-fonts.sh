@@ -21,6 +21,12 @@ installed=(
   "OFL-NotoSans.txt|cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
   "OFL-NotoSansMono.txt|cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
   "OFL-Vazirmatn.txt|17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+  "LiberationSerif-Regular.ttf|058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74"
+  "LiberationSerif-Bold.ttf|d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce"
+  "LiberationSerif-Italic.ttf|0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e"
+  "LiberationSerif-BoldItalic.ttf|f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7"
+  "LiberationMono-Regular.ttf|f2b83c763e8afd21709333370bed4774337fae82267937e2b5aea7e2fbd922c1"
+  "OFL-Liberation.txt|93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b"
 )
 
 noto_sans_zip="https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip"
@@ -65,4 +71,10 @@ cp "$tmp/Vazirmatn-Regular.ttf" "$dest/"
 cp "$tmp/ns/OFL.txt" "$dest/OFL-NotoSans.txt"
 cp "$tmp/nsm/OFL.txt" "$dest/OFL-NotoSansMono.txt"
 cp "$tmp/OFL-Vazirmatn.txt" "$dest/OFL-Vazirmatn.txt"
+# Liberation 2.1.5: what Chromium on the Linux CI runner resolves "Times New Roman" to (ADR-0029).
+fetch "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz" "$tmp/lib.tgz"
+verify_file "$tmp/lib.tgz" "7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0"
+tar xzf "$tmp/lib.tgz" -C "$tmp"
+for f in LiberationSerif-Regular LiberationSerif-Bold LiberationSerif-Italic LiberationSerif-BoldItalic LiberationMono-Regular; do cp "$tmp/liberation-fonts-ttf-2.1.5/$f.ttf" "$dest/"; done
+cp "$tmp/liberation-fonts-ttf-2.1.5/LICENSE" "$dest/OFL-Liberation.txt"
 check_installed

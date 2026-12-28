@@ -49,6 +49,12 @@ public sealed class Fragment
     /// <summary>Last baseline relative to the border box top (the baseline of an inline-block); null when there is none.</summary>
     public LayoutUnit? LastBaseline { get; internal init; }
 
+    /// <summary>An inline box without decorations: <c>getClientRects</c> reports its content instead.</summary>
+    public bool IsCulled { get; internal init; }
+
+    /// <summary>Preserved spaces hanging past the end of a line; they do not add scrollable overflow.</summary>
+    public bool IsHanging { get; internal init; }
+
     /// <summary>Glyphs and characters of a text fragment.</summary>
     public Text.TextContent? Content { get; internal init; }
 

@@ -98,6 +98,13 @@ T("font_mixed-families", para("<span>sans <span style=\"font-family:'Noto Sans M
 T("font_synthetic", para("<span style=\"font-family:'Noto Sans Mono';font-weight:bold;font-style:italic\">synthetic styles</span>", width=300), ["css:font-weight#keyword"])
 T("font_kerning-none", para("<span>AVATAR To Wa</span>", "font-kerning:none;font-size:32px;line-height:40px", 300), ["css:font-kerning#none"])
 
+# line-height: normal measures ascent + descent + lineGap of every other bundled face in both engines
+for name, fam, extra, file in [("vazirmatn", "Vazir Test", "", "Vazirmatn-Regular"), ("bold", "Noto Sans", "font-weight:bold", None),
+                               ("italic", "Noto Sans", "font-style:italic", None), ("liberation", "Lib Test", "", "LiberationSerif-Regular")]:
+    face = f'@font-face {{ font-family: "{fam}"; src: url("../../fonts/{file}.ttf"); }}' if file else ""
+    case("text", f"metrics_face-{name}", "".join(f'<p id="p{s}" style="font-size:{s}px;line-height:normal"><span>Hgxp fi {s}</span></p>' for s in [11, 16, 27]),
+         css=face + f' p {{ font-family: "{fam}"; {extra} }}', probes=["#p11 span", "#p16 span", "#p27 span"], features=["css:line-height#normal"])
+
 # inline boxes
 BOX = "span { border: 2px solid #06c; padding: 1px 6px; margin: 0 3px; background: #def; }"
 I("box_edges", para("before <span>inline box with edges</span> after", width=300), ["css:padding#length"], css=BOX)
