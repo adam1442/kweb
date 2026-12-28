@@ -327,7 +327,7 @@ internal sealed partial class FlexAlgorithm
         {
             if (it.Box.Kind == BoxKind.Replaced)
             {
-                return Sizing.Replaced(it.Box, ItemSpace(null), it.BorderPadding).Width;
+                return WithoutMainLimits(it, () => Sizing.Replaced(it.Box, ItemSpace(null), it.BorderPadding).Width);
             }
 
             if (s.AspectRatio is > 0 && DefiniteCrossSizeOf(it) is { } cross)
@@ -346,10 +346,26 @@ internal sealed partial class FlexAlgorithm
                 return Sizing.HeightFromRatio(s, width, it.BorderPadding);
             }
 
-            return Sizing.Replaced(it.Box, ItemSpace(null, width), it.BorderPadding).Height;
+            return WithoutMainLimits(it, () => Sizing.Replaced(it.Box, ItemSpace(null, width), it.BorderPadding).Height);
         }
 
         return ColumnAutoHeight(it);
+    }
+
+    /// <summary>The flex base size ignores the item's own minimum and maximum main size (they clamp the hypothetical size instead).</summary>
+    private static LayoutUnit WithoutMainLimits(Item it, Func<LayoutUnit> measure)
+    {
+        LayoutBox box = it.Box;
+        LayoutStyle saved = box.Style;
+        box.Style = saved with { MinWidth = CssSize.Auto, MaxWidth = new CssSize(SizeKind.None), MinHeight = CssSize.Auto, MaxHeight = new CssSize(SizeKind.None) };
+        try
+        {
+            return measure();
+        }
+        finally
+        {
+            box.Style = saved;
+        }
     }
 
     /// <summary>The border-box cross size of a row item when it is definite before layout (a specified height, or stretching into a definite line).</summary>

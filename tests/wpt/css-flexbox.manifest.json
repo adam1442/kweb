@@ -1,0 +1,901 @@
+{
+  "suite": "css/css-flexbox",
+  "commit": "5967c3ce7f835c31e52b70f2e44d758095873353",
+  "license": "BSD-3-Clause, (c) web-platform-tests contributors",
+  "importer": "tools/wpt-import (check-layout-th.js annotations: data-expected-*, data-offset-*, data-total-*)",
+  "note": "A test is excluded only for what it uses (text needs the font stack the unit-test host does not load, writing modes, external fonts, replaced/form/table elements, scripts, positioning), never for its result. Excluded tests are still covered where possible by tests/conformance/cases/flex against Chromium.",
+  "included": [
+    "css/css-flexbox/a",
+    "css/css-flexbox/a",
+    "css/css-flexbox/a",
+    "css/css-flexbox/a",
+    "css/css-flexbox/a",
+    "css/css-flexbox/a",
+    "css/css-flexbox/f",
+    "css/css-flexbox/f",
+    "css/css-flexbox/f",
+    "css/css-flexbox/f",
+    "css/css-flexbox/i",
+    "css/css-flexbox/i",
+    "css/css-flexbox/i",
+    "css/css-flexbox/o",
+    "css/css-flexbox/p",
+    "css/css-flexbox/p",
+    "css/css-flexbox/p",
+    "css/css-flexbox/t"
+  ],
+  "excluded": [
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/abspos-descendent-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-content-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-002.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-003.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-004.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-005.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-006.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-007.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-008.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-rtl-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-rtl-002.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-rtl-003.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-rtl-004.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-vertWM-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-vertWM-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-vertWM-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-align-self-vertWM-004.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-002.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-003.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-004.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-005.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-006.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-007.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-008.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-rtl-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-rtl-002.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-vertWM-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/flex-abspos-staticpos-justify-content-vertWM-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-004.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-012.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-013.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "bspos/position-absolute-015.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-content-wmvert-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-content-wrap-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-content-wrap-002.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-content-wrap-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-content-wrap-005.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-horz.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-lr-flexbox-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-lr-grid-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-lr-items.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-lr-table-item.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-rl-flexbox-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-rl-grid-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-rl-items.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert-rl-table-item.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-column-vert.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-row-horz.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-row-vert.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-lr-column-horz-flexbox-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-lr-column-horz-grid-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-lr-column-horz-items.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-lr-column-horz-table-item.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-rl-column-horz-flexbox-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-rl-column-horz-grid-item.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-rl-column-horz-items.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-items-baseline-vert-rl-column-horz-table-item.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-self-014.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lign-self-baseline-with-flex-wrap.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-004.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-005.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-006.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-007.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-fieldset-001.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-fieldset-002.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-fieldset-003.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-flex-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-flex-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-flex-003.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-flex-004.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-grid-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-grid-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-grid-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-line-clamp-001.tentative.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-line-clamp-002.tentative.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-line-clamp-003.tentative.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-multicol-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-multicol-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-multicol-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-overflow-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-overflow-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-overflow-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-table-001.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-table-002.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-align-baseline-table-003.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/flex-content-alignment-with-abspos-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/a",
+      "reason": "lignment/multiline-align-self.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/b",
+      "reason": "alance/balance-negative-margin-002.html: uses flex-wrap: balance (css-flexbox-2, not implemented)"
+    },
+    {
+      "path": "css/css-flexbox/b",
+      "reason": "ox-sizing-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/b",
+      "reason": "ox-sizing-min-max-sizes-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/b",
+      "reason": "ox-sizing-oversized-padding-border.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/c",
+      "reason": "anvas-dynamic-change-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/c",
+      "reason": "hange-column-flex-width.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/c",
+      "reason": "olumn-flex-child-with-overflow-scroll.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/c",
+      "reason": "olumn-reverse-gap.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/c",
+      "reason": "olumn-reverse-wrap-auto-margins-001.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/c",
+      "reason": "olumns-height-set-via-top-bottom.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/d",
+      "reason": "ynamic-grid-flex-abspos.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "ieldset-as-container-justify-center.tentative.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-aspect-ratio-img-column-011.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-aspect-ratio-img-column-017.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-aspect-ratio-img-row-005.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-aspect-ratio-img-row-013.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-base-size-ignores-min-max-width-003.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-basis-009.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-basis-013.html: no annotations"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-basis-014.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-basis-intrinsics-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-basis-min-content-dynamic-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-column-relayout-assert.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-container-max-content-002.tentative.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-container-min-content-002.tentative.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-direction-column-overlap-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-factor-less-than-one.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-flow-013.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-item-compressible-001.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-item-compressible-002.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-item-contains-strict.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-item-min-max-width-intrinsic-contribution-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-item-percentage-height-img-001.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-height-flex-items-009.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-height-flex-items-010.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-height-flex-items-025.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-height-flex-items-031.html: no annotations"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-size-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-size-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-size-003.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-size-single-axis-scroll-container.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-minimum-width-flex-items-014.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-one-sets-flex-basis-to-zero-px.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-outer-flexbox-column-recalculate-height-on-resize-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lex-shorthand-flex-basis-middle.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox-ignores-first-letter.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox-justify-content-wmvert-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox-justify-content-wmvert-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox_justifycontent-center-overflow.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox_justifycontent-rtl-001.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox_justifycontent-rtl-002.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox_width-change-and-relayout-children.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexbox_width-wrapping-column.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexitem-no-margin-collapsing.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/f",
+      "reason": "lexitem-stretch-image.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/g",
+      "reason": "ap-017.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/g",
+      "reason": "ap-018.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/h",
+      "reason": "eight-percentage-with-dynamic-container-size.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-001.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-001v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-002.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-002v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-003.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-003v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-004.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-004v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-005.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-005v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-006.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-006v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-007.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "mage-as-flexitem-size-007v.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "nline-flex.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "nline-flexbox-wrap-vertically-width-calculation.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-004.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-005.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-018.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-019.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-baseline-001.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-calc-size-001.html: needs unsupported-position (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-dynamic-002.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-grid-item-001.html: needs unsupported-display (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/col-wrap-percentage-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/percentage-gap-001.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/row-008.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-size/row-compat-001.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/i",
+      "reason": "ntrinsic-width-orthogonal-writing-mode.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/j",
+      "reason": "ustify-content-006.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/j",
+      "reason": "ustify-content-007.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/j",
+      "reason": "ustify-content_space-between-002.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/m",
+      "reason": "ax-width-violation.html: needs inline-content-not-laid-out (flex, grid, table or positioning)"
+    },
+    {
+      "path": "css/css-flexbox/m",
+      "reason": "ultiline-min-max.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/m",
+      "reason": "ultiline-min-preferred-width.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/n",
+      "reason": "egative-overflow-002.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/n",
+      "reason": "egative-overflow-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/n",
+      "reason": "egative-overflow-004-no-padding.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/n",
+      "reason": "egative-overflow.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/o",
+      "reason": "rthogonal-writing-modes-and-intrinsic-sizing.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/o",
+      "reason": "verflow-auto-003.html: scripted test"
+    },
+    {
+      "path": "css/css-flexbox/o",
+      "reason": "verflow-auto-004.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/o",
+      "reason": "verflow-auto-006.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-heights-000.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-heights-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-heights-003.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-heights-011.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-heights-012.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-heights-013.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-max-width-cross-axis.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-padding-001.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "ercentage-size-quirks-002.html: needs inline-content-not-laid-out"
+    },
+    {
+      "path": "css/css-flexbox/p",
+      "reason": "osition-relative-percentage-top-001.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/q",
+      "reason": "uirks-auto-block-size-with-percentage-item.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/r",
+      "reason": "elayout-align-items.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/r",
+      "reason": "elayout-image-load.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/r",
+      "reason": "elayout-input.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/s",
+      "reason": "hrinking-column-flexbox.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/s",
+      "reason": "tretch-after-sibling-size-change.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/s",
+      "reason": "tretched-child-shrink-on-relayout.html: writing modes or external style sheets and fonts"
+    },
+    {
+      "path": "css/css-flexbox/s",
+      "reason": "vg-root-as-flex-item-006.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/s",
+      "reason": "vg-root-as-flex-item-007.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/t",
+      "reason": "able-as-item-cross-size.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/t",
+      "reason": "able-with-percent-intrinsic-width.html: replaced, form or table elements"
+    },
+    {
+      "path": "css/css-flexbox/t",
+      "reason": "ext-as-flexitem-size-001.html: writing modes or external style sheets and fonts"
+    }
+  ]
+}

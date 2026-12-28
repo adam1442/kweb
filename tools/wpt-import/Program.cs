@@ -79,6 +79,11 @@ static string? Skip(string html)
         return "writing modes or external style sheets and fonts";
     }
 
+    if (Regex.IsMatch(html, @"flex-wrap\s*:\s*(wrap\s+balance|balance)|text-wrap\s*:\s*balance|\bbalance\b", RegexOptions.IgnoreCase))
+    {
+        return "uses flex-wrap: balance (css-flexbox-2, not implemented)";
+    }
+
     foreach (Match script in Regex.Matches(html, @"<script\b[^>]*>(.*?)</script>", RegexOptions.Singleline))
     {
         string code = Regex.Replace(script.Groups[1].Value, @"checkLayout\([^;]*\);?|setup\([^;]*\);?|window\.onload\s*=\s*\(\)\s*=>", string.Empty).Trim();
