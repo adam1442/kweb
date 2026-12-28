@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kweb.Style</RootNamespace>
+    <Description>kweb style engine: CSS property registry, typed values, cascade and computed style.</Description>
+    <PackageTags>kweb;css;cascade;style</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kweb.Dom\Kweb.Dom.csproj" />
+    <InternalsVisibleTo Include="Kweb.Style.Tests" />
+    <InternalsVisibleTo Include="Kweb.Style.Bench" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,310 @@
+#nullable enable
+Kweb.Style.CalcNode
+Kweb.Style.CalcNode.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Style.CalcNode!>
+Kweb.Style.CalcNode.Op.get -> string!
+Kweb.Style.CalcNode.Unit.get -> string!
+Kweb.Style.CalcNode.Value.get -> double
+Kweb.Style.ComputedStyle
+Kweb.Style.ComputedStyle.Color.get -> Kweb.Style.CssColor
+Kweb.Style.ComputedStyle.CustomPropertyNames.get -> System.Collections.Generic.IEnumerable<string!>!
+Kweb.Style.ComputedStyle.FontSize.get -> double
+Kweb.Style.ComputedStyle.GetPropertyValue(string! name) -> string!
+Kweb.Style.ComputedStyle.GetValue(string! name) -> Kweb.Style.CssValue?
+Kweb.Style.CssAngle
+Kweb.Style.CssAngle.CssAngle(double value, string! unit = "deg") -> void
+Kweb.Style.CssCalc
+Kweb.Style.CssCalc.Root.get -> Kweb.Style.CalcNode!
+Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Angle = 4 -> Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Flex = 32 -> Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Length = 1 -> Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Number = 0 -> Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Percent = 2 -> Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Resolution = 16 -> Kweb.Style.CssCalcType
+Kweb.Style.CssCalcType.Time = 8 -> Kweb.Style.CssCalcType
+Kweb.Style.CssColor
+Kweb.Style.CssColor.Alpha.get -> double
+Kweb.Style.CssColor.Alpha.init -> void
+Kweb.Style.CssColor.C1.get -> double
+Kweb.Style.CssColor.C1.init -> void
+Kweb.Style.CssColor.C2.get -> double
+Kweb.Style.CssColor.C2.init -> void
+Kweb.Style.CssColor.C3.get -> double
+Kweb.Style.CssColor.C3.init -> void
+Kweb.Style.CssColor.ConvertTo(Kweb.Style.CssColorSpace target) -> Kweb.Style.CssColor
+Kweb.Style.CssColor.CssColor() -> void
+Kweb.Style.CssColor.CssColor(Kweb.Style.CssColorSpace Space, double C1, double C2, double C3, double Alpha = 1) -> void
+Kweb.Style.CssColor.Deconstruct(out Kweb.Style.CssColorSpace Space, out double C1, out double C2, out double C3, out double Alpha) -> void
+Kweb.Style.CssColor.Equals(Kweb.Style.CssColor other) -> bool
+Kweb.Style.CssColor.Space.get -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColor.Space.init -> void
+Kweb.Style.CssColor.ToRgba32() -> (byte R, byte G, byte B, byte A)
+Kweb.Style.CssColorFunction
+Kweb.Style.CssColorKeyword
+Kweb.Style.CssColorKeyword.CssColorKeyword(string! name) -> void
+Kweb.Style.CssColorKeyword.Name.get -> string!
+Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.A98Rgb = 4 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.DisplayP3 = 3 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Hsl = 13 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Hwb = 14 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Lab = 9 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Lch = 10 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Legacy = 0 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Oklab = 11 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Oklch = 12 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.ProPhotoRgb = 5 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Rec2020 = 6 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.Srgb = 1 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.SrgbLinear = 2 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.XyzD50 = 7 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorSpace.XyzD65 = 8 -> Kweb.Style.CssColorSpace
+Kweb.Style.CssColorValue
+Kweb.Style.CssColorValue.Color.get -> Kweb.Style.CssColor
+Kweb.Style.CssColorValue.CssColorValue(Kweb.Style.CssColor color) -> void
+Kweb.Style.CssDimension
+Kweb.Style.CssDimension.Unit.get -> string!
+Kweb.Style.CssDimension.Value.get -> double
+Kweb.Style.CssFlex
+Kweb.Style.CssFlex.CssFlex(double value) -> void
+Kweb.Style.CssFontFamily
+Kweb.Style.CssFontFamily.CssFontFamily(string! name, bool generic) -> void
+Kweb.Style.CssFontFamily.IsGeneric.get -> bool
+Kweb.Style.CssFontFamily.Name.get -> string!
+Kweb.Style.CssFunctionValue
+Kweb.Style.CssFunctionValue.Arguments.get -> Kweb.Style.CssValue?
+Kweb.Style.CssFunctionValue.CssFunctionValue(string! name, Kweb.Style.CssValue? arguments) -> void
+Kweb.Style.CssFunctionValue.Name.get -> string!
+Kweb.Style.CssGradient
+Kweb.Style.CssGradient.Configuration.get -> Kweb.Style.CssValue?
+Kweb.Style.CssGradient.Function.get -> string!
+Kweb.Style.CssGradient.Stops.get -> System.Collections.Immutable.ImmutableArray<Kweb.Style.CssGradientStop!>
+Kweb.Style.CssGradientStop
+Kweb.Style.CssGradientStop.<Clone>$() -> Kweb.Style.CssGradientStop!
+Kweb.Style.CssGradientStop.Color.get -> Kweb.Style.CssValue?
+Kweb.Style.CssGradientStop.Color.init -> void
+Kweb.Style.CssGradientStop.CssGradientStop(Kweb.Style.CssValue? Color, System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!> Positions) -> void
+Kweb.Style.CssGradientStop.Deconstruct(out Kweb.Style.CssValue? Color, out System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!> Positions) -> void
+Kweb.Style.CssGradientStop.Equals(Kweb.Style.CssGradientStop? other) -> bool
+Kweb.Style.CssGradientStop.Positions.get -> System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!>
+Kweb.Style.CssGradientStop.Positions.init -> void
+Kweb.Style.CssIdent
+Kweb.Style.CssIdent.CssIdent(string! name) -> void
+Kweb.Style.CssIdent.Name.get -> string!
+Kweb.Style.CssImage
+Kweb.Style.CssInteger
+Kweb.Style.CssInteger.CssInteger(long value) -> void
+Kweb.Style.CssInteger.Value.get -> long
+Kweb.Style.CssKeyword
+Kweb.Style.CssKeyword.CssKeyword(string! name) -> void
+Kweb.Style.CssKeyword.Name.get -> string!
+Kweb.Style.CssLength
+Kweb.Style.CssLength.CssLength(double value, string! unit = "px") -> void
+Kweb.Style.CssLineNames
+Kweb.Style.CssLineNames.CssLineNames(System.Collections.Immutable.ImmutableArray<string!> names) -> void
+Kweb.Style.CssLineNames.Names.get -> System.Collections.Immutable.ImmutableArray<string!>
+Kweb.Style.CssList
+Kweb.Style.CssList.CssList(System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!> items, Kweb.Style.CssSeparator separator) -> void
+Kweb.Style.CssList.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!>
+Kweb.Style.CssList.Separator.get -> Kweb.Style.CssSeparator
+Kweb.Style.CssNumber
+Kweb.Style.CssNumber.CssNumber(double value) -> void
+Kweb.Style.CssNumber.Value.get -> double
+Kweb.Style.CssOrigin
+Kweb.Style.CssOrigin.Author = 2 -> Kweb.Style.CssOrigin
+Kweb.Style.CssOrigin.User = 1 -> Kweb.Style.CssOrigin
+Kweb.Style.CssOrigin.UserAgent = 0 -> Kweb.Style.CssOrigin
+Kweb.Style.CssPercentage
+Kweb.Style.CssPercentage.CssPercentage(double value) -> void
+Kweb.Style.CssPercentage.Value.get -> double
+Kweb.Style.CssResolution
+Kweb.Style.CssResolution.CssResolution(double value, string! unit = "dppx") -> void
+Kweb.Style.CssRule
+Kweb.Style.CssRule.CssText.get -> string!
+Kweb.Style.CssRule.Syntax.get -> Kweb.Syntax.Css.CssRuleSyntax!
+Kweb.Style.CssSeparator
+Kweb.Style.CssSeparator.Comma = 1 -> Kweb.Style.CssSeparator
+Kweb.Style.CssSeparator.Slash = 2 -> Kweb.Style.CssSeparator
+Kweb.Style.CssSeparator.Space = 0 -> Kweb.Style.CssSeparator
+Kweb.Style.CssShadow
+Kweb.Style.CssShadow.Blur.get -> Kweb.Style.CssValue?
+Kweb.Style.CssShadow.Color.get -> Kweb.Style.CssValue?
+Kweb.Style.CssShadow.CssShadow(Kweb.Style.CssValue? color, Kweb.Style.CssValue! x, Kweb.Style.CssValue! y, Kweb.Style.CssValue? blur, Kweb.Style.CssValue? spread, bool inset) -> void
+Kweb.Style.CssShadow.Inset.get -> bool
+Kweb.Style.CssShadow.Spread.get -> Kweb.Style.CssValue?
+Kweb.Style.CssShadow.X.get -> Kweb.Style.CssValue!
+Kweb.Style.CssShadow.Y.get -> Kweb.Style.CssValue!
+Kweb.Style.CssString
+Kweb.Style.CssString.CssString(string! value) -> void
+Kweb.Style.CssString.Value.get -> string!
+Kweb.Style.CssStyleDeclarationExtensions
+Kweb.Style.CssStyleSheet
+Kweb.Style.CssStyleSheet.CssRules.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.CssRule!>!
+Kweb.Style.CssStyleSheet.CssStyleSheet(string! text, Kweb.Style.CssOrigin origin = Kweb.Style.CssOrigin.Author) -> void
+Kweb.Style.CssStyleSheet.DeleteRule(int index) -> void
+Kweb.Style.CssStyleSheet.InsertRule(string! rule, int index = 0) -> int
+Kweb.Style.CssStyleSheet.Origin.get -> Kweb.Style.CssOrigin
+Kweb.Style.CssTime
+Kweb.Style.CssTime.CssTime(double value, string! unit = "s") -> void
+Kweb.Style.CssTrackList
+Kweb.Style.CssTrackList.CssTrackList(System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!> items) -> void
+Kweb.Style.CssTrackList.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Style.CssValue!>
+Kweb.Style.CssUnparsed
+Kweb.Style.CssUnparsed.Source.get -> string!
+Kweb.Style.CssUrl
+Kweb.Style.CssUrl.CssUrl(string! url) -> void
+Kweb.Style.CssUrl.Url.get -> string!
+Kweb.Style.CssValue
+Kweb.Style.CssValue.Equals(Kweb.Style.CssValue? other) -> bool
+Kweb.Style.CssValue.Text.get -> string!
+Kweb.Style.CustomPropertyRegistration
+Kweb.Style.CustomPropertyRegistration.<Clone>$() -> Kweb.Style.CustomPropertyRegistration!
+Kweb.Style.CustomPropertyRegistration.CustomPropertyRegistration(string! Name, string! Syntax, bool Inherits, string? InitialValue) -> void
+Kweb.Style.CustomPropertyRegistration.Deconstruct(out string! Name, out string! Syntax, out bool Inherits, out string? InitialValue) -> void
+Kweb.Style.CustomPropertyRegistration.Equals(Kweb.Style.CustomPropertyRegistration? other) -> bool
+Kweb.Style.CustomPropertyRegistration.Inherits.get -> bool
+Kweb.Style.CustomPropertyRegistration.Inherits.init -> void
+Kweb.Style.CustomPropertyRegistration.InitialValue.get -> string?
+Kweb.Style.CustomPropertyRegistration.InitialValue.init -> void
+Kweb.Style.CustomPropertyRegistration.Name.get -> string!
+Kweb.Style.CustomPropertyRegistration.Name.init -> void
+Kweb.Style.CustomPropertyRegistration.Syntax.get -> string!
+Kweb.Style.CustomPropertyRegistration.Syntax.init -> void
+Kweb.Style.FallbackFontMetrics
+Kweb.Style.FallbackFontMetrics.CapHeight(double fontSize) -> double
+Kweb.Style.FallbackFontMetrics.FallbackFontMetrics() -> void
+Kweb.Style.FallbackFontMetrics.IdeographicAdvance(double fontSize) -> double
+Kweb.Style.FallbackFontMetrics.NormalLineHeight(double fontSize) -> double
+Kweb.Style.FallbackFontMetrics.XHeight(double fontSize) -> double
+Kweb.Style.FallbackFontMetrics.ZeroAdvance(double fontSize) -> double
+Kweb.Style.IFontMetrics
+Kweb.Style.IFontMetrics.CapHeight(double fontSize) -> double
+Kweb.Style.IFontMetrics.IdeographicAdvance(double fontSize) -> double
+Kweb.Style.IFontMetrics.NormalLineHeight(double fontSize) -> double
+Kweb.Style.IFontMetrics.XHeight(double fontSize) -> double
+Kweb.Style.IFontMetrics.ZeroAdvance(double fontSize) -> double
+Kweb.Style.IUsedValueProvider
+Kweb.Style.IUsedValueProvider.GetUsedValue(Kweb.Dom.Element! element, string! property) -> string?
+Kweb.Style.LengthContext
+Kweb.Style.LengthContext.<Clone>$() -> Kweb.Style.LengthContext!
+Kweb.Style.LengthContext.ContainerHeight.get -> double?
+Kweb.Style.LengthContext.ContainerHeight.init -> void
+Kweb.Style.LengthContext.ContainerWidth.get -> double?
+Kweb.Style.LengthContext.ContainerWidth.init -> void
+Kweb.Style.LengthContext.DynamicViewportHeight.get -> double?
+Kweb.Style.LengthContext.DynamicViewportHeight.init -> void
+Kweb.Style.LengthContext.DynamicViewportWidth.get -> double?
+Kweb.Style.LengthContext.DynamicViewportWidth.init -> void
+Kweb.Style.LengthContext.Equals(Kweb.Style.LengthContext? other) -> bool
+Kweb.Style.LengthContext.FontSize.get -> double
+Kweb.Style.LengthContext.FontSize.init -> void
+Kweb.Style.LengthContext.LengthContext() -> void
+Kweb.Style.LengthContext.LineHeight.get -> double
+Kweb.Style.LengthContext.LineHeight.init -> void
+Kweb.Style.LengthContext.Metrics.get -> Kweb.Style.IFontMetrics!
+Kweb.Style.LengthContext.Metrics.init -> void
+Kweb.Style.LengthContext.RootFontSize.get -> double
+Kweb.Style.LengthContext.RootFontSize.init -> void
+Kweb.Style.LengthContext.RootLineHeight.get -> double
+Kweb.Style.LengthContext.RootLineHeight.init -> void
+Kweb.Style.LengthContext.SmallViewportHeight.get -> double?
+Kweb.Style.LengthContext.SmallViewportHeight.init -> void
+Kweb.Style.LengthContext.SmallViewportWidth.get -> double?
+Kweb.Style.LengthContext.SmallViewportWidth.init -> void
+Kweb.Style.LengthContext.TryToPixels(double value, string! unit, out double pixels) -> bool
+Kweb.Style.LengthContext.Vertical.get -> bool
+Kweb.Style.LengthContext.Vertical.init -> void
+Kweb.Style.LengthContext.ViewportHeight.get -> double
+Kweb.Style.LengthContext.ViewportHeight.init -> void
+Kweb.Style.LengthContext.ViewportWidth.get -> double
+Kweb.Style.LengthContext.ViewportWidth.init -> void
+Kweb.Style.PropertyDefinition
+Kweb.Style.PropertyDefinition.AnimationType.get -> string?
+Kweb.Style.PropertyDefinition.AppliesTo.get -> string?
+Kweb.Style.PropertyDefinition.ComputedValueRule.get -> string?
+Kweb.Style.PropertyDefinition.Inherited.get -> bool
+Kweb.Style.PropertyDefinition.Initial.get -> string?
+Kweb.Style.PropertyDefinition.IsShorthand.get -> bool
+Kweb.Style.PropertyDefinition.LegacyAliasOf.get -> string?
+Kweb.Style.PropertyDefinition.LogicalGroup.get -> string?
+Kweb.Style.PropertyDefinition.Longhands.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Kweb.Style.PropertyDefinition.Name.get -> string!
+Kweb.Style.PropertyDefinition.Percentages.get -> string?
+Kweb.Style.PropertyDefinition.Supported.get -> bool
+Kweb.Style.PropertyDefinition.Syntax.get -> string?
+Kweb.Style.PropertyRegistry
+Kweb.Style.StyleDiagnostic
+Kweb.Style.StyleDiagnostic.<Clone>$() -> Kweb.Style.StyleDiagnostic!
+Kweb.Style.StyleDiagnostic.Code.get -> string!
+Kweb.Style.StyleDiagnostic.Code.init -> void
+Kweb.Style.StyleDiagnostic.Deconstruct(out string! Code, out string! Message) -> void
+Kweb.Style.StyleDiagnostic.Equals(Kweb.Style.StyleDiagnostic? other) -> bool
+Kweb.Style.StyleDiagnostic.Message.get -> string!
+Kweb.Style.StyleDiagnostic.Message.init -> void
+Kweb.Style.StyleDiagnostic.StyleDiagnostic(string! Code, string! Message) -> void
+Kweb.Style.StyleEngine
+Kweb.Style.StyleEngine.Add(Kweb.Style.CssStyleSheet! sheet) -> void
+Kweb.Style.StyleEngine.Add(string! text, Kweb.Style.CssOrigin origin = Kweb.Style.CssOrigin.Author) -> Kweb.Style.CssStyleSheet!
+Kweb.Style.StyleEngine.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.StyleDiagnostic!>!
+Kweb.Style.StyleEngine.GetComputedStyle(Kweb.Dom.Element! element) -> Kweb.Style.ComputedStyle?
+Kweb.Style.StyleEngine.GetResolvedValue(Kweb.Dom.Element! element, string! name) -> string!
+Kweb.Style.StyleEngine.LastRecalcCount.get -> int
+Kweb.Style.StyleEngine.Recalc() -> void
+Kweb.Style.StyleEngine.Register(Kweb.Style.CustomPropertyRegistration! registration) -> void
+Kweb.Style.StyleEngine.Remove(Kweb.Style.CssStyleSheet! sheet) -> bool
+Kweb.Style.StyleEngine.StyleEngine(Kweb.Dom.Document! document, Kweb.Style.StyleEngineOptions? options = null) -> void
+Kweb.Style.StyleEngine.StyleSheets.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.CssStyleSheet!>!
+Kweb.Style.StyleEngine.UsedValues.get -> Kweb.Style.IUsedValueProvider?
+Kweb.Style.StyleEngine.UsedValues.set -> void
+Kweb.Style.StyleEngineOptions
+Kweb.Style.StyleEngineOptions.<Clone>$() -> Kweb.Style.StyleEngineOptions!
+Kweb.Style.StyleEngineOptions.Environment.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Kweb.Style.StyleEngineOptions.Environment.init -> void
+Kweb.Style.StyleEngineOptions.Equals(Kweb.Style.StyleEngineOptions? other) -> bool
+Kweb.Style.StyleEngineOptions.Lengths.get -> Kweb.Style.LengthContext!
+Kweb.Style.StyleEngineOptions.Lengths.init -> void
+Kweb.Style.StyleEngineOptions.MediaEvaluator.get -> System.Func<Kweb.Syntax.Css.CssMediaRuleSyntax!, bool>?
+Kweb.Style.StyleEngineOptions.MediaEvaluator.init -> void
+Kweb.Style.StyleEngineOptions.StyleEngineOptions() -> void
+override Kweb.Style.CssColor.GetHashCode() -> int
+override Kweb.Style.CssColor.ToString() -> string!
+override Kweb.Style.CssGradientStop.Equals(object? obj) -> bool
+override Kweb.Style.CssGradientStop.GetHashCode() -> int
+override Kweb.Style.CssGradientStop.ToString() -> string!
+override Kweb.Style.CssValue.Equals(object? obj) -> bool
+override Kweb.Style.CssValue.GetHashCode() -> int
+override Kweb.Style.CssValue.ToString() -> string!
+override Kweb.Style.CustomPropertyRegistration.Equals(object? obj) -> bool
+override Kweb.Style.CustomPropertyRegistration.GetHashCode() -> int
+override Kweb.Style.CustomPropertyRegistration.ToString() -> string!
+override Kweb.Style.LengthContext.Equals(object? obj) -> bool
+override Kweb.Style.LengthContext.GetHashCode() -> int
+override Kweb.Style.LengthContext.ToString() -> string!
+override Kweb.Style.StyleDiagnostic.Equals(object? obj) -> bool
+override Kweb.Style.StyleDiagnostic.GetHashCode() -> int
+override Kweb.Style.StyleDiagnostic.ToString() -> string!
+override Kweb.Style.StyleEngineOptions.Equals(object? obj) -> bool
+override Kweb.Style.StyleEngineOptions.GetHashCode() -> int
+override Kweb.Style.StyleEngineOptions.ToString() -> string!
+static Kweb.Style.CssColor.FromRgb(double r, double g, double b, double a = 1) -> Kweb.Style.CssColor
+static Kweb.Style.CssColor.Transparent.get -> Kweb.Style.CssColor
+static Kweb.Style.CssColor.operator !=(Kweb.Style.CssColor left, Kweb.Style.CssColor right) -> bool
+static Kweb.Style.CssColor.operator ==(Kweb.Style.CssColor left, Kweb.Style.CssColor right) -> bool
+static Kweb.Style.CssGradientStop.operator !=(Kweb.Style.CssGradientStop? left, Kweb.Style.CssGradientStop? right) -> bool
+static Kweb.Style.CssGradientStop.operator ==(Kweb.Style.CssGradientStop? left, Kweb.Style.CssGradientStop? right) -> bool
+static Kweb.Style.CssStyleDeclarationExtensions.GetPropertyValue(this Kweb.Dom.CssStyleDeclaration! style, string! name) -> string!
+static Kweb.Style.CssStyleDeclarationExtensions.RemoveProperty(this Kweb.Dom.CssStyleDeclaration! style, string! name) -> void
+static Kweb.Style.CssStyleDeclarationExtensions.SetProperty(this Kweb.Dom.CssStyleDeclaration! style, string! name, string! value, string! priority = "") -> void
+static Kweb.Style.CustomPropertyRegistration.operator !=(Kweb.Style.CustomPropertyRegistration? left, Kweb.Style.CustomPropertyRegistration? right) -> bool
+static Kweb.Style.CustomPropertyRegistration.operator ==(Kweb.Style.CustomPropertyRegistration? left, Kweb.Style.CustomPropertyRegistration? right) -> bool
+static Kweb.Style.FallbackFontMetrics.Instance.get -> Kweb.Style.FallbackFontMetrics!
+static Kweb.Style.LengthContext.operator !=(Kweb.Style.LengthContext? left, Kweb.Style.LengthContext? right) -> bool
+static Kweb.Style.LengthContext.operator ==(Kweb.Style.LengthContext? left, Kweb.Style.LengthContext? right) -> bool
+static Kweb.Style.PropertyRegistry.All.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.PropertyDefinition!>!
+static Kweb.Style.PropertyRegistry.DataVersion.get -> string!
+static Kweb.Style.PropertyRegistry.Find(string! name) -> Kweb.Style.PropertyDefinition?
+static Kweb.Style.StyleDiagnostic.operator !=(Kweb.Style.StyleDiagnostic? left, Kweb.Style.StyleDiagnostic? right) -> bool
+static Kweb.Style.StyleDiagnostic.operator ==(Kweb.Style.StyleDiagnostic? left, Kweb.Style.StyleDiagnostic? right) -> bool
+static Kweb.Style.StyleEngineOptions.operator !=(Kweb.Style.StyleEngineOptions? left, Kweb.Style.StyleEngineOptions? right) -> bool
+static Kweb.Style.StyleEngineOptions.operator ==(Kweb.Style.StyleEngineOptions? left, Kweb.Style.StyleEngineOptions? right) -> bool
+~override Kweb.Style.CssColor.Equals(object obj) -> bool

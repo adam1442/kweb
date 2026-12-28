@@ -46,3 +46,21 @@ dotnet_diagnostic.CA1711.severity = none
 dotnet_diagnostic.CA1720.severity = none
 dotnet_diagnostic.CA1721.severity = none
 dotnet_diagnostic.CA1724.severity = none
+
+# Kweb.Style mirrors CSS names (Color, Integer, String, ...) and its hot paths take arrays.
+[src/Kweb.Style/**.cs]
+dotnet_diagnostic.CA1716.severity = none
+dotnet_diagnostic.CA1720.severity = none
+dotnet_diagnostic.CA1721.severity = none
+dotnet_diagnostic.CA1724.severity = none
+dotnet_diagnostic.CA1308.severity = none
+dotnet_diagnostic.CA1859.severity = none
+dotnet_diagnostic.CA1502.severity = none
+dotnet_diagnostic.CA1505.severity = none
+dotnet_diagnostic.CA1506.severity = none
+# CSS URLs are kept verbatim; char overloads of string search are already ordinal.
+dotnet_diagnostic.CA1056.severity = none
+dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1008.severity = none
+dotnet_diagnostic.CA1307.severity = none
+dotnet_diagnostic.CA1861.severity = none
