@@ -5,10 +5,28 @@ public class VerifyTests
     private static string[] Verify(string root, params string[] reports) =>
         [.. Verifier.Verify(MatrixPaths.ForRoot(root), [.. reports.Select(ReportReader.Read)])];
 
+    // The slimmed report of the last CI parity run (tools/slim-report.py). CI verifies the same files against a fresh run.
+    private static string Evidence => Path.Combine(Repo.Root, "tests", "conformance", "evidence", "kweb-parity.json");
+
     [Fact]
     public void The_committed_matrix_is_verified()
     {
-        Assert.Empty(Verify(Repo.Root));
+        Assert.Empty(Verify(Repo.Root, Evidence));
+    }
+
+    [Fact]
+    public void A_later_run_keeps_the_committed_date_but_a_date_newer_than_the_results_is_rejected()
+    {
+        string root = Repo.Scratch();
+        string report = Path.Combine(root, "later.json");
+        File.WriteAllText(report, System.Text.RegularExpressions.Regex.Replace(
+            File.ReadAllText(Evidence), "\"generatedAt\":\"[^\"]*\"", "\"generatedAt\":\"2999-01-01T00:00:00Z\""));
+        Assert.Empty(Verify(root, report));
+
+        File.WriteAllText(report, System.Text.RegularExpressions.Regex.Replace(
+            File.ReadAllText(Evidence), "\"generatedAt\":\"[^\"]*\"", "\"generatedAt\":\"2000-01-01T00:00:00Z\""));
+        Assert.Contains(Verify(root, report), p => p.Contains("lastVerified", StringComparison.Ordinal));
+        Directory.Delete(root, true);
     }
 
     [Fact]
@@ -17,13 +35,13 @@ public class VerifyTests
         string root = Repo.Scratch();
         string features = Path.Combine(root, "docs", "support-matrix", "features.json");
         string text = File.ReadAllText(features);
-        int at = text.IndexOf("\"id\": \"css:display\"", StringComparison.Ordinal);
-        int status = text.IndexOf("\"status\": \"not-supported\"", at, StringComparison.Ordinal);
-        File.WriteAllText(features, text[..status] + "\"status\": \"supported\"" + text[(status + "\"status\": \"not-supported\"".Length)..]);
+        var status = new System.Text.RegularExpressions.Regex("(\"id\": \"css:display\",[\\s\\S]*?\"status\": \")partial\"");
+        Assert.Matches(status, text);
+        File.WriteAllText(features, status.Replace(text, "$1supported\"", 1));
 
-        string[] problems = Verify(root);
+        string[] problems = Verify(root, Evidence);
 
-        Assert.Contains(problems, p => p.Contains("'css:display' claims status 'supported' but the results prove 'not-supported'", StringComparison.Ordinal));
+        Assert.Contains(problems, p => p.Contains("'css:display' claims status 'supported' but the results prove 'partial'", StringComparison.Ordinal));
         Directory.Delete(root, true);
     }
 
@@ -43,8 +61,11 @@ public class VerifyTests
     {
         string root = Repo.Scratch();
         // The synthetic report below proves css:display with the layout cases only; other real cases that link it are left out.
-        Directory.Delete(Path.Combine(root, "tests", "conformance", "cases", "style"), recursive: true);
-        Directory.Delete(Path.Combine(root, "tests", "conformance", "cases", "layout-block"), recursive: true);
+        foreach (string directory in Directory.GetDirectories(Path.Combine(root, "tests", "conformance", "cases")).Where(d => Path.GetFileName(d) != "layout"))
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+
         MatrixPaths paths = MatrixPaths.ForRoot(root);
         File.WriteAllText(paths.Behaviours, """{ "schema": 1, "behaviours": { "css:display": ["block", "none"] } }""");
         string report = Repo.WriteReport(
@@ -55,7 +76,7 @@ public class VerifyTests
             ("layout.display.none", "pass", ["css:display#none"]));
 
         // features.json still says not-supported, so the files are stale with respect to the report.
-        Assert.Contains(Verify(root, report), p => p.Contains("'css:display' claims status 'not-supported' but the results prove 'supported'", StringComparison.Ordinal));
+        Assert.Contains(Verify(root, report), p => p.Contains("'css:display' claims status 'partial' but the results prove 'supported'", StringComparison.Ordinal));
 
         ComputeResult computed = Verifier.Build(paths, [ReportReader.Read(report)]);
         Assert.Empty(computed.Errors);

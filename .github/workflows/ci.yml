@@ -61,6 +61,10 @@ jobs:
           dotnet list src/Kweb.Layout/Kweb.Layout.csproj package --include-transitive > packages.txt
           dotnet list src/Kweb.Layout/Kweb.Layout.csproj reference > references.txt
           if grep -i avalonia packages.txt references.txt src/Kweb.Layout/Kweb.Layout.csproj; then echo "Kweb.Layout must not reference Avalonia"; exit 1; fi
+      - name: test Kweb.Paint.Tests
+        run: dotnet test --project tests/Kweb.Paint.Tests -c Release --no-build
+      - name: test Kweb.Avalonia.Tests (headless Skia)
+        run: dotnet test --project tests/Kweb.Avalonia.Tests -c Release --no-build
       - name: test Kweb.Conformance.Compare.Tests
         run: dotnet test --project tests/Kweb.Conformance.Compare.Tests -c Release --no-build
       - name: test Kweb.Matrix.Tests

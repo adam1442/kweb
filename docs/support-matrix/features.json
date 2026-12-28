@@ -4450,13 +4450,13 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 75 (background-clip)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.background-color.basic",
         "paint.background.layers",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.background.layers; behaviours without a passing case: content-box, padding-box",
+      "notes": "all 3 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -4476,7 +4476,7 @@
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "6 linked case(s), 3 passing in kweb runs; failing: paint.background.canvas, paint.state.hover, style.color; behaviours without a passing case: canvas, hover",
+      "notes": "6 linked case(s), 5 passing in kweb runs; failing: style.color",
       "lastVerified": "2026-12-28"
     },
     {
@@ -4496,7 +4496,7 @@
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "6 linked case(s), 3 passing in kweb runs; failing: paint.background.layers, paint.gradient.linear, paint.gradient.radial-conic; behaviours without a passing case: conic, layers, linear-angle, linear-corner, linear-hint, linear-premultiplied, linear-side, linear-stops, radial, radial-position, repeating-conic, repeating-linear, repeating-radial",
+      "notes": "6 linked case(s), 6 passing in kweb runs; behaviours without a passing case: url",
       "lastVerified": "2026-12-28"
     },
     {
@@ -4507,12 +4507,12 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 306 (background-origin)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.background.layers",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: paint.background.layers; behaviours without a passing case: boxes",
+      "notes": "all 2 linked case(s) pass; all 1 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -4523,14 +4523,14 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 54 (background-position)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.background.layers",
         "style.computed",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "4 linked case(s), 3 passing in kweb runs; failing: paint.background.layers; behaviours without a passing case: keywords, lengths",
+      "notes": "all 4 linked case(s) pass; all 2 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -4596,10 +4596,11 @@
       "status": "partial",
       "tests": [
         "paint.background.layers",
+        "paint.background.round-space",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.background.layers; behaviours without a passing case: no-repeat, repeat, round, space",
+      "notes": "4 linked case(s), 3 passing in kweb runs; failing: paint.background.round-space; behaviours without a passing case: round, space",
       "lastVerified": "2026-12-28"
     },
     {
@@ -4662,13 +4663,13 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 58 (background-size)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.background.layers",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.background.layers; behaviours without a passing case: lengths",
+      "notes": "all 3 linked case(s) pass; all 1 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -5240,12 +5241,12 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 51 (border-color)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "paint.border-style.basic"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: paint.border-style.basic; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:border-end-end-radius",
@@ -5693,14 +5694,14 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 21 (border-radius)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.border.radius",
         "paint.border.radius-styles",
         "paint.hidpi.dpr2",
         "style.shorthands"
       ],
-      "notes": "4 linked case(s), 1 passing in kweb runs; failing: paint.border.radius, paint.border.radius-styles, paint.hidpi.dpr2; behaviours without a passing case: circular, dashed, dpr2, elliptical, inner, mixed-colors, overlap, percentage",
+      "notes": "all 4 linked case(s) pass; all 8 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -5854,12 +5855,12 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 81 (border-style)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "paint.border-style.basic"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: paint.border-style.basic; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:border-top",
@@ -5903,7 +5904,7 @@
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "5 linked case(s), 2 passing in kweb runs; failing: paint.border.mixed, paint.border.shading, style.color; behaviours without a passing case: per-side, shading",
+      "notes": "5 linked case(s), 4 passing in kweb runs; failing: style.color",
       "lastVerified": "2026-12-28"
     },
     {
@@ -5957,13 +5958,13 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 235 (border-top-style)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.border.styles",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.border.styles; behaviours without a passing case: dashed, dotted, double, groove, inset, outset, ridge, solid",
+      "notes": "all 3 linked case(s) pass; all 8 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -5974,14 +5975,14 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 138 (border-top-width)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.border.mixed",
         "style.computed",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "4 linked case(s), 3 passing in kweb runs; failing: paint.border.mixed; behaviours without a passing case: per-side",
+      "notes": "all 4 linked case(s) pass; all 1 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -5999,7 +6000,7 @@
         "paint.border-style.basic",
         "style.shorthands"
       ],
-      "notes": "4 linked case(s), 3 passing in kweb runs; failing: paint.border-style.basic; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -6038,14 +6039,14 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 32 (box-shadow)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.shadow.inset",
         "paint.shadow.outer",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "4 linked case(s), 2 passing in kweb runs; failing: paint.shadow.inset, paint.shadow.outer; behaviours without a passing case: blur, inset, inset-blur, inset-radius, multiple, offset, radius-outer, spread",
+      "notes": "all 4 linked case(s) pass; all 8 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10494,13 +10495,13 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 19 (opacity)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.opacity.layers",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.opacity.layers; behaviours without a passing case: group, nested, zero",
+      "notes": "all 3 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10543,9 +10544,10 @@
       "status": "partial",
       "tests": [
         "paint.outline.basic",
+        "paint.outline.focus-ring",
         "style.shorthands"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: paint.outline.basic; behaviours without a passing case: dashed, dotted, double, radius, solid",
+      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.outline.focus-ring; behaviours without a passing case: auto",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10572,12 +10574,12 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 110 (outline-offset)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
         "paint.outline.basic",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: paint.outline.basic; behaviours without a passing case: negative, positive",
+      "notes": "all 2 linked case(s) pass; all 2 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10631,7 +10633,7 @@
         "paint.overflow.clip",
         "style.shorthands"
       ],
-      "notes": "9 linked case(s), 8 passing in kweb runs; failing: paint.overflow.clip; behaviours without a passing case: clip, hidden, radius, scroll-clip, visible",
+      "notes": "9 linked case(s), 9 passing in kweb runs; behaviours without a passing case: user-scrolling",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14240,7 +14242,7 @@
         "paint.visibility.hidden",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: paint.visibility.hidden; behaviours without a passing case: hidden, visible-child",
+      "notes": "2 linked case(s), 2 passing in kweb runs; behaviours without a passing case: collapse",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14427,7 +14429,7 @@
         "style.variables",
         "units.em-rem-percent-vw"
       ],
-      "notes": "12 linked case(s), 10 passing in kweb runs; failing: paint.snapping.fractional, style.math-units; behaviours without a passing case: pixel-snapping",
+      "notes": "12 linked case(s), 11 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14663,7 +14665,7 @@
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.stacking.order; behaviours without a passing case: auto, negative, nested, opacity-context, positive",
+      "notes": "3 linked case(s), 3 passing in kweb runs; behaviours without a passing case: flex-grid-items",
       "lastVerified": "2026-12-28"
     },
     {

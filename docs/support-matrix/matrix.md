@@ -10,22 +10,22 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 
 | kind | features | supported | partial | not-supported |
 |---|---|---|---|---|
-| html-element | 142 | 0 | 0 | 142 |
-| css-property | 842 | 0 | 0 | 842 |
+| html-element | 142 | 0 | 29 | 113 |
+| css-property | 842 | 10 | 223 | 609 |
 | css-pseudo-class | 108 | 0 | 0 | 108 |
 | css-pseudo-element | 49 | 0 | 0 | 49 |
 | css-combinator | 5 | 0 | 0 | 5 |
-| css-at-rule | 55 | 0 | 0 | 55 |
+| css-at-rule | 55 | 0 | 2 | 53 |
 
 ## Status by tier
 
 | tier | features | supported | partial | not-supported |
 |---|---|---|---|---|
-| P0 | 184 | 0 | 0 | 184 |
-| P1 | 230 | 0 | 0 | 230 |
-| P2 | 289 | 0 | 0 | 289 |
-| P3 | 491 | 0 | 0 | 491 |
-| not-supported-v1 | 7 | 0 | 0 | 7 |
+| P0 | 184 | 8 | 100 | 76 |
+| P1 | 230 | 2 | 102 | 126 |
+| P2 | 289 | 0 | 34 | 255 |
+| P3 | 491 | 0 | 17 | 474 |
+| not-supported-v1 | 7 | 0 | 1 | 6 |
 
 ## Tables
 

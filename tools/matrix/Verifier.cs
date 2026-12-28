@@ -34,8 +34,9 @@ internal static class Verifier
 
         string diskText = File.ReadAllText(p.Features);
         FeaturesFile disk = FeaturesFile.Parse(diskText);
-        Dictionary<string, FeatureRow> want = expected.File.Features.ToDictionary(r => r.Id, StringComparer.Ordinal);
         Dictionary<string, FeatureRow> have = disk.Features.ToDictionary(r => r.Id, StringComparer.Ordinal);
+        expected = expected with { File = KeepEarlierDates(expected.File, have) };
+        Dictionary<string, FeatureRow> want = expected.File.Features.ToDictionary(r => r.Id, StringComparer.Ordinal);
 
         foreach (FeatureRow row in disk.Features)
         {
@@ -84,4 +85,15 @@ internal static class Verifier
 
         return problems;
     }
+
+    // lastVerified is the day of the run that produced the statuses, not a capability claim: a later run that proves the
+    // same row must not make the committed files stale. A date newer than the results is still rejected.
+    private static FeaturesFile KeepEarlierDates(FeaturesFile expected, Dictionary<string, FeatureRow> disk) => expected with
+    {
+        Features = [.. expected.Features.Select(row =>
+            row.LastVerified is { } proven && disk.TryGetValue(row.Id, out FeatureRow? d) && d.LastVerified is { } claimed
+            && string.CompareOrdinal(claimed, proven) <= 0
+                ? row with { LastVerified = claimed }
+                : row)],
+    };
 }
