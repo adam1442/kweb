@@ -21,6 +21,9 @@ public sealed class ComputedStyle
 
     internal double RootFontSize { get; }
 
+    // True once an absolute length set the size somewhere up the chain.
+    internal bool AbsoluteFontSize { get; init; }
+
     /// <summary>Computed font size in px.</summary>
     public double FontSize => (GetValue("font-size") as CssLength)?.Value ?? 16;
 

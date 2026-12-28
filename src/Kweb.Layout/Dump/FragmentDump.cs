@@ -145,8 +145,17 @@ public static class FragmentDump
                 }
 
                 (_, _, int[] source, double[] edges) = lines[^1];
+                List<Text.PlacedCharacter> characters = [.. fragment.Content!.Characters.Where(c => c.SourceOffset >= 0)];
+
+                // Chromium's range of the character after a visible soft hyphen starts with the hyphen's rectangle.
+                if (source[1] < 0 && lines.Count > 1 && lines[^2].Source[1] >= 0 && text.Data[lines[^2].Source[1]] == '\u00AD'
+                    && characters.Count > 0)
+                {
+                    lines[^2].Source[1] = characters[0].SourceOffset;
+                    characters.RemoveAt(0);
+                }
                 // Collapsed characters inside a line stay in the range's text, so take the whole source span.
-                foreach (Text.PlacedCharacter c in fragment.Content!.Characters.Where(c => c.SourceOffset >= 0))
+                foreach (Text.PlacedCharacter c in characters)
                 {
                     source[0] = Math.Min(source[0], c.SourceOffset);
                     source[1] = Math.Max(source[1], c.SourceOffset);
@@ -161,7 +170,7 @@ public static class FragmentDump
                 }
             }
 
-            foreach ((_, _, int[] span, double[] e) in lines.Where(l => l.Edges[0] <= l.Edges[1]))
+            foreach ((_, _, int[] span, double[] e) in lines.Where(l => l.Edges[0] <= l.Edges[1] && l.Source[1] >= 0))
             {
                 json.WriteStartObject();
                 json.WriteNumber("node", index);

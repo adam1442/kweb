@@ -55,6 +55,9 @@ public sealed class Fragment
     /// <summary>Preserved spaces hanging past the end of a line; they do not add scrollable overflow.</summary>
     public bool IsHanging { get; internal init; }
 
+    // Set on a text fragment cut by text-overflow or line-clamp.
+    internal (LayoutUnit Kept, LayoutUnit Ellipsis)? Truncation { get; init; }
+
     /// <summary>Glyphs and characters of a text fragment.</summary>
     public Text.TextContent? Content { get; internal init; }
 

@@ -1024,8 +1024,12 @@ public sealed partial class StyleEngine : IDomObserver
             // font-size: lh inside it refers to the parent.
             context = context with { LineHeight = UsedLineHeight(_parent.GetValue("line-height")!, parentSize, context), RootLineHeight = _root is null ? context.Metrics.NormalLineHeight(16) : UsedLineHeight(_root.GetValue("line-height")!, rootSize, context) };
             Apply("font-weight", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
+            Apply("font-family", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
             Apply("font-size", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
-            double size = ((CssLength)inherited[PropertyRegistry.Find("font-size")!.Slot]).Value;
+            int sizeSlot = PropertyRegistry.Find("font-size")!.Slot;
+            double size = ((CssLength)inherited[sizeSlot]).Value;
+            (size, bool absoluteSize) = DefaultMonospaceSize(size, inherited[PropertyRegistry.Find("font-family")!.Slot]);
+            inherited[sizeSlot] = new CssLength(size);
             context = context with { FontSize = size, RootFontSize = _isRoot ? size : rootSize };
             Apply("line-height", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
             double line = UsedLineHeight(inherited[PropertyRegistry.Find("line-height")!.Slot], size, context);
@@ -1036,14 +1040,47 @@ public sealed partial class StyleEngine : IDomObserver
 
             foreach (string name in _winners.Keys)
             {
-                if (name is not ("writing-mode" or "direction" or "font-weight" or "font-size" or "line-height" or "color"))
+                if (name is not ("writing-mode" or "direction" or "font-family" or "font-weight" or "font-size" or "line-height" or "color"))
                 {
                     Apply(name, inherited, reset, context, color);
                 }
             }
 
             Adjust(inherited, reset);
-            return new ComputedStyle(_engine.Intern(inherited), _engine.Intern(reset), _custom, context.RootFontSize);
+            return new ComputedStyle(_engine.Intern(inherited), _engine.Intern(reset), _custom, context.RootFontSize) { AbsoluteFontSize = absoluteSize };
+        }
+
+        // Blink FontBuilder: while the size still derives from the default (a keyword, possibly scaled by em or %),
+        // switching to or from the lone generic "monospace" rescales it between 16px and 13px.
+        private (double Size, bool Absolute) DefaultMonospaceSize(double size, CssValue family)
+        {
+            const double Ratio = 13.0 / 16;
+            bool mono = family.Text == "monospace";
+            bool parentMono = _parent.GetPropertyValue("font-family") == "monospace";
+            bool absolute = _parent.AbsoluteFontSize, keyword = false;
+            if (Winner("font-size") is { Value: { } specified })
+            {
+                switch (specified)
+                {
+                    case CssKeyword { Name: "smaller" or "larger" } or CssPercentage:
+                    case CssLength { Unit: "em" or "%" }:
+                        break;
+                    case CssKeyword:
+                        keyword = true;
+                        absolute = false;
+                        break;
+                    default:
+                        absolute = true;
+                        break;
+                }
+            }
+
+            if (keyword)
+            {
+                return (mono ? size * Ratio : size, false);
+            }
+
+            return (absolute || mono == parentMono ? size : mono ? size * Ratio : size / Ratio, absolute);
         }
 
         private static double UsedLineHeight(CssValue v, double size, LengthContext context) => v switch

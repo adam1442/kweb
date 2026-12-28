@@ -29,7 +29,6 @@ Each is listed per value in `tests/conformance/expected-chromium/known-differenc
 
 | Difference | Reason |
 |---|---|
-| `pre`, `code`, `kbd`, `samp`, `tt`, `listing`, `plaintext`, `xmp` font size 16px instead of 13px | no `font-size` keyword tracking for `monospace` yet |
 | `center`, `caption` `text-align` | Chromium's non-standard `-webkit-center` |
 | `:optional` on `button` | the HTML Standard lists only input, select and textarea |
 | `:placeholder-shown` never set by the engine | needs the control value state (prompt 16) |
@@ -55,3 +54,5 @@ Not modelled: `disclosure-closed` uses the left-to-right triangle in right-to-le
 - https://drafts.csswg.org/css-lists-3/ — counter instantiation and inheritance
 - https://drafts.csswg.org/selectors-4/ — user action pseudo-classes
 - https://chromedevtools.github.io/devtools-protocol/tot/DOMSnapshot/ — `captureSnapshot`
+
+Update (prompt 10): the `monospace` 13px default is implemented (`StyleEngine.DefaultMonospaceSize`), so that row was removed.

@@ -333,7 +333,8 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
                 ? new LayoutRect(child.Rect.X, child.Rect.Y, child.Rect.Width, child.Rect.Height)
                 : new LayoutRect(child.Rect.X, child.Rect.Y, child.Rect.Width, child.Rect.Height)
                     .Union(child.ScrollableOverflow.Translate(child.Rect.X, child.Rect.Y));
-            right = LayoutUnit.Max(right, r.Right);
+            // The line box, and so the overflow, includes the end margin of an inline box.
+            right = LayoutUnit.Max(right, child.Kind == BoxKind.Inline ? r.Right + child.Margin.Right : r.Right);
             if (s.IsScrollContainer)
             {
                 // The end padding follows the child's margin box (a negative margin pulls it in), not its own overflow.

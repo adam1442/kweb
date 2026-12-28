@@ -69,6 +69,32 @@ public sealed class ElementGeometry
         }
     }
 
+    /// <summary>The rectangles covering a range of a DOM text node in viewport coordinates, one per fragment (selection, hit testing).</summary>
+    /// <param name="node">The text node.</param>
+    /// <param name="start">First UTF-16 offset.</param>
+    /// <param name="end">End offset, exclusive.</param>
+    /// <returns>The rectangles; empty when nothing in the range is rendered.</returns>
+    public IReadOnlyList<LayoutRect> RectsForRange(Kweb.Dom.Text node, int start, int end)
+    {
+        var rects = new List<LayoutRect>();
+        foreach ((Fragment fragment, LayoutUnit x, LayoutUnit y) in TextFragments(node))
+        {
+            double left = double.MaxValue, right = double.MinValue;
+            foreach (Text.PlacedCharacter c in fragment.Content!.Characters.Where(c => c.SourceOffset >= start && c.SourceOffset < end))
+            {
+                left = Math.Min(left, c.X);
+                right = Math.Max(right, c.X + c.Width);
+            }
+
+            if (left <= right)
+            {
+                rects.Add(new LayoutRect(x + LayoutUnit.FromDouble(left), y, LayoutUnit.FromDouble(right - left), fragment.Rect.Height));
+            }
+        }
+
+        return rects;
+    }
+
     /// <summary>The first fragment of an element.</summary>
     /// <param name="element">The element.</param>
     /// <returns>The fragment, or null when it has no box.</returns>
@@ -83,6 +109,13 @@ public sealed class ElementGeometry
 
     private static IEnumerable<LayoutRect> Rects(Placed p) => p.Fragment.IsCulled && p.Fragment.Children.Length > 0
         ? p.Fragment.Children.SelectMany(c => Rects(new Placed(c, p.X + c.Rect.X, p.Y + c.Rect.Y)))
+        : p.Fragment.Truncation is { } cut
+        // Blink reports the hidden original, the truncated part and the ellipsis.
+        ? [
+            new LayoutRect(p.X, p.Y, p.Fragment.Rect.Width, p.Fragment.Rect.Height),
+            new LayoutRect(p.X, p.Y, cut.Kept, p.Fragment.Rect.Height),
+            new LayoutRect(p.X + cut.Kept, p.Y, cut.Ellipsis, p.Fragment.Rect.Height),
+          ]
         : [new LayoutRect(p.X, p.Y, p.Fragment.Rect.Width, p.Fragment.Rect.Height)];
 
     /// <summary><c>getBoundingClientRect()</c>.</summary>
@@ -161,7 +194,7 @@ public sealed class ElementGeometry
             return new BoxMetrics(_tree.ClientSize.Width.Round(), _tree.ClientSize.Height.Round(), 0, 0);
         }
 
-        if (!_map.TryGetValue(element, out List<Placed>? list) || list[0].Fragment.Kind == BoxKind.Inline)
+        if (!_map.TryGetValue(element, out List<Placed>? list) || list[0].Fragment.Kind is BoxKind.Inline or BoxKind.LineBreak)
         {
             return default;
         }

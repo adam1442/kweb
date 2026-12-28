@@ -62,6 +62,9 @@ internal sealed partial class InlineLayout
         public List<PlacedCharacter> Characters { get; } = [];
 
         public StringBuilder Text { get; } = new();
+
+        /// <summary>Width kept and ellipsis width when the run was truncated.</summary>
+        public (double Kept, double Ellipsis)? Truncation { get; set; }
     }
 
     private sealed record Mark(LayoutBox Box, double X);
@@ -221,7 +224,7 @@ internal sealed partial class InlineLayout
                     content = true;
                     bool hyphen = item.Char == '\u00AD' && i >= visibleEnd - 1 && line.End < _items.Count;
                     double advance = item.Char == '\t' ? TabAdvance(item, x) : hyphen ? HyphenWidth(item) : item.Advance;
-                    int kind = item.Char == '\t' ? 1 : hyphen ? 2 : i >= visibleEnd && !item.Collapsible ? 3 : item.Char == ' ' && !item.Collapsible && item.Box.Style.TextStyle.Wrap && !inked ? 4 : 0;
+                    int kind = item.Char == '\t' ? 1 : hyphen ? 2 : i >= visibleEnd && !item.Collapsible && !line.Forced && !line.Last ? 3 : item.Char == ' ' && !item.Collapsible && item.Box.Style.TextStyle.Wrap && !inked ? 4 : 0;
                     inked |= item.Char != ' ';
                     if (run is null || run.Box != item.Box || run.Face != item.Face || run.Kind != kind || kind is 1 or 2)
                     {
@@ -520,6 +523,7 @@ internal sealed partial class InlineLayout
             keep = Math.Max(keep, clamp ? 0 : 1);
             double pen = keep == 0 ? 0 : run.Characters[keep - 1].X + run.Characters[keep - 1].Width;
             run.Glyphs.RemoveAll(g => g.X >= pen - Epsilon);
+            run.Truncation = (pen, width);
             foreach (ShapedGlyph g in dots)
             {
                 run.Glyphs.Add(new PlacedGlyph(g.Id, pen + g.OffsetX, g.OffsetY));
@@ -552,6 +556,8 @@ internal sealed partial class InlineLayout
                 LayoutUnit top = lineTop + LayoutUnit.FromDouble(inner.Baseline - inner.TextAscent) - padding.Top - border.Top;
                 LayoutUnit height = LayoutUnit.FromDouble(inner.TextAscent + inner.TextDescent) + padding.Vertical + border.Vertical;
                 BoxStrut margins = Sizing.Margins(box, space.ContainingWidth);
+                // Only an end edge on this fragment keeps its margin (Blink counts it in scrollable overflow).
+                margins = new BoxStrut(margins.Top, inner.HasEnd ? margins.Right : LayoutUnit.Zero, margins.Bottom, inner.HasStart ? margins.Left : LayoutUnit.Zero);
                 result.Add(new Fragment
                 {
                     Element = box.Element,
@@ -608,6 +614,7 @@ internal sealed partial class InlineLayout
                     Rect = new LayoutRect(left - originX, top - originY, width, height),
                     ScrollableOverflow = new LayoutRect(LayoutUnit.Zero, LayoutUnit.Zero, width, height),
                     IsHanging = run.Kind == 3,
+                    Truncation = run.Truncation is { } cut ? (LayoutUnit.FromDoubleCeil(cut.Kept), LayoutUnit.FromDoubleCeil(cut.Ellipsis)) : null,
                     Content = new TextContent
                     {
                         Source = run.Box.Source,

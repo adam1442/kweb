@@ -473,3 +473,4 @@ Kweb.Layout.Dump.ElementGeometry.TextFragments(Kweb.Dom.Text! node) -> System.Co
 Kweb.Layout.Text.TextContent.Symbol.get -> string?
 Kweb.Layout.Fragment.IsCulled.get -> bool
 Kweb.Layout.Fragment.IsHanging.get -> bool
+Kweb.Layout.Dump.ElementGeometry.RectsForRange(Kweb.Dom.Text! node, int start, int end) -> System.Collections.Generic.IReadOnlyList<Kweb.Layout.LayoutRect>!
