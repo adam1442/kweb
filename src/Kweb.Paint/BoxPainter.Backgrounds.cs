@@ -31,7 +31,7 @@ internal sealed partial class BoxPainter
 
         int count = Math.Max(1, images.Length);
         Rgba color = Values.Color(style, "background-color");
-        RRectD colorArea = canvas ?? Area(Cycle(clips, count - 1), box.Border);
+        RRectD colorArea = canvas ?? AvoidBleed(style, box, Area(Cycle(clips, count - 1), box.Border));
         if (color.A > 0 && !colorArea.Rect.IsEmpty)
         {
             Add(new FillItem(colorArea, color));
@@ -53,7 +53,7 @@ internal sealed partial class BoxPainter
                 continue;
             }
 
-            RRectD clip = canvas ?? Area(Cycle(clips, i), box.Border);
+            RRectD clip = canvas ?? AvoidBleed(style, box, Area(Cycle(clips, i), box.Border));
             RectD origin = Area(Cycle(origins, i), box.Padding).Rect;
             if (clip.Rect.IsEmpty || origin.IsEmpty)
             {
@@ -62,6 +62,28 @@ internal sealed partial class BoxPainter
 
             Layer(gradient, style, clip, origin, Cycle(positions, i), Cycle(sizes, i), Cycle(repeats, i));
         }
+    }
+
+    // Blink's "shrink background" bleed avoidance: under an opaque rounded border the background is pulled in by a
+    // device pixel so that it does not show through the anti-aliased outer edge.
+    private static RRectD AvoidBleed(ComputedStyle style, BoxGeometry box, RRectD area)
+    {
+        if (!box.Border.IsRounded || area != box.Border)
+        {
+            return area;
+        }
+
+        float[] widths = [box.Widths.Top, box.Widths.Right, box.Widths.Bottom, box.Widths.Left];
+        for (int i = 0; i < 4; i++)
+        {
+            string line = style.GetPropertyValue($"border-{SideNames[i]}-style");
+            if (widths[i] < 2 || line is "none" or "hidden" or "dashed" or "dotted" || Values.Color(style, $"border-{SideNames[i]}-color").A < 255)
+            {
+                return area;
+            }
+        }
+
+        return area.Inset(1, 1, 1, 1);
     }
 
     private void Layer(CssGradient gradient, ComputedStyle style, RRectD clip, RectD origin, CssValue? position, CssValue? size, CssValue? repeat)
@@ -97,6 +119,16 @@ internal sealed partial class BoxPainter
 
         Add(new SaveItem());
         Add(new ClipItem(clip));
+        static bool Fractional(float v) => MathF.Abs(v - MathF.Round(v)) > 0.001f;
+        if ((countX > 1 && (Fractional(tileW) || Fractional(stepX))) || (countY > 1 && (Fractional(tileH) || Fractional(stepY))))
+        {
+            // A single tile must not repeat in that direction: give it a period longer than the painting area.
+            var period = new PointD(countX > 1 ? stepX : clip.Rect.Width + tileW + 1, countY > 1 ? stepY : clip.Rect.Height + tileH + 1);
+            Add(new GradientItem(new RectD(startX, startY, tileW, tileH), resolved, period));
+            Add(new RestoreItem());
+            return;
+        }
+
         for (int row = 0; row < countY; row++)
         {
             for (int column = 0; column < countX; column++)

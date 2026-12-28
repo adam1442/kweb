@@ -75,7 +75,7 @@ public static class SkiaRasterizer
             case ClipPolygonItem c:
                 {
                     using SKPath path = Polygon(c.Points);
-                    canvas.ClipPath(path, SKClipOperation.Intersect, antialias: true);
+                    canvas.ClipPath(path, SKClipOperation.Intersect, c.Antialias);
                     break;
                 }
 
@@ -141,8 +141,12 @@ public static class SkiaRasterizer
         paint.PathEffect = dash;
         if (s.Shape is { } shape)
         {
+            // A path (not DrawRoundRect) so that the dash phase starts where Blink's path starts.
             using SKRoundRect rounded = Round(shape);
-            canvas.DrawRoundRect(rounded, paint);
+            using var path = new SKPath();
+            // Start index 0 matched Chromium's dash phase best of the eight possible (measured, ADR-0027).
+            path.AddRoundRect(rounded, SKPathDirection.Clockwise, 0);
+            canvas.DrawPath(path, paint);
         }
         else
         {
@@ -178,6 +182,29 @@ public static class SkiaRasterizer
 
     private static void Gradient(GradientItem item, SKCanvas canvas)
     {
+        if (item.Period is not { } period)
+        {
+            Image(item, canvas, Rect(item.Tile));
+            return;
+        }
+
+        // Like Chromium: one period is recorded and repeated by a filtering shader, so fractional tile edges blend.
+        using var recorder = new SKPictureRecorder();
+        var cell = new SKRect(0, 0, period.X, period.Y);
+        using (SKCanvas tile = recorder.BeginRecording(cell))
+        {
+            Image(item with { Tile = item.Tile with { X = 0, Y = 0 } }, tile, new SKRect(0, 0, item.Tile.Width, item.Tile.Height));
+        }
+
+        using SKPicture picture = recorder.EndRecording();
+        using SKShader shader = SKShader.CreatePicture(
+            picture, SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, SKFilterMode.Linear, SKMatrix.CreateTranslation(item.Tile.X, item.Tile.Y), cell);
+        using var paint = new SKPaint { Shader = shader };
+        canvas.DrawRect(canvas.LocalClipBounds, paint);
+    }
+
+    private static void Image(GradientItem item, SKCanvas canvas, SKRect target)
+    {
         Gradient g = item.Gradient;
         SKColor[] colors = [.. g.Stops.Select(s => Color(s.Color))];
         float[] offsets = [.. g.Stops.Select(s => s.Offset)];
@@ -188,9 +215,9 @@ public static class SkiaRasterizer
             GradientKind.Linear => SKShader.CreateLinearGradient(centre, new SKPoint(item.Tile.X + g.End.X, item.Tile.Y + g.End.Y), colors, offsets, mode),
             GradientKind.Radial => SKShader.CreateTwoPointConicalGradient(
                 centre, g.End.X * g.StartValue, centre, g.End.X, colors, offsets, mode, SKMatrix.CreateScale(1, g.End.Y / g.End.X, centre.X, centre.Y)),
-            _ => SKShader.CreateSweepGradient(centre, colors, offsets, mode, g.StartValue, g.EndValue, SKMatrix.CreateRotationDegrees(-90, centre.X, centre.Y)),
+            _ => SKShader.CreateSweepGradient(centre, colors, offsets, mode, g.StartValue, g.EndValue, SKMatrix.CreateRotationDegrees(g.End.X - 90, centre.X, centre.Y)),
         };
         using var paint = new SKPaint { Shader = shader, IsDither = true, IsAntialias = false };
-        canvas.DrawRect(Rect(item.Tile), paint);
+        canvas.DrawRect(target, paint);
     }
 }

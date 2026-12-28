@@ -48,7 +48,7 @@ internal sealed partial class BoxPainter
             float start = from >= 0 && config[from + 1] is CssAngle angle ? (float)angle.Value : 0;
             List<(float At, Rgba? Color)> turns = Stops(stops, style, p => p is CssAngle a ? (float)(a.Value / 360) : p is CssPercentage c ? (float)(c.Value / 100) : 0);
             (float first, float last, ImmutableArray<GradientStop> normalised) = Normalise(turns, repeating, 0, 1);
-            return new Gradient(kind, centre, default, start + (first * 360), start + (last * 360), repeating, normalised);
+            return new Gradient(kind, centre, new PointD(start, 0), first * 360, last * 360, repeating, normalised);
         }
 
         (float rx, float ry) = Radii(config, centre, width, height);

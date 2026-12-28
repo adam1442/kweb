@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kweb.Avalonia\Kweb.Avalonia.csproj" />
+    <!-- Avalonia.Headless.XUnit 12.2.2 requires xunit.v3 below 4.0; the session API is used directly instead (ADR-0027). -->
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="goldens\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\conformance\fonts\**\*.ttf" Link="fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

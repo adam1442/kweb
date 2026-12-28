@@ -120,7 +120,7 @@ public sealed class ElementGeometry
             top -= parents[0].Y + parents[0].Fragment.Border.Top;
         }
 
-        return new BoxMetrics(bounds.Width.SnapSize(p.X), bounds.Height.SnapSize(p.Y), left.Round(), top.Round());
+        return new BoxMetrics(bounds.Width.Round(), bounds.Height.Round(), left.Round(), top.Round());
     }
 
     /// <summary><c>clientWidth/Height/Left/Top</c>.</summary>
@@ -143,7 +143,7 @@ public sealed class ElementGeometry
         Fragment f = p.Fragment;
         LayoutUnit width = (f.Rect.Width - f.Border.Horizontal - f.VerticalScrollbarWidth).ClampNegativeToZero();
         LayoutUnit height = (f.Rect.Height - f.Border.Vertical - f.HorizontalScrollbarHeight).ClampNegativeToZero();
-        return new BoxMetrics(width.SnapSize(p.X + f.Border.Left), height.SnapSize(p.Y + f.Border.Top), f.Border.Left.Round(), f.Border.Top.Round());
+        return new BoxMetrics(width.Round(), height.Round(), f.Border.Left.Round(), f.Border.Top.Round());
     }
 
     /// <summary>The scrolling area of an element (<c>scrollWidth/Height</c>) before rounding.</summary>

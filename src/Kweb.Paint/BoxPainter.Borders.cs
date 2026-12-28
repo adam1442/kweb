@@ -20,7 +20,10 @@ internal sealed partial class BoxPainter
         var edges = new Edge[4];
         for (int i = 0; i < 4; i++)
         {
-            edges[i] = new Edge(widths[i], style.GetPropertyValue($"border-{SideNames[i]}-style"), Values.Color(style, $"border-{SideNames[i]}-color"));
+            string line = style.GetPropertyValue($"border-{SideNames[i]}-style");
+
+            // Blink draws double borders thinner than three pixels as solid.
+            edges[i] = new Edge(widths[i], (line == "double" && widths[i] < 3) || (line is "groove" or "ridge" && widths[i] < 2) ? "solid" : line, Values.Color(style, $"border-{SideNames[i]}-color"));
         }
 
         Edges(box.Border, edges);
@@ -40,6 +43,11 @@ internal sealed partial class BoxPainter
         offset = Math.Max(offset, -(float)Math.Floor(Math.Min(box.Border.Rect.Width, box.Border.Rect.Height) / 2));
         Rgba color = Values.Color(style, "outline-color");
         var edge = new Edge(w, line == "auto" ? "solid" : line, color);
+        if (edge.Style == "double" && w < 3)
+        {
+            edge = edge with { Style = "solid" };
+        }
+
         Edges(box.Border.Outset(offset + w), [edge, edge, edge, edge]);
     }
 
@@ -89,12 +97,15 @@ internal sealed partial class BoxPainter
     private void DashedRing(RRectD outer, RRectD inner, Edge edge)
     {
         RRectD centre = outer.Inset(edge.Width / 2, edge.Width / 2, edge.Width / 2, edge.Width / 2);
-        float length = Perimeter(centre);
+        // Blink passes an int path length; the DPR 2 reference shows it is measured in CSS px.
+        float length = MathF.Floor(Perimeter(centre) / scale) * scale;
         (float dash, float gap, bool round) = DashPattern(edge.Style, edge.Width, length, closed: true);
         Add(new SaveItem());
         Add(new ClipItem(outer));
         Add(new ClipItem(inner, Exclude: true));
-        Add(new StrokeItem(default, default, centre, edge.Width, edge.Color, dash, gap, round));
+        // Dashes are stroked wider than the border and cut by the ring clip, so their sides are anti-aliased once.
+        float stroke = round ? edge.Width : edge.Width * 2.2f;
+        Add(new StrokeItem(default, default, centre, stroke, edge.Color, dash, gap, round));
         Add(new RestoreItem());
     }
 
@@ -186,21 +197,15 @@ internal sealed partial class BoxPainter
         }
 
         Add(new SaveItem());
-        Add(new ClipPolygonItem(polygon));
+        // Anti-aliased mitres would leave a visible seam between two sides of the same colour.
+        Add(new ClipPolygonItem(polygon, Antialias: edge.Style == "solid" && edges.Any(e => e.Color != edge.Color)));
         switch (edge.Style)
         {
             case "dashed" or "dotted":
                 {
                     Add(new ClipItem(outer));
                     Add(new ClipItem(inner, Exclude: true));
-                    float half = edge.Width / 2;
-                    float length = horizontal ? o.Width : o.Height;
-                    (float dash, float gap, bool round) = DashPattern(edge.Style, edge.Width, length, closed: false);
-                    float cross = side switch { 0 => o.Y + half, 1 => o.Right - half, 2 => o.Bottom - half, _ => o.X + half };
-                    float inset = round ? half : 0;
-                    PointD from = horizontal ? new PointD(o.X + inset, cross) : new PointD(cross, o.Y + inset);
-                    PointD to = horizontal ? new PointD(o.Right - inset, cross) : new PointD(cross, o.Bottom - inset);
-                    Add(new StrokeItem(from, to, null, edge.Width, edge.Color, dash, gap, round));
+                    DashedSide(side, o, edge);
                     break;
                 }
 
@@ -218,10 +223,11 @@ internal sealed partial class BoxPainter
 
             case "groove" or "ridge":
                 {
+                    // Blink splits odd widths by coordinate: the larger half is above or left of the smaller one.
                     RRectD middle = outer.Inset(
                         MathF.Ceiling(edges[0].Width / 2),
-                        MathF.Ceiling(edges[1].Width / 2),
-                        MathF.Ceiling(edges[2].Width / 2),
+                        MathF.Floor(edges[1].Width / 2),
+                        MathF.Floor(edges[2].Width / 2),
                         MathF.Ceiling(edges[3].Width / 2));
                     bool groove = edge.Style == "groove";
                     Add(new RingItem(outer, middle, Shade(edge.Color, groove == topLeft)));
@@ -239,6 +245,81 @@ internal sealed partial class BoxPainter
         }
 
         Add(new RestoreItem());
+    }
+
+    // DrawDashedOrDottedBoxSide and DrawLineWithStyle: a stroke along the middle of the side.
+    private void DashedSide(int side, RectD o, Edge edge)
+    {
+        float width = edge.Width;
+        bool horizontal = side is 0 or 2;
+        float length = horizontal ? o.Width : o.Height;
+        float start = horizontal ? o.X : o.Y, end = start + length;
+        float corner = side switch { 0 => o.Y, 1 => o.Right - width, 2 => o.Bottom - width, _ => o.X };
+        float middle = corner + MathF.Floor(width / 2);
+        (float dash, float gap, bool round) = DashPattern(edge.Style, width, length, closed: false);
+        if (round)
+        {
+            start += width / 2;
+            end -= width / 2;
+        }
+        else if (edge.Style == "dotted" && gap > 0)
+        {
+            (start, end) = EnforceDotsAtEndpoints(start, end, middle, (int)length, (int)width, horizontal, edge.Color);
+        }
+
+        float cross = middle + (width % 2 == 1 ? 0.5f : 0);
+        PointD from = horizontal ? new PointD(start, cross) : new PointD(cross, start);
+        PointD to = horizontal ? new PointD(end, cross) : new PointD(cross, end);
+        Add(new StrokeItem(from, to, null, width, edge.Color, dash, gap, round));
+    }
+
+    // Blink draws whole first and last dots of thin dotted lines itself and shortens the dashed line between them.
+    private (float Start, float End) EnforceDotsAtEndpoints(float start, float end, float middle, int length, int width, bool horizontal, Rgba color)
+    {
+        int mod4 = length % 4, mod6 = length % 6;
+        bool startDot = false, endDot = false;
+        int startGrowth = 0, offset = 0, endGrowth = 0;
+        if ((width == 1 && length % 2 == 0) || (width == 3 && mod6 == 0))
+        {
+            (startDot, startGrowth, offset) = (true, 1, 1);
+        }
+
+        if ((width == 2 && mod4 is 0 or 1) || (width == 3 && mod6 is 1 or 2))
+        {
+            (startDot, offset) = (true, -1);
+        }
+
+        endDot = (width == 2 && mod4 == 0) || (width == 3 && mod6 == 1);
+        if ((width == 2 && mod4 == 3) || (width == 3 && mod6 is 4 or 5))
+        {
+            (startDot, offset) = (true, 1);
+        }
+
+        if (width == 3 && mod6 == 5)
+        {
+            endDot = true;
+        }
+        else if (width == 3 && mod6 == 0)
+        {
+            (endDot, endGrowth) = (true, 1);
+        }
+
+        float edge = middle - MathF.Floor(width / 2f);
+        void Dot(float at, float size) => Add(new FillItem(
+            new RRectD(horizontal ? new RectD(at, edge, size, width) : new RectD(edge, at, width, size)), color));
+        if (startDot)
+        {
+            Dot(start, width + startGrowth);
+            start += (2 * width) + offset;
+        }
+
+        if (endDot)
+        {
+            Dot(end - width - endGrowth, width + endGrowth);
+            end -= width + endGrowth + 1;
+        }
+
+        return (start, end);
     }
 
     // BoxBorderPainter::CalculateInsetOutsetColor with Color::Dark and Color::Light.

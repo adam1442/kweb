@@ -15,6 +15,8 @@
     <Project Path="bench/Kweb.Style.Bench/Kweb.Style.Bench.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Kweb.Avalonia.Tests/Kweb.Avalonia.Tests.csproj" />
+    <Project Path="tests/Kweb.Paint.Tests/Kweb.Paint.Tests.csproj" />
     <Project Path="tests/Kweb.Conformance.Compare.Tests/Kweb.Conformance.Compare.Tests.csproj" />
     <Project Path="tests/Kweb.Dom.Tests/Kweb.Dom.Tests.csproj" />
     <Project Path="tests/Kweb.Layout.Tests/Kweb.Layout.Tests.csproj" />

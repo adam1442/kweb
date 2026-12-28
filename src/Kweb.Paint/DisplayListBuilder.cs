@@ -179,7 +179,7 @@ public static class DisplayListBuilder
 
             foreach (Entry entry in group.Blocks.Prepend(self))
             {
-                if (IsVisible(entry.Node.Style))
+                if (IsVisible(entry.Node.Style) && entry.Node.Style.GetPropertyValue("outline-style") != "none")
                 {
                     Clipped(entry.Clips, () => painter.Outline(entry.Node.Style, entry.Node.Box));
                 }

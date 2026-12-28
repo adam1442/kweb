@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kweb.Paint\Kweb.Paint.csproj" />
+  </ItemGroup>
+</Project>

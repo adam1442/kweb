@@ -8,12 +8,6 @@ Kweb.Paint.ClipItem.Exclude.get -> bool
 Kweb.Paint.ClipItem.Exclude.init -> void
 Kweb.Paint.ClipItem.Shape.get -> Kweb.Paint.RRectD
 Kweb.Paint.ClipItem.Shape.init -> void
-Kweb.Paint.ClipPolygonItem
-Kweb.Paint.ClipPolygonItem.ClipPolygonItem(System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points) -> void
-Kweb.Paint.ClipPolygonItem.Deconstruct(out System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points) -> void
-Kweb.Paint.ClipPolygonItem.Equals(Kweb.Paint.ClipPolygonItem? other) -> bool
-Kweb.Paint.ClipPolygonItem.Points.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD>
-Kweb.Paint.ClipPolygonItem.Points.init -> void
 Kweb.Paint.Corner
 Kweb.Paint.Corner.Corner() -> void
 Kweb.Paint.Corner.Corner(float X, float Y) -> void
@@ -64,11 +58,13 @@ Kweb.Paint.Gradient.StartValue.init -> void
 Kweb.Paint.Gradient.Stops.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.GradientStop>
 Kweb.Paint.Gradient.Stops.init -> void
 Kweb.Paint.GradientItem
-Kweb.Paint.GradientItem.Deconstruct(out Kweb.Paint.RectD Tile, out Kweb.Paint.Gradient! Gradient) -> void
+Kweb.Paint.GradientItem.Deconstruct(out Kweb.Paint.RectD Tile, out Kweb.Paint.Gradient! Gradient, out Kweb.Paint.PointD? Period) -> void
 Kweb.Paint.GradientItem.Equals(Kweb.Paint.GradientItem? other) -> bool
 Kweb.Paint.GradientItem.Gradient.get -> Kweb.Paint.Gradient!
 Kweb.Paint.GradientItem.Gradient.init -> void
-Kweb.Paint.GradientItem.GradientItem(Kweb.Paint.RectD Tile, Kweb.Paint.Gradient! Gradient) -> void
+Kweb.Paint.GradientItem.GradientItem(Kweb.Paint.RectD Tile, Kweb.Paint.Gradient! Gradient, Kweb.Paint.PointD? Period = null) -> void
+Kweb.Paint.GradientItem.Period.get -> Kweb.Paint.PointD?
+Kweb.Paint.GradientItem.Period.init -> void
 Kweb.Paint.GradientItem.Tile.get -> Kweb.Paint.RectD
 Kweb.Paint.GradientItem.Tile.init -> void
 Kweb.Paint.GradientKind
@@ -225,10 +221,6 @@ override Kweb.Paint.ClipItem.<Clone>$() -> Kweb.Paint.ClipItem!
 override Kweb.Paint.ClipItem.Equals(object? obj) -> bool
 override Kweb.Paint.ClipItem.GetHashCode() -> int
 override Kweb.Paint.ClipItem.ToString() -> string!
-override Kweb.Paint.ClipPolygonItem.<Clone>$() -> Kweb.Paint.ClipPolygonItem!
-override Kweb.Paint.ClipPolygonItem.Equals(object? obj) -> bool
-override Kweb.Paint.ClipPolygonItem.GetHashCode() -> int
-override Kweb.Paint.ClipPolygonItem.ToString() -> string!
 override Kweb.Paint.Corner.GetHashCode() -> int
 override Kweb.Paint.DisplayList.Equals(object? obj) -> bool
 override Kweb.Paint.DisplayList.GetHashCode() -> int
@@ -284,7 +276,6 @@ override Kweb.Paint.StrokeItem.Equals(object? obj) -> bool
 override Kweb.Paint.StrokeItem.GetHashCode() -> int
 override Kweb.Paint.StrokeItem.ToString() -> string!
 override sealed Kweb.Paint.ClipItem.Equals(Kweb.Paint.PaintItem? other) -> bool
-override sealed Kweb.Paint.ClipPolygonItem.Equals(Kweb.Paint.PaintItem? other) -> bool
 override sealed Kweb.Paint.FillItem.Equals(Kweb.Paint.PaintItem? other) -> bool
 override sealed Kweb.Paint.GradientItem.Equals(Kweb.Paint.PaintItem? other) -> bool
 override sealed Kweb.Paint.OpacityItem.Equals(Kweb.Paint.PaintItem? other) -> bool
@@ -296,8 +287,6 @@ override sealed Kweb.Paint.ShadowItem.Equals(Kweb.Paint.PaintItem? other) -> boo
 override sealed Kweb.Paint.StrokeItem.Equals(Kweb.Paint.PaintItem? other) -> bool
 static Kweb.Paint.ClipItem.operator !=(Kweb.Paint.ClipItem? left, Kweb.Paint.ClipItem? right) -> bool
 static Kweb.Paint.ClipItem.operator ==(Kweb.Paint.ClipItem? left, Kweb.Paint.ClipItem? right) -> bool
-static Kweb.Paint.ClipPolygonItem.operator !=(Kweb.Paint.ClipPolygonItem? left, Kweb.Paint.ClipPolygonItem? right) -> bool
-static Kweb.Paint.ClipPolygonItem.operator ==(Kweb.Paint.ClipPolygonItem? left, Kweb.Paint.ClipPolygonItem? right) -> bool
 static Kweb.Paint.Corner.operator !=(Kweb.Paint.Corner left, Kweb.Paint.Corner right) -> bool
 static Kweb.Paint.Corner.operator ==(Kweb.Paint.Corner left, Kweb.Paint.Corner right) -> bool
 static Kweb.Paint.DisplayList.operator !=(Kweb.Paint.DisplayList? left, Kweb.Paint.DisplayList? right) -> bool
@@ -353,3 +342,18 @@ virtual Kweb.Paint.PaintItem.PrintMembers(System.Text.StringBuilder! builder) ->
 ~override Kweb.Paint.Rgba.ToString() -> string
 ~override Kweb.Paint.RRectD.Equals(object obj) -> bool
 ~override Kweb.Paint.RRectD.ToString() -> string
+Kweb.Paint.ClipPolygonItem
+Kweb.Paint.ClipPolygonItem.ClipPolygonItem(System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points, bool Antialias) -> void
+Kweb.Paint.ClipPolygonItem.Deconstruct(out System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points, out bool Antialias) -> void
+Kweb.Paint.ClipPolygonItem.Equals(Kweb.Paint.ClipPolygonItem? other) -> bool
+override Kweb.Paint.ClipPolygonItem.<Clone>$() -> Kweb.Paint.ClipPolygonItem!
+override Kweb.Paint.ClipPolygonItem.Equals(object? obj) -> bool
+override Kweb.Paint.ClipPolygonItem.GetHashCode() -> int
+override Kweb.Paint.ClipPolygonItem.ToString() -> string!
+override sealed Kweb.Paint.ClipPolygonItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+static Kweb.Paint.ClipPolygonItem.operator !=(Kweb.Paint.ClipPolygonItem? left, Kweb.Paint.ClipPolygonItem? right) -> bool
+static Kweb.Paint.ClipPolygonItem.operator ==(Kweb.Paint.ClipPolygonItem? left, Kweb.Paint.ClipPolygonItem? right) -> bool
+Kweb.Paint.ClipPolygonItem.Points.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD>
+Kweb.Paint.ClipPolygonItem.Points.init -> void
+Kweb.Paint.ClipPolygonItem.Antialias.get -> bool
+Kweb.Paint.ClipPolygonItem.Antialias.init -> void

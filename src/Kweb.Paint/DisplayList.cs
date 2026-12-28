@@ -163,7 +163,7 @@ public readonly record struct GradientStop(float Offset, Rgba Color);
 /// <summary>A resolved gradient, relative to its image tile.</summary>
 /// <param name="Kind">Geometry.</param>
 /// <param name="Start">Linear: start point. Radial and conic: centre.</param>
-/// <param name="End">Linear: end point. Radial: horizontal and vertical radius of the last stop.</param>
+/// <param name="End">Linear: end point. Radial: horizontal and vertical radius of the last stop. Conic: X is the "from" angle.</param>
 /// <param name="StartValue">Radial: inner radius fraction. Conic: start angle in CSS degrees.</param>
 /// <param name="EndValue">Conic: end angle in CSS degrees.</param>
 /// <param name="Repeating">Whether the stop range repeats.</param>
@@ -190,7 +190,8 @@ public sealed record ClipItem(RRectD Shape, bool Exclude = false) : PaintItem;
 
 /// <summary>Intersects the clip with a polygon.</summary>
 /// <param name="Points">Corners.</param>
-public sealed record ClipPolygonItem(ImmutableArray<PointD> Points) : PaintItem;
+/// <param name="Antialias">Whether the edges are anti-aliased.</param>
+public sealed record ClipPolygonItem(ImmutableArray<PointD> Points, bool Antialias) : PaintItem;
 
 /// <summary>Fills a shape.</summary>
 /// <param name="Shape">Shape.</param>
@@ -226,10 +227,11 @@ public sealed record StrokeItem(PointD From, PointD To, RRectD? Shape, float Wid
 /// <param name="Inset">Paint outside the shape.</param>
 public sealed record ShadowItem(RRectD Shape, Rgba Color, float Sigma, bool Inset) : PaintItem;
 
-/// <summary>Draws one tile of a gradient image.</summary>
+/// <summary>Draws a gradient image: one tile, or with a period, tiles repeated over the current clip.</summary>
 /// <param name="Tile">The image rectangle; the gradient is relative to it.</param>
 /// <param name="Gradient">Gradient.</param>
-public sealed record GradientItem(RectD Tile, Gradient Gradient) : PaintItem;
+/// <param name="Period">Distance between tile origins when the image repeats with fractional geometry.</param>
+public sealed record GradientItem(RectD Tile, Gradient Gradient, PointD? Period = null) : PaintItem;
 
 /// <summary>A box that can receive pointer events.</summary>
 /// <param name="Element">Element.</param>

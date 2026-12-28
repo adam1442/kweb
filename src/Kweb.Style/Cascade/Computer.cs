@@ -167,6 +167,15 @@ internal static class Computer
             bool swapped = Word(p[0]) is "top" or "bottom" || Word(p[1]) is "left" or "right";
             (a, b) = (Percent(p[swapped ? 1 : 0]), Percent(p[swapped ? 0 : 1]));
         }
+        else if (p.Length == 4 && p[1] is CssLength first && p[3] is CssLength second)
+        {
+            // "right 5px bottom 10px" computes to offsets from the start edges: calc(100% - 5px) calc(100% - 10px).
+            static CssValue From(CssValue side, CssLength offset) => Word(side) is "right" or "bottom"
+                ? new CssCalc(new CalcNode("+", [new CalcNode(100, "%"), new CalcNode(-offset.Value, "px")], "%"))
+                : offset;
+            (a, b) = (From(p[0], first), From(p[2], second));
+            (a, b) = Word(p[0]) is "top" or "bottom" ? (b, a) : (a, b);
+        }
         else
         {
             return v;
@@ -220,7 +229,7 @@ internal static class Computer
                 // Blink's computed form always has a colour, blur and (for box shadows) spread.
                 return new CssShadow(sh.Color is null or CssColorKeyword { Name: "currentcolor" } ? new CssColorValue(current) : Next(sh.Color), Next(sh.X), Next(sh.Y), Maybe(sh.Blur) ?? new CssLength(0), Maybe(sh.Spread), sh.Inset);
             case CssGradient g:
-                return new CssGradient(g.Function, Maybe(g.Configuration), [.. g.Stops.Select(x => new CssGradientStop(Maybe(x.Color), [.. x.Positions.Select(Next)]))]);
+                return Gradients.Computed(g.Function, Maybe(g.Configuration), [.. g.Stops.Select(x => new CssGradientStop(Maybe(x.Color), [.. x.Positions.Select(Next)]))]);
             default:
                 return v;
         }
