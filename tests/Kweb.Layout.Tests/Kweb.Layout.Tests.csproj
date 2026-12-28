@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kweb.Layout\Kweb.Layout.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Wpt\**\*.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\conformance\cases\layout-block\*.html" Link="cases\%(Filename).html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\conformance\schema\result.schema.json" Link="result.schema.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -54,18 +54,15 @@ internal readonly record struct CssSize(SizeKind Kind, float Px = 0, float Perce
         CssNumber n => new(SizeKind.Length, (float)n.Value),
         CssCalc c => new(SizeKind.Length, Calc: c.Root),
         CssKeyword k => Keyword(k.Name),
-        CssFunctionValue { Name: "fit-content" } f => FitContent(From(f.Arguments)),
         _ => Auto,
     };
-
-    private static CssSize FitContent(CssSize argument) => argument with { Kind = SizeKind.FitContent };
 
     private static CssSize Keyword(string name) => name switch
     {
         "none" => new(SizeKind.None),
         "min-content" or "-webkit-min-content" => new(SizeKind.MinContent),
         "max-content" or "-webkit-max-content" => new(SizeKind.MaxContent),
-        "fit-content" or "-webkit-fit-content" => new(SizeKind.FitContent, Percent: float.NaN),
+        "fit-content" or "-webkit-fit-content" => new(SizeKind.FitContent),
         "stretch" or "-webkit-fill-available" => new(SizeKind.Stretch),
         _ => Auto,
     };

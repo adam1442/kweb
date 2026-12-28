@@ -32,22 +32,18 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
     private static bool ZeroOrAuto(CssSize size) => size.Kind != SizeKind.Length || (size.Px == 0 && size.Percent == 0 && size.Calc is null);
 
     /// <summary>Whether the top and bottom margins of a box are adjoining, ignoring clearance (CSS 2.1 8.3.1).</summary>
-    private static bool CollapsesThrough(LayoutBox box, LayoutUnit cbWidth)
+    private static bool CollapsesThrough(LayoutBox box) => box.CollapsesThroughCache ??= ComputeCollapsesThrough(box);
+
+    private static bool ComputeCollapsesThrough(LayoutBox box)
     {
         LayoutStyle s = box.Style;
         if (IsFormattingContext(box) || s.Border.Vertical != LayoutUnit.Zero || !ZeroOrAuto(s.MinHeight) || !ZeroOrAuto(s.Height)
-            || (s.AspectRatio is not null && s.Height.IsAuto))
+            || !ZeroOrAuto(s.PaddingTop) || !ZeroOrAuto(s.PaddingBottom) || (s.AspectRatio is not null && s.Height.IsAuto))
         {
             return false;
         }
 
-        BoxStrut padding = Sizing.Padding(box, cbWidth);
-        if (padding.Vertical != LayoutUnit.Zero)
-        {
-            return false;
-        }
-
-        return box.ChildrenAreInline ? !HasLineContent(box) : box.Children.All(c => !c.IsInFlow || CollapsesThrough(c, cbWidth));
+        return box.ChildrenAreInline ? !HasLineContent(box) : box.Children.All(c => !c.IsInFlow || CollapsesThrough(c));
     }
 
     private static bool StartCollapses(LayoutBox box, BoxStrut padding) =>
@@ -57,7 +53,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
     /// Collects the margins adjoining the top of <paramref name="box"/>: its own, and through first children those of
     /// descendants. The walk stops where clearance will separate them (CSS 2.1 9.5.2).
     /// </summary>
-    private static MarginStrut StartMargins(LayoutBox box, MarginStrut strut, LayoutUnit cbWidth, ExclusionSpace exclusions, LayoutUnit baseY)
+    private static MarginStrut StartMargins(LayoutBox box, MarginStrut strut, LayoutUnit cbWidth, ExclusionSpace exclusions, LayoutUnit baseY, ClearSides floatsSeen)
     {
         strut = strut.Append(box.Style.MarginTop.ResolveOrZero(cbWidth));
         BoxStrut padding = Sizing.Padding(box, cbWidth);
@@ -70,7 +66,6 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
         var metrics = new ConstraintSpace(cbWidth, null);
         LayoutUnit width = Sizing.Width(box, metrics, cbWidth - margins.Horizontal, box.Style.Border + padding, stretch: true);
         LayoutUnit inner = (width - box.Style.Border.Horizontal - padding.Horizontal).ClampNegativeToZero();
-        ClearSides floatsSeen = ClearSides.None;
         foreach (LayoutBox child in box.Children)
         {
             if (child.IsFloating)
@@ -93,8 +88,8 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                 }
             }
 
-            strut = StartMargins(child, strut, inner, exclusions, baseY);
-            if (!CollapsesThrough(child, inner))
+            strut = StartMargins(child, strut, inner, exclusions, baseY, floatsSeen);
+            if (!CollapsesThrough(child))
             {
                 break;
             }
@@ -213,9 +208,9 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                     continue;
                 }
 
-                bool through = CollapsesThrough(child, contentWidth);
+                bool through = CollapsesThrough(child);
                 BoxStrut margins = Sizing.Margins(child, contentWidth);
-                MarginStrut start = StartMargins(child, default, contentWidth, bfc.Exclusions, bfc.Y + position);
+                MarginStrut start = StartMargins(child, default, contentWidth, bfc.Exclusions, bfc.Y + position, ClearSides.None);
                 LayoutUnit top = atStart ? cursor : cursor + pending.Union(start).Sum;
                 bool cleared = false;
                 if (child.Style.Clear != ClearSides.None)
@@ -228,7 +223,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                     }
                 }
 
-                (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace, bfc, contentLeft, top, margins);
+                (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace, bfc, contentLeft, top, margins, s.Rtl);
                 children.Add(fragment);
                 if (through)
                 {
@@ -366,7 +361,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
     }
 
     /// <summary>An in-flow block-level child: width, auto margins (CSS 2.1 10.3.3) and position beside floats (9.5).</summary>
-    private (Fragment Fragment, LayoutResult Result, LayoutUnit Top) InFlow(LayoutBox child, ConstraintSpace space, BfcPosition bfc, LayoutUnit contentLeft, LayoutUnit top, BoxStrut margins)
+    private (Fragment Fragment, LayoutResult Result, LayoutUnit Top) InFlow(LayoutBox child, ConstraintSpace space, BfcPosition bfc, LayoutUnit contentLeft, LayoutUnit top, BoxStrut margins, bool rtl)
     {
         ReportUnsupported(child);
         LayoutStyle s = child.Style;
@@ -420,7 +415,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
             {
                 marginRight = free;
             }
-            else if (s.Rtl)
+            else if (rtl)
             {
                 marginLeft = room - width - marginRight;
             }
@@ -429,8 +424,8 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                 marginRight = room - width - marginLeft;
             }
 
-            // The containing block's direction decides which side is the start; children inherit it unless overridden.
-            LayoutUnit x = left - bfc.X + (s.Rtl ? room - width - marginRight : marginLeft);
+            // The containing block's direction decides which side is the start.
+            LayoutUnit x = left - bfc.X + (rtl ? room - width - marginRight : marginLeft);
             var position = new BfcPosition(bfc.Exclusions, bfc.X + x, bfc.Y + top);
             LayoutResult result = Layout(child, space, width, position);
             if (avoidsFloats && result.Fragment.Rect.Height > probe)

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Kweb.Dom;
 using Kweb.Style;
 
@@ -102,7 +103,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? 
         style = Blockify(style);
         if (isReplaced)
         {
-            result.Add(new LayoutBox(BoxKind.Replaced, style, element) { NaturalSize = replaced?.GetNaturalSize(element) ?? DefaultSize(name) });
+            result.Add(new LayoutBox(BoxKind.Replaced, style, element) { NaturalSize = replaced?.GetNaturalSize(element) ?? DefaultSize(element) });
             return;
         }
 
@@ -120,9 +121,25 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? 
         }
     }
 
-    private static ReplacedSize DefaultSize(string name) => name is "img" or "object" or "embed"
-        ? new ReplacedSize(0, 0, null)
-        : new ReplacedSize(300, 150, null);
+    private static ReplacedSize DefaultSize(Element element)
+    {
+        string name = element.LocalName;
+        if (name is "img" or "object" or "embed")
+        {
+            return new ReplacedSize(0, 0, null);
+        }
+
+        if (name != "canvas")
+        {
+            return new ReplacedSize(300, 150, null);
+        }
+
+        // HTML: the canvas bitmap dimensions (width/height attributes, default 300x150) are its natural size and ratio.
+        double Dimension(string attribute, int fallback) =>
+            int.TryParse(element.GetAttribute(attribute), NumberStyles.None, CultureInfo.InvariantCulture, out int v) ? v : fallback;
+        double w = Dimension("width", 300), h = Dimension("height", 150);
+        return new ReplacedSize(w, h, w > 0 && h > 0 ? w / h : null);
+    }
 
     private static LayoutStyle Blockify(LayoutStyle style)
     {

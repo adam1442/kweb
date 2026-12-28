@@ -42,14 +42,7 @@ internal static class Sizing
                 return Intrinsic(box).Max + bp;
             case SizeKind.FitContent:
                 (LayoutUnit min, LayoutUnit max) = Intrinsic(box);
-                LayoutUnit room = available;
-                if (!float.IsNaN(size.Percent))
-                {
-                    // fit-content(<length-percentage>): clamp the argument instead of the available space.
-                    room = ToBorderBox(box.Style, (size with { Kind = SizeKind.Length }).Resolve(cb)!.Value, sides);
-                }
-
-                return LayoutUnit.Min(max + bp, LayoutUnit.Max(min + bp, room));
+                return LayoutUnit.Min(max + bp, LayoutUnit.Max(min + bp, available));
             case SizeKind.Stretch:
                 return LayoutUnit.Max(available, bp);
             default:
@@ -154,7 +147,7 @@ internal static class Sizing
         LayoutStyle s = box.Style;
         ReplacedSize natural = box.NaturalSize ?? new ReplacedSize(0, 0, null);
         double? ratio = s.AspectRatio is { } r && !(s.AspectRatioAuto && natural.Ratio is > 0) ? r
-            : natural.Ratio ?? (natural is { Width: > 0, Height: > 0 } ? natural.Width / natural.Height : null);
+            : natural.Ratio;
         double bpx = bp.Horizontal.ToDouble(), bpy = bp.Vertical.ToDouble();
         double? Content(CssSize size, LayoutUnit? basis, double edges) =>
             size.Resolve(basis) is { } v ? Math.Max(0, v.ToDouble() - (s.BorderBox ? edges : 0)) : null;

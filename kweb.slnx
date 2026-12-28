@@ -14,6 +14,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Kweb.Conformance.Compare.Tests/Kweb.Conformance.Compare.Tests.csproj" />
     <Project Path="tests/Kweb.Dom.Tests/Kweb.Dom.Tests.csproj" />
+    <Project Path="tests/Kweb.Layout.Tests/Kweb.Layout.Tests.csproj" />
     <Project Path="tests/Kweb.Matrix.Tests/Kweb.Matrix.Tests.csproj" />
     <Project Path="tests/Kweb.Style.Tests/Kweb.Style.Tests.csproj" />
     <Project Path="tests/Kweb.Syntax.Tests/Kweb.Syntax.Tests.csproj" />

@@ -82,6 +82,8 @@ public sealed class LayoutBox
     /// <summary>Cached min-content and max-content content-box widths.</summary>
     internal (LayoutUnit Min, LayoutUnit Max)? IntrinsicCache { get; set; }
 
+    internal bool? CollapsesThroughCache { get; set; }
+
     internal bool IsFloating => Style.Float != Boxes.FloatSide.None && !Style.IsOutOfFlow;
 
     internal bool IsInFlow => !IsFloating && !Style.IsOutOfFlow;

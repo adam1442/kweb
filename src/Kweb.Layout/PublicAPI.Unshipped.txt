@@ -31,6 +31,41 @@ Kweb.Layout.ConstraintSpace.ContainingWidth.get -> Kweb.Layout.LayoutUnit
 Kweb.Layout.ConstraintSpace.ContainingWidth.init -> void
 Kweb.Layout.ConstraintSpace.Deconstruct(out Kweb.Layout.LayoutUnit ContainingWidth, out Kweb.Layout.LayoutUnit? ContainingHeight) -> void
 Kweb.Layout.ConstraintSpace.Equals(Kweb.Layout.ConstraintSpace other) -> bool
+Kweb.Layout.Dump.BoxMetrics
+Kweb.Layout.Dump.BoxMetrics.BoxMetrics() -> void
+Kweb.Layout.Dump.BoxMetrics.BoxMetrics(int Width, int Height, int Left, int Top) -> void
+Kweb.Layout.Dump.BoxMetrics.Deconstruct(out int Width, out int Height, out int Left, out int Top) -> void
+Kweb.Layout.Dump.BoxMetrics.Equals(Kweb.Layout.Dump.BoxMetrics other) -> bool
+Kweb.Layout.Dump.BoxMetrics.Height.get -> int
+Kweb.Layout.Dump.BoxMetrics.Height.init -> void
+Kweb.Layout.Dump.BoxMetrics.Left.get -> int
+Kweb.Layout.Dump.BoxMetrics.Left.init -> void
+Kweb.Layout.Dump.BoxMetrics.Top.get -> int
+Kweb.Layout.Dump.BoxMetrics.Top.init -> void
+Kweb.Layout.Dump.BoxMetrics.Width.get -> int
+Kweb.Layout.Dump.BoxMetrics.Width.init -> void
+Kweb.Layout.Dump.DumpRequest
+Kweb.Layout.Dump.DumpRequest.<Clone>$() -> Kweb.Layout.Dump.DumpRequest!
+Kweb.Layout.Dump.DumpRequest.Case.get -> System.Text.Json.JsonElement
+Kweb.Layout.Dump.DumpRequest.Case.init -> void
+Kweb.Layout.Dump.DumpRequest.CaseId.get -> string!
+Kweb.Layout.Dump.DumpRequest.CaseId.init -> void
+Kweb.Layout.Dump.DumpRequest.Deconstruct(out string! CaseId, out System.Text.Json.JsonElement Case, out string! EngineVersion, out string! ScreenshotFile) -> void
+Kweb.Layout.Dump.DumpRequest.DumpRequest(string! CaseId, System.Text.Json.JsonElement Case, string! EngineVersion, string! ScreenshotFile) -> void
+Kweb.Layout.Dump.DumpRequest.EngineVersion.get -> string!
+Kweb.Layout.Dump.DumpRequest.EngineVersion.init -> void
+Kweb.Layout.Dump.DumpRequest.Equals(Kweb.Layout.Dump.DumpRequest? other) -> bool
+Kweb.Layout.Dump.DumpRequest.ScreenshotFile.get -> string!
+Kweb.Layout.Dump.DumpRequest.ScreenshotFile.init -> void
+Kweb.Layout.Dump.ElementGeometry
+Kweb.Layout.Dump.ElementGeometry.BoundingRect(Kweb.Dom.Element! element) -> Kweb.Layout.LayoutRect
+Kweb.Layout.Dump.ElementGeometry.Client(Kweb.Dom.Element! element) -> Kweb.Layout.Dump.BoxMetrics
+Kweb.Layout.Dump.ElementGeometry.ClientRects(Kweb.Dom.Element! element) -> System.Collections.Generic.IReadOnlyList<Kweb.Layout.LayoutRect>!
+Kweb.Layout.Dump.ElementGeometry.ElementGeometry(Kweb.Layout.LayoutTree! tree) -> void
+Kweb.Layout.Dump.ElementGeometry.Fragment(Kweb.Dom.Element! element) -> Kweb.Layout.Fragment?
+Kweb.Layout.Dump.ElementGeometry.Offset(Kweb.Dom.Element! element) -> Kweb.Layout.Dump.BoxMetrics
+Kweb.Layout.Dump.ElementGeometry.ScrollSizeRaw(Kweb.Dom.Element! element) -> Kweb.Layout.LayoutSize
+Kweb.Layout.Dump.FragmentDump
 Kweb.Layout.Fragment
 Kweb.Layout.Fragment.Baseline.get -> Kweb.Layout.LayoutUnit?
 Kweb.Layout.Fragment.Border.get -> Kweb.Layout.BoxStrut
@@ -198,6 +233,10 @@ Kweb.Layout.Viewport.Width.init -> void
 const Kweb.Layout.LayoutEngine.DefaultScrollbarWidth = 15 -> int
 override Kweb.Layout.BoxStrut.GetHashCode() -> int
 override Kweb.Layout.ConstraintSpace.GetHashCode() -> int
+override Kweb.Layout.Dump.BoxMetrics.GetHashCode() -> int
+override Kweb.Layout.Dump.DumpRequest.Equals(object? obj) -> bool
+override Kweb.Layout.Dump.DumpRequest.GetHashCode() -> int
+override Kweb.Layout.Dump.DumpRequest.ToString() -> string!
 override Kweb.Layout.LayoutOptions.Equals(object? obj) -> bool
 override Kweb.Layout.LayoutOptions.GetHashCode() -> int
 override Kweb.Layout.LayoutOptions.ToString() -> string!
@@ -224,6 +263,11 @@ static Kweb.Layout.BoxStrut.operator +(Kweb.Layout.BoxStrut a, Kweb.Layout.BoxSt
 static Kweb.Layout.BoxStrut.operator ==(Kweb.Layout.BoxStrut left, Kweb.Layout.BoxStrut right) -> bool
 static Kweb.Layout.ConstraintSpace.operator !=(Kweb.Layout.ConstraintSpace left, Kweb.Layout.ConstraintSpace right) -> bool
 static Kweb.Layout.ConstraintSpace.operator ==(Kweb.Layout.ConstraintSpace left, Kweb.Layout.ConstraintSpace right) -> bool
+static Kweb.Layout.Dump.BoxMetrics.operator !=(Kweb.Layout.Dump.BoxMetrics left, Kweb.Layout.Dump.BoxMetrics right) -> bool
+static Kweb.Layout.Dump.BoxMetrics.operator ==(Kweb.Layout.Dump.BoxMetrics left, Kweb.Layout.Dump.BoxMetrics right) -> bool
+static Kweb.Layout.Dump.DumpRequest.operator !=(Kweb.Layout.Dump.DumpRequest? left, Kweb.Layout.Dump.DumpRequest? right) -> bool
+static Kweb.Layout.Dump.DumpRequest.operator ==(Kweb.Layout.Dump.DumpRequest? left, Kweb.Layout.Dump.DumpRequest? right) -> bool
+static Kweb.Layout.Dump.FragmentDump.Write(Kweb.Dom.Document! document, Kweb.Layout.LayoutTree! tree, Kweb.Layout.Dump.DumpRequest! request) -> string!
 static Kweb.Layout.LayoutOptions.operator !=(Kweb.Layout.LayoutOptions? left, Kweb.Layout.LayoutOptions? right) -> bool
 static Kweb.Layout.LayoutOptions.operator ==(Kweb.Layout.LayoutOptions? left, Kweb.Layout.LayoutOptions? right) -> bool
 static Kweb.Layout.LayoutPoint.operator !=(Kweb.Layout.LayoutPoint left, Kweb.Layout.LayoutPoint right) -> bool
@@ -270,6 +314,8 @@ static Kweb.Layout.Viewport.operator ==(Kweb.Layout.Viewport left, Kweb.Layout.V
 ~override Kweb.Layout.BoxStrut.ToString() -> string
 ~override Kweb.Layout.ConstraintSpace.Equals(object obj) -> bool
 ~override Kweb.Layout.ConstraintSpace.ToString() -> string
+~override Kweb.Layout.Dump.BoxMetrics.Equals(object obj) -> bool
+~override Kweb.Layout.Dump.BoxMetrics.ToString() -> string
 ~override Kweb.Layout.LayoutPoint.Equals(object obj) -> bool
 ~override Kweb.Layout.LayoutPoint.ToString() -> string
 ~override Kweb.Layout.LayoutRect.Equals(object obj) -> bool
