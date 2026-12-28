@@ -15,11 +15,19 @@ public static class DisplayListBuilder
     /// <param name="tree">Layout.</param>
     /// <param name="scale">Device pixels per CSS px.</param>
     /// <returns>The list.</returns>
-    public static DisplayList Build(LayoutTree tree, double scale = 1)
+    public static DisplayList Build(LayoutTree tree, double scale = 1) => BuildWithHighlights(tree, scale, []);
+
+    /// <summary>Builds the display list of a layout tree with highlighted text ranges.</summary>
+    /// <param name="tree">Layout.</param>
+    /// <param name="scale">Device pixels per CSS px.</param>
+    /// <param name="highlights">Ranges to paint behind their glyphs.</param>
+    /// <returns>The list.</returns>
+    public static DisplayList BuildWithHighlights(LayoutTree tree, double scale, IReadOnlyList<TextHighlight> highlights)
     {
+        ArgumentNullException.ThrowIfNull(highlights);
         ArgumentNullException.ThrowIfNull(tree);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(scale);
-        var painter = new BoxPainter((float)scale);
+        var painter = new BoxPainter((float)scale) { Highlights = highlights };
         var canvas = new RectD(
             0,
             0,

@@ -16,6 +16,8 @@ internal sealed partial class BoxPainter(float scale)
 {
     public float DeviceScale => scale;
 
+    public IReadOnlyList<TextHighlight> Highlights { get; init; } = [];
+
 
     private readonly ImmutableArray<PaintItem>.Builder _items = ImmutableArray.CreateBuilder<PaintItem>();
     private readonly ImmutableArray<HitRegion>.Builder _hits = ImmutableArray.CreateBuilder<HitRegion>();

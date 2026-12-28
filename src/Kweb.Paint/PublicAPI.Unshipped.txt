@@ -425,3 +425,22 @@ static Kweb.Paint.GlyphItem.operator !=(Kweb.Paint.GlyphItem? left, Kweb.Paint.G
 static Kweb.Paint.GlyphItem.operator ==(Kweb.Paint.GlyphItem? left, Kweb.Paint.GlyphItem? right) -> bool
 static Kweb.Paint.Text.SkiaTypeface.operator !=(Kweb.Paint.Text.SkiaTypeface? left, Kweb.Paint.Text.SkiaTypeface? right) -> bool
 static Kweb.Paint.Text.SkiaTypeface.operator ==(Kweb.Paint.Text.SkiaTypeface? left, Kweb.Paint.Text.SkiaTypeface? right) -> bool
+Kweb.Paint.TextHighlight
+Kweb.Paint.TextHighlight.<Clone>$() -> Kweb.Paint.TextHighlight!
+Kweb.Paint.TextHighlight.Background.get -> Kweb.Paint.Rgba
+Kweb.Paint.TextHighlight.Background.init -> void
+Kweb.Paint.TextHighlight.Deconstruct(out Kweb.Dom.Text! Node, out int Start, out int End, out Kweb.Paint.Rgba Background) -> void
+Kweb.Paint.TextHighlight.End.get -> int
+Kweb.Paint.TextHighlight.End.init -> void
+Kweb.Paint.TextHighlight.Equals(Kweb.Paint.TextHighlight? other) -> bool
+Kweb.Paint.TextHighlight.Node.get -> Kweb.Dom.Text!
+Kweb.Paint.TextHighlight.Node.init -> void
+Kweb.Paint.TextHighlight.Start.get -> int
+Kweb.Paint.TextHighlight.Start.init -> void
+Kweb.Paint.TextHighlight.TextHighlight(Kweb.Dom.Text! Node, int Start, int End, Kweb.Paint.Rgba Background) -> void
+override Kweb.Paint.TextHighlight.Equals(object? obj) -> bool
+override Kweb.Paint.TextHighlight.GetHashCode() -> int
+override Kweb.Paint.TextHighlight.ToString() -> string!
+static Kweb.Paint.TextHighlight.operator !=(Kweb.Paint.TextHighlight? left, Kweb.Paint.TextHighlight? right) -> bool
+static Kweb.Paint.TextHighlight.operator ==(Kweb.Paint.TextHighlight? left, Kweb.Paint.TextHighlight? right) -> bool
+static Kweb.Paint.DisplayListBuilder.BuildWithHighlights(Kweb.Layout.LayoutTree! tree, double scale, System.Collections.Generic.IReadOnlyList<Kweb.Paint.TextHighlight!>! highlights) -> Kweb.Paint.DisplayList!

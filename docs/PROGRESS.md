@@ -392,3 +392,45 @@ computed gradient serialisation (first session); `currentcolor` 3D borders and s
 (build and tests on Ubuntu and Windows, including paint and headless Avalonia), conformance
 https://github.com/adam1442/kweb/actions/runs/52352723228 (kweb runs on Ubuntu and Windows, two runs identical, compare
 against Chromium with the per-feature table in the step summary, matrix verified).
+
+## Prompt 10 — Inline formatting, text shaping, line breaking, text painting
+
+State: **partial**. Inline layout, shaping, line breaking and text painting work and every `text.*` and `inline.*` case
+passes; the items under "Not done" remain. Two agents worked on it: the first wrote the core (WIP 1–5, CI red), the
+second fixed parity and CI, added the missing pieces and wrote the docs (WIP 6 onwards).
+
+**Implemented:** `src/Kweb.Layout/Inline` (white space, shaping runs, line boxes, vertical-align, justify, indent, floats,
+ellipsis, clamp, balance, markers), `src/Kweb.Layout/Text` (UAX #14, Unicode 17.0.0),
+`src/Kweb.Avalonia/Text` (`AvaloniaTextShaper`), `src/Kweb.Paint` text items (decorations, shadows, stroke, synthetic
+styles). Second session: 13px default for `monospace`, hanging spaces before forced breaks, soft-hyphen ranges, ellipsis
+and `box-decoration-break: clone` geometry, `::first-letter`, `font-size-adjust` (ex-height), Lithuanian casing,
+`ElementGeometry.RectsForRange`, `DisplayListBuilder.BuildWithHighlights`. Details:
+[inline layout and text](reference/text.md).
+
+**Verified (local, Linux, against the Chromium capture artifact of CI run 52373526546):** 380 cases, 333 pass, 47 listed
+in `tests/conformance/known-gaps/kweb.txt`, no unlisted failure. By group: conditional 2/2, inline 53/53, layout 7/7, layout-block 52/52, lists 4/6, paint 24/26, selectors 1/8, style 5/7, text 76/76, ua 108/142, units 1/1.
+`LineBreakTest.txt` 17.0.0 passes completely (`LineBreakerTests`). All eight test projects pass. No `TextBlock` or
+`TextLayout` is used for page text. Matrix: 10 supported, 346 partial, 845 not-supported.
+
+**Not done:**
+- `::first-line`, `initial-letter`.
+- `text-wrap: pretty` (behaves as `wrap`), `hyphens: auto`, `text-emphasis`, `text-orientation`, vertical text.
+- `font-size-adjust` metrics other than ex-height, and `from-font`.
+- `ex` in lengths still uses 0.5em: `Kweb.Style` has no font metrics provider (`style.math-units`).
+- The font metrics diagnostic prints kweb's values only; Chromium's are compared indirectly by the `text.metrics.*` cases.
+- css-text-3 white-space examples are covered by a small theory in `InlineTests` and the `text.white-space.*` cases, not
+  transcribed one by one.
+- Parity of decoration pixels is only checked by the cases that exist; no dedicated wavy/skip-ink pixel matrix was added.
+- Not verified: Windows text against a Windows Chromium, DPR other than the cases use, system font fallback.
+
+**Known gaps outside this prompt:** form controls (prompt 16), tables, positioning (prompt 13), ruby, `-webkit-center`,
+disclosure marker width, two list cases (`lists.counter-styles`, `lists.markers`), `br` scroll height.
+
+**Known divergences:** `::first-letter` inherits from the block, not from an inline wrapping the letter. Two Blink
+behaviours were copied from measurements, not from a specification: an inline gets its own box when a child inline uses
+another font, and the first-letter widens the containing inline's first client rectangle.
+
+**Decisions:** ADR-0029 (the prompt's number 0022 was taken); UA difference list of ADR-0025 shortened.
+
+**Next:** prompt 16 builds selection input on `PositionAt`, `RectsForRange` and `BuildWithHighlights`; prompt 18 adds bidi
+reordering on the per-UTF-16 item list in `InlineItems` and `@font-face` loading.

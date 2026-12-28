@@ -14,6 +14,7 @@ internal sealed partial class BoxPainter
             return;
         }
 
+        Highlight(text, x, y, height);
         if (text.Symbol is { } symbol)
         {
             Symbol(symbol, Values.Color(style, "color"), x, y, width, height);
@@ -90,6 +91,30 @@ internal sealed partial class BoxPainter
         foreach (DecorationItem item in through)
         {
             Add(item);
+        }
+    }
+
+    private void Highlight(TextContent text, double x, double y, double height)
+    {
+        foreach (TextHighlight highlight in Highlights.Where(h => h.Node == text.Source))
+        {
+            int first = -1, last = -1;
+            for (int i = 0; i < text.Characters.Length; i++)
+            {
+                int offset = text.Characters[i].SourceOffset;
+                if (offset >= highlight.Start && offset < highlight.End)
+                {
+                    first = first < 0 ? i : first;
+                    last = i;
+                }
+            }
+
+            if (first >= 0)
+            {
+                (double left, double width) = text.RangeExtent(first, last + 1);
+                var rect = new RectD((float)((x + left) * scale), (float)(y * scale), (float)(width * scale), (float)(height * scale));
+                Add(new FillItem(new RRectD(rect), highlight.Background));
+            }
         }
     }
 

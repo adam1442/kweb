@@ -32,8 +32,9 @@ Font and metric choices are recorded in [ADR-0029](../decisions/0029-font-metric
 - `TextContent.PositionAt(x)` returns the nearest caret index inside one text fragment.
 - `TextContent.RangeExtent(start, end)` returns the horizontal extent of characters of one fragment.
 - `ElementGeometry.RectsForRange(textNode, start, end)` returns one rectangle per fragment for a DOM text range.
+- `DisplayListBuilder.BuildWithHighlights(tree, scale, highlights)` paints `TextHighlight` ranges behind their glyphs.
 
-Nothing draws a selection highlight yet; prompt 16 paints these rectangles.
+Creating and changing a selection from user input is prompt 16.
 
 ## Not implemented
 

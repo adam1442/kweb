@@ -1,5 +1,13 @@
 using Kweb.Avalonia.Text;
+using Kweb.Dom;
+using Kweb.Layout;
+using Kweb.Paint;
+using Kweb.Style;
+using Kweb.Style.Media;
+using Kweb.Syntax;
+using Kweb.Syntax.Html;
 using Kweb.Layout.Text;
+using FontFace = Kweb.Layout.Text.FontFace;
 
 namespace Kweb.Avalonia.Tests;
 
@@ -45,4 +53,32 @@ public sealed class TextShaperTests
             },
             TestContext.Current.CancellationToken);
     }
+
+    [Fact]
+    public async Task A_text_highlight_is_painted_behind_the_selected_glyphs()
+    {
+        await KwebViewTests.Session.Dispatch(
+            () =>
+            {
+                var shaper = new AvaloniaTextShaper();
+                shaper.AddFace("T", Font("NotoSans-Regular.ttf"));
+                Document document = DomBuilder.FromSyntax(HtmlParser.Parse(SourceText.From(
+                    "<!doctype html><style>body{margin:0;font:16px T}</style><p>abcd</p>")).Root).Document;
+                var styles = new StyleEngine(document, new StyleEngineOptions { Media = new MediaEnvironment() });
+                LayoutTree tree = new LayoutEngine(new LayoutOptions { TextShaper = shaper }).Layout(document, new Viewport(200, 100), styles);
+                var node = (Kweb.Dom.Text)document.Body!.FirstElementChild!.FirstChild!;
+                var colour = new Rgba(1, 2, 3);
+
+                var items = DisplayListBuilder.BuildWithHighlights(tree, 1, [new TextHighlight(node, 1, 3, colour)]).Items.ToList();
+
+                int highlight = items.FindIndex(i => i is FillItem fill && fill.Color == colour);
+                Assert.True(highlight >= 0 && highlight < items.FindIndex(i => i is GlyphItem));
+                FontFace face = shaper.Match(new FontDescription("T", 16), 'a');
+                double expected = shaper.Shape("bc", face, 16, []).Sum(g => g.Advance);
+                Assert.Equal(expected, ((FillItem)items[highlight]).Shape.Rect.Width, 0.1);
+                return true;
+            },
+            CancellationToken.None);
+    }
 }
+
