@@ -1,7 +1,7 @@
 // Chromium reference capture for the kweb conformance harness. Runs in GitHub Actions (see .github/workflows/conformance.yml).
 // Usage: node capture.mjs [--cases <dir>] [--out <dir>] [--only <id>[,<id>...]]
 import { createServer } from 'node:http';
-import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { extname, join, normalize, relative, resolve, sep } from 'node:path';
 import { chromium } from '@playwright/test';
 import { conformanceRoot, formatErrors, here, loadCases, loadSchemas, parseArgs } from './lib.mjs';
@@ -96,6 +96,41 @@ async function captureGenerated(context, page, meta) {
   return result;
 }
 
+// Diagnostic only (never compared): Chromium's view of the bundled fonts, next to kweb's font-metrics.txt. Canvas
+// TextMetrics gives ascent and descent; lineGap is what `line-height: normal` adds to their rounded sum.
+async function writeFontMetrics(browser, base, firstCase, outDir) {
+  const fonts = readdirSync(join(conformanceRoot, 'fonts')).filter((f) => f.endsWith('.ttf')).sort();
+  const context = await browser.newContext({ deviceScaleFactor: 1 });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${base}/${relative(conformanceRoot, firstCase).split(sep).join('/')}`);
+    const rows = await page.evaluate(async ({ files, root }) => {
+      const out = [];
+      for (const file of files) {
+        const name = file.slice(0, -4);
+        const face = new FontFace(`diag ${name}`, `url("${root}/fonts/${file}")`);
+        await face.load();
+        document.fonts.add(face);
+        const canvas = document.createElement('canvas').getContext('2d');
+        canvas.font = `16px "diag ${name}"`;
+        const text = canvas.measureText('x');
+        const box = document.createElement('div');
+        box.style.cssText = `font: 16px/normal "diag ${name}"; position: absolute`;
+        box.textContent = 'x';
+        document.body.append(box);
+        const height = box.getBoundingClientRect().height;
+        box.remove();
+        const gap = height - Math.round(text.fontBoundingBoxAscent) - Math.round(text.fontBoundingBoxDescent);
+        out.push(`${name} 16 ${text.fontBoundingBoxAscent.toFixed(3)} ${text.fontBoundingBoxDescent.toFixed(3)} ${gap.toFixed(3)} ${text.actualBoundingBoxAscent.toFixed(3)}`);
+      }
+      return out;
+    }, { files: fonts, root: base });
+    writeFileSync(join(outDir, 'font-metrics-chromium.txt'), ['font size ascent descent lineGap xGlyphAscent', ...rows, ''].join('\n'));
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const casesDir = resolve(String(args.cases ?? join(conformanceRoot, 'cases')));
@@ -117,6 +152,7 @@ async function main() {
 
   let failures = 0;
   try {
+    await writeFontMetrics(browser, base, cases[0].file, outDir);
     for (const { file, meta } of cases) {
       const { w, h, dpr } = meta.viewport;
       const context = await browser.newContext({

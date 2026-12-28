@@ -204,6 +204,14 @@ jobs:
         with:
           name: kweb-${{ matrix.os }}
           path: artifacts/kweb
+      - name: font metrics, Chromium and kweb (diagnostic)
+        run: |
+          {
+            echo '```'
+            echo '# chromium'; cat artifacts/run-a/chromium/font-metrics-chromium.txt
+            echo "# kweb (${{ matrix.os }})"; cat artifacts/kweb/font-metrics.txt
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: compare kweb (${{ matrix.os }}) with Chromium
         # The comparer exits non-zero for every known gap too; the gate below decides.
         continue-on-error: true

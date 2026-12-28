@@ -2551,10 +2551,18 @@
       "tier": "P2",
       "tierBasis": "priority.json selectors.tiers.P2",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "inline.first-line.background",
+        "inline.first-line.color",
+        "inline.first-line.first-letter",
+        "inline.first-line.inline",
+        "inline.first-line.nested",
+        "inline.first-line.size",
+        "inline.first-line.transform"
+      ],
+      "notes": "7 linked case(s), 7 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-pseudo-element:grammar-error",
@@ -8196,7 +8204,7 @@
         "style.math-units",
         "text.noto-sans.one-line"
       ],
-      "notes": "5 linked case(s), 4 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8209,9 +8217,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "text.adjust.cap-height",
+        "text.adjust.ch-width",
         "text.adjust.ex-height"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8853,9 +8863,10 @@
         "layout.block.explicit-size",
         "style.initial-values",
         "style.variables",
+        "text.units.font-relative",
         "units.em-rem-percent-vw"
       ],
-      "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "7 linked case(s), 7 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -9811,7 +9822,7 @@
         "style.math-units",
         "style.shorthands"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13435,10 +13446,12 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 285 (text-decoration-skip-ink)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "text.decoration.skip-ink"
+      ],
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:text-decoration-skip-self",
@@ -13609,7 +13622,7 @@
         "text.indent.length",
         "text.indent.percent"
       ],
-      "notes": "6 linked case(s), 5 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14489,9 +14502,13 @@
         "text.white-space.pre",
         "text.white-space.pre-line",
         "text.white-space.pre-wrap",
+        "text.white-space.spec-break-spaces",
+        "text.white-space.spec-collapse",
+        "text.white-space.spec-pre-line",
+        "text.white-space.spec-preserve",
         "text.white-space.trailing-hang"
       ],
-      "notes": "10 linked case(s), 10 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "14 linked case(s), 14 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14557,9 +14574,10 @@
         "style.initial-values",
         "style.math-units",
         "style.variables",
+        "text.units.font-relative",
         "units.em-rem-percent-vw"
       ],
-      "notes": "13 linked case(s), 12 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "14 linked case(s), 14 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -16769,12 +16787,13 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
+        "inline.list.disclosure",
         "ua.summary"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.summary; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:sup",

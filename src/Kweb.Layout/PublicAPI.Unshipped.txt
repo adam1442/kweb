@@ -477,3 +477,20 @@ Kweb.Layout.Dump.ElementGeometry.RectsForRange(Kweb.Dom.Text! node, int start, i
 Kweb.Layout.Fragment.PaintStyle.get -> Kweb.Style.ComputedStyle?
 Kweb.Layout.Text.FontMetricsData.CapHeight.get -> double
 Kweb.Layout.Text.FontMetricsData.CapHeight.init -> void
+Kweb.Layout.Text.EmphasisMarks
+Kweb.Layout.Text.EmphasisMarks.EmphasisMarks(Kweb.Layout.Text.FontFace! Face, double Size, System.Collections.Immutable.ImmutableArray<Kweb.Layout.Text.PlacedGlyph> Glyphs) -> void
+Kweb.Layout.Text.EmphasisMarks.Face.get -> Kweb.Layout.Text.FontFace!
+Kweb.Layout.Text.EmphasisMarks.Face.init -> void
+Kweb.Layout.Text.EmphasisMarks.Glyphs.get -> System.Collections.Immutable.ImmutableArray<Kweb.Layout.Text.PlacedGlyph>
+Kweb.Layout.Text.EmphasisMarks.Glyphs.init -> void
+Kweb.Layout.Text.EmphasisMarks.Size.get -> double
+Kweb.Layout.Text.EmphasisMarks.Size.init -> void
+Kweb.Layout.Text.EmphasisMarks.Equals(Kweb.Layout.Text.EmphasisMarks? other) -> bool
+Kweb.Layout.Text.EmphasisMarks.Deconstruct(out Kweb.Layout.Text.FontFace! Face, out double Size, out System.Collections.Immutable.ImmutableArray<Kweb.Layout.Text.PlacedGlyph> Glyphs) -> void
+override Kweb.Layout.Text.EmphasisMarks.Equals(object? obj) -> bool
+override Kweb.Layout.Text.EmphasisMarks.GetHashCode() -> int
+override Kweb.Layout.Text.EmphasisMarks.ToString() -> string!
+static Kweb.Layout.Text.EmphasisMarks.operator !=(Kweb.Layout.Text.EmphasisMarks? left, Kweb.Layout.Text.EmphasisMarks? right) -> bool
+static Kweb.Layout.Text.EmphasisMarks.operator ==(Kweb.Layout.Text.EmphasisMarks? left, Kweb.Layout.Text.EmphasisMarks? right) -> bool
+Kweb.Layout.Text.TextContent.Emphasis.get -> Kweb.Layout.Text.EmphasisMarks?
+Kweb.Layout.Text.EmphasisMarks.<Clone>$() -> Kweb.Layout.Text.EmphasisMarks!

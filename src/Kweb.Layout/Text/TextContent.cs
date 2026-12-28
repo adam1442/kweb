@@ -19,6 +19,12 @@ public readonly record struct PlacedGlyph(ushort Id, double X, double Y);
 /// <param name="Width">Advance.</param>
 public readonly record struct PlacedCharacter(int SourceOffset, double X, double Width);
 
+/// <summary>Emphasis marks of a text run (css-text-decor-4 3), one glyph per marked character.</summary>
+/// <param name="Face">Face of the mark.</param>
+/// <param name="Size">Size of the mark in px (half the text size).</param>
+/// <param name="Glyphs">Positions relative to the fragment's left edge; Y is relative to the text baseline.</param>
+public sealed record EmphasisMarks(FontFace Face, double Size, ImmutableArray<PlacedGlyph> Glyphs);
+
 /// <summary>The content of a text fragment.</summary>
 public sealed class TextContent
 {
@@ -55,6 +61,9 @@ public sealed class TextContent
 
     /// <summary>Metrics of the face.</summary>
     public required FontMetricsData Metrics { get; init; }
+
+    /// <summary>Emphasis marks, if <c>text-emphasis-style</c> asks for them.</summary>
+    public EmphasisMarks? Emphasis { get; internal init; }
 
     /// <summary>Decorations, outermost first.</summary>
     public ImmutableArray<TextDecoration> Decorations { get; internal init; } = [];

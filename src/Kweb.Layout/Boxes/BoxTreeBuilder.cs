@@ -205,7 +205,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
 
         Pseudo(element, PseudoElementKind.Before, result);
-        for (Node? node = element.FirstChild; node is not null; node = node.NextSibling)
+        foreach (Node node in Content(element))
         {
             if (node is Kweb.Dom.Text text)
             {
@@ -221,6 +221,30 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
 
         Pseudo(element, PseudoElementKind.After, result);
+        return result;
+    }
+
+    // HTML rendering of details: the first summary child comes first; the rest only takes part while the element is open.
+    private static List<Node> Content(Element element)
+    {
+        var nodes = new List<Node>();
+        for (Node? node = element.FirstChild; node is not null; node = node.NextSibling)
+        {
+            nodes.Add(node);
+        }
+
+        if (element.LocalName != "details")
+        {
+            return nodes;
+        }
+
+        int summary = nodes.FindIndex(n => n is Element { LocalName: "summary" });
+        List<Node> result = summary < 0 ? [] : [nodes[summary]];
+        if (element.HasAttribute("open"))
+        {
+            result.AddRange(nodes.Where((_, i) => i != summary));
+        }
+
         return result;
     }
 

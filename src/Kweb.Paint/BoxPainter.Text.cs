@@ -83,6 +83,19 @@ internal sealed partial class BoxPainter
 
         double stroke = Layout.Boxes.TextStyle.Px(style.GetPropertyValue("-webkit-text-stroke-width"), 0);
         Add(glyphs);
+        if (text.Emphasis is { } emphasis)
+        {
+            Add(new GlyphItem(
+                emphasis.Face.Handle,
+                (float)(emphasis.Size * scale),
+                [.. emphasis.Glyphs.Select(g => g.Id)],
+                [.. emphasis.Glyphs.Select(g => (float)((x + g.X) * scale))],
+                [.. emphasis.Glyphs.Select(g => (float)(baseline + (g.Y * scale)))],
+                Values.Color(style, "text-emphasis-color"),
+                emphasis.Face.SyntheticBold,
+                emphasis.Face.SyntheticOblique));
+        }
+
         if (stroke > 0)
         {
             Add(glyphs with { Color = Values.Color(style, "-webkit-text-stroke-color"), StrokeWidth = (float)(stroke * scale) });

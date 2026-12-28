@@ -82,3 +82,11 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] **Windows text.** Repeat `capture.mjs` on Windows and compare `text.*` and `inline.*`: default fonts, line heights and line breaks may differ; only Linux Chromium is verified.
 - [ ] **Desktop window.** Host a `KwebView` with paragraphs on Windows, resize it and change display scaling: text reflows and stays sharp.
 - [ ] **System font fallback.** Show emoji and CJK text with fonts that lack them: a system font must be used and nothing must crash (not covered by CI).
+
+### Prompt 10, follow-up (first line, emphasis, disclosure)
+
+- [ ] Show a paragraph with `p::first-line { font-size: 24px; background: #fe8 }` in `KwebView` and resize it: the styled
+      text must follow whatever is on line one.
+- [ ] Show `text-emphasis: filled sesame red` with `line-height: 2.5` and compare mark position and size with Chrome
+      (not covered by a pixel case).
+- [ ] Show a closed and an open `details`: compare the triangle shape and size with Chrome.

@@ -3,6 +3,7 @@ using System.Text;
 using Kweb.Layout.Block;
 using Kweb.Layout.Boxes;
 using Kweb.Layout.Text;
+using Kweb.Style;
 
 namespace Kweb.Layout.Inline;
 
@@ -641,12 +642,66 @@ internal sealed partial class InlineLayout
                         Ascent = ascent,
                         Metrics = metrics,
                         Decorations = run.Box.Decorations,
+                        Emphasis = Emphasis(run, ascent, descent),
                     },
                 });
             }
         }
 
         return result;
+    }
+
+    // css-text-decor-4 3: a mark at half the font size is centred over (or under) each character that is not a space or
+    // punctuation. The marks are painted only; they do not yet make the line box taller.
+    private EmphasisMarks? Emphasis(Run run, double ascent, double descent)
+    {
+        ComputedStyle? computed = run.Box.Style.Computed;
+        string style = computed?.GetPropertyValue("text-emphasis-style") ?? "none";
+        if (computed is null || style is "none" or "")
+        {
+            return null;
+        }
+
+        bool open = style.Contains("open", StringComparison.Ordinal);
+        string mark = style[0] is '"' or '\'' ? System.Globalization.StringInfo.GetNextTextElement(style.Trim('"', '\''))
+            : style.Contains("double-circle", StringComparison.Ordinal) ? (open ? "\u25CE" : "\u25C9")
+            : style.Contains("triangle", StringComparison.Ordinal) ? (open ? "\u25B3" : "\u25B2")
+            : style.Contains("sesame", StringComparison.Ordinal) ? (open ? "\uFE46" : "\uFE45")
+            : style.Contains("dot", StringComparison.Ordinal) ? (open ? "\u25E6" : "\u2022")
+            : open ? "\u25CB" : "\u25CF";
+        if (mark.Length == 0)
+        {
+            return null;
+        }
+
+        TextStyle text = run.Box.Style.TextStyle;
+        double size = text.Font.Size / 2;
+        FontFace face = shaper.Match(text.Font with { Size = size }, char.ConvertToUtf32(mark, 0));
+        IReadOnlyList<ShapedGlyph> glyphs = shaper.Shape(mark, face, size, []);
+        FontMetricsData metrics = shaper.Metrics(face, size);
+        double width = glyphs.Sum(g => g.Advance);
+        bool under = computed.GetPropertyValue("text-emphasis-position").Contains("under", StringComparison.Ordinal);
+        double baseline = under ? descent + metrics.Ascent : -(ascent + metrics.Descent);
+        var placed = ImmutableArray.CreateBuilder<PlacedGlyph>();
+        for (int i = 0; i < run.Characters.Count; i++)
+        {
+            char c = run.Text[i];
+            // css-text-decor-4 3.5: punctuation is skipped, except symbols that Unicode files under punctuation.
+            bool symbol = "#%\u2030\u2031\u066A\u0609\u060A&\u204A@\u00A7\u00B6\u204B\u2053\u303D".Contains(c, StringComparison.Ordinal);
+            if (char.IsWhiteSpace(c) || (char.IsPunctuation(c) && !symbol) || char.IsControl(c) || char.IsLowSurrogate(c))
+            {
+                continue;
+            }
+
+            double pen = run.Characters[i].X + ((run.Characters[i].Width - width) / 2);
+            foreach (ShapedGlyph g in glyphs)
+            {
+                placed.Add(new PlacedGlyph(g.Id, pen + g.OffsetX, baseline + g.OffsetY));
+                pen += g.Advance;
+            }
+        }
+
+        return new EmphasisMarks(face, size, placed.ToImmutable());
     }
 
     private double _lineHeight;

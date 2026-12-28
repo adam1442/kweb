@@ -80,5 +80,20 @@ public sealed class TextShaperTests
             },
             CancellationToken.None);
     }
-}
 
+    [Fact]
+    public async Task Font_relative_units_follow_fonts_added_after_parsing()
+    {
+        await KwebViewTests.Session.Dispatch(
+            () =>
+            {
+                KwebDocument document = KwebDocument.Parse("<!doctype html><div style=\"font: 100px T; width: 1ex\">x</div>");
+                Element div = document.Document.QuerySelector("div")!;
+                document.TextShaper.AddFace("T", Font("NotoSans-Regular.ttf"));
+
+                // Noto Sans has an x-height of 536 units in 1000, not the 0.5em fallback.
+                Assert.Equal("53.6px", document.Styles.GetComputedStyle(div)!.GetPropertyValue("width"));
+            },
+            CancellationToken.None);
+    }
+}

@@ -10,10 +10,10 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 
 | kind | features | supported | partial | not-supported |
 |---|---|---|---|---|
-| html-element | 142 | 0 | 109 | 33 |
-| css-property | 842 | 10 | 229 | 603 |
+| html-element | 142 | 0 | 110 | 32 |
+| css-property | 842 | 10 | 230 | 602 |
 | css-pseudo-class | 108 | 0 | 1 | 107 |
-| css-pseudo-element | 49 | 0 | 4 | 45 |
+| css-pseudo-element | 49 | 0 | 5 | 44 |
 | css-combinator | 5 | 0 | 0 | 5 |
 | css-at-rule | 55 | 0 | 3 | 52 |
 
@@ -22,8 +22,8 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 | tier | features | supported | partial | not-supported |
 |---|---|---|---|---|
 | P0 | 184 | 8 | 131 | 45 |
-| P1 | 230 | 2 | 123 | 105 |
-| P2 | 289 | 0 | 44 | 245 |
+| P1 | 230 | 2 | 124 | 104 |
+| P2 | 289 | 0 | 46 | 243 |
 | P3 | 491 | 0 | 45 | 446 |
 | not-supported-v1 | 7 | 0 | 3 | 4 |
 

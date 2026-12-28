@@ -22,8 +22,14 @@ Font and metric choices are recorded in [ADR-0029](../decisions/0029-font-metric
 - Alignment: `text-align`, `text-align-last`, inter-word `justify`, `text-indent` with `hanging` and `each-line`.
 - Text: `letter-spacing`, `word-spacing`, `text-transform` (Turkish, Azeri, Lithuanian), `text-overflow: ellipsis`,
   line clamping, `font-feature-settings`, `font-kerning`, ligature, small-caps and tabular-number variants.
-- `font-size-adjust` with a number or `ex-height <number>`.
+- `font-size-adjust` with a number (ex-height) or `ex-height`, `cap-height`, `ch-width`, `ic-width` and a number.
 - `::first-letter`, including floated drop caps.
+- `::first-line`, including the first formatted line of a descendant block, inline boxes on that line, and its
+  background and decorations (the restyled copy of the line is described in
+  [ADR-0030](../decisions/0030-first-line-and-font-relative-units.md)).
+- `ex`, `ch`, `cap`, `ic` and `lh` from the metrics of the element's primary font (`StyleEngineOptions.FontMetrics`).
+- Disclosure markers of `summary` (0.66em wide, 0.4em end margin, as Blink); closed `details` hides its content.
+- `text-emphasis` (partial): the marks are painted, but the line box does not grow to make room for them.
 - Painting: decorations (line, style, colour, thickness, underline offset and position, skip-ink), `text-shadow`,
   `-webkit-text-stroke`, synthetic bold and oblique.
 
@@ -38,13 +44,16 @@ Creating and changing a selection from user input is prompt 16.
 
 ## Not implemented
 
-- `::first-line`, `initial-letter`.
+- `initial-letter`.
 - `text-wrap: pretty` (laid out as `wrap`), `hyphens: auto`.
-- `text-emphasis`, `text-orientation`, vertical writing modes.
-- `font-size-adjust` with other metrics or `from-font`.
+- `text-emphasis-skip`, `text-orientation`, vertical writing modes.
+- `font-size-adjust: ... from-font` (leaves the size unchanged), `ic-height`.
 - Right-to-left and bidirectional text (prompt 18), `@font-face` loading by the engine (prompt 18).
 
 ## Known limitations
 
 - `::first-letter` takes its inherited values from the block, not from an inline element that wraps the first letter.
 - `text-rendering` has no effect.
+- When two ancestors style the same first line, only the innermost `::first-line` applies (the specification layers both).
+- `text-wrap: balance` measures with the element's font even when `::first-line` changes it.
+- A `details` element without a `summary` child gets no default "Details" summary.
