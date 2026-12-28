@@ -412,3 +412,8 @@ Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, pro
 - Prompt 07: add the UA sheet with `engine.Add(text, CssOrigin.UserAgent)` (today every element is `display: inline`), supply `StyleEngineOptions.MediaEvaluator`, and compute pseudo-element styles (`RuleMatch.PseudoElement` is currently skipped in `StyleEngine.Cascade`). `StyleEngine.Recalc` collects `<style>` elements but not `<link>`.
 - Prompt 08: implement `IUsedValueProvider` and an `IFontMetrics`.
 - New supported properties: edit `tools/gen-properties/supported.txt` and re-run the generator.
+
+### CI
+
+- Commit `e63aa89` (all code of this prompt): `ci` https://github.com/adam1442/kweb/actions/runs/52244880002 success (Ubuntu and Windows, including `Kweb.Style.Tests` and the registry regeneration check) and `conformance` https://github.com/adam1442/kweb/actions/runs/52244880030 success (Chromium capture and determinism).
+- One Matrix test fixture was isolated from the new style cases (they also link `css:display`); its assertions are unchanged.
