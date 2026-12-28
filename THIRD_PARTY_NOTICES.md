@@ -52,6 +52,10 @@ copies from `css/css-cascade/` of https://github.com/web-platform-tests/wpt at c
 `afc95417eede8a4adacc640c8e6434f409cf257a`. BSD 3-Clause, Copyright web-platform-tests contributors; full text in
 [`tests/Kweb.Style.Tests/wpt/LICENSE.md`](tests/Kweb.Style.Tests/wpt/LICENSE.md). Not shipped in any package.
 
+`tests/Kweb.Layout.Tests/Wpt/*.html` are copies (with an added provenance comment) of check-layout tests from the same
+repository at commit `5967c3ce7f835c31e52b70f2e44d758095873353`, listed in `MANIFEST.txt` there. BSD 3-Clause; full text in
+[`tests/Kweb.Layout.Tests/Wpt/LICENSE.md`](tests/Kweb.Layout.Tests/Wpt/LICENSE.md). Not shipped in any package.
+
 ## @webref/css (generated registry)
 
 `src/Kweb.Style/Generated/PropertyRegistry.g.cs` is generated from the committed snapshot of @webref/css 8.8.4 (MIT, see

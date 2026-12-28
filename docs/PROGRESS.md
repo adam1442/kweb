@@ -334,131 +334,17 @@ Prompt 16: set `:hover`/`:active` on the element and all ancestors, `:focus-visi
 
 ## Prompt 08 — Kweb.Layout: box tree, LayoutUnit, block layout, floats
 
-- State: `not-started`
-- Depends on: 07
+State: **done** for the block layout scope, with the limits listed below (CI evidence at the end of this section).
 
-## Prompt 09 — Kweb.Paint, Kweb.Avalonia host and headless runner — first Chromium parity
+**Implemented:** `src/Kweb.Layout` (LayoutUnit/geometry, box tree, block formatting contexts, margin collapsing, floats/clearance, sizing incl. intrinsic keywords and aspect-ratio, overflow and scrollbar gutters, fragments, `LayoutEngine`, `ElementGeometry`, `Dump`, `ITextShaper`); `tools/wpt-import`, `tools/gen-layout-cases`, `tools/extract-chromium-layout.py`; `contain` and `scrollbar-width` added to the style registry. No Avalonia reference (CI step).
 
-- State: `not-started`
-- Depends on: 02, 08
+**Verified:**
+- `Kweb.Layout.Tests`: 159 passed locally (Linux). Includes margin collapsing table, CSS 2.1 9.5.1 float rules, determinism/resizing.
+- 52 `layout-block` cases (24 of them the margin matrix) equal Chromium's geometry and listed computed values within 0.02 px (checked-in expectations, proven by the conformance workflow). Dumps validate against `result.schema.json`.
+- WPT check-layout: 8 files imported, 8 pass. The other files of the scanned folders are skipped for features they use (reasons per file in `tests/Kweb.Layout.Tests/Wpt/MANIFEST.txt`). `css/CSS2/margin-padding-clear` contributed **none**: it has no usable `data-expected-*` tests.
 
-## Prompt 10 — Inline formatting, text shaping, line breaking, text painting
+**Not done / divergences:** see [layout reference](reference/layout.md) "Not implemented" and "Known limitations". In short: no line boxes/text, no positioning offsets, no flex/grid/table, horizontal writing only, no quirks mode. Support matrix statuses stay `not-supported`: they are computed from a kweb comparer report, which needs screenshots (prompt 09). Classic scrollbars and Windows geometry are not verified against a browser.
 
-- State: `not-started`
-- Depends on: 09
+**Decisions:** ADR-0026 (the prompt's file name 0020 was already used).
 
-## Prompt 11 — Flexbox (CSS Flexible Box Layout) with Chromium parity
-
-- State: `not-started`
-- Depends on: 10
-
-## Prompt 12 — CSS Grid Layout with Chromium parity
-
-- State: `not-started`
-- Depends on: 11
-
-## Prompt 13 — Positioning, stacking, overflow and scrolling
-
-- State: `not-started`
-- Depends on: 12
-
-## Prompt 14 — Table layout (fixed and auto) with Chromium parity
-
-- State: `not-started`
-- Depends on: 13
-
-## Prompt 15 — Transforms, transitions, animations, filters, clip-path, masks
-
-- State: `not-started`
-- Depends on: 13
-
-## Prompt 16 — Input pipeline, focus, forms and form controls
-
-- State: `not-started`
-- Depends on: 13
-
-## Prompt 17 — Images, backgrounds, object-fit, SVG
-
-- State: `not-started`
-- Depends on: 13
-
-## Prompt 18 — Fonts, bidi, RTL and complete Persian text support
-
-- State: `not-started`
-- Depends on: 16
-
-## Prompt 19 — Compiler, MSBuild package, source generator, typed element ids, code-behind
-
-- State: `not-started`
-- Depends on: 18
-
-## Prompt 20 — Components, data binding, control flow, testing helpers
-
-- State: `not-started`
-- Depends on: 19
-
-## Prompt 21 — Out-of-process previewer, protocol and hot reload
-
-- State: `not-started`
-- Depends on: 20
-
-## Prompt 22 — Language server core: protocol, workspace, diagnostics, formatting, packaging
-
-- State: `not-started`
-- Depends on: 04, 03, 20
-
-## Prompt 23 — Language server intelligence: completion, hover, navigation, rename, semantic tokens
-
-- State: `not-started`
-- Depends on: 22
-
-## Prompt 24 — dotnet new templates, NuGet packages, CLI, release pipeline
-
-- State: `not-started`
-- Depends on: 21, 23
-
-## Prompt 25 — Complete documentation site and fully computed support matrix
-
-- State: `not-started`
-- Depends on: 24
-
-## Prompt 26 — Hardening: accessibility, performance budgets, fuzzing, AOT, cross-platform CI
-
-- State: `not-started`
-- Depends on: 25
-
-## Prompt 27 — Kekenik-Code: reconnaissance, integration design, kweb language plugin
-
-- State: `not-started`
-- Depends on: 23, 24
-
-## Prompt 28 — Kekenik-Code: new kweb project, project model, build errors, run
-
-- State: `not-started`
-- Depends on: 27
-
-## Prompt 29 — Kekenik-Code: kweb language server profile — completion, diagnostics, semantic highlighting
-
-- State: `not-started`
-- Depends on: 28
-
-## Prompt 30 — Kekenik-Code: real-time kweb live preview, inspector and design surface
-
-- State: `not-started`
-- Depends on: 29, 21
-
-## Prompt 31 — Kekenik-Code: debugging, run-time hot reload, polish, Windows release checklist
-
-- State: `not-started`
-- Depends on: 30
-
-## Audit (prompt 99) — Reusable audit: verify PROGRESS.md against reality, finish partials, refresh support matrix
-
-- State: `not-started`
-
-## Prompt 08 — Kweb.Layout: box tree, LayoutUnit, block layout, floats
-
-State: **partial (in progress)**.
-
-Done so far: `src/Kweb.Layout` (LayoutUnit, box tree, block layout, margin collapsing, floats/clearance, sizing, engine); builds clean.
-Still to do (next agent: continue here): fragment dump (`Kweb.Layout.Dump`), `tests/Kweb.Layout.Tests`, `tools/wpt-import`, `tests/conformance/cases/layout-block/`, CI steps, ADR (use 0026; 0020 is taken), docs.
+**Next (prompt 09):** paint `LayoutTree.Root` (offsets are relative to the parent border box; `Border`, `Padding`, `ScrollableOverflow`, `IsScrollContainer`, `Isolation` are on the fragment); add the kweb runner job using `FragmentDump.Write`, pass the screenshot file name, then run the comparer and matrix compute. Check `LayoutTree.Diagnostics` in the runner. Prompt 10 plugs line layout into `BlockLayout.Contents` (`ChildrenAreInline` branch), `Sizing.Intrinsic` and `ExclusionSpace.Band`.

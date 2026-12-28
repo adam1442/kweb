@@ -43,3 +43,7 @@ Each probe lists `elements[]` (all matches, document order): `tag`, `hasBox` (fa
 `ua. selectors. conditional. lists.`). `Kweb.Style.Tests` compares kweb with these files without a browser; the
 `chromium-capture` CI job regenerates them and fails on any difference, so they cannot be edited by hand. Every accepted
 kweb/Chromium difference is one line with a reason in `known-differences.txt`; an entry that no longer differs fails the test.
+
+## Checked-in layout expectations
+
+`tests/conformance/expected-layout/layout-block.json` holds Chromium `document` and `probes` (without `textFragments`) of the `layout-block` cases; see [layout](layout.md). The conformance workflow fails when it differs from a fresh capture.

@@ -63,3 +63,9 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] **Pointer and keyboard states.** With the input pipeline (prompt 16): `:hover`/`:active` on ancestors, `:focus-visible` after Tab but not after a mouse click, `:target` after following a fragment link.
 - [ ] **RTL lists.** Compare `<ol dir="rtl">` with `persian` and `arabic-indic` markers and a `<details dir="rtl">` disclosure triangle with Chrome (the RTL triangle is not implemented).
 - [ ] **Windows.** Chromium expectations were captured on Linux only; repeat `capture.mjs` on Windows and compare the `ua.*` results (default fonts and font sizes may differ).
+
+## Block layout (prompt 08)
+
+- [ ] **Classic scrollbars.** In headed Chrome on Windows, open `tests/conformance/cases/layout-block/overflow-scroll.html`, `overflow-nested.html` and `overflow-viewport.html`; compare `clientWidth/Height` and `scrollWidth/Height` with kweb using `LayoutOptions.ScrollbarWidth` set to the measured thickness (the CI reference has none).
+- [ ] **Windows geometry.** Chromium layout expectations were captured on Linux only; repeat `capture.mjs` on Windows and compare the `layout-block.*` results.
+- [ ] **High DPI.** Capture a percentage-width case at `dpr` 1.25 and 1.5 in Chrome and compare (all current cases are `dpr` 1).
