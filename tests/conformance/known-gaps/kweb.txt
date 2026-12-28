@@ -10,7 +10,6 @@ selectors.state-click form control intrinsic size; prompt 16
 selectors.state-focus form control intrinsic size; prompt 16
 selectors.state-form form control intrinsic size; prompt 16
 selectors.state-target target state is not applied by the runner actions; prompt 16
-selectors.structural form control baseline shifts a later line by 2px; prompt 16
 style.color color-mix() in lab differs by 0.001: Chromium converts in single precision
 ua.audio form control / embedded content intrinsic size and painting; prompt 16
 ua.br br offset/client geometry differs

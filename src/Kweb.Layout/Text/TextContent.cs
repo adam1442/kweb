@@ -53,7 +53,7 @@ public sealed class TextContent
     /// <summary>The rendered text (after white space processing and transforms).</summary>
     public required string Text { get; init; }
 
-    /// <summary>A list marker drawn as a shape instead of glyphs: disc, circle or square.</summary>
+    /// <summary>A list marker drawn as a shape instead of glyphs: disc, circle, square or a disclosure triangle.</summary>
     public string? Symbol { get; internal init; }
 
     /// <summary>Distance from the fragment top to the baseline.</summary>

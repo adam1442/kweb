@@ -54,6 +54,8 @@ internal sealed partial class InlineLayout
 
         public int Kind { get; init; }
 
+        public string? Symbol { get; init; }
+
         public double Left { get; set; }
 
         public double Width { get; set; }
@@ -229,7 +231,7 @@ internal sealed partial class InlineLayout
                     inked |= item.Char != ' ';
                     if (run is null || run.Box != item.Box || run.Face != item.Face || run.Kind != kind || kind is 1 or 2)
                     {
-                        run = new Run { Box = item.Box, Face = item.Face!, Left = x, Kind = kind };
+                        run = new Run { Box = item.Box, Face = item.Face!, Left = x, Kind = kind, Symbol = item.Symbol };
                         runs.Add(run);
                         current.Content.Add(run);
                     }
@@ -643,6 +645,7 @@ internal sealed partial class InlineLayout
                         Metrics = metrics,
                         Decorations = run.Box.Decorations,
                         Emphasis = Emphasis(run, ascent, descent),
+                        Symbol = run.Symbol,
                     },
                 });
             }

@@ -19,7 +19,6 @@ public sealed class AvaloniaTextShaper : ITextShaper
     private readonly Dictionary<(FontDescription, int), KwebFace> _matches = [];
     // Typefaces are process-wide: the same file is loaded once however many documents use it.
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Loaded> Typefaces = new(StringComparer.Ordinal);
-    private static readonly Loader SharedLoader = new();
     private readonly Dictionary<(string, double), FontMetricsData> _metrics = [];
 
     /// <summary>Registers a font file as a face of a family (an <c>@font-face</c> rule with a local source).</summary>
@@ -206,7 +205,9 @@ public sealed class AvaloniaTextShaper : ITextShaper
         if (!Typefaces.TryGetValue(key, out Loaded? loaded) && !Typefaces.TryGetValue(identity, out loaded))
         {
             using Stream? stream = open();
-            if (stream is null || skia() is not { } typeface || SharedLoader.Load(stream) is not { } glyphs)
+            // One collection per face: a shared one refuses a second face of a family it already has (for example a
+            // bundled file whose family is also installed), which silently fell back to the default font.
+            if (stream is null || skia() is not { } typeface || LoadGlyphs(stream) is not { } glyphs)
             {
                 return null;
             }
@@ -217,6 +218,16 @@ public sealed class AvaloniaTextShaper : ITextShaper
         Typefaces[key] = loaded;
 
         return new KwebFace(key, new SkiaTypeface(loaded.Skia), bold, oblique);
+    }
+
+    // The collections own their typefaces, which are cached for the life of the process.
+    private static readonly System.Collections.Concurrent.ConcurrentBag<Loader> Loaders = [];
+
+    private static GlyphTypeface? LoadGlyphs(Stream stream)
+    {
+        var loader = new Loader();
+        Loaders.Add(loader);
+        return loader.Load(stream);
     }
 
     private sealed record Source(string Path, int Weight, bool Italic, double Stretch);

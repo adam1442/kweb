@@ -96,4 +96,26 @@ public sealed class TextShaperTests
             },
             CancellationToken.None);
     }
+
+    [Fact]
+    public async Task A_second_file_of_an_already_loaded_family_is_not_replaced_by_a_fallback()
+    {
+        string copy = Path.Combine(Path.GetTempPath(), $"kweb-{Guid.NewGuid():N}.ttf");
+        File.Copy(Font("LiberationSerif-Regular.ttf"), copy);
+        await KwebViewTests.Session.Dispatch(
+            () =>
+            {
+                var first = new AvaloniaTextShaper();
+                first.AddFace("A", Font("LiberationSerif-Regular.ttf"));
+                first.Match(new FontDescription("A", 16), -1);
+
+                var second = new AvaloniaTextShaper();
+                second.AddFace("B", copy);
+                FontFace face = second.Match(new FontDescription("B", 16), -1);
+
+                // Liberation Serif ascends 0.891em.
+                Assert.Equal(14.26, second.Metrics(face, 16).Ascent, 2);
+            },
+            CancellationToken.None);
+    }
 }

@@ -35,6 +35,9 @@ internal sealed class Item
     /// <summary>Glyphs of the cluster starting at this character.</summary>
     public List<ShapedGlyph>? Glyphs { get; set; }
 
+    /// <summary>A marker painted as a shape instead of its glyphs (the disclosure triangles).</summary>
+    public string? Symbol { get; set; }
+
     public bool BreakBefore { get; set; }
 
     public bool Collapsible => Kind == ItemKind.Text && Char == ' ' && Box.Style.TextStyle.Collapse is "collapse" or "preserve-breaks";
@@ -54,14 +57,14 @@ internal static class InlineItems
         var state = new Collapser();
         Append(container, items, state);
         Shape(items, shaper);
-        InsideMarkers(items);
+        InsideMarkers(items, shaper);
         Breaks(items);
         return items;
     }
 
     // Blink draws disc, circle and square markers as a symbol box: margin -1px, width (ascent*2/3+1)/2+2, margin 1em.
     // The disclosure triangles are 0.66em wide with a 0.4em end margin (both in layout units, truncated).
-    private static void InsideMarkers(List<Item> items)
+    private static void InsideMarkers(List<Item> items, ITextShaper shaper)
     {
         for (int i = 0; i < items.Count; i++)
         {
@@ -72,7 +75,15 @@ internal static class InlineItems
             }
 
             double size = box.Style.TextStyle.Font.Size;
-            double? advance = string.Concat(box.Children.Select(c => c.Text)).Trim() switch
+            string marker = string.Concat(box.Children.Select(c => c.Text)).Trim();
+            string? symbol = marker switch
+            {
+                "\u25B8" => "disclosure-closed",
+                "\u25BE" => "disclosure-open",
+                "\u25C2" => "disclosure-closed-rtl",
+                _ => null,
+            };
+            double? advance = marker switch
             {
                 "\u2022" or "\u25E6" or "\u25AA" or "\u25FE" => size + 7,
                 "\u25B8" or "\u25BE" or "\u25C2" => (Math.Floor(size * 0.66 * 64) + Math.Floor(size * 0.4 * 64)) / 64,
@@ -86,6 +97,14 @@ internal static class InlineItems
             bool first = true;
             for (int k = i + 1; k < items.Count && items[k].Kind != ItemKind.Close; k++)
             {
+                if (symbol is not null)
+                {
+                    // Drawn as a shape, so neither the glyph nor the metrics of a fallback font take part.
+                    items[k].Symbol = symbol;
+                    items[k].Glyphs = null;
+                    items[k].Face = shaper.Match(items[k].Box.Style.TextStyle.Font, -1);
+                }
+
                 items[k].Advance = first ? width : 0;
                 first = false;
             }

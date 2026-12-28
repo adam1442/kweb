@@ -12,7 +12,7 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 |---|---|---|---|---|
 | html-element | 142 | 0 | 110 | 32 |
 | css-property | 842 | 10 | 230 | 602 |
-| css-pseudo-class | 108 | 0 | 1 | 107 |
+| css-pseudo-class | 108 | 0 | 25 | 83 |
 | css-pseudo-element | 49 | 0 | 5 | 44 |
 | css-combinator | 5 | 0 | 0 | 5 |
 | css-at-rule | 55 | 0 | 3 | 52 |
@@ -21,10 +21,10 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 
 | tier | features | supported | partial | not-supported |
 |---|---|---|---|---|
-| P0 | 184 | 8 | 131 | 45 |
-| P1 | 230 | 2 | 124 | 104 |
-| P2 | 289 | 0 | 46 | 243 |
-| P3 | 491 | 0 | 45 | 446 |
+| P0 | 184 | 8 | 134 | 42 |
+| P1 | 230 | 2 | 128 | 100 |
+| P2 | 289 | 0 | 49 | 240 |
+| P3 | 491 | 0 | 59 | 432 |
 | not-supported-v1 | 7 | 0 | 3 | 4 |
 
 ## Tables

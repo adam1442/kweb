@@ -17,7 +17,7 @@ internal sealed partial class BoxPainter
         Highlight(text, x, y, height);
         if (text.Symbol is { } symbol)
         {
-            Symbol(symbol, Values.Color(style, "color"), x, y, width, height);
+            Symbol(symbol, Values.Color(style, "color"), x, y, width, height, text.FontSize, text.Ascent);
             return;
         }
 
@@ -131,8 +131,24 @@ internal sealed partial class BoxPainter
         }
     }
 
-    private void Symbol(string symbol, Rgba color, double x, double y, double width, double height)
+    private void Symbol(string symbol, Rgba color, double x, double y, double width, double height, double fontSize, double ascent)
     {
+        if (symbol.StartsWith("disclosure", StringComparison.Ordinal))
+        {
+            // Blink draws the triangles in a square of 0.66em; here it stands on the baseline.
+            double side = fontSize * 0.66;
+            PointD At(double u, double v) => new((float)((x + (u * side)) * scale), (float)((y + ascent - side + (v * side)) * scale));
+            Add(new PolygonItem(
+                symbol switch
+                {
+                    "disclosure-open" => [At(0, 0.07), At(1, 0.07), At(0.5, 0.93)],
+                    "disclosure-closed-rtl" => [At(1, 0), At(0.07, 0.5), At(1, 1)],
+                    _ => [At(0, 0), At(0.93, 0.5), At(0, 1)],
+                },
+                color));
+            return;
+        }
+
         var rect = new RectD((float)(x * scale), (float)(y * scale), (float)(width * scale), (float)(height * scale));
         if (symbol == "square")
         {

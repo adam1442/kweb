@@ -405,7 +405,7 @@ text painting in `src/Kweb.Paint`; see [inline layout and text](reference/text.m
 disclosure markers and hidden content of closed `details`, `text-emphasis` painting (and the properties enabled in the
 registry generator), a Chromium font metrics diagnostic in the capture, 16 cases, unit tests.
 
-**Verified (local, Linux, against the Chromium captures of CI run 52389865590):** 396 cases, 351 pass, the other 45
+**Verified (local, Linux, against the Chromium captures of CI run 52389865590):** 396 cases, 352 pass, the other 44
 listed in `tests/conformance/known-gaps/kweb.txt`, no unlisted failure. `LineBreakTest.txt` 17.0.0 passes
 (`LineBreakerTests`). The eight test projects pass. No `TextBlock` or `TextLayout` is used for page text. CI result of
 the final commit: see "CI evidence" below.
