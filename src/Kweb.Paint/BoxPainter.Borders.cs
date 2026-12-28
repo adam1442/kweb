@@ -23,7 +23,13 @@ internal sealed partial class BoxPainter
             string line = style.GetPropertyValue($"border-{SideNames[i]}-style");
 
             // Blink draws double borders thinner than three pixels as solid.
-            edges[i] = new Edge(widths[i], (line == "double" && widths[i] < 3) || (line is "groove" or "ridge" && widths[i] < 2) ? "solid" : line, Values.Color(style, $"border-{SideNames[i]}-color"));
+            CssValue? declared = style.GetValue($"border-{SideNames[i]}-color");
+
+            // Blink shades a 3D border whose colour is currentcolor from #eeeeee, whatever `color` is (crbug.com/316559).
+            Rgba color = line is "inset" or "outset" or "groove" or "ridge" && declared is not CssColorValue
+                ? new Rgba(238, 238, 238)
+                : Values.Color(declared, style);
+            edges[i] = new Edge(widths[i], (line == "double" && widths[i] < 3) || (line is "groove" or "ridge" && widths[i] < 2) ? "solid" : line, color);
         }
 
         Edges(box.Border, edges);

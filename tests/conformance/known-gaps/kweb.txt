@@ -68,7 +68,6 @@ ua.h5 inline content and text are not laid out; prompt 10
 ua.h6 inline content and text are not laid out; prompt 10
 ua.header inline content and text are not laid out; prompt 10
 ua.hgroup inline content and text are not laid out; prompt 10
-ua.hr 1px gray inset border of hr: Chromium paints rgb(154)/rgb(238), kweb rgb(44)/rgb(212) (768 pixels, 0.64 %); source of the Chromium colours not found
 ua.html inline content and text are not laid out; prompt 10
 ua.i inline content and text are not laid out; prompt 10
 ua.iframe inline content and text are not laid out; prompt 10

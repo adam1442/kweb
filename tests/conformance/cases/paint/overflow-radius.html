@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.overflow.radius</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.overflow.radius",
+  "title": "Overflow clipping follows the inner border radius",
+  "kind": "paint",
+  "features": ["css:overflow-x", "css:border-top-left-radius"],
+  "probes": ["[data-p]"],
+  "styles": ["overflow-x", "border-top-left-radius"],
+  "wpt": null,
+  "viewport": { "w": 340, "h": 280, "dpr": 1 }
+}
+</script>
+<style>
+html, body { margin: 0; background: #fff; }
+.o { width: 120px; height: 90px; margin: 10px; float: left; overflow: hidden; border: 12px solid #246; border-radius: 40px; }
+.p { border-width: 4px 20px; border-radius: 50% / 30%; padding: 8px; }
+.o > div { width: 200px; height: 200px; margin: -10px; background: #e80; }
+</style>
+</head>
+<body>
+<div class="o" data-p><div></div></div><div class="o p" data-p><div></div></div>
+</body>
+</html>

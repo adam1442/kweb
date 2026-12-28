@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.shadow.radius</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.shadow.radius",
+  "title": "Spread and blur shadows on rounded boxes",
+  "kind": "paint",
+  "features": ["css:box-shadow", "css:border-top-left-radius"],
+  "probes": ["[data-p]"],
+  "styles": ["box-shadow", "border-top-left-radius"],
+  "wpt": null,
+  "viewport": { "w": 340, "h": 280, "dpr": 1 }
+}
+</script>
+<style>
+html, body { margin: 0; background: #fff; }
+div { width: 90px; height: 60px; margin: 30px; float: left; background: #9cf; }
+.a { border-radius: 20px; box-shadow: 0 0 0 10px #333; } .b { border-radius: 4px; box-shadow: 0 0 0 12px #a33; }
+.c { border-radius: 50%; box-shadow: 8px 8px 12px 4px rgba(0,0,0,.5); } .d { border-radius: 24px; box-shadow: inset 6px 6px 10px 4px #024; }
+</style>
+</head>
+<body>
+<div class="a" data-p></div><div class="b" data-p></div><div class="c" data-p></div><div class="d" data-p></div>
+</body>
+</html>
