@@ -27,7 +27,7 @@
       }
     },
     "probes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "CSS selectors; every match is measured." },
-    "styles": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^-?[a-z][a-z0-9-]*$" }, "description": "Computed properties compared as normalised strings." },
+    "styles": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^(-?[a-z][a-z0-9-]*|--[A-Za-z0-9_-]+)$" }, "description": "Computed properties compared as normalised strings." },
     "tolerance": {
       "type": "object",
       "additionalProperties": false,

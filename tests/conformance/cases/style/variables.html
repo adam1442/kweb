@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>style.variables</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "style.variables",
+  "title": "custom properties and @property",
+  "kind": "style",
+  "features": [
+    "css:color",
+    "css:height",
+    "css:width"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "--a",
+    "--b",
+    "--len",
+    "width",
+    "height",
+    "color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    div, p { display: block; }
+    @property --len { syntax: '<length>'; inherits: false; initial-value: 5px }
+</style>
+</head>
+<body>
+<div id="root" style="display: none">
+<div data-p style="--a: 10px; width: var(--a)"></div>
+<div data-p style="width: var(--none, 7px)"></div>
+<div data-p style="--a: 2; width: calc(var(--a) * 5px)"></div>
+<div data-p style="--a: var(--b); --b: var(--a); width: var(--a, 4px)"></div>
+<div data-p style="--a: 20; width: var(--a)px"></div>
+<div data-p style="--a: red; width: 5px; width: var(--a)"></div>
+<div data-p style="--a:   foo  bar "></div>
+<div data-p style="--a: initial; width: var(--a, 3px)"></div>
+<div data-p style="--len: 2em; font-size: 10px; height: var(--len)"></div>
+<div data-p style="--len: red"></div>
+<div data-p style="--a: green; color: var(--a)"></div>
+<div data-p style="width: env(unknown-thing, 5px)"></div>
+</div>
+</body>
+</html>

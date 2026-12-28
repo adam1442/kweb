@@ -3,12 +3,17 @@
   "longhandInChromium": {
     "box-shadow": "Chromium exposes box-shadow as one longhand; the level 4 sub-properties are not implemented",
     "vertical-align": "Chromium exposes vertical-align as one longhand",
-    "background-position": "the -x/-y sub-properties are not modelled"
+    "background-position": "the -x/-y sub-properties are not modelled",
+    "animation-delay": "the level 2 start/end sub-properties are not implemented by Chromium",
+    "text-align": "Chromium exposes text-align as one longhand"
   },
   "syntax": {
     "box-shadow": "none | [ <color>? && [ <length>{2} <length [0,∞]>? <length>? ] && inset? ]#",
     "vertical-align": "baseline | sub | super | text-top | text-bottom | middle | top | bottom | <length-percentage>",
     "z-index": "auto | <integer>",
+    "column-width": "auto | <length [0,∞]> | min-content | max-content | fit-content",
+    "animation-delay": "<time>#",
+    "text-align": "start | end | left | right | center | justify | match-parent | -webkit-left | -webkit-right | -webkit-center",
     "color": "<color>",
     "display": "none | contents | [ [ block | inline | run-in ] || [ flow | flow-root | table | flex | grid | ruby ] ] | list-item | inline-block | inline-table | inline-flex | inline-grid | table-row-group | table-header-group | table-footer-group | table-row | table-cell | table-column-group | table-column | table-caption | ruby-base | ruby-text | -webkit-box | -webkit-inline-box",
     "width": "auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | stretch | fit-content(<length-percentage [0,∞]>)",
@@ -31,6 +36,8 @@
     "background-position": "0% 0%",
     "border-top-color": "currentcolor", "border-right-color": "currentcolor", "border-bottom-color": "currentcolor", "border-left-color": "currentcolor",
     "outline-color": "currentcolor",
+    "animation-delay": "0s",
+    "column-width": "auto",
     "voice-family": "",
     "quotes": "auto"
   },

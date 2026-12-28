@@ -121,7 +121,12 @@ public readonly record struct CssColor(CssColorSpace Space, double C1, double C2
         CssColorSpace source = Space == CssColorSpace.Legacy ? CssColorSpace.Srgb : Space;
         CssColorSpace wanted = target == CssColorSpace.Legacy ? CssColorSpace.Srgb : target;
         (double, double, double) v = (Z(C1), Z(C2), Z(C3));
-        if (source != wanted)
+        if (wanted == CssColorSpace.Srgb && source is CssColorSpace.Hsl or CssColorSpace.Hwb)
+        {
+            // Direct, so exact halves survive 8-bit rounding.
+            v = source == CssColorSpace.Hsl ? HslToRgb(v.Item1, v.Item2 / 100, v.Item3 / 100) : HwbToRgb(v.Item1, v.Item2 / 100, v.Item3 / 100);
+        }
+        else if (source != wanted)
         {
             v = FromXyz65(wanted, ToXyz65(source, v));
         }

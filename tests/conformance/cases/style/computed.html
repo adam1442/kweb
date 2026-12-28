@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>style.computed</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "style.computed",
+  "title": "computed value adjustments",
+  "kind": "style",
+  "features": [
+    "css:aspect-ratio",
+    "css:background-image",
+    "css:background-position",
+    "css:border-spacing",
+    "css:border-top-width",
+    "css:box-shadow",
+    "css:content",
+    "css:counter-reset",
+    "css:cursor",
+    "css:display",
+    "css:float",
+    "css:font-family",
+    "css:font-size",
+    "css:font-stretch",
+    "css:font-weight",
+    "css:grid-template-columns",
+    "css:letter-spacing",
+    "css:line-height",
+    "css:opacity",
+    "css:order",
+    "css:outline-width",
+    "css:overflow-x",
+    "css:overflow-y",
+    "css:rotate",
+    "css:tab-size",
+    "css:text-align",
+    "css:text-shadow",
+    "css:transform",
+    "css:transform-origin",
+    "css:transition-duration",
+    "css:vertical-align",
+    "css:width",
+    "css:word-spacing",
+    "css:z-index"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "display",
+    "float",
+    "overflow-x",
+    "overflow-y",
+    "font-weight",
+    "font-size",
+    "line-height",
+    "opacity",
+    "z-index",
+    "transition-duration",
+    "rotate",
+    "background-position",
+    "border-top-width",
+    "outline-width",
+    "font-stretch",
+    "word-spacing",
+    "letter-spacing",
+    "vertical-align",
+    "box-shadow",
+    "text-shadow",
+    "transform",
+    "background-image",
+    "grid-template-columns",
+    "font-family",
+    "content",
+    "aspect-ratio",
+    "width",
+    "order",
+    "text-align",
+    "cursor",
+    "border-spacing",
+    "tab-size",
+    "transform-origin",
+    "counter-reset"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    div, p { display: block; }
+</style>
+</head>
+<body>
+<div id="root" style="display: none">
+<div data-p style="position: absolute; display: inline; float: left"></div>
+<div data-p style="float: left; display: inline-flex"></div>
+<div data-p style="overflow-x: hidden"></div>
+<div data-p style="overflow-x: clip"></div>
+<div data-p style="font-weight: bold"></div>
+<div data-p style="font-weight: bolder"></div>
+<div data-p style="font-weight: lighter"></div>
+<div data-p style="font-size: x-large"></div>
+<div data-p style="font-size: smaller"></div>
+<div data-p style="font-size: 150%"></div>
+<div data-p style="line-height: 1.5"></div>
+<div data-p style="line-height: 150%"></div>
+<div data-p style="line-height: 2em"></div>
+<div data-p style="opacity: 50%"></div>
+<div data-p style="opacity: 7"></div>
+<div data-p style="z-index: calc(1.6); position: relative"></div>
+<div data-p style="transition-duration: 500ms"></div>
+<div data-p style="rotate: 0.5turn"></div>
+<div data-p style="background-position: right top"></div>
+<div data-p style="background-position: center"></div>
+<div data-p style="border-top-width: thick"></div>
+<div data-p style="border: 0.5px solid"></div>
+<div data-p style="border: 2.7px solid"></div>
+<div data-p style="outline-width: 5px"></div>
+<div data-p style="outline: 2.7px solid"></div>
+<div data-p style="font-stretch: condensed"></div>
+<div data-p style="word-spacing: normal"></div>
+<div data-p style="letter-spacing: 0.1em"></div>
+<div data-p style="vertical-align: 10%"></div>
+<div data-p style="box-shadow: 1px 2px 3px red inset"></div>
+<div data-p style="box-shadow: 1em 0 black, 0 0 2px"></div>
+<div data-p style="text-shadow: 1px 1px red"></div>
+<div data-p style="transform: translate(1em, 50%) rotate(90deg)"></div>
+<div data-p style="background-image: linear-gradient(to right, red 0%, blue 100%)"></div>
+<div data-p style="background-image: linear-gradient(45deg, red, 30%, blue)"></div>
+<div data-p style="grid-template-columns: [a] 1fr repeat(2, minmax(10px, 1em)) [b]"></div>
+<div data-p style="font-family: Arial, 'Noto Sans', sans-serif"></div>
+<div data-p style="content: 'a'"></div>
+<div data-p style="aspect-ratio: 16/9"></div>
+<div data-p style="width: fit-content(10em)"></div>
+<div data-p style="order: 3"></div>
+<div data-p style="text-align: center"></div>
+<div data-p style="cursor: pointer"></div>
+<div data-p style="border-spacing: 2px"></div>
+<div data-p style="tab-size: 4"></div>
+<div data-p style="transform-origin: left top"></div>
+<div data-p style="counter-reset: a 1"></div>
+</div>
+</body>
+</html>

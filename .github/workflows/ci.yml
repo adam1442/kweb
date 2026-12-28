@@ -48,6 +48,11 @@ jobs:
         run: dotnet bench/Kweb.Syntax.Bench/bin/Release/net11.0/Kweb.Syntax.Bench.dll --quick
       - name: test Kweb.Dom.Tests
         run: dotnet test --project tests/Kweb.Dom.Tests -c Release --no-build
+      - name: test Kweb.Style.Tests
+        run: dotnet test --project tests/Kweb.Style.Tests -c Release --no-build
+      - name: generated property registry is up to date
+        if: runner.os == 'Linux'
+        run: python3 tools/gen-properties/generate.py && git diff --exit-code -- src/Kweb.Style/Generated
       - name: test Kweb.Conformance.Compare.Tests
         run: dotnet test --project tests/Kweb.Conformance.Compare.Tests -c Release --no-build
       - name: test Kweb.Matrix.Tests

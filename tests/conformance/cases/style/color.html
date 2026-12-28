@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>style.color</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "style.color",
+  "title": "colour parsing and computed serialization",
+  "kind": "style",
+  "features": [
+    "css:background-color",
+    "css:border-top-color",
+    "css:color",
+    "css:outline-color"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "color",
+    "background-color",
+    "border-top-color",
+    "outline-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    div, p { display: block; }
+</style>
+</head>
+<body>
+<div id="root" style="display: none">
+<div data-p style="color: red; background-color: red"></div>
+<div data-p style="color: RebeccaPurple; background-color: RebeccaPurple"></div>
+<div data-p style="color: transparent; background-color: transparent"></div>
+<div data-p style="color: #f00; background-color: #f00"></div>
+<div data-p style="color: #0f08; background-color: #0f08"></div>
+<div data-p style="color: #00ff0080; background-color: #00ff0080"></div>
+<div data-p style="color: #12345678; background-color: #12345678"></div>
+<div data-p style="color: rgb(100%, 0%, 50%); background-color: rgb(100%, 0%, 50%)"></div>
+<div data-p style="color: rgba(1, 2, 3, 0.4); background-color: rgba(1, 2, 3, 0.4)"></div>
+<div data-p style="color: rgba(1, 2, 3, 0.333); background-color: rgba(1, 2, 3, 0.333)"></div>
+<div data-p style="color: rgb(1 2 3 / 50%); background-color: rgb(1 2 3 / 50%)"></div>
+<div data-p style="color: rgb(none 2 3); background-color: rgb(none 2 3)"></div>
+<div data-p style="color: rgb(300 -5 0); background-color: rgb(300 -5 0)"></div>
+<div data-p style="color: rgb(1.6 2.4 3.5); background-color: rgb(1.6 2.4 3.5)"></div>
+<div data-p style="color: hsl(120 100% 25%); background-color: hsl(120 100% 25%)"></div>
+<div data-p style="color: hsl(120 50 50); background-color: hsl(120 50 50)"></div>
+<div data-p style="color: hsla(240deg, 100%, 50%, .25); background-color: hsla(240deg, 100%, 50%, .25)"></div>
+<div data-p style="color: hwb(90 60% 60%); background-color: hwb(90 60% 60%)"></div>
+<div data-p style="color: hwb(200 10% 20%); background-color: hwb(200 10% 20%)"></div>
+<div data-p style="color: lab(50% 40 -20); background-color: lab(50% 40 -20)"></div>
+<div data-p style="color: lab(29.2345 39.3825 20.0664); background-color: lab(29.2345 39.3825 20.0664)"></div>
+<div data-p style="color: lch(52.2345% 72.2 56.2 / .5); background-color: lch(52.2345% 72.2 56.2 / .5)"></div>
+<div data-p style="color: oklab(40.101% 0.1147 0.0453); background-color: oklab(40.101% 0.1147 0.0453)"></div>
+<div data-p style="color: oklch(70% 0.15 200); background-color: oklch(70% 0.15 200)"></div>
+<div data-p style="color: oklch(0.5 none 0); background-color: oklch(0.5 none 0)"></div>
+<div data-p style="color: color(display-p3 1 0.5 0); background-color: color(display-p3 1 0.5 0)"></div>
+<div data-p style="color: color(srgb 50% 0 0 / 0.25); background-color: color(srgb 50% 0 0 / 0.25)"></div>
+<div data-p style="color: color(xyz 0.1 0.2 0.3); background-color: color(xyz 0.1 0.2 0.3)"></div>
+<div data-p style="color: color-mix(in srgb, red, blue); background-color: color-mix(in srgb, red, blue)"></div>
+<div data-p style="color: color-mix(in srgb, red 25%, blue); background-color: color-mix(in srgb, red 25%, blue)"></div>
+<div data-p style="color: color-mix(in srgb, red 20%, blue 20%); background-color: color-mix(in srgb, red 20%, blue 20%)"></div>
+<div data-p style="color: color-mix(in oklab, red, blue); background-color: color-mix(in oklab, red, blue)"></div>
+<div data-p style="color: color-mix(in hsl, red, lime); background-color: color-mix(in hsl, red, lime)"></div>
+<div data-p style="color: color-mix(in oklch longer hue, oklch(0.5 0.1 350), oklch(0.5 0.1 30)); background-color: color-mix(in oklch longer hue, oklch(0.5 0.1 350), oklch(0.5 0.1 30))"></div>
+<div data-p style="color: color-mix(in lab, white, black); background-color: color-mix(in lab, white, black)"></div>
+<div data-p style="color: rgb(from red 0 g r); background-color: rgb(from red 0 g r)"></div>
+<div data-p style="color: oklch(from oklch(0.5 0.1 100) calc(l + 0.1) c h); background-color: oklch(from oklch(0.5 0.1 100) calc(l + 0.1) c h)"></div>
+<div data-p style="color: canvastext; background-color: canvastext"></div>
+<div data-p style="color: linktext; background-color: linktext"></div>
+<div data-p style="color: buttonface; background-color: buttonface"></div>
+<div data-p style="color: graytext; background-color: graytext"></div>
+<div data-p style="color: currentcolor; background-color: currentcolor"></div>
+</div>
+</body>
+</html>

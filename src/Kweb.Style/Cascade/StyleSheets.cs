@@ -156,6 +156,9 @@ internal sealed record Declaration(string Property, bool Important)
     /// <summary>Token stream of custom properties and of values with <c>var()</c>/<c>env()</c>.</summary>
     public ImmutableArray<CssComponentValue> Tokens { get; init; }
 
+    /// <summary>Source text of a custom property value; css-variables-1 keeps it verbatim.</summary>
+    public string? Source { get; init; }
+
     /// <summary>The shorthand a pending value belongs to.</summary>
     public string? Shorthand { get; init; }
 }
@@ -187,11 +190,11 @@ internal static class Declarations
     }
 
     /// <summary>Appends the longhand declarations of one declaration; reports invalid and unsupported ones.</summary>
-    public static void Add(List<Declaration> into, string name, ImmutableArray<CssComponentValue> value, bool important, Action<string, string>? report)
+    public static void Add(List<Declaration> into, string name, ImmutableArray<CssComponentValue> value, bool important, Action<string, string>? report, string? source = null)
     {
         if (name.StartsWith("--", StringComparison.Ordinal))
         {
-            into.Add(new Declaration(name, important) { Tokens = value, Wide = WideKeyword(value) });
+            into.Add(new Declaration(name, important) { Tokens = value, Wide = WideKeyword(value), Source = source?.Trim() });
             return;
         }
 

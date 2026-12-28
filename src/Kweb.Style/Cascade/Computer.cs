@@ -76,6 +76,9 @@ internal static class Computer
 
         switch (name)
         {
+            case "box-shadow" when result is CssShadow or CssList:
+                static CssValue Spread(CssValue x) => x is CssShadow { Spread: null } s ? new CssShadow(s.Color, s.X, s.Y, s.Blur, new CssLength(0), s.Inset) : x;
+                return result is CssList shadows ? new CssList([.. shadows.Items.Select(Spread)], CssSeparator.Comma) : Spread(result);
             case "line-height" when result is CssPercentage p:
                 return new CssLength(context.FontSize * p.Value / 100);
             case "line-height" when result is CssCalc c && c.Root.Type() != CssCalcType.Number:

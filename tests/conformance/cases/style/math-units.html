@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>style.math-units</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "style.math-units",
+  "title": "math functions and units as computed values",
+  "kind": "style",
+  "features": [
+    "css:font-size",
+    "css:margin-left",
+    "css:text-indent",
+    "css:width"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "width",
+    "margin-left",
+    "text-indent",
+    "font-size"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    div, p { display: block; }
+</style>
+</head>
+<body>
+<div id="root" style="display: none">
+<div data-p style="font-size: 20px; width: calc(1px + 2px); margin-left: calc(1px + 2px); text-indent: calc(1px + 2px)"></div>
+<div data-p style="font-size: 20px; width: calc(2 * (3px + 4px)); margin-left: calc(2 * (3px + 4px)); text-indent: calc(2 * (3px + 4px))"></div>
+<div data-p style="font-size: 20px; width: calc(1in); margin-left: calc(1in); text-indent: calc(1in)"></div>
+<div data-p style="font-size: 20px; width: calc(50% - 10px); margin-left: calc(50% - 10px); text-indent: calc(50% - 10px)"></div>
+<div data-p style="font-size: 20px; width: calc(10px + 50%); margin-left: calc(10px + 50%); text-indent: calc(10px + 50%)"></div>
+<div data-p style="font-size: 20px; width: calc(2 * (50% + 1px)); margin-left: calc(2 * (50% + 1px)); text-indent: calc(2 * (50% + 1px))"></div>
+<div data-p style="font-size: 20px; width: calc(1px - 5px); margin-left: calc(1px - 5px); text-indent: calc(1px - 5px)"></div>
+<div data-p style="font-size: 20px; width: calc(1em + 10%); margin-left: calc(1em + 10%); text-indent: calc(1em + 10%)"></div>
+<div data-p style="font-size: 20px; width: min(10px, 5px); margin-left: min(10px, 5px); text-indent: min(10px, 5px)"></div>
+<div data-p style="font-size: 20px; width: max(10px, 5px); margin-left: max(10px, 5px); text-indent: max(10px, 5px)"></div>
+<div data-p style="font-size: 20px; width: min(10%, 20px); margin-left: min(10%, 20px); text-indent: min(10%, 20px)"></div>
+<div data-p style="font-size: 20px; width: max(1em, 50%); margin-left: max(1em, 50%); text-indent: max(1em, 50%)"></div>
+<div data-p style="font-size: 20px; width: clamp(10px, 50px, 20px); margin-left: clamp(10px, 50px, 20px); text-indent: clamp(10px, 50px, 20px)"></div>
+<div data-p style="font-size: 20px; width: clamp(1px, 50%, 20px); margin-left: clamp(1px, 50%, 20px); text-indent: clamp(1px, 50%, 20px)"></div>
+<div data-p style="font-size: 20px; width: round(17px, 5px); margin-left: round(17px, 5px); text-indent: round(17px, 5px)"></div>
+<div data-p style="font-size: 20px; width: round(up, 17px, 5px); margin-left: round(up, 17px, 5px); text-indent: round(up, 17px, 5px)"></div>
+<div data-p style="font-size: 20px; width: mod(18px, 5px); margin-left: mod(18px, 5px); text-indent: mod(18px, 5px)"></div>
+<div data-p style="font-size: 20px; width: calc(10px + rem(-18px, 5px)); margin-left: calc(10px + rem(-18px, 5px)); text-indent: calc(10px + rem(-18px, 5px))"></div>
+<div data-p style="font-size: 20px; width: abs(-3px); margin-left: abs(-3px); text-indent: abs(-3px)"></div>
+<div data-p style="font-size: 20px; width: calc(sign(-3px) * -5px); margin-left: calc(sign(-3px) * -5px); text-indent: calc(sign(-3px) * -5px)"></div>
+<div data-p style="font-size: 20px; width: calc(sin(90deg) * 10px); margin-left: calc(sin(90deg) * 10px); text-indent: calc(sin(90deg) * 10px)"></div>
+<div data-p style="font-size: 20px; width: calc(pow(2, 3) * 1px); margin-left: calc(pow(2, 3) * 1px); text-indent: calc(pow(2, 3) * 1px)"></div>
+<div data-p style="font-size: 20px; width: calc(sqrt(16) * 1px); margin-left: calc(sqrt(16) * 1px); text-indent: calc(sqrt(16) * 1px)"></div>
+<div data-p style="font-size: 20px; width: hypot(3px, 4px); margin-left: hypot(3px, 4px); text-indent: hypot(3px, 4px)"></div>
+<div data-p style="font-size: 20px; width: calc(log(8, 2) * 1px); margin-left: calc(log(8, 2) * 1px); text-indent: calc(log(8, 2) * 1px)"></div>
+<div data-p style="font-size: 20px; width: calc(exp(0) * 1px); margin-left: calc(exp(0) * 1px); text-indent: calc(exp(0) * 1px)"></div>
+<div data-p style="font-size: 20px; width: calc(pi * 100px); margin-left: calc(pi * 100px); text-indent: calc(pi * 100px)"></div>
+<div data-p style="font-size: 20px; width: calc(10px / 3); margin-left: calc(10px / 3); text-indent: calc(10px / 3)"></div>
+<div data-p style="font-size: 20px; width: 2em; margin-left: 2em; text-indent: 2em"></div>
+<div data-p style="font-size: 20px; width: 2rem; margin-left: 2rem; text-indent: 2rem"></div>
+<div data-p style="font-size: 20px; width: 2ex; margin-left: 2ex; text-indent: 2ex"></div>
+<div data-p style="font-size: 20px; width: 10vw; margin-left: 10vw; text-indent: 10vw"></div>
+<div data-p style="font-size: 20px; width: 10vh; margin-left: 10vh; text-indent: 10vh"></div>
+<div data-p style="font-size: 20px; width: 10vmin; margin-left: 10vmin; text-indent: 10vmin"></div>
+<div data-p style="font-size: 20px; width: 10vmax; margin-left: 10vmax; text-indent: 10vmax"></div>
+<div data-p style="font-size: 20px; width: 10vi; margin-left: 10vi; text-indent: 10vi"></div>
+<div data-p style="font-size: 20px; width: 10vb; margin-left: 10vb; text-indent: 10vb"></div>
+<div data-p style="font-size: 20px; width: 10svw; margin-left: 10svw; text-indent: 10svw"></div>
+<div data-p style="font-size: 20px; width: 10lvh; margin-left: 10lvh; text-indent: 10lvh"></div>
+<div data-p style="font-size: 20px; width: 10dvmax; margin-left: 10dvmax; text-indent: 10dvmax"></div>
+<div data-p style="font-size: 20px; width: 1cm; margin-left: 1cm; text-indent: 1cm"></div>
+<div data-p style="font-size: 20px; width: 4q; margin-left: 4q; text-indent: 4q"></div>
+<div data-p style="font-size: 20px; width: 12pt; margin-left: 12pt; text-indent: 12pt"></div>
+<div data-p style="font-size: 20px; width: 1pc; margin-left: 1pc; text-indent: 1pc"></div>
+<div data-p style="font-size: 20px; width: 3mm; margin-left: 3mm; text-indent: 3mm"></div>
+<div data-p style="font-size: 20px; width: 0; margin-left: 0; text-indent: 0"></div>
+<div data-p style="font-size: 20px; width: 33.3333333px; margin-left: 33.3333333px; text-indent: 33.3333333px"></div>
+<div data-p style="font-size: 20px; width: calc(100% / 3); margin-left: calc(100% / 3); text-indent: calc(100% / 3)"></div>
+</div>
+</body>
+</html>

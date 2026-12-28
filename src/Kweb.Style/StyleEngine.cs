@@ -414,7 +414,7 @@ public sealed class StyleEngine : IDomObserver
         {
             if (i is CssDeclarationSyntax d)
             {
-                Declarations.Add(run, d.NormalizedName, d.Value, d.Important, Report);
+                Declarations.Add(run, d.NormalizedName, d.Value, d.Important, Report, d.OriginalValueText);
             }
             else
             {
@@ -477,7 +477,7 @@ public sealed class StyleEngine : IDomObserver
             var all = new List<Declaration>();
             foreach (CssDeclarationSyntax d in CssStylesheetParser.ParseDeclarations(text, null))
             {
-                Declarations.Add(all, d.NormalizedName, d.Value, d.Important, Report);
+                Declarations.Add(all, d.NormalizedName, d.Value, d.Important, Report, d.OriginalValueText);
             }
 
             _inlineCache[text] = cached = [all.Where(d => !d.Important).ToList(), all.Where(d => d.Important).ToList()];
@@ -954,6 +954,7 @@ public sealed class StyleEngine : IDomObserver
             }
 
             var declared = new Dictionary<string, ImmutableArray<CssComponentValue>>(StringComparer.Ordinal);
+            var sources = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (string name in _winners.Keys)
             {
                 if (Winner(name) is not { } d)
@@ -965,6 +966,11 @@ public sealed class StyleEngine : IDomObserver
                 if (d.Wide is null)
                 {
                     declared[name] = d.Tokens;
+                    if (d.Source is not null)
+                    {
+                        sources[name] = d.Source;
+                    }
+
                     values.Remove(name);
                     continue;
                 }
@@ -1003,7 +1009,7 @@ public sealed class StyleEngine : IDomObserver
                 if (!cyclic.Contains(name))
                 {
                     ImmutableArray<CssComponentValue> tokens = declared[name];
-                    text = Declarations.HasSubstitution(tokens) ? Variables.Substitute(tokens, Lookup, _engine._options.Environment) : Declarations.Text(tokens);
+                    text = Declarations.HasSubstitution(tokens) ? Variables.Substitute(tokens, Lookup, _engine._options.Environment) : sources.GetValueOrDefault(name) ?? Declarations.Text(tokens);
                 }
 
                 text = text?.Replace("/**/", string.Empty, StringComparison.Ordinal).Trim();
