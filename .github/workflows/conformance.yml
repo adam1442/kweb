@@ -3,11 +3,9 @@ name: conformance
 # Browser comparison runs only here (no browser exists in the authoring sandbox).
 # Jobs: validate-cases -> chromium-capture -> determinism, plus matrix-verify.
 #
-# Adding the kweb side (prompt 09 onwards): add a job `kweb-run` that needs `chromium-capture`, downloads the artifact
-# `chromium-captures`, runs the kweb headless runner on tests/conformance/cases into artifacts/kweb, then runs
-#   dotnet run --project src/Kweb.Conformance.Compare -c Release -- --reference artifacts/run-a/chromium --candidate artifacts/kweb --out artifacts/parity --summary "$GITHUB_STEP_SUMMARY"
-# and finally `dotnet run --project tools/matrix -c Release -- compute --reports artifacts/parity/report.json`
-# followed by `verify --reports artifacts/parity/report.json`. See docs/guide/conformance.md.
+# kweb side: kweb-run (Ubuntu and Windows) renders every case headless; compare holds it against the Chromium capture,
+# applies tools/parity-gate.py with tests/conformance/known-gaps/kweb.txt and verifies the committed support matrix.
+# Nothing is committed by CI. See docs/guide/conformance.md.
 
 on:
   push:
@@ -152,13 +150,77 @@ jobs:
           name: kweb-layout-dumps
           path: artifacts/kweb-layout
 
-  matrix-verify:
-    # No kweb report exists yet: every feature must be not-supported and every generated file must match the data.
+  kweb-run:
+    needs: validate-cases
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: build the runner (Release)
+        run: dotnet build src/Kweb.Conformance.Runner -c Release
+      - name: render all cases
+        run: dotnet run --project src/Kweb.Conformance.Runner -c Release --no-build -- --cases tests/conformance/cases --out artifacts/kweb
+        timeout-minutes: 10
+      - name: render again (determinism)
+        run: dotnet run --project src/Kweb.Conformance.Runner -c Release --no-build -- --cases tests/conformance/cases --out artifacts/kweb-again
+        timeout-minutes: 10
+      - name: two kweb runs are identical
+        shell: bash
+        run: diff -rq artifacts/kweb artifacts/kweb-again
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kweb-${{ matrix.os }}
+          path: artifacts/kweb
+          if-no-files-found: error
+
+  compare:
+    needs: [chromium-capture, kweb-run]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-      - name: verify support matrix
-        run: dotnet run --project tools/matrix -c Release -- verify
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: chromium-captures
+          path: artifacts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kweb-${{ matrix.os }}
+          path: artifacts/kweb
+      - name: compare kweb (${{ matrix.os }}) with Chromium
+        # The comparer exits non-zero for every known gap too; the gate below decides.
+        continue-on-error: true
+        run: >
+          dotnet run --project src/Kweb.Conformance.Compare -c Release --
+          --reference artifacts/run-a/chromium --candidate artifacts/kweb --out artifacts/parity --summary "$GITHUB_STEP_SUMMARY"
+      - name: parity gate (per-feature table and known gaps)
+        run: python3 tools/parity-gate.py artifacts/parity/report.json tests/conformance/known-gaps/kweb.txt "$GITHUB_STEP_SUMMARY"
+      - name: committed support matrix claims no more than this report proves
+        if: always()
+        run: dotnet run --project tools/matrix -c Release -- verify --reports artifacts/parity/report.json
+      - name: regenerate the support matrix (uploaded, never committed)
+        if: always()
+        run: |
+          dotnet run --project tools/matrix -c Release -- compute --reports artifacts/parity/report.json
+          dotnet run --project tools/matrix -c Release -- render
+          cp -r docs/support-matrix artifacts/support-matrix
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: parity-${{ matrix.os }}
+          path: |
+            artifacts/parity
+            artifacts/support-matrix
+          if-no-files-found: ignore

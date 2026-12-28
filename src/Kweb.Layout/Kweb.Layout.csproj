@@ -7,5 +7,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Kweb.Style\Kweb.Style.csproj" />
     <InternalsVisibleTo Include="Kweb.Layout.Tests" />
+    <InternalsVisibleTo Include="Kweb.Paint" />
   </ItemGroup>
 </Project>

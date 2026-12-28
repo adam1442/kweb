@@ -1,0 +1,27 @@
+#nullable enable
+Kweb.Avalonia.BundledFontCollection
+Kweb.Avalonia.BundledFontCollection.AddFile(string! path) -> string?
+Kweb.Avalonia.BundledFontCollection.BundledFontCollection() -> void
+Kweb.Avalonia.IFontProvider
+Kweb.Avalonia.IFontProvider.AddFile(string! path) -> string?
+Kweb.Avalonia.IFontProvider.Key.get -> System.Uri!
+Kweb.Avalonia.KwebDocument
+Kweb.Avalonia.KwebDocument.Changed -> System.EventHandler?
+Kweb.Avalonia.KwebDocument.Document.get -> Kweb.Dom.Document!
+Kweb.Avalonia.KwebDocument.Invalidate() -> void
+Kweb.Avalonia.KwebDocument.SetFocus(Kweb.Dom.Element! element, bool value) -> void
+Kweb.Avalonia.KwebDocument.SetHover(Kweb.Dom.Element! element, bool value) -> void
+Kweb.Avalonia.KwebDocument.Styles.get -> Kweb.Style.StyleEngine!
+Kweb.Avalonia.KwebView
+Kweb.Avalonia.KwebView.DisplayList.get -> Kweb.Paint.DisplayList?
+Kweb.Avalonia.KwebView.Document.get -> Kweb.Avalonia.KwebDocument?
+Kweb.Avalonia.KwebView.Document.set -> void
+Kweb.Avalonia.KwebView.HitTest(Avalonia.Point point) -> Kweb.Dom.Element?
+Kweb.Avalonia.KwebView.KwebView() -> void
+Kweb.Avalonia.KwebView.LayoutTree.get -> Kweb.Layout.LayoutTree?
+override Kweb.Avalonia.BundledFontCollection.Key.get -> System.Uri!
+override Kweb.Avalonia.KwebView.Render(Avalonia.Media.DrawingContext! context) -> void
+static Kweb.Avalonia.BundledFontCollection.Register() -> Kweb.Avalonia.BundledFontCollection!
+static Kweb.Avalonia.KwebDocument.Load(string! path) -> Kweb.Avalonia.KwebDocument!
+static Kweb.Avalonia.KwebDocument.Parse(string! html, System.Uri? baseUri = null) -> Kweb.Avalonia.KwebDocument!
+static readonly Kweb.Avalonia.KwebView.DocumentProperty -> Avalonia.StyledProperty<Kweb.Avalonia.KwebDocument?>!

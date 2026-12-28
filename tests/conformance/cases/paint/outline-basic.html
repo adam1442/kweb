@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.outline.basic</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.outline.basic",
+  "title": "Outlines, offsets and radius",
+  "kind": "paint",
+  "features": [
+    "css:outline#solid",
+    "css:outline#dashed",
+    "css:outline#dotted",
+    "css:outline#double",
+    "css:outline#radius",
+    "css:outline-offset#positive",
+    "css:outline-offset#negative"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "outline-style",
+    "outline-width",
+    "outline-color",
+    "outline-offset"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 340,
+    "h": 200,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 60px; height: 40px; margin: 20px 0 0 20px; background: #ddd; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="outline:3px solid #c00"></div>
+<div data-p class="s" style="outline:4px dashed #00c;outline-offset:4px"></div>
+<div data-p class="s" style="outline:4px dotted #070"></div>
+<div data-p class="s" style="outline:6px double #000;outline-offset:2px"></div>
+<div data-p class="s" style="outline:3px solid #c00;outline-offset:-10px"></div>
+<div data-p class="s" style="outline:4px solid #333;border-radius:14px"></div>
+<div data-p class="s" style="outline:2px solid #333;border:4px solid #999;outline-offset:3px"></div>
+<div data-p class="s" style="outline:5px inset #69c"></div>
+</body>
+</html>

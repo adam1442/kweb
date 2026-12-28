@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.background.layers</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.background.layers",
+  "title": "Position, size, repeat, origin, clip and several layers",
+  "kind": "paint",
+  "features": [
+    "css:background-position#keywords",
+    "css:background-position#lengths",
+    "css:background-size#lengths",
+    "css:background-repeat#no-repeat",
+    "css:background-repeat#repeat",
+    "css:background-repeat#round",
+    "css:background-repeat#space",
+    "css:background-origin#boxes",
+    "css:background-clip#padding-box",
+    "css:background-clip#content-box",
+    "css:background-image#layers"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "background-position",
+    "background-size",
+    "background-repeat",
+    "background-origin",
+    "background-clip"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 340,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; border: 6px solid rgba(0,0,0,.3); padding: 6px; background-image: linear-gradient(to right, red, blue); }
+</style>
+</head>
+<body>
+<div data-p class="s" style="background-size:30px 20px"></div>
+<div data-p class="s" style="background-size:30px 20px;background-repeat:no-repeat;background-position:right bottom"></div>
+<div data-p class="s" style="background-size:30px 20px;background-repeat:no-repeat;background-position:center"></div>
+<div data-p class="s" style="background-size:30px 20px;background-repeat:no-repeat;background-position:10px 5px"></div>
+<div data-p class="s" style="background-size:30px 20px;background-repeat:no-repeat;background-position:right 5px bottom 10px"></div>
+<div data-p class="s" style="background-size:25px 20px;background-repeat:repeat-x"></div>
+<div data-p class="s" style="background-size:25px 20px;background-repeat:round"></div>
+<div data-p class="s" style="background-size:25px 20px;background-repeat:space"></div>
+<div data-p class="s" style="background-origin:content-box;background-repeat:no-repeat"></div>
+<div data-p class="s" style="background-origin:border-box"></div>
+<div data-p class="s" style="background-clip:content-box"></div>
+<div data-p class="s" style="background-clip:padding-box;background-color:#0a0"></div>
+<div data-p class="s" style="background-image:linear-gradient(red,red),linear-gradient(blue,blue);background-size:20px 20px,50px 40px;background-repeat:no-repeat"></div>
+<div data-p class="s" style="background-size:50% 50%"></div>
+</body>
+</html>

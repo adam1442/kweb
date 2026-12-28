@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.state.hover</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.state.hover",
+  "title": "Hover and focus restyle paint",
+  "kind": "paint",
+  "features": [
+    "css:background-color#hover"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "background-color",
+    "border-top-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 200,
+    "h": 150,
+    "dpr": 1
+  },
+  "actions": [
+    {
+      "type": "focus",
+      "selector": "#b"
+    },
+    {
+      "type": "hover",
+      "selector": "#a"
+    }
+  ]
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+div { width: 80px; height: 40px; margin: 10px; background: #999; border: 3px solid #333; } #a:hover { background: #c00; } #b:focus { border-color: #0c0; }
+</style>
+</head>
+<body>
+<div data-p id="a"></div><div data-p id="b" tabindex="0"></div>
+</body>
+</html>

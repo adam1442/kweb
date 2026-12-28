@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.opacity.layers</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.opacity.layers",
+  "title": "Group opacity, nested and overlapping",
+  "kind": "paint",
+  "features": [
+    "css:opacity#group",
+    "css:opacity#nested",
+    "css:opacity#zero"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "opacity"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { width: 120px; height: 60px; background: #c00; margin: 10px; } .c { width: 80px; height: 40px; background: #00c; margin: 10px; }
+</style>
+</head>
+<body>
+<div data-p style="opacity:.5;width:120px;height:60px;background:#c00;margin:10px"><div data-p class="c" style="margin-top:0"></div><div data-p class="c" style="margin-top:-20px;margin-left:30px;background:#0a0"></div></div><div data-p style="opacity:.6;background:#000;width:120px;padding:5px"><div data-p class="c" style="opacity:.5"></div></div><div data-p style="opacity:0;width:50px;height:50px;background:#000"></div>
+</body>
+</html>

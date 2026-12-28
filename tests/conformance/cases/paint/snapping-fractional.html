@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.snapping.fractional</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.snapping.fractional",
+  "title": "Pixel snapping of fractional boxes",
+  "kind": "paint",
+  "features": [
+    "css:width#pixel-snapping"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "width",
+    "height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 200,
+    "h": 200,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { width: 50.4px; height: 10.6px; background: #000; margin-top: 3.3px; margin-left: 5.5px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style=""></div>
+<div data-p class="s" style=""></div>
+<div data-p class="s" style=""></div>
+<div data-p class="s" style="margin-left:10.25px"></div>
+<div data-p class="s" style="margin-left:10.75px;width:20.5px"></div>
+<div data-p class="s" style="border:1.5px solid red"></div>
+<div data-p class="s" style="border:0.5px solid blue;height:10.3px"></div>
+<div data-p class="s" style="width:33.33%"></div>
+</body>
+</html>

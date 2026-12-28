@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.shadow.inset</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.shadow.inset",
+  "title": "Inset shadows",
+  "kind": "paint",
+  "features": [
+    "css:box-shadow#inset",
+    "css:box-shadow#inset-blur",
+    "css:box-shadow#inset-radius"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "box-shadow"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 260,
+    "h": 200,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 10px 0 0 10px; background: #eee; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="box-shadow:inset 6px 6px 0 #888"></div>
+<div data-p class="s" style="box-shadow:inset 0 0 12px #000"></div>
+<div data-p class="s" style="box-shadow:inset 0 0 0 8px #c60"></div>
+<div data-p class="s" style="box-shadow:inset 4px 4px 8px 4px rgba(0,0,0,.4)"></div>
+<div data-p class="s" style="border-radius:20px;box-shadow:inset 0 0 10px #000"></div>
+<div data-p class="s" style="border:6px solid #999;box-shadow:inset 3px 3px 6px #000"></div>
+</body>
+</html>

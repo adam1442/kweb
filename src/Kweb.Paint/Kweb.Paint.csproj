@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kweb.Paint</RootNamespace>
+    <Description>kweb painting: stacking order, display list, hit testing and the Skia rasteriser.</Description>
+    <PackageTags>kweb;css;paint;skia</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kweb.Layout\Kweb.Layout.csproj" />
+    <PackageReference Include="SkiaSharp" />
+    <InternalsVisibleTo Include="Kweb.Paint.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.gradient.radial-conic</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.gradient.radial-conic",
+  "title": "Radial, conic and repeating gradients",
+  "kind": "paint",
+  "features": [
+    "css:background-image#radial",
+    "css:background-image#radial-position",
+    "css:background-image#conic",
+    "css:background-image#repeating-linear",
+    "css:background-image#repeating-radial",
+    "css:background-image#repeating-conic"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "background-image"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 220,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 90px; height: 60px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="background-image:radial-gradient(red, blue)"></div>
+<div data-p class="s" style="background-image:radial-gradient(circle, red, yellow, blue)"></div>
+<div data-p class="s" style="background-image:radial-gradient(circle at 20px 20px, #fff, #000 40px)"></div>
+<div data-p class="s" style="background-image:radial-gradient(closest-side at 30% 60%, red, white)"></div>
+<div data-p class="s" style="background-image:radial-gradient(30px 20px at center, black 50%, orange 50%)"></div>
+<div data-p class="s" style="background-image:conic-gradient(red, lime, blue, red)"></div>
+<div data-p class="s" style="background-image:conic-gradient(from 45deg at 30% 40%, #000, #fff)"></div>
+<div data-p class="s" style="background-image:conic-gradient(red 25%, blue 25% 50%, green 50%)"></div>
+<div data-p class="s" style="background-image:repeating-linear-gradient(45deg, #000 0 5px, #fff 5px 10px)"></div>
+<div data-p class="s" style="background-image:repeating-radial-gradient(circle, #036 0 6px, #fc0 6px 12px)"></div>
+<div data-p class="s" style="background-image:repeating-conic-gradient(#000 0 15deg, #fff 15deg 30deg)"></div>
+</body>
+</html>

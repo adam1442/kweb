@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Kweb.Avalonia/Kweb.Avalonia.csproj" />
+    <Project Path="src/Kweb.Conformance.Runner/Kweb.Conformance.Runner.csproj" />
+    <Project Path="src/Kweb.Paint/Kweb.Paint.csproj" />
     <Project Path="src/Kweb.Conformance.Compare/Kweb.Conformance.Compare.csproj" />
     <Project Path="src/Kweb.Dom/Kweb.Dom.csproj" />
     <Project Path="src/Kweb.Layout/Kweb.Layout.csproj" />

@@ -1,0 +1,355 @@
+#nullable enable
+abstract Kweb.Paint.PaintItem.<Clone>$() -> Kweb.Paint.PaintItem!
+Kweb.Paint.ClipItem
+Kweb.Paint.ClipItem.ClipItem(Kweb.Paint.RRectD Shape, bool Exclude = false) -> void
+Kweb.Paint.ClipItem.Deconstruct(out Kweb.Paint.RRectD Shape, out bool Exclude) -> void
+Kweb.Paint.ClipItem.Equals(Kweb.Paint.ClipItem? other) -> bool
+Kweb.Paint.ClipItem.Exclude.get -> bool
+Kweb.Paint.ClipItem.Exclude.init -> void
+Kweb.Paint.ClipItem.Shape.get -> Kweb.Paint.RRectD
+Kweb.Paint.ClipItem.Shape.init -> void
+Kweb.Paint.ClipPolygonItem
+Kweb.Paint.ClipPolygonItem.ClipPolygonItem(System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points) -> void
+Kweb.Paint.ClipPolygonItem.Deconstruct(out System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points) -> void
+Kweb.Paint.ClipPolygonItem.Equals(Kweb.Paint.ClipPolygonItem? other) -> bool
+Kweb.Paint.ClipPolygonItem.Points.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD>
+Kweb.Paint.ClipPolygonItem.Points.init -> void
+Kweb.Paint.Corner
+Kweb.Paint.Corner.Corner() -> void
+Kweb.Paint.Corner.Corner(float X, float Y) -> void
+Kweb.Paint.Corner.Deconstruct(out float X, out float Y) -> void
+Kweb.Paint.Corner.Equals(Kweb.Paint.Corner other) -> bool
+Kweb.Paint.Corner.X.get -> float
+Kweb.Paint.Corner.X.init -> void
+Kweb.Paint.Corner.Y.get -> float
+Kweb.Paint.Corner.Y.init -> void
+Kweb.Paint.DisplayList
+Kweb.Paint.DisplayList.<Clone>$() -> Kweb.Paint.DisplayList!
+Kweb.Paint.DisplayList.Deconstruct(out System.Collections.Immutable.ImmutableArray<Kweb.Paint.PaintItem!> Items, out System.Collections.Immutable.ImmutableArray<Kweb.Paint.HitRegion!> HitRegions, out System.Collections.Immutable.ImmutableArray<string!> Diagnostics) -> void
+Kweb.Paint.DisplayList.Diagnostics.get -> System.Collections.Immutable.ImmutableArray<string!>
+Kweb.Paint.DisplayList.Diagnostics.init -> void
+Kweb.Paint.DisplayList.DisplayList(System.Collections.Immutable.ImmutableArray<Kweb.Paint.PaintItem!> Items, System.Collections.Immutable.ImmutableArray<Kweb.Paint.HitRegion!> HitRegions, System.Collections.Immutable.ImmutableArray<string!> Diagnostics) -> void
+Kweb.Paint.DisplayList.Equals(Kweb.Paint.DisplayList? other) -> bool
+Kweb.Paint.DisplayList.HitRegions.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.HitRegion!>
+Kweb.Paint.DisplayList.HitRegions.init -> void
+Kweb.Paint.DisplayList.HitTest(float x, float y) -> Kweb.Dom.Element?
+Kweb.Paint.DisplayList.Items.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.PaintItem!>
+Kweb.Paint.DisplayList.Items.init -> void
+Kweb.Paint.DisplayListBuilder
+Kweb.Paint.FillItem
+Kweb.Paint.FillItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.FillItem.Color.init -> void
+Kweb.Paint.FillItem.Deconstruct(out Kweb.Paint.RRectD Shape, out Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.FillItem.Equals(Kweb.Paint.FillItem? other) -> bool
+Kweb.Paint.FillItem.FillItem(Kweb.Paint.RRectD Shape, Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.FillItem.Shape.get -> Kweb.Paint.RRectD
+Kweb.Paint.FillItem.Shape.init -> void
+Kweb.Paint.Gradient
+Kweb.Paint.Gradient.<Clone>$() -> Kweb.Paint.Gradient!
+Kweb.Paint.Gradient.Deconstruct(out Kweb.Paint.GradientKind Kind, out Kweb.Paint.PointD Start, out Kweb.Paint.PointD End, out float StartValue, out float EndValue, out bool Repeating, out System.Collections.Immutable.ImmutableArray<Kweb.Paint.GradientStop> Stops) -> void
+Kweb.Paint.Gradient.End.get -> Kweb.Paint.PointD
+Kweb.Paint.Gradient.End.init -> void
+Kweb.Paint.Gradient.EndValue.get -> float
+Kweb.Paint.Gradient.EndValue.init -> void
+Kweb.Paint.Gradient.Equals(Kweb.Paint.Gradient? other) -> bool
+Kweb.Paint.Gradient.Gradient(Kweb.Paint.GradientKind Kind, Kweb.Paint.PointD Start, Kweb.Paint.PointD End, float StartValue, float EndValue, bool Repeating, System.Collections.Immutable.ImmutableArray<Kweb.Paint.GradientStop> Stops) -> void
+Kweb.Paint.Gradient.Kind.get -> Kweb.Paint.GradientKind
+Kweb.Paint.Gradient.Kind.init -> void
+Kweb.Paint.Gradient.Repeating.get -> bool
+Kweb.Paint.Gradient.Repeating.init -> void
+Kweb.Paint.Gradient.Start.get -> Kweb.Paint.PointD
+Kweb.Paint.Gradient.Start.init -> void
+Kweb.Paint.Gradient.StartValue.get -> float
+Kweb.Paint.Gradient.StartValue.init -> void
+Kweb.Paint.Gradient.Stops.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.GradientStop>
+Kweb.Paint.Gradient.Stops.init -> void
+Kweb.Paint.GradientItem
+Kweb.Paint.GradientItem.Deconstruct(out Kweb.Paint.RectD Tile, out Kweb.Paint.Gradient! Gradient) -> void
+Kweb.Paint.GradientItem.Equals(Kweb.Paint.GradientItem? other) -> bool
+Kweb.Paint.GradientItem.Gradient.get -> Kweb.Paint.Gradient!
+Kweb.Paint.GradientItem.Gradient.init -> void
+Kweb.Paint.GradientItem.GradientItem(Kweb.Paint.RectD Tile, Kweb.Paint.Gradient! Gradient) -> void
+Kweb.Paint.GradientItem.Tile.get -> Kweb.Paint.RectD
+Kweb.Paint.GradientItem.Tile.init -> void
+Kweb.Paint.GradientKind
+Kweb.Paint.GradientKind.Conic = 2 -> Kweb.Paint.GradientKind
+Kweb.Paint.GradientKind.Linear = 0 -> Kweb.Paint.GradientKind
+Kweb.Paint.GradientKind.Radial = 1 -> Kweb.Paint.GradientKind
+Kweb.Paint.GradientStop
+Kweb.Paint.GradientStop.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.GradientStop.Color.init -> void
+Kweb.Paint.GradientStop.Deconstruct(out float Offset, out Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.GradientStop.Equals(Kweb.Paint.GradientStop other) -> bool
+Kweb.Paint.GradientStop.GradientStop() -> void
+Kweb.Paint.GradientStop.GradientStop(float Offset, Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.GradientStop.Offset.get -> float
+Kweb.Paint.GradientStop.Offset.init -> void
+Kweb.Paint.HitRegion
+Kweb.Paint.HitRegion.<Clone>$() -> Kweb.Paint.HitRegion!
+Kweb.Paint.HitRegion.Clips.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.RRectD>
+Kweb.Paint.HitRegion.Clips.init -> void
+Kweb.Paint.HitRegion.Deconstruct(out Kweb.Dom.Element! Element, out Kweb.Paint.RRectD Shape, out System.Collections.Immutable.ImmutableArray<Kweb.Paint.RRectD> Clips) -> void
+Kweb.Paint.HitRegion.Element.get -> Kweb.Dom.Element!
+Kweb.Paint.HitRegion.Element.init -> void
+Kweb.Paint.HitRegion.Equals(Kweb.Paint.HitRegion? other) -> bool
+Kweb.Paint.HitRegion.HitRegion(Kweb.Dom.Element! Element, Kweb.Paint.RRectD Shape, System.Collections.Immutable.ImmutableArray<Kweb.Paint.RRectD> Clips) -> void
+Kweb.Paint.HitRegion.Shape.get -> Kweb.Paint.RRectD
+Kweb.Paint.HitRegion.Shape.init -> void
+Kweb.Paint.OpacityItem
+Kweb.Paint.OpacityItem.Deconstruct(out float Opacity) -> void
+Kweb.Paint.OpacityItem.Equals(Kweb.Paint.OpacityItem? other) -> bool
+Kweb.Paint.OpacityItem.Opacity.get -> float
+Kweb.Paint.OpacityItem.Opacity.init -> void
+Kweb.Paint.OpacityItem.OpacityItem(float Opacity) -> void
+Kweb.Paint.PaintItem
+Kweb.Paint.PaintItem.PaintItem() -> void
+Kweb.Paint.PaintItem.PaintItem(Kweb.Paint.PaintItem! original) -> void
+Kweb.Paint.PointD
+Kweb.Paint.PointD.Deconstruct(out float X, out float Y) -> void
+Kweb.Paint.PointD.Equals(Kweb.Paint.PointD other) -> bool
+Kweb.Paint.PointD.PointD() -> void
+Kweb.Paint.PointD.PointD(float X, float Y) -> void
+Kweb.Paint.PointD.X.get -> float
+Kweb.Paint.PointD.X.init -> void
+Kweb.Paint.PointD.Y.get -> float
+Kweb.Paint.PointD.Y.init -> void
+Kweb.Paint.PolygonItem
+Kweb.Paint.PolygonItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.PolygonItem.Color.init -> void
+Kweb.Paint.PolygonItem.Deconstruct(out System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points, out Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.PolygonItem.Equals(Kweb.Paint.PolygonItem? other) -> bool
+Kweb.Paint.PolygonItem.Points.get -> System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD>
+Kweb.Paint.PolygonItem.Points.init -> void
+Kweb.Paint.PolygonItem.PolygonItem(System.Collections.Immutable.ImmutableArray<Kweb.Paint.PointD> Points, Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.RectD
+Kweb.Paint.RectD.Bottom.get -> float
+Kweb.Paint.RectD.Deconstruct(out float X, out float Y, out float Width, out float Height) -> void
+Kweb.Paint.RectD.Equals(Kweb.Paint.RectD other) -> bool
+Kweb.Paint.RectD.Height.get -> float
+Kweb.Paint.RectD.Height.init -> void
+Kweb.Paint.RectD.Inset(float amount) -> Kweb.Paint.RectD
+Kweb.Paint.RectD.Inset(float top, float right, float bottom, float left) -> Kweb.Paint.RectD
+Kweb.Paint.RectD.IsEmpty.get -> bool
+Kweb.Paint.RectD.RectD() -> void
+Kweb.Paint.RectD.RectD(float X, float Y, float Width, float Height) -> void
+Kweb.Paint.RectD.Right.get -> float
+Kweb.Paint.RectD.Width.get -> float
+Kweb.Paint.RectD.Width.init -> void
+Kweb.Paint.RectD.X.get -> float
+Kweb.Paint.RectD.X.init -> void
+Kweb.Paint.RectD.Y.get -> float
+Kweb.Paint.RectD.Y.init -> void
+Kweb.Paint.RestoreItem
+Kweb.Paint.RestoreItem.Equals(Kweb.Paint.RestoreItem? other) -> bool
+Kweb.Paint.RestoreItem.RestoreItem() -> void
+Kweb.Paint.Rgba
+Kweb.Paint.Rgba.A.get -> byte
+Kweb.Paint.Rgba.A.init -> void
+Kweb.Paint.Rgba.B.get -> byte
+Kweb.Paint.Rgba.B.init -> void
+Kweb.Paint.Rgba.Deconstruct(out byte R, out byte G, out byte B, out byte A) -> void
+Kweb.Paint.Rgba.Equals(Kweb.Paint.Rgba other) -> bool
+Kweb.Paint.Rgba.G.get -> byte
+Kweb.Paint.Rgba.G.init -> void
+Kweb.Paint.Rgba.R.get -> byte
+Kweb.Paint.Rgba.R.init -> void
+Kweb.Paint.Rgba.Rgba() -> void
+Kweb.Paint.Rgba.Rgba(byte R, byte G, byte B, byte A = 255) -> void
+Kweb.Paint.RingItem
+Kweb.Paint.RingItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.RingItem.Color.init -> void
+Kweb.Paint.RingItem.Deconstruct(out Kweb.Paint.RRectD Outer, out Kweb.Paint.RRectD Inner, out Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.RingItem.Equals(Kweb.Paint.RingItem? other) -> bool
+Kweb.Paint.RingItem.Inner.get -> Kweb.Paint.RRectD
+Kweb.Paint.RingItem.Inner.init -> void
+Kweb.Paint.RingItem.Outer.get -> Kweb.Paint.RRectD
+Kweb.Paint.RingItem.Outer.init -> void
+Kweb.Paint.RingItem.RingItem(Kweb.Paint.RRectD Outer, Kweb.Paint.RRectD Inner, Kweb.Paint.Rgba Color) -> void
+Kweb.Paint.RRectD
+Kweb.Paint.RRectD.BottomLeft.get -> Kweb.Paint.Corner
+Kweb.Paint.RRectD.BottomLeft.init -> void
+Kweb.Paint.RRectD.BottomRight.get -> Kweb.Paint.Corner
+Kweb.Paint.RRectD.BottomRight.init -> void
+Kweb.Paint.RRectD.Contains(float x, float y) -> bool
+Kweb.Paint.RRectD.Deconstruct(out Kweb.Paint.RectD Rect, out Kweb.Paint.Corner TopLeft, out Kweb.Paint.Corner TopRight, out Kweb.Paint.Corner BottomRight, out Kweb.Paint.Corner BottomLeft) -> void
+Kweb.Paint.RRectD.Equals(Kweb.Paint.RRectD other) -> bool
+Kweb.Paint.RRectD.Inset(float top, float right, float bottom, float left) -> Kweb.Paint.RRectD
+Kweb.Paint.RRectD.IsRounded.get -> bool
+Kweb.Paint.RRectD.Offset(float dx, float dy) -> Kweb.Paint.RRectD
+Kweb.Paint.RRectD.Outset(float amount) -> Kweb.Paint.RRectD
+Kweb.Paint.RRectD.Rect.get -> Kweb.Paint.RectD
+Kweb.Paint.RRectD.Rect.init -> void
+Kweb.Paint.RRectD.RRectD() -> void
+Kweb.Paint.RRectD.RRectD(Kweb.Paint.RectD Rect, Kweb.Paint.Corner TopLeft = default(Kweb.Paint.Corner), Kweb.Paint.Corner TopRight = default(Kweb.Paint.Corner), Kweb.Paint.Corner BottomRight = default(Kweb.Paint.Corner), Kweb.Paint.Corner BottomLeft = default(Kweb.Paint.Corner)) -> void
+Kweb.Paint.RRectD.TopLeft.get -> Kweb.Paint.Corner
+Kweb.Paint.RRectD.TopLeft.init -> void
+Kweb.Paint.RRectD.TopRight.get -> Kweb.Paint.Corner
+Kweb.Paint.RRectD.TopRight.init -> void
+Kweb.Paint.SaveItem
+Kweb.Paint.SaveItem.Equals(Kweb.Paint.SaveItem? other) -> bool
+Kweb.Paint.SaveItem.SaveItem() -> void
+Kweb.Paint.ShadowItem
+Kweb.Paint.ShadowItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.ShadowItem.Color.init -> void
+Kweb.Paint.ShadowItem.Deconstruct(out Kweb.Paint.RRectD Shape, out Kweb.Paint.Rgba Color, out float Sigma, out bool Inset) -> void
+Kweb.Paint.ShadowItem.Equals(Kweb.Paint.ShadowItem? other) -> bool
+Kweb.Paint.ShadowItem.Inset.get -> bool
+Kweb.Paint.ShadowItem.Inset.init -> void
+Kweb.Paint.ShadowItem.ShadowItem(Kweb.Paint.RRectD Shape, Kweb.Paint.Rgba Color, float Sigma, bool Inset) -> void
+Kweb.Paint.ShadowItem.Shape.get -> Kweb.Paint.RRectD
+Kweb.Paint.ShadowItem.Shape.init -> void
+Kweb.Paint.ShadowItem.Sigma.get -> float
+Kweb.Paint.ShadowItem.Sigma.init -> void
+Kweb.Paint.SkiaRasterizer
+Kweb.Paint.StrokeItem
+Kweb.Paint.StrokeItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.StrokeItem.Color.init -> void
+Kweb.Paint.StrokeItem.Dash.get -> float
+Kweb.Paint.StrokeItem.Dash.init -> void
+Kweb.Paint.StrokeItem.Deconstruct(out Kweb.Paint.PointD From, out Kweb.Paint.PointD To, out Kweb.Paint.RRectD? Shape, out float Width, out Kweb.Paint.Rgba Color, out float Dash, out float Gap, out bool RoundCap) -> void
+Kweb.Paint.StrokeItem.Equals(Kweb.Paint.StrokeItem? other) -> bool
+Kweb.Paint.StrokeItem.From.get -> Kweb.Paint.PointD
+Kweb.Paint.StrokeItem.From.init -> void
+Kweb.Paint.StrokeItem.Gap.get -> float
+Kweb.Paint.StrokeItem.Gap.init -> void
+Kweb.Paint.StrokeItem.RoundCap.get -> bool
+Kweb.Paint.StrokeItem.RoundCap.init -> void
+Kweb.Paint.StrokeItem.Shape.get -> Kweb.Paint.RRectD?
+Kweb.Paint.StrokeItem.Shape.init -> void
+Kweb.Paint.StrokeItem.StrokeItem(Kweb.Paint.PointD From, Kweb.Paint.PointD To, Kweb.Paint.RRectD? Shape, float Width, Kweb.Paint.Rgba Color, float Dash, float Gap, bool RoundCap) -> void
+Kweb.Paint.StrokeItem.To.get -> Kweb.Paint.PointD
+Kweb.Paint.StrokeItem.To.init -> void
+Kweb.Paint.StrokeItem.Width.get -> float
+Kweb.Paint.StrokeItem.Width.init -> void
+override Kweb.Paint.ClipItem.<Clone>$() -> Kweb.Paint.ClipItem!
+override Kweb.Paint.ClipItem.Equals(object? obj) -> bool
+override Kweb.Paint.ClipItem.GetHashCode() -> int
+override Kweb.Paint.ClipItem.ToString() -> string!
+override Kweb.Paint.ClipPolygonItem.<Clone>$() -> Kweb.Paint.ClipPolygonItem!
+override Kweb.Paint.ClipPolygonItem.Equals(object? obj) -> bool
+override Kweb.Paint.ClipPolygonItem.GetHashCode() -> int
+override Kweb.Paint.ClipPolygonItem.ToString() -> string!
+override Kweb.Paint.Corner.GetHashCode() -> int
+override Kweb.Paint.DisplayList.Equals(object? obj) -> bool
+override Kweb.Paint.DisplayList.GetHashCode() -> int
+override Kweb.Paint.DisplayList.ToString() -> string!
+override Kweb.Paint.FillItem.<Clone>$() -> Kweb.Paint.FillItem!
+override Kweb.Paint.FillItem.Equals(object? obj) -> bool
+override Kweb.Paint.FillItem.GetHashCode() -> int
+override Kweb.Paint.FillItem.ToString() -> string!
+override Kweb.Paint.Gradient.Equals(object? obj) -> bool
+override Kweb.Paint.Gradient.GetHashCode() -> int
+override Kweb.Paint.Gradient.ToString() -> string!
+override Kweb.Paint.GradientItem.<Clone>$() -> Kweb.Paint.GradientItem!
+override Kweb.Paint.GradientItem.Equals(object? obj) -> bool
+override Kweb.Paint.GradientItem.GetHashCode() -> int
+override Kweb.Paint.GradientItem.ToString() -> string!
+override Kweb.Paint.GradientStop.GetHashCode() -> int
+override Kweb.Paint.HitRegion.Equals(object? obj) -> bool
+override Kweb.Paint.HitRegion.GetHashCode() -> int
+override Kweb.Paint.HitRegion.ToString() -> string!
+override Kweb.Paint.OpacityItem.<Clone>$() -> Kweb.Paint.OpacityItem!
+override Kweb.Paint.OpacityItem.Equals(object? obj) -> bool
+override Kweb.Paint.OpacityItem.GetHashCode() -> int
+override Kweb.Paint.OpacityItem.ToString() -> string!
+override Kweb.Paint.PaintItem.Equals(object? obj) -> bool
+override Kweb.Paint.PaintItem.GetHashCode() -> int
+override Kweb.Paint.PaintItem.ToString() -> string!
+override Kweb.Paint.PointD.GetHashCode() -> int
+override Kweb.Paint.PolygonItem.<Clone>$() -> Kweb.Paint.PolygonItem!
+override Kweb.Paint.PolygonItem.Equals(object? obj) -> bool
+override Kweb.Paint.PolygonItem.GetHashCode() -> int
+override Kweb.Paint.PolygonItem.ToString() -> string!
+override Kweb.Paint.RectD.GetHashCode() -> int
+override Kweb.Paint.RestoreItem.<Clone>$() -> Kweb.Paint.RestoreItem!
+override Kweb.Paint.RestoreItem.Equals(object? obj) -> bool
+override Kweb.Paint.RestoreItem.GetHashCode() -> int
+override Kweb.Paint.RestoreItem.ToString() -> string!
+override Kweb.Paint.Rgba.GetHashCode() -> int
+override Kweb.Paint.RingItem.<Clone>$() -> Kweb.Paint.RingItem!
+override Kweb.Paint.RingItem.Equals(object? obj) -> bool
+override Kweb.Paint.RingItem.GetHashCode() -> int
+override Kweb.Paint.RingItem.ToString() -> string!
+override Kweb.Paint.RRectD.GetHashCode() -> int
+override Kweb.Paint.SaveItem.<Clone>$() -> Kweb.Paint.SaveItem!
+override Kweb.Paint.SaveItem.Equals(object? obj) -> bool
+override Kweb.Paint.SaveItem.GetHashCode() -> int
+override Kweb.Paint.SaveItem.ToString() -> string!
+override Kweb.Paint.ShadowItem.<Clone>$() -> Kweb.Paint.ShadowItem!
+override Kweb.Paint.ShadowItem.Equals(object? obj) -> bool
+override Kweb.Paint.ShadowItem.GetHashCode() -> int
+override Kweb.Paint.ShadowItem.ToString() -> string!
+override Kweb.Paint.StrokeItem.<Clone>$() -> Kweb.Paint.StrokeItem!
+override Kweb.Paint.StrokeItem.Equals(object? obj) -> bool
+override Kweb.Paint.StrokeItem.GetHashCode() -> int
+override Kweb.Paint.StrokeItem.ToString() -> string!
+override sealed Kweb.Paint.ClipItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.ClipPolygonItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.FillItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.GradientItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.OpacityItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.PolygonItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.RestoreItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.RingItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.SaveItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.ShadowItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.StrokeItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+static Kweb.Paint.ClipItem.operator !=(Kweb.Paint.ClipItem? left, Kweb.Paint.ClipItem? right) -> bool
+static Kweb.Paint.ClipItem.operator ==(Kweb.Paint.ClipItem? left, Kweb.Paint.ClipItem? right) -> bool
+static Kweb.Paint.ClipPolygonItem.operator !=(Kweb.Paint.ClipPolygonItem? left, Kweb.Paint.ClipPolygonItem? right) -> bool
+static Kweb.Paint.ClipPolygonItem.operator ==(Kweb.Paint.ClipPolygonItem? left, Kweb.Paint.ClipPolygonItem? right) -> bool
+static Kweb.Paint.Corner.operator !=(Kweb.Paint.Corner left, Kweb.Paint.Corner right) -> bool
+static Kweb.Paint.Corner.operator ==(Kweb.Paint.Corner left, Kweb.Paint.Corner right) -> bool
+static Kweb.Paint.DisplayList.operator !=(Kweb.Paint.DisplayList? left, Kweb.Paint.DisplayList? right) -> bool
+static Kweb.Paint.DisplayList.operator ==(Kweb.Paint.DisplayList? left, Kweb.Paint.DisplayList? right) -> bool
+static Kweb.Paint.DisplayListBuilder.Build(Kweb.Layout.LayoutTree! tree, double scale = 1) -> Kweb.Paint.DisplayList!
+static Kweb.Paint.FillItem.operator !=(Kweb.Paint.FillItem? left, Kweb.Paint.FillItem? right) -> bool
+static Kweb.Paint.FillItem.operator ==(Kweb.Paint.FillItem? left, Kweb.Paint.FillItem? right) -> bool
+static Kweb.Paint.Gradient.operator !=(Kweb.Paint.Gradient? left, Kweb.Paint.Gradient? right) -> bool
+static Kweb.Paint.Gradient.operator ==(Kweb.Paint.Gradient? left, Kweb.Paint.Gradient? right) -> bool
+static Kweb.Paint.GradientItem.operator !=(Kweb.Paint.GradientItem? left, Kweb.Paint.GradientItem? right) -> bool
+static Kweb.Paint.GradientItem.operator ==(Kweb.Paint.GradientItem? left, Kweb.Paint.GradientItem? right) -> bool
+static Kweb.Paint.GradientStop.operator !=(Kweb.Paint.GradientStop left, Kweb.Paint.GradientStop right) -> bool
+static Kweb.Paint.GradientStop.operator ==(Kweb.Paint.GradientStop left, Kweb.Paint.GradientStop right) -> bool
+static Kweb.Paint.HitRegion.operator !=(Kweb.Paint.HitRegion? left, Kweb.Paint.HitRegion? right) -> bool
+static Kweb.Paint.HitRegion.operator ==(Kweb.Paint.HitRegion? left, Kweb.Paint.HitRegion? right) -> bool
+static Kweb.Paint.OpacityItem.operator !=(Kweb.Paint.OpacityItem? left, Kweb.Paint.OpacityItem? right) -> bool
+static Kweb.Paint.OpacityItem.operator ==(Kweb.Paint.OpacityItem? left, Kweb.Paint.OpacityItem? right) -> bool
+static Kweb.Paint.PaintItem.operator !=(Kweb.Paint.PaintItem? left, Kweb.Paint.PaintItem? right) -> bool
+static Kweb.Paint.PaintItem.operator ==(Kweb.Paint.PaintItem? left, Kweb.Paint.PaintItem? right) -> bool
+static Kweb.Paint.PointD.operator !=(Kweb.Paint.PointD left, Kweb.Paint.PointD right) -> bool
+static Kweb.Paint.PointD.operator ==(Kweb.Paint.PointD left, Kweb.Paint.PointD right) -> bool
+static Kweb.Paint.PolygonItem.operator !=(Kweb.Paint.PolygonItem? left, Kweb.Paint.PolygonItem? right) -> bool
+static Kweb.Paint.PolygonItem.operator ==(Kweb.Paint.PolygonItem? left, Kweb.Paint.PolygonItem? right) -> bool
+static Kweb.Paint.RectD.operator !=(Kweb.Paint.RectD left, Kweb.Paint.RectD right) -> bool
+static Kweb.Paint.RectD.operator ==(Kweb.Paint.RectD left, Kweb.Paint.RectD right) -> bool
+static Kweb.Paint.RestoreItem.operator !=(Kweb.Paint.RestoreItem? left, Kweb.Paint.RestoreItem? right) -> bool
+static Kweb.Paint.RestoreItem.operator ==(Kweb.Paint.RestoreItem? left, Kweb.Paint.RestoreItem? right) -> bool
+static Kweb.Paint.Rgba.operator !=(Kweb.Paint.Rgba left, Kweb.Paint.Rgba right) -> bool
+static Kweb.Paint.Rgba.operator ==(Kweb.Paint.Rgba left, Kweb.Paint.Rgba right) -> bool
+static Kweb.Paint.RingItem.operator !=(Kweb.Paint.RingItem? left, Kweb.Paint.RingItem? right) -> bool
+static Kweb.Paint.RingItem.operator ==(Kweb.Paint.RingItem? left, Kweb.Paint.RingItem? right) -> bool
+static Kweb.Paint.RRectD.operator !=(Kweb.Paint.RRectD left, Kweb.Paint.RRectD right) -> bool
+static Kweb.Paint.RRectD.operator ==(Kweb.Paint.RRectD left, Kweb.Paint.RRectD right) -> bool
+static Kweb.Paint.SaveItem.operator !=(Kweb.Paint.SaveItem? left, Kweb.Paint.SaveItem? right) -> bool
+static Kweb.Paint.SaveItem.operator ==(Kweb.Paint.SaveItem? left, Kweb.Paint.SaveItem? right) -> bool
+static Kweb.Paint.ShadowItem.operator !=(Kweb.Paint.ShadowItem? left, Kweb.Paint.ShadowItem? right) -> bool
+static Kweb.Paint.ShadowItem.operator ==(Kweb.Paint.ShadowItem? left, Kweb.Paint.ShadowItem? right) -> bool
+static Kweb.Paint.SkiaRasterizer.Draw(Kweb.Paint.DisplayList! list, SkiaSharp.SKCanvas! canvas) -> void
+static Kweb.Paint.StrokeItem.operator !=(Kweb.Paint.StrokeItem? left, Kweb.Paint.StrokeItem? right) -> bool
+static Kweb.Paint.StrokeItem.operator ==(Kweb.Paint.StrokeItem? left, Kweb.Paint.StrokeItem? right) -> bool
+virtual Kweb.Paint.PaintItem.EqualityContract.get -> System.Type!
+virtual Kweb.Paint.PaintItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+virtual Kweb.Paint.PaintItem.PrintMembers(System.Text.StringBuilder! builder) -> bool
+~override Kweb.Paint.Corner.Equals(object obj) -> bool
+~override Kweb.Paint.Corner.ToString() -> string
+~override Kweb.Paint.GradientStop.Equals(object obj) -> bool
+~override Kweb.Paint.GradientStop.ToString() -> string
+~override Kweb.Paint.PointD.Equals(object obj) -> bool
+~override Kweb.Paint.PointD.ToString() -> string
+~override Kweb.Paint.RectD.Equals(object obj) -> bool
+~override Kweb.Paint.RectD.ToString() -> string
+~override Kweb.Paint.Rgba.Equals(object obj) -> bool
+~override Kweb.Paint.Rgba.ToString() -> string
+~override Kweb.Paint.RRectD.Equals(object obj) -> bool
+~override Kweb.Paint.RRectD.ToString() -> string

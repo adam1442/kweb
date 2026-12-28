@@ -1,0 +1,2 @@
+# Cases where kweb does not yet match Chromium: "<case id> <reason>". tools/parity-gate.py fails on unlisted failures
+# and on listed cases that pass. Tolerances and expected data are never changed to shorten this list.

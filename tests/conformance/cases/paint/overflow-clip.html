@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.overflow.clip</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.overflow.clip",
+  "title": "Overflow clipping, with radius and one axis",
+  "kind": "paint",
+  "features": [
+    "css:overflow#hidden",
+    "css:overflow#radius",
+    "css:overflow#clip",
+    "css:overflow#scroll-clip",
+    "css:overflow#visible"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "overflow-x",
+    "overflow-y"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 420,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 80px; height: 60px; margin: 10px 30px 30px 10px; background: #ddd; } .c { width: 120px; height: 90px; margin: 20px; background: #c33; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="overflow:hidden"><div data-p class="c"></div></div>
+<div data-p class="s" style="overflow:hidden;border-radius:30px;border:5px solid #333"><div data-p class="c"></div></div>
+<div data-p class="s" style="overflow:clip;padding:8px"><div data-p class="c"></div></div>
+<div data-p class="s" style="overflow:scroll"><div data-p class="c"></div></div>
+<div data-p class="s" style="overflow:visible"><div data-p class="c"></div></div>
+<div data-p class="s" style="overflow:clip visible"><div data-p class="c"></div></div>
+</body>
+</html>

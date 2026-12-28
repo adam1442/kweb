@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.stacking.order</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.stacking.order",
+  "title": "Appendix E order: z-index, floats, blocks and positioned boxes",
+  "kind": "paint",
+  "features": [
+    "css:z-index#negative",
+    "css:z-index#positive",
+    "css:z-index#auto",
+    "css:z-index#nested",
+    "css:z-index#opacity-context"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "z-index",
+    "position"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.b { width: 80px; height: 80px; } .p { position: relative; }
+</style>
+</head>
+<body>
+<div data-p style="height:10px"></div><div data-p style="position:relative;z-index:0;background:#eee;width:300px;height:250px"><div data-p style="position:relative;z-index:2;width:80px;height:80px;background:red;margin-left:10px"></div><div data-p style="width:80px;height:80px;background:blue;margin:-60px 0 0 30px"></div><div data-p style="float:left;width:80px;height:80px;background:green;margin:-60px 0 0 50px"></div><div data-p style="position:relative;z-index:-1;width:80px;height:80px;background:orange;margin:-30px 0 0 0"></div><div data-p style="position:relative;width:80px;height:80px;background:purple;margin:-40px 0 0 70px"></div><div data-p style="width:80px;height:80px;background:teal;margin:-40px 0 0 90px"></div><div data-p style="opacity:.8;width:80px;height:40px;background:black;margin:-60px 0 0 110px"></div><div data-p style="position:relative;z-index:1;width:100px;height:30px;background:#999;margin-left:120px"><div data-p style="position:relative;z-index:99;width:60px;height:60px;background:pink;margin-top:-30px"></div></div><div data-p style="position:relative;z-index:1;width:80px;height:80px;background:yellow;margin:-20px 0 0 150px"></div></div>
+</body>
+</html>

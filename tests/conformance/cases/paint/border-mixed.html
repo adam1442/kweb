@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.border.mixed</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.border.mixed",
+  "title": "Different widths, colours and styles per side",
+  "kind": "paint",
+  "features": [
+    "css:border-top-width#per-side",
+    "css:border-top-color#per-side"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "border-top-width",
+    "border-top-style",
+    "border-top-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 420,
+    "h": 260,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="border-style:solid;border-width:4px 12px 20px 8px;border-color:red green blue orange"></div>
+<div data-p class="s" style="border-style:solid;border-width:10px;border-color:red green blue orange"></div>
+<div data-p class="s" style="border-top:10px solid red;border-bottom:10px solid blue"></div>
+<div data-p class="s" style="border-left:14px solid red;border-top:6px solid #000"></div>
+<div data-p class="s" style="border-style:solid dashed dotted double;border-width:9px;border-color:#333"></div>
+<div data-p class="s" style="border-style:none solid solid solid;border-width:8px;border-color:purple"></div>
+<div data-p class="s" style="border:10px solid rgba(0,0,255,0.4)"></div>
+<div data-p class="s" style="border-style:solid;border-width:10px;border-color:transparent transparent red transparent"></div>
+<div data-p class="s" style="width:0;height:0;border:30px solid transparent;border-bottom-color:teal"></div>
+<div data-p class="s" style="border-style:dashed;border-width:2px 8px;border-color:brown navy"></div>
+</body>
+</html>

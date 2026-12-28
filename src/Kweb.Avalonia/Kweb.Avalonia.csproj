@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kweb.Avalonia</RootNamespace>
+    <Description>kweb host control for Avalonia: KwebView, KwebDocument and bundled font loading.</Description>
+    <PackageTags>kweb;css;avalonia</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kweb.Paint\Kweb.Paint.csproj" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Skia" />
+    <InternalsVisibleTo Include="Kweb.Avalonia.Tests" />
+  </ItemGroup>
+</Project>

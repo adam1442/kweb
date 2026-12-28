@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.shadow.outer</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.shadow.outer",
+  "title": "Outer shadows: offset, blur, spread, radius, several",
+  "kind": "paint",
+  "features": [
+    "css:box-shadow#offset",
+    "css:box-shadow#blur",
+    "css:box-shadow#spread",
+    "css:box-shadow#multiple",
+    "css:box-shadow#radius-outer"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "box-shadow"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 240,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 60px; height: 40px; margin: 25px 0 5px 25px; background: #eee; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="box-shadow:6px 6px 0 #888"></div>
+<div data-p class="s" style="box-shadow:0 0 10px #000"></div>
+<div data-p class="s" style="box-shadow:4px 4px 8px 2px rgba(0,0,0,.5)"></div>
+<div data-p class="s" style="box-shadow:0 0 0 6px #c60"></div>
+<div data-p class="s" style="box-shadow:0 8px 16px -4px #000"></div>
+<div data-p class="s" style="box-shadow:0 0 0 4px red, 0 0 0 8px blue"></div>
+<div data-p class="s" style="border-radius:16px;box-shadow:4px 4px 10px #333"></div>
+<div data-p class="s" style="border-radius:4px;box-shadow:0 0 0 12px #397"></div>
+<div data-p class="s" style="background:transparent;box-shadow:10px 10px 0 #555"></div>
+</body>
+</html>

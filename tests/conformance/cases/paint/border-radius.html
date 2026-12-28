@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.border.radius</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.border.radius",
+  "title": "Circular, elliptical, percentage and overlapping radii",
+  "kind": "paint",
+  "features": [
+    "css:border-radius#circular",
+    "css:border-radius#elliptical",
+    "css:border-radius#percentage",
+    "css:border-radius#overlap",
+    "css:border-radius#inner"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "border-top-left-radius",
+    "border-bottom-right-radius"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 340,
+    "h": 240,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; } .s{background:#4a8}
+</style>
+</head>
+<body>
+<div data-p class="s" style="border-radius:10px"></div>
+<div data-p class="s" style="border-radius:25px"></div>
+<div data-p class="s" style="border-radius:50%"></div>
+<div data-p class="s" style="border-radius:30px / 12px"></div>
+<div data-p class="s" style="border-radius:40px 0 40px 0"></div>
+<div data-p class="s" style="border-radius:100px"></div>
+<div data-p class="s" style="border:4px solid #222;border-radius:14px"></div>
+<div data-p class="s" style="border:16px solid #222;border-radius:14px"></div>
+<div data-p class="s" style="border:10px solid #c33;border-radius:30px"></div>
+<div data-p class="s" style="border-style:solid;border-width:4px 16px;border-color:#333;border-radius:24px"></div>
+<div data-p class="s" style="border:8px solid rgba(0,0,0,.5);border-radius:20px"></div>
+<div data-p class="s" style="border:12px double #036;border-radius:20px"></div>
+</body>
+</html>

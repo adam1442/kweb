@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.border.shading</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.border.shading",
+  "title": "3D styles with black, white and grey",
+  "kind": "paint",
+  "features": [
+    "css:border-top-color#shading"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "border-top-width",
+    "border-top-style",
+    "border-top-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 340,
+    "h": 280,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="border: 8px groove black"></div>
+<div data-p class="s" style="border: 8px ridge black"></div>
+<div data-p class="s" style="border: 8px inset black"></div>
+<div data-p class="s" style="border: 8px outset black"></div>
+<div data-p class="s" style="border: 8px groove white"></div>
+<div data-p class="s" style="border: 8px ridge white"></div>
+<div data-p class="s" style="border: 8px inset white"></div>
+<div data-p class="s" style="border: 8px outset white"></div>
+<div data-p class="s" style="border: 8px groove gray"></div>
+<div data-p class="s" style="border: 8px ridge gray"></div>
+<div data-p class="s" style="border: 8px inset gray"></div>
+<div data-p class="s" style="border: 8px outset gray"></div>
+<div data-p class="s" style="border: 8px groove #c00"></div>
+<div data-p class="s" style="border: 8px ridge #c00"></div>
+<div data-p class="s" style="border: 8px inset #c00"></div>
+<div data-p class="s" style="border: 8px outset #c00"></div>
+</body>
+</html>

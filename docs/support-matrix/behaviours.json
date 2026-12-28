@@ -1,5 +1,125 @@
 {
   "schema": 1,
   "description": "Documented behaviour ids per feature id. A feature can only become 'supported' when every id listed here has a passing kweb conformance case whose features[] entry is '<feature id>#<behaviour id>'. Feature prompts add their lists together with their cases; an empty list means the feature cannot be supported yet.",
-  "behaviours": {}
+  "behaviours": {
+    "css:background-clip": [
+      "border-box",
+      "content-box",
+      "padding-box"
+    ],
+    "css:background-color": [
+      "alpha",
+      "canvas",
+      "hover",
+      "opaque",
+      "transparent"
+    ],
+    "css:background-image": [
+      "conic",
+      "layers",
+      "linear-angle",
+      "linear-corner",
+      "linear-hint",
+      "linear-premultiplied",
+      "linear-side",
+      "linear-stops",
+      "radial",
+      "radial-position",
+      "repeating-conic",
+      "repeating-linear",
+      "repeating-radial",
+      "url"
+    ],
+    "css:background-origin": [
+      "boxes"
+    ],
+    "css:background-position": [
+      "keywords",
+      "lengths"
+    ],
+    "css:background-repeat": [
+      "no-repeat",
+      "repeat",
+      "round",
+      "space"
+    ],
+    "css:background-size": [
+      "lengths"
+    ],
+    "css:border-radius": [
+      "circular",
+      "dashed",
+      "dpr2",
+      "elliptical",
+      "inner",
+      "mixed-colors",
+      "overlap",
+      "percentage"
+    ],
+    "css:border-top-color": [
+      "per-side",
+      "shading"
+    ],
+    "css:border-top-style": [
+      "dashed",
+      "dotted",
+      "double",
+      "groove",
+      "inset",
+      "outset",
+      "ridge",
+      "solid"
+    ],
+    "css:border-top-width": [
+      "per-side"
+    ],
+    "css:box-shadow": [
+      "blur",
+      "inset",
+      "inset-blur",
+      "inset-radius",
+      "multiple",
+      "offset",
+      "radius-outer",
+      "spread"
+    ],
+    "css:opacity": [
+      "group",
+      "nested",
+      "zero"
+    ],
+    "css:outline": [
+      "auto",
+      "dashed",
+      "dotted",
+      "double",
+      "radius",
+      "solid"
+    ],
+    "css:outline-offset": [
+      "negative",
+      "positive"
+    ],
+    "css:overflow": [
+      "clip",
+      "hidden",
+      "radius",
+      "scroll-clip",
+      "user-scrolling",
+      "visible"
+    ],
+    "css:visibility": [
+      "collapse",
+      "hidden",
+      "visible-child"
+    ],
+    "css:z-index": [
+      "auto",
+      "flex-grid-items",
+      "negative",
+      "nested",
+      "opacity-context",
+      "positive"
+    ]
+  }
 }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.border.radius-styles</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.border.radius-styles",
+  "title": "Rounded dashed, dotted and mixed colour borders",
+  "kind": "paint",
+  "features": [
+    "css:border-radius#dashed",
+    "css:border-radius#mixed-colors"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "border-top-width",
+    "border-top-style",
+    "border-top-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 260,
+    "h": 140,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="border:4px dashed #222;border-radius:16px"></div>
+<div data-p class="s" style="border:6px dotted #222;border-radius:16px"></div>
+<div data-p class="s" style="border:2px dashed #222;border-radius:25px"></div>
+<div data-p class="s" style="border-style:solid;border-width:10px;border-color:red green blue orange;border-radius:20px"></div>
+<div data-p class="s" style="border:8px inset #69c;border-radius:16px"></div>
+<div data-p class="s" style="border:8px groove #69c;border-radius:16px"></div>
+</body>
+</html>

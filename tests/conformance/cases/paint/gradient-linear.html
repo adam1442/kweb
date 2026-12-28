@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.gradient.linear</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.gradient.linear",
+  "title": "Linear gradients: angles, corners, stops, hints",
+  "kind": "paint",
+  "features": [
+    "css:background-image#linear-angle",
+    "css:background-image#linear-side",
+    "css:background-image#linear-corner",
+    "css:background-image#linear-stops",
+    "css:background-image#linear-hint",
+    "css:background-image#linear-premultiplied"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "background-image"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 220,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 90px; height: 60px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="background-image:linear-gradient(red, blue)"></div>
+<div data-p class="s" style="background-image:linear-gradient(to right, red, yellow, green)"></div>
+<div data-p class="s" style="background-image:linear-gradient(45deg, #000, #fff)"></div>
+<div data-p class="s" style="background-image:linear-gradient(to bottom right, red, white, blue)"></div>
+<div data-p class="s" style="background-image:linear-gradient(210deg, red 20%, blue 60%)"></div>
+<div data-p class="s" style="background-image:linear-gradient(to right, red 30px, green 30px, green 60px, blue 60px)"></div>
+<div data-p class="s" style="background-image:linear-gradient(to right, red, 20%, blue)"></div>
+<div data-p class="s" style="background-image:linear-gradient(to right, rgba(255,0,0,0), blue)"></div>
+<div data-p class="s" style="background-image:linear-gradient(to top left, #f80, #08f)"></div>
+</body>
+</html>

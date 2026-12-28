@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.hidpi.dpr2</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.hidpi.dpr2",
+  "title": "Borders, radius and gradient at device pixel ratio 2",
+  "kind": "paint",
+  "features": [
+    "css:border-radius#dpr2"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "border-top-width"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 200,
+    "h": 160,
+    "dpr": 2
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; }
+</style>
+</head>
+<body>
+<div data-p class="s" style="border:1px solid #000"></div>
+<div data-p class="s" style="border:0.5px solid #000"></div>
+<div data-p class="s" style="border:3px dashed #c00;border-radius:10px"></div>
+<div data-p class="s" style="background:linear-gradient(red,blue);border-radius:50%"></div>
+<div data-p class="s" style="box-shadow:3px 3px 6px #000"></div>
+</body>
+</html>

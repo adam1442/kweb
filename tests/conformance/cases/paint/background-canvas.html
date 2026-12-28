@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.background.canvas</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.background.canvas",
+  "title": "The body background covers the canvas",
+  "kind": "paint",
+  "features": [
+    "css:background-color#canvas"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "background-color"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+body { background: #234; margin: 20px; } .s { width: 100px; height: 80px; background: #fc0; }
+</style>
+</head>
+<body>
+<div data-p class="s" style=""></div>
+</body>
+</html>
