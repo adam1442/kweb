@@ -1,6 +1,5 @@
 # <case id> <element index> <property>   # reason. Entries must stay accurate: a listed difference that disappears fails the test.
 ua.caption 0 text-align  # Chromium keeps the non-standard value -webkit-center; kweb has no such keyword
-ua.center 0 text-align  # Chromium keeps the non-standard value -webkit-center; kweb has no such keyword
 selectors.state-form 11 text-decoration-line  # Chromium matches :optional on <button>; the HTML Standard lists only input, select and textarea
 selectors.state-form 12 text-decoration-line  # Chromium matches :optional on <button>; the HTML Standard lists only input, select and textarea
 selectors.state-form 5 background-color  # :placeholder-shown needs the form control value state (prompt 16); the state flag is never set by the engine
