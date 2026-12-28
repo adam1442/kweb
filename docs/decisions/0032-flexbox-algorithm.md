@@ -33,8 +33,8 @@ Prompt 11 adds `display: flex | inline-flex` to the own layout engine (ADR-0004)
   conformance run of commit f95029d, 18 cases). `Kweb.Style` now does the same; layout reads both spellings.
 - Free space with `space-around` / `space-evenly` that cannot be distributed falls back to *safe* center, i.e. the items
   start at the start edge (measured: scrollable overflow 190 in Chromium, 170 with plain center).
-- `visibility: collapse` on flex items is implemented as in the specification text (items removed, strut keeps the cross
-  size) but differs from Chromium; the three cases are listed in `tests/conformance/known-gaps/kweb.txt`.
+- `visibility: collapse` on a flex item does not change layout: Chromium (capture of commit f95029d, three cases) keeps the box and
+  its main size, as for `visibility: hidden`, instead of removing it and leaving a strut as css-flexbox-1 4.4 says. Chromium wins.
 
 ## Justification
 

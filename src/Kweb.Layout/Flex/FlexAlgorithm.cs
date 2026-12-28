@@ -78,40 +78,8 @@ internal sealed partial class FlexAlgorithm
     public LayoutResult Run()
     {
         List<Item> inFlow = GenerateFlexItems(out List<LayoutBox> outOfFlow);
-        FlexState state;
-        if (inFlow.Exists(i => i.CollapseRequested))
-        {
-            // 4.4 visibility: collapse: lay out with the collapsed items, then again without them keeping their cross size.
-            foreach (Item item in inFlow)
-            {
-                item.Collapsed = false;
-            }
-
-            FlexState first = Compute(inFlow, null);
-            var struts = new List<LayoutUnit>();
-            foreach (Line line in first.Lines)
-            {
-                LayoutUnit strut = LayoutUnit.Zero;
-                foreach (Item item in line.Items.Where(i => i.CollapseRequested))
-                {
-                    strut = LayoutUnit.Max(strut, item.UsedCross + item.CrossMarginStart + item.CrossMarginEnd);
-                }
-
-                struts.Add(strut);
-            }
-
-            foreach (Item item in inFlow.Where(i => i.CollapseRequested))
-            {
-                item.Collapsed = true;
-            }
-
-            state = Compute([.. inFlow.Where(i => !i.Collapsed)], struts);
-        }
-        else
-        {
-            state = Compute(inFlow, null);
-        }
-
+        // visibility: collapse on a flex item keeps the item's box and size in Chromium (as visibility: hidden); see ADR-0032.
+        FlexState state = Compute(inFlow, null);
         return BuildResult(inFlow, outOfFlow, state);
     }
 
@@ -129,7 +97,7 @@ internal sealed partial class FlexAlgorithm
             }
             else
             {
-                items.Add(new Item(child, items.Count) { CollapseRequested = child.Style.VisibilityCollapse });
+                items.Add(new Item(child, items.Count));
             }
         }
 

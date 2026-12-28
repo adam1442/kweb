@@ -14,10 +14,6 @@ internal sealed partial class FlexAlgorithm
 
         public int Index { get; } = index;
 
-        public bool CollapseRequested { get; init; }
-
-        public bool Collapsed { get; set; }
-
         public BoxStrut Margins { get; set; }
 
         public BoxStrut BorderPadding { get; set; }
@@ -100,11 +96,6 @@ internal sealed partial class FlexAlgorithm
 
     private Fragment FinalFragment(Item it)
     {
-        if (it.Collapsed)
-        {
-            return LayoutItem(it, LayoutUnit.Zero, LayoutUnit.Zero).Fragment;
-        }
-
         if (_row)
         {
             return it.Fragment!;
@@ -141,11 +132,6 @@ internal sealed partial class FlexAlgorithm
                 Fragment positioned = f.MoveTo(x, y, margin);
                 placed.Add((it, positioned));
             }
-        }
-
-        foreach (Item it in inFlow.Where(i => i.Collapsed))
-        {
-            placed.Add((it, FinalFragment(it).MoveTo(contentLeft, contentTop, it.Margins)));
         }
 
         foreach ((Item item, Fragment fragment) in placed.OrderBy(p => inFlow.IndexOf(p.Item)))

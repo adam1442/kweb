@@ -18,7 +18,7 @@ internal static class FlexIntrinsic
         var items = new List<Contribution>();
         foreach (LayoutBox child in box.Children)
         {
-            if (!child.Style.IsOutOfFlow && !child.Style.VisibilityCollapse)
+            if (!child.Style.IsOutOfFlow)
             {
                 items.Add(row ? Row(child) : Column(child));
             }

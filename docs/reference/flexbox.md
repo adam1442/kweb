@@ -22,7 +22,7 @@ those runs in the [support matrix](../support-matrix/matrix.md).
 
 - `writing-mode` other than `horizontal-tb`, `flex-wrap: balance`, fragmentation (`break-*`).
 - Offsets (`top`, `left`, …) of positioned children: positioning is prompt 13; only the static position is computed.
-- `visibility: collapse` on items differs from Chromium (3 cases in the known gaps).
+- `visibility: collapse` on items lays out like `visibility: hidden` (Chromium keeps the box; the specification removes it).
 - Column containers with multiple lines compute their intrinsic width as the largest item contribution.
 
 ## Where things are
