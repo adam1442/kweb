@@ -387,3 +387,8 @@ computed gradient serialisation (first session); `currentcolor` 3D borders and s
 **Next (prompt 10):** add glyph-run items to `DisplayList` and `SkiaRasterizer`; register fonts through
 `BundledFontCollection`; remove gap lines as cases pass, then regenerate evidence and matrix
 ([conformance guide](guide/conformance.md)).
+
+**CI evidence** (commit `0a96d26`, both workflows green): ci https://github.com/adam1442/kweb/actions/runs/52352723166
+(build and tests on Ubuntu and Windows, including paint and headless Avalonia), conformance
+https://github.com/adam1442/kweb/actions/runs/52352723228 (kweb runs on Ubuntu and Windows, two runs identical, compare
+against Chromium with the per-feature table in the step summary, matrix verified).
