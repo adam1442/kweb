@@ -25,6 +25,9 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
     private bool _annotated;
     private double _annotationSpace;
 
+    /// <summary>Space above the first line that an emphasis mark may use: padding and, without a border, the margin.</summary>
+    public double AnnotationSpace { init => _annotationSpace = value; }
+
     private sealed record Line(int Start, int End, double Left, double Available, double Indent, LayoutUnit Top, bool Forced, bool Last);
 
     public InlineResult Layout()

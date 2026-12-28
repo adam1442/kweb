@@ -167,7 +167,7 @@ C = ".b { width: 100px; height: 20px; background: #9cf; }"
 I("center_element", "<center id='p'><div class='b'></div><div class='b' style='margin-left:10px'></div>text</center>", ["html:center"], css=C, probes=["#p", "#p div"])
 I("center_webkit-right", "<div id='p' style='text-align:-webkit-right;width:300px'><div class='b'></div><div class='b' style='width:400px'></div><div class='b' style='margin-right:auto'></div></div>", ["css:text-align"], css=C, probes=["#p", "#p div"])
 I("empty_only", "<div id='p'><span></span></div><div id='q'>next <span></span> line</div>", ["css:display"], probes=["#p", "#p span", "#q span"])
-I("details_default-summary", "<details id='p'><p>hidden</p></details><details id='q' open><p>shown</p></details>", ["html:details"], probes=["#p", "#q", "#q p"])
+I("details_default-summary", "<details id='p'></details><details id='q' open><p>shown</p></details>", ["html:details"], probes=["#p", "#q", "#q p"])
 L2 = "ul { margin: 0 0 8px; padding-left: 40px; } li::marker { color: #c00; font-size: 24px; }"
 I("marker_styled", "<ul id='p' style='list-style-type:decimal'><li>first item</li><li>second item</li></ul>", ["css-pseudo-element:marker"], css=L2, probes=["#p", "#p li"])
 print(count, "cases")

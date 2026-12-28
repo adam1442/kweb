@@ -129,7 +129,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
         if (box.Kind == BoxKind.Replaced)
         {
             LayoutSize size = Sizing.Replaced(box, space, s.Border + padding);
-            return new LayoutResult(Create(box, size, padding, [], LayoutUnit.Zero, LayoutUnit.Zero, new LayoutRect(s.Border.Left, s.Border.Top, size.Width - s.Border.Horizontal, size.Height - s.Border.Vertical), null), default, false);
+                return new LayoutResult(Create(box, size, padding, [], LayoutUnit.Zero, LayoutUnit.Zero, new LayoutRect(s.Border.Left, s.Border.Top, size.Width - s.Border.Horizontal, size.Height - s.Border.Vertical), null), default, false);
         }
 
         LayoutUnit bar = s.ScrollbarWidth;
@@ -182,7 +182,10 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
         LayoutUnit? lineBaseline = null, lastLineBaseline = null;
         if (box.ChildrenAreInline && shaper is not null)
         {
-            InlineResult lines = new Inline.InlineLayout(this, shaper, box, childSpace, bfc.Exclusions, bfc.X + contentLeft, bfc.Y + contentTop).Layout();
+            InlineResult lines = new Inline.InlineLayout(this, shaper, box, childSpace, bfc.Exclusions, bfc.X + contentLeft, bfc.Y + contentTop)
+            {
+                AnnotationSpace = (padding.Top + (s.Border.Top == LayoutUnit.Zero && !isContext ? space.MarginAbove : LayoutUnit.Zero)).ToDouble(),
+            }.Layout();
             children.AddRange(lines.Fragments.Select(f => f.MoveTo(f.Rect.X + contentLeft, f.Rect.Y + contentTop, f.Margin)));
             lineBaseline = lines.FirstBaseline + contentTop;
             lastLineBaseline = lines.LastBaseline + contentTop;
@@ -242,7 +245,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
                     }
                 }
 
-                (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace, bfc, contentLeft, top, margins, s.Rtl, s.TextStyle.Align);
+                (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace with { MarginAbove = atStart ? space.MarginAbove : pending.Union(start).Sum }, bfc, contentLeft, top, margins, s.Rtl, s.TextStyle.Align);
                 children.Add(fragment);
                 // A box with clearance inside it is not collapsed through: its top and bottom margins no longer adjoin.
                 if (through && !result.HasClearance)
@@ -298,6 +301,30 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
             contentBottom = LayoutUnit.Max(contentBottom, bfc.Exclusions.LowestBottom);
         }
 
+        Fragment? marker = null;
+        LayoutUnit markerShift = LayoutUnit.Zero;
+        if (box.OutsideMarker is { } markerBox && shaper is not null)
+        {
+            LayoutUnit at = lineBaseline ?? FirstBaselineOf(children) ?? (contentTop + Inline.InlineLayout.StrutBaseline(shaper, box));
+            marker = Inline.InlineLayout.Marker(this, shaper, markerBox, contentLeft, at);
+            // Blink UnpositionedListMarker: a marker that rises above the content pushes the content down.
+            if (marker.Rect.Y < contentTop && marker.Children.All(c => c.Content?.Symbol is null))
+            {
+                markerShift = contentTop - marker.Rect.Y;
+                for (int i = 0; i < children.Count; i++)
+                {
+                    Fragment c = children[i];
+                    children[i] = c.MoveTo(c.Rect.X, c.Rect.Y + markerShift, c.Margin);
+                }
+
+                marker = marker.MoveTo(marker.Rect.X, contentTop, marker.Margin);
+                contentBottom = LayoutUnit.Max(contentBottom + markerShift, contentTop + marker.Rect.Height);
+                endContent += markerShift;
+                lineBaseline += markerShift;
+                lastLineBaseline += markerShift;
+            }
+        }
+
         LayoutUnit auto = s.SizeContainment ? edges.Vertical : (contentBottom - contentTop).ClampNegativeToZero() + edges.Vertical;
         LayoutUnit height = definite ?? Sizing.ClampHeight(box, auto, space.ContainingHeight, edges.Vertical, auto);
         if (ratio is not null && s.MinHeight.IsAuto && !s.IsScrollContainer)
@@ -308,15 +335,23 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
 
         var size = new LayoutSize(width, height);
         LayoutRect overflow = Overflow(box, size, padding, barWidth, barHeight, children, endContent);
-        LayoutUnit? baseline = lineBaseline ?? children.Select(c => c.Baseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).FirstOrDefault(b => b is not null);
+        LayoutUnit? baseline = lineBaseline ?? FirstBaselineOf(children);
         LayoutUnit? last = lastLineBaseline ?? children.Select(c => c.LastBaseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).LastOrDefault(b => b is not null);
-        if (box.OutsideMarker is { } markerBox && shaper is not null)
+        if (marker is not null)
         {
-            children.Add(Inline.InlineLayout.Marker(this, shaper, markerBox, contentLeft, baseline ?? (contentTop + Inline.InlineLayout.StrutBaseline(shaper, box))));
+            children.Add(marker);
+        }
+
+        if (marker is not null)
+        {
+            children.Add(marker);
         }
 
         return new LayoutResult(Create(box, size, padding, [.. children], barWidth, barHeight, overflow, baseline, last), own, hasClearance);
     }
+
+    private static LayoutUnit? FirstBaselineOf(List<Fragment> children) =>
+        children.Select(c => c.Baseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).FirstOrDefault(b => b is not null);
 
     private static LayoutRect Overflow(LayoutBox box, LayoutSize size, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, List<Fragment> children, LayoutUnit endContent)
     {

@@ -453,8 +453,8 @@ internal sealed partial class InlineLayout
             Truncate(runs, line.Available, clamp: true);
         }
 
-        double annotation = _annotated ? Annotate(root, height) : 0;
-        LayoutUnit lineTop = line.Top + LayoutUnit.FromDouble(annotation);
+        (double shift, double overflow) = _annotated ? Annotate(root, height) : (0, 0);
+        LayoutUnit lineTop = line.Top + LayoutUnit.FromDouble(shift);
         LayoutUnit baseline = lineTop + LayoutUnit.FromDouble(root.Baseline);
         if (_firstLine is { Style.Computed: { } paint } && HasDecoration(_firstLine))
         {
@@ -476,15 +476,15 @@ internal sealed partial class InlineLayout
             _fragments.Add(block.OutOfFlow(item.Box, space, LayoutUnit.FromDouble(at + offset), lineTop));
         }
 
-        return (LayoutUnit.FromDouble(height + annotation), baseline);
+        return (LayoutUnit.FromDouble(height + shift + overflow), baseline);
     }
 
-    // Blink ComputeAnnotationOverflow and SetAnnotationOverflow, restricted to emphasis marks: a mark that does not fit
-    // in the half leading pushes the line down, after borrowing the space the previous line left free. Returns the shift.
-    private double Annotate(Span root, double height)
+    // Blink ComputeAnnotationOverflow and SetAnnotationOverflow, restricted to emphasis marks. A mark sits outside the
+    // em box of its text; what does not fit in the line box moves this line (over) or the next one (under), after using
+    // the space the neighbouring line or margin leaves free. Returns the shift of the line and its overflow below.
+    private (double Shift, double Overflow) Annotate(Span root, double height)
     {
         double contentOver = root.Baseline, contentUnder = root.Baseline;
-        bool markOver = false, markUnder = false;
         void Walk(Span span)
         {
             foreach (object child in span.Content)
@@ -492,22 +492,19 @@ internal sealed partial class InlineLayout
                 if (child is Span inner)
                 {
                     Walk(inner);
-                    continue;
                 }
-
-                double over, under;
-                if (child is Atom atom)
+                else if (child is Atom atom)
                 {
-                    over = span.Baseline + atom.Shift - atom.Ascent;
-                    under = span.Baseline + atom.Shift + atom.Descent;
+                    contentOver = Math.Min(contentOver, span.Baseline + atom.Shift - atom.Ascent);
+                    contentUnder = Math.Max(contentUnder, span.Baseline + atom.Shift + atom.Descent);
                 }
                 else if (child is Run run)
                 {
                     TextStyle style = run.Box.Style.TextStyle;
                     FontMetricsData metrics = shaper.Metrics(run.Face, style.Font.Size);
                     (double ascent, double descent) = Round(metrics);
-                    over = span.Baseline - ascent + Math.Floor(Math.Max(0, ascent - metrics.EmAscent));
-                    under = span.Baseline + descent - Math.Floor(Math.Max(0, descent - metrics.EmDescent));
+                    double over = span.Baseline - ascent + Math.Floor(Math.Max(0, ascent - metrics.EmAscent));
+                    double under = span.Baseline + descent - Math.Floor(Math.Max(0, descent - metrics.EmDescent));
                     ComputedStyle? computed = run.Box.Style.Computed;
                     if (HasEmphasis(computed))
                     {
@@ -515,50 +512,27 @@ internal sealed partial class InlineLayout
                         double mark = Math.Round(style.Font.Size / 2, MidpointRounding.AwayFromZero);
                         if (computed!.GetPropertyValue("text-emphasis-position").Contains("under", StringComparison.Ordinal))
                         {
-                            under = span.Baseline + descent + mark;
-                            markUnder = true;
+                            under += mark;
                         }
                         else
                         {
-                            over = span.Baseline - ascent - mark;
-                            markOver = true;
+                            over -= mark;
                         }
                     }
-                }
-                else
-                {
-                    continue;
-                }
 
-                contentOver = Math.Min(contentOver, over);
-                contentUnder = Math.Max(contentUnder, under);
+                    contentOver = Math.Min(contentOver, over);
+                    contentUnder = Math.Max(contentUnder, under);
+                }
             }
         }
 
         Walk(root);
-        double size = _style.Font.Size;
-        if (contentUnder - contentOver < size)
-        {
-            double half = Math.Max(0, (height - size) / 2);
-            (contentOver, contentUnder) = (half, height - half);
-        }
-
-        contentOver = markOver ? contentOver : Math.Max(contentOver, 0);
-        contentUnder = markUnder ? contentUnder : Math.Min(contentUnder, height);
-        double overflowOver = Math.Max(0, -contentOver), spaceOver = Math.Max(0, contentOver);
-        double shift = overflowOver;
-        if (_annotationSpace < 0 && spaceOver > 0)
-        {
-            shift = -Math.Min(spaceOver, -_annotationSpace);
-        }
-
-        if (overflowOver > 0 && _annotationSpace > 0)
-        {
-            shift = Math.Max(0, overflowOver - _annotationSpace);
-        }
-
-        _annotationSpace = height - contentUnder;
-        return shift;
+        double overflowOver = Math.Max(0, -contentOver), overflowUnder = Math.Max(0, contentUnder - height);
+        double spaceOver = Math.Max(0, contentOver);
+        double shift = _annotationSpace < 0 && spaceOver > 0 ? -Math.Min(spaceOver, -_annotationSpace)
+            : Math.Max(0, overflowOver - Math.Max(0, _annotationSpace));
+        _annotationSpace = overflowUnder > 0 ? -overflowUnder : height - contentUnder;
+        return (shift, overflowUnder);
     }
 
     private static bool HasEmphasis(ComputedStyle? computed) =>

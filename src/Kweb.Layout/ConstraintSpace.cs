@@ -3,7 +3,11 @@ namespace Kweb.Layout;
 /// <summary>The inputs a parent gives a child box.</summary>
 /// <param name="ContainingWidth">Content width of the containing block (percentage basis of widths, margins and paddings).</param>
 /// <param name="ContainingHeight">Definite content height of the containing block, or null when indefinite.</param>
-public readonly record struct ConstraintSpace(LayoutUnit ContainingWidth, LayoutUnit? ContainingHeight);
+public readonly record struct ConstraintSpace(LayoutUnit ContainingWidth, LayoutUnit? ContainingHeight)
+{
+    /// <summary>The collapsed margin above the box being laid out.</summary>
+    internal LayoutUnit MarginAbove { get; init; }
+}
 
 /// <summary>A positive and a negative margin that collapse together (CSS 2.1 8.3.1).</summary>
 /// <param name="Positive">Largest positive margin.</param>
