@@ -110,7 +110,9 @@ internal sealed partial class FlexAlgorithm
             return it.Fragment!;
         }
 
-        bool force = _definiteContentHeight is not null || it.AutoHeight is not { } natural || natural != it.Target;
+        LayoutStyle s = it.Style;
+        bool force = _definiteContentHeight is not null || !s.Height.IsAuto || !s.MinHeight.IsAuto || s.MaxHeight.Kind != SizeKind.None
+            || it.AutoHeight is not { } natural || natural != it.Target;
         return LayoutItem(it, it.UsedCross, force ? it.Target : null).Fragment;
     }
 

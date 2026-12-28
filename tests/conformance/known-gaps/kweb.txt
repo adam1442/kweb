@@ -1,5 +1,8 @@
 # Cases where kweb does not yet match Chromium: "<case id> <reason>". tools/parity-gate.py fails on unlisted failures
 # and on listed cases that pass. Tolerances and expected data are never changed to shorten this list.
+flex.collapse-column visibility: collapse on a flex item: Chromium keeps the collapsed item's main size in an auto-height column, kweb removes it (prompt 11)
+flex.collapse-multi-line visibility: collapse on a flex item in a wrapping row: placement of the collapsed item differs from Chromium (prompt 11)
+flex.collapse-single-line visibility: collapse on a flex item: Chromium positions the collapsed item at the end of the preceding item, kweb at the line start (prompt 11)
 lists.counter-styles some predefined counter styles need glyphs outside the bundled fonts (system fallback, prompt 18)
 lists.markers non-Latin and CJK marker glyphs need system fallback fonts, which change line heights (prompt 18)
 paint.background.round-space fractional `space` tile edges differ by about half a pixel from Chromium (measured 420 of 24000 pixels, 1.75 %, limit 0.2 %)

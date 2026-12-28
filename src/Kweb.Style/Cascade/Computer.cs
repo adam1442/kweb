@@ -106,6 +106,9 @@ internal static class Computer
                 return Position(result);
             case "justify-items" when result is CssKeyword { Name: "legacy" }:
                 return new CssKeyword("normal");
+            case "align-content" or "align-items" or "align-self" or "justify-content" or "justify-items" or "justify-self":
+                // Chromium serialises the flex-relative position keywords as flow-start and flow-end.
+                return FlowPosition(result);
             case "background-position" or "object-position":
                 return result is CssList { Separator: CssSeparator.Comma } layers
                     ? new CssList([.. layers.Items.Select(Position)], CssSeparator.Comma)
@@ -114,6 +117,14 @@ internal static class Computer
                 return result;
         }
     }
+
+    private static CssValue FlowPosition(CssValue value) => value switch
+    {
+        CssKeyword { Name: "flex-start" } => new CssKeyword("flow-start"),
+        CssKeyword { Name: "flex-end" } => new CssKeyword("flow-end"),
+        CssList list => new CssList([.. list.Items.Select(FlowPosition)], list.Separator),
+        _ => value,
+    };
 
     private static CssValue WithCounterDefaults(CssValue value, long defaultValue)
     {

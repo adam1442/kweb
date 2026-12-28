@@ -191,6 +191,8 @@ internal sealed partial class FlexAlgorithm
             [] => "normal",
             ["baseline"] or ["first", "baseline"] => "baseline",
             ["last", "baseline"] => "last-baseline",
+            ["flow-start"] => "flex-start",
+            ["flow-end"] => "flex-end",
             _ => string.Join('-', rest),
         };
         return (keyword, safe);
@@ -913,7 +915,8 @@ internal sealed partial class FlexAlgorithm
                 }
                 else
                 {
-                    leading = free / 2;
+                    // css-align-3: the fallback is safe center, which starts at the start edge when the items overflow.
+                    leading = free > zero ? free / 2 : zero;
                 }
 
                 break;
@@ -925,7 +928,7 @@ internal sealed partial class FlexAlgorithm
                 }
                 else
                 {
-                    leading = free / 2;
+                    leading = free > zero ? free / 2 : zero;
                 }
 
                 break;
