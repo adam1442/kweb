@@ -115,4 +115,41 @@ public sealed class InlineTests
             Assert.True(div.Baseline is null || div.LastBaseline >= div.Baseline, $"seed {seed}: baselines not monotone");
         }
     }
+
+    // css-pseudo-4 2.2: punctuation before and after belongs to the first letter.
+    [Theory]
+    [InlineData("abc", "[a][bc]")]
+    [InlineData("\u201Ca. b", "[\u201Ca.][ b]")]
+    [InlineData("  (x) y", "[(x)][ y]")]
+    public void First_letter_gets_its_own_box(string text, string expected) =>
+        Assert.Equal(expected, Lines($"<style>#f::first-letter{{color:red}}</style><div id=f>{text}</div>"));
+
+    // Unicode SpecialCasing.txt, language-sensitive mappings.
+    [Theory]
+    [InlineData("lt", "lowercase", "I\u0300", "[i\u0307\u0300]")]
+    [InlineData("lt", "lowercase", "\u00CC", "[i\u0307\u0300]")]
+    [InlineData("lt", "uppercase", "i\u0307", "[I]")]
+    [InlineData("tr", "uppercase", "i", "[\u0130]")]
+    [InlineData("en", "uppercase", "i", "[I]")]
+    public void Text_transform_is_locale_aware(string lang, string transform, string text, string expected) =>
+        Assert.Equal(expected, Lines($"<div lang={lang} style=\"text-transform:{transform}\">{text}</div>"));
+
+    [Fact]
+    public void Font_size_adjust_scales_the_used_size_by_the_x_height()
+    {
+        // The fake face has an x-height of half the size, so 1.0 doubles the used size.
+        LayoutTree tree = Run("<div style=\"font-size-adjust:1\">a</div>").Tree;
+        Assert.Equal(40, Texts(tree.Root!)[0].Content!.FontSize);
+    }
+
+    [Fact]
+    public void Rects_for_range_cover_the_selected_characters_on_each_line()
+    {
+        (Document document, LayoutTree tree) = Run("<div id=d style=\"width:30px\">ab cd</div>");
+        var node = (Kweb.Dom.Text)document.GetElementById("d")!.FirstChild!;
+        IReadOnlyList<LayoutRect> rects = new Dump.ElementGeometry(tree).RectsForRange(node, 1, 4);
+        Assert.Equal(2, rects.Count);
+        Assert.Equal((10, 10), (rects[0].X.ToDouble(), rects[0].Width.ToDouble()));
+        Assert.Equal((0, 10), (rects[1].X.ToDouble(), rects[1].Width.ToDouble()));
+    }
 }

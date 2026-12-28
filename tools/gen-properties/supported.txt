@@ -35,4 +35,4 @@ cursor pointer-events user-select caret-color accent-color content quotes counte
 scroll-behavior filter backdrop-filter clip-path mix-blend-mode isolation will-change appearance resize
 container container-type container-name
 text-wrap text-wrap-style -webkit-line-clamp max-lines box-decoration-break font-kerning font-variant-ligatures font-variant-numeric font-feature-settings
-text-underline-position text-decoration-skip-ink -webkit-text-stroke -webkit-text-stroke-width -webkit-text-stroke-color
+text-underline-position text-decoration-skip-ink -webkit-text-stroke -webkit-text-stroke-width -webkit-text-stroke-color font-size-adjust

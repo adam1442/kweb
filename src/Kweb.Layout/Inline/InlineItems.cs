@@ -136,7 +136,7 @@ internal static class InlineItems
         for (int i = 0; i < text.Length; i++)
         {
             char c = text[i];
-            int source = box.Source is null ? -1 : i;
+            int source = box.Source is null ? -1 : box.SourceStart + i;
             if (c == '\r')
             {
                 c = ' ';
@@ -179,7 +179,8 @@ internal static class InlineItems
                 continue;
             }
 
-            foreach (char output in Transform(c, style.Transform, state.WordStart, culture))
+            string transformed = culture.Name == "lt" ? Lithuanian(text, i, style.Transform, state.WordStart) : Transform(c, style.Transform, state.WordStart, culture);
+            foreach (char output in transformed)
             {
                 items.Add(new Item { Kind = ItemKind.Text, Box = box, Char = output, Source = source });
             }
@@ -196,11 +197,43 @@ internal static class InlineItems
             if (e.GetAttribute("lang") is { } lang)
             {
                 string primary = lang.Split('-')[0].ToUpperInvariant();
-                return primary is "TR" or "AZ" ? CultureInfo.GetCultureInfo("tr") : CultureInfo.InvariantCulture;
+                return primary is "TR" or "AZ" ? CultureInfo.GetCultureInfo("tr")
+                    : primary == "LT" ? CultureInfo.GetCultureInfo("lt")
+                    : CultureInfo.InvariantCulture;
             }
         }
 
         return CultureInfo.InvariantCulture;
+    }
+
+    // Unicode SpecialCasing.txt, Lithuanian: lowercase i and j keep their dot under further accents; uppercase drops U+0307.
+    private static string Lithuanian(string text, int i, string transform, bool wordStart)
+    {
+        char c = text[i];
+        bool lower = transform == "lowercase";
+        bool upper = transform == "uppercase" || (transform == "capitalize" && wordStart);
+        bool accented = i + 1 < text.Length && text[i + 1] is >= '\u0300' and <= '\u0314';
+        if (lower)
+        {
+            switch (c)
+            {
+                case '\u00CC':
+                    return "i\u0307\u0300";
+                case '\u00CD':
+                    return "i\u0307\u0301";
+                case '\u0128':
+                    return "i\u0307\u0303";
+                case 'I' or 'J' or '\u012E' when accented:
+                    return char.ToLowerInvariant(c) + "\u0307";
+            }
+        }
+
+        if (upper && c == '\u0307' && i > 0 && text[i - 1] is 'i' or 'j' or '\u012F')
+        {
+            return string.Empty;
+        }
+
+        return Transform(c, transform, wordStart, CultureInfo.InvariantCulture);
     }
 
     private static string Transform(char c, string transform, bool wordStart, CultureInfo culture)

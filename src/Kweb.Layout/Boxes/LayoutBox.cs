@@ -76,6 +76,9 @@ public sealed class LayoutBox
     /// <summary>The DOM text node of a text box.</summary>
     internal Kweb.Dom.Text? Source { get; init; }
 
+    /// <summary>Offset of <see cref="Text"/> in the DOM text node (a node split by <c>::first-letter</c>).</summary>
+    internal int SourceStart { get; init; }
+
     /// <summary>Decorations that apply to the text of this box.</summary>
     internal System.Collections.Immutable.ImmutableArray<Text.TextDecoration> Decorations { get; set; } = [];
 
@@ -103,4 +106,10 @@ public sealed class LayoutBox
         || Style.Display.StartsWith("inline", StringComparison.Ordinal));
 
     internal void Add(LayoutBox child) => _children.Add(child);
+
+    internal void Replace(int index, IEnumerable<LayoutBox> boxes)
+    {
+        _children.RemoveAt(index);
+        _children.InsertRange(index, boxes);
+    }
 }
