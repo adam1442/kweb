@@ -407,8 +407,7 @@ registry generator), a Chromium font metrics diagnostic in the capture, 16 cases
 
 **Verified (local, Linux, against the Chromium captures of CI run 52389865590):** 396 cases, 352 pass, the other 44
 listed in `tests/conformance/known-gaps/kweb.txt`, no unlisted failure. `LineBreakTest.txt` 17.0.0 passes
-(`LineBreakerTests`). The eight test projects pass. No `TextBlock` or `TextLayout` is used for page text. CI result of
-the final commit: see "CI evidence" below.
+(`LineBreakerTests`). The eight test projects pass. No `TextBlock` or `TextLayout` is used for page text. CI: see below.
 
 **Not done:**
 - `initial-letter`, `text-wrap: pretty` (behaves as `wrap`), `hyphens: auto`, `text-emphasis-skip`, `text-orientation`,
@@ -433,6 +432,15 @@ another font, and the first-letter widens the containing inline's first client r
 
 **Next:** prompt 16 builds selection input on `PositionAt`, `RectsForRange` and `BuildWithHighlights`; prompt 18 adds bidi
 reordering on the per-UTF-16 item list in `InlineItems`, `@font-face` loading and fallback fonts.
+
+**Fixed on the way:** a face whose family and style were already loaded (for example an installed Liberation Serif and
+the bundled file) was refused by the shared font collection and silently replaced by the default font; each face now has
+its own collection (`TextShaperTests`). The disclosure triangle is painted as a shape, so no system fallback font changes
+the height of a `summary` line; its pixels are compared only by `inline.list.disclosure`.
+
+**CI evidence** (commit `345fdb4`, both workflows green): ci https://github.com/adam1442/kweb/actions/runs/52394649349
+(build and tests on Ubuntu and Windows), conformance https://github.com/adam1442/kweb/actions/runs/52394649206 (capture
+determinism, kweb runs, known-gaps gate and matrix verification on Ubuntu and Windows).
 
 **Harness:** the Chromium capture rebuilds the layout tree after web fonts load and writes `font-metrics-chromium.txt`
 (diagnostic, never compared). No expected value or tolerance was edited by hand.
