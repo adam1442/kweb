@@ -387,7 +387,7 @@ Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, pro
 
 ### Verified
 
-- `Kweb.Style.Tests`: 352/352 locally (Release, warnings as errors). CI run for the pushed commit is recorded under "CI" below.
+- `Kweb.Style.Tests`: 355/355 locally (Release, warnings as errors). CI run for the pushed commit is recorded under "CI" below.
 - **Against Chromium 161.0.8219.4** (CI `chromium-captures`, `ChromiumReferenceTests`): 7 style cases, 3 547 computed values; 11 differ and are listed in `tests/Kweb.Style.Tests/chromium/known-differences.txt` (3: `ex` without real font metrics; 8: float32 precision of `color-mix()` in `oklab`/`lab`). All other values are identical, including every colour (other than those two mixes) and cascade row.
 - Test counts: about 220 value/serialization rows (colour 47, math 46, units 23, property values 27, shorthands 67, substitution 22), 33 cascade rows, 47 WPT `css/css-cascade` layer cases (`layer-basic`, `layer-important`, `layer-vs-inline-style`, unmodified at `afc9541`), shorthand expand/serialize/parse property test (1 600 inputs), calc simplification property test (2 000 expressions x 3 samples), fuzz (12 000 declarations).
 - Spec examples: the rows above are written after the behaviour described in the specifications; examples were **not** copied one by one from the spec texts.
@@ -417,3 +417,4 @@ Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, pro
 
 - Commit `e63aa89` (all code of this prompt): `ci` https://github.com/adam1442/kweb/actions/runs/52244880002 success (Ubuntu and Windows, including `Kweb.Style.Tests` and the registry regeneration check) and `conformance` https://github.com/adam1442/kweb/actions/runs/52244880030 success (Chromium capture and determinism).
 - One Matrix test fixture was isolated from the new style cases (they also link `css:display`); its assertions are unchanged.
+- Run https://github.com/adam1442/kweb/actions/runs/52245247412 (`9a7aa30`) failed on Windows only: the recursive grammar matcher hit the stack guard on a 100-layer `box-shadow` (non-deterministic; the previous run passed). Fixed in the following commit by matching long values on a 16 MB-stack thread, with a 1 000-item test run from a 256 KB thread.

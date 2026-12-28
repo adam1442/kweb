@@ -20,6 +20,21 @@ public class RobustnessTests
         Assert.Empty(e.Diagnostics);
     }
 
+    // Behaves the same on a small caller stack (Windows threads are smaller than Linux ones).
+    [Theory]
+    [InlineData("box-shadow", "1px 1px red", ", ")]
+    [InlineData("grid-template-columns", "10px", " ")]
+    [InlineData("background-image", "none", ", ")]
+    public void Very_long_lists_do_not_depend_on_the_caller_stack(string property, string item, string separator)
+    {
+        string value = string.Join(separator, Enumerable.Repeat(item, 1000));
+        CssValue? parsed = null;
+        var thread = new Thread(() => parsed = ValueParser.Parse(PropertyRegistry.Find(property)!, Shorthands.Tokens(value)), 256 * 1024);
+        thread.Start();
+        thread.Join();
+        Assert.NotNull(parsed);
+    }
+
     // Random declarations built from fragments never throw, in any supported property.
     [Fact]
     public void Fuzzed_declarations_never_throw()

@@ -266,14 +266,14 @@ internal sealed class GrammarMatcher
 
     private readonly ImmutableArray<CssComponentValue> _tokens;
     private readonly List<(CssToken Token, LeafKind Kind)> _marks;
-    private int _budget;
+    private long _budget;
     private int _depth;
 
     private GrammarMatcher(ImmutableArray<CssComponentValue> tokens, List<(CssToken, LeafKind)> marks)
     {
         _tokens = tokens;
         _marks = marks;
-        _budget = 20000 + (200 * tokens.Length);
+        _budget = 20000 + (200L * tokens.Length);
     }
 
     public static ImmutableArray<CssComponentValue> Significant(ImmutableArray<CssComponentValue> v) =>
@@ -283,13 +283,33 @@ internal sealed class GrammarMatcher
     public static bool Matches(string syntax, ImmutableArray<CssComponentValue> value, List<(CssToken, LeafKind)> marks)
     {
         var m = new GrammarMatcher(Significant(value), marks);
-        return m.Match(GrammarParser.Parse(syntax), 0, double.NegativeInfinity, double.PositiveInfinity, end => end == m._tokens.Length);
+        GrammarNode root = GrammarParser.Parse(syntax);
+        bool Run() => m.Match(root, 0, double.NegativeInfinity, double.PositiveInfinity, end => end == m._tokens.Length);
+        if (Weight(value) <= ShortValue)
+        {
+            return Run();
+        }
+
+        // Continuations need stack in proportion to the list length, and default stacks differ by platform
+        // (Windows threads are small), so long values are matched on a thread with a known, large stack.
+        bool result = false;
+        var thread = new Thread(() => result = Run(), LongValueStack);
+        thread.Start();
+        thread.Join();
+        return result;
     }
+
+    private const int ShortValue = 24;
+    private const int LongValueStack = 16 * 1024 * 1024;
+
+    // Number of significant tokens including those inside functions.
+    private static int Weight(ImmutableArray<CssComponentValue> value) =>
+        value.Sum(x => x switch { CssFunction f => 1 + Weight(f.Value), CssToken { Kind: CssTokenKind.Whitespace } => 0, _ => 1 });
 
     private bool Match(GrammarNode n, int p, double low, double high, Func<int, bool> next)
     {
         // Continuations recurse once per list item, so the guard is the real stack, not a small constant.
-        if (--_budget < 0 || _depth > 4000 || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        if (--_budget < 0 || _depth > 40000 || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return false;
         }
