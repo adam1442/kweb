@@ -1,2 +1,137 @@
 # Cases where kweb does not yet match Chromium: "<case id> <reason>". tools/parity-gate.py fails on unlisted failures
 # and on listed cases that pass. Tolerances and expected data are never changed to shorten this list.
+lists.counter-style-rules inline content and text are not laid out; prompt 10
+lists.counter-styles inline content and text are not laid out; prompt 10
+lists.counters inline content and text are not laid out; prompt 10
+lists.generated-content inline content and text are not laid out; prompt 10
+lists.html-lists inline content and text are not laid out; prompt 10
+lists.markers inline content and text are not laid out; prompt 10
+paint.background.round-space fractional round/space tiles are resampled differently (measured 0.3 % pixels before the split, limit 0.2 %)
+paint.outline.focus-ring outline-style auto (focus ring) is not drawn
+selectors.input-types inline content and text are not laid out; prompt 10
+selectors.state-active inline content and text are not laid out; prompt 10
+selectors.state-click inline content and text are not laid out; prompt 10
+selectors.state-focus form control intrinsic size; prompt 16
+selectors.state-form inline content and text are not laid out; prompt 10
+selectors.state-hover inline content and text are not laid out; prompt 10
+selectors.state-target inline content and text are not laid out; prompt 10
+selectors.structural inline content and text are not laid out; prompt 10
+style.color color-mix() in lab differs by 0.001: Chromium converts in single precision
+style.math-units ex unit needs real font metrics (fallback 0.5em); prompt 10
+text.noto-sans.one-line inline content and text are not laid out; prompt 10
+text.noto-sans.wrapped inline content and text are not laid out; prompt 10
+ua.a inline content and text are not laid out; prompt 10
+ua.abbr inline content and text are not laid out; prompt 10
+ua.acronym inline content and text are not laid out; prompt 10
+ua.address inline content and text are not laid out; prompt 10
+ua.applet inline content and text are not laid out; prompt 10
+ua.article inline content and text are not laid out; prompt 10
+ua.aside inline content and text are not laid out; prompt 10
+ua.audio not yet matching: hasBox differs: True vs False (element needs text, form control or replaced content layout)
+ua.b inline content and text are not laid out; prompt 10
+ua.bdi inline content and text are not laid out; prompt 10
+ua.bdo inline content and text are not laid out; prompt 10
+ua.big inline content and text are not laid out; prompt 10
+ua.blink inline content and text are not laid out; prompt 10
+ua.blockquote inline content and text are not laid out; prompt 10
+ua.body inline content and text are not laid out; prompt 10
+ua.br inline content and text are not laid out; prompt 10
+ua.button inline content and text are not laid out; prompt 10
+ua.canvas inline content and text are not laid out; prompt 10
+ua.caption inline content and text are not laid out; prompt 10
+ua.center inline content and text are not laid out; prompt 10
+ua.cite inline content and text are not laid out; prompt 10
+ua.code inline content and text are not laid out; prompt 10
+ua.col table, flex or grid layout is not implemented (unsupported-display:table)
+ua.colgroup table, flex or grid layout is not implemented (unsupported-display:table)
+ua.data inline content and text are not laid out; prompt 10
+ua.dd inline content and text are not laid out; prompt 10
+ua.del inline content and text are not laid out; prompt 10
+ua.details not yet matching: rect.h: reference 18, candidate 0 (element needs text, form control or replaced content layout)
+ua.dfn inline content and text are not laid out; prompt 10
+ua.dialog inline content and text are not laid out; prompt 10
+ua.div inline content and text are not laid out; prompt 10
+ua.dt inline content and text are not laid out; prompt 10
+ua.em inline content and text are not laid out; prompt 10
+ua.fieldset computed padding serialisation: Chromium 5.6px, kweb 5.594px
+ua.figcaption inline content and text are not laid out; prompt 10
+ua.font inline content and text are not laid out; prompt 10
+ua.footer inline content and text are not laid out; prompt 10
+ua.form inline content and text are not laid out; prompt 10
+ua.frame not yet matching: rect.h: reference 300, candidate 0 (element needs text, form control or replaced content layout)
+ua.frameset not yet matching: rect.h: reference 300, candidate 0 (element needs text, form control or replaced content layout)
+ua.h1 inline content and text are not laid out; prompt 10
+ua.h2 inline content and text are not laid out; prompt 10
+ua.h3 inline content and text are not laid out; prompt 10
+ua.h4 inline content and text are not laid out; prompt 10
+ua.h5 inline content and text are not laid out; prompt 10
+ua.h6 inline content and text are not laid out; prompt 10
+ua.header inline content and text are not laid out; prompt 10
+ua.hgroup inline content and text are not laid out; prompt 10
+ua.hr 1px gray inset border of hr: Chromium paints rgb(154)/rgb(238), kweb rgb(44)/rgb(212) (768 pixels, 0.64 %); source of the Chromium colours not found
+ua.html inline content and text are not laid out; prompt 10
+ua.i inline content and text are not laid out; prompt 10
+ua.iframe inline content and text are not laid out; prompt 10
+ua.img inline content and text are not laid out; prompt 10
+ua.input inline content and text are not laid out; prompt 10
+ua.ins inline content and text are not laid out; prompt 10
+ua.isindex inline content and text are not laid out; prompt 10
+ua.kbd inline content and text are not laid out; prompt 10
+ua.keygen not yet matching: hasBox differs: True vs False (element needs text, form control or replaced content layout)
+ua.label inline content and text are not laid out; prompt 10
+ua.legend inline content and text are not laid out; prompt 10
+ua.li inline content and text are not laid out; prompt 10
+ua.listing not yet matching: rect.y: reference 13, candidate 16 (element needs text, form control or replaced content layout)
+ua.main inline content and text are not laid out; prompt 10
+ua.map not yet matching: hasBox differs: True vs False (element needs text, form control or replaced content layout)
+ua.mark inline content and text are not laid out; prompt 10
+ua.marquee inline content and text are not laid out; prompt 10
+ua.menuitem inline content and text are not laid out; prompt 10
+ua.meter inline content and text are not laid out; prompt 10
+ua.multicol inline content and text are not laid out; prompt 10
+ua.nav inline content and text are not laid out; prompt 10
+ua.nextid inline content and text are not laid out; prompt 10
+ua.nobr inline content and text are not laid out; prompt 10
+ua.object inline content and text are not laid out; prompt 10
+ua.output inline content and text are not laid out; prompt 10
+ua.p inline content and text are not laid out; prompt 10
+ua.picture inline content and text are not laid out; prompt 10
+ua.plaintext inline content and text are not laid out; prompt 10
+ua.pre inline content and text are not laid out; prompt 10
+ua.progress inline content and text are not laid out; prompt 10
+ua.q inline content and text are not laid out; prompt 10
+ua.rb inline content and text are not laid out; prompt 10
+ua.rt inline content and text are not laid out; prompt 10
+ua.rtc inline content and text are not laid out; prompt 10
+ua.ruby not yet matching: hasBox differs: True vs False (element needs text, form control or replaced content layout)
+ua.s inline content and text are not laid out; prompt 10
+ua.samp inline content and text are not laid out; prompt 10
+ua.search inline content and text are not laid out; prompt 10
+ua.section inline content and text are not laid out; prompt 10
+ua.select inline content and text are not laid out; prompt 10
+ua.selectedcontent inline content and text are not laid out; prompt 10
+ua.slot inline content and text are not laid out; prompt 10
+ua.small inline content and text are not laid out; prompt 10
+ua.source inline content and text are not laid out; prompt 10
+ua.spacer not yet matching: hasBox differs: True vs False (element needs text, form control or replaced content layout)
+ua.span inline content and text are not laid out; prompt 10
+ua.strike inline content and text are not laid out; prompt 10
+ua.strong inline content and text are not laid out; prompt 10
+ua.sub inline content and text are not laid out; prompt 10
+ua.summary inline content and text are not laid out; prompt 10
+ua.sup inline content and text are not laid out; prompt 10
+ua.table table, flex or grid layout is not implemented (unsupported-display:table)
+ua.tbody table, flex or grid layout is not implemented (unsupported-display:table)
+ua.td inline content and text are not laid out; prompt 10
+ua.textarea inline content and text are not laid out; prompt 10
+ua.tfoot table, flex or grid layout is not implemented (unsupported-display:table)
+ua.th inline content and text are not laid out; prompt 10
+ua.thead table, flex or grid layout is not implemented (unsupported-display:table)
+ua.time inline content and text are not laid out; prompt 10
+ua.tr table, flex or grid layout is not implemented (unsupported-display:table)
+ua.track inline content and text are not laid out; prompt 10
+ua.tt inline content and text are not laid out; prompt 10
+ua.u inline content and text are not laid out; prompt 10
+ua.var inline content and text are not laid out; prompt 10
+ua.video inline content and text are not laid out; prompt 10
+ua.xmp not yet matching: rect.y: reference 13, candidate 16 (element needs text, form control or replaced content layout)

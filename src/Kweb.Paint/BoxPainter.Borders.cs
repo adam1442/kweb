@@ -96,7 +96,9 @@ internal sealed partial class BoxPainter
 
     private void DashedRing(RRectD outer, RRectD inner, Edge edge)
     {
-        RRectD centre = outer.Inset(edge.Width / 2, edge.Width / 2, edge.Width / 2, edge.Width / 2);
+        // Blink's centre outsets are whole (CSS) pixels.
+        float half = MathF.Floor(edge.Width / scale / 2) * scale;
+        RRectD centre = outer.Inset(half, half, half, half);
         // Blink passes an int path length; the DPR 2 reference shows it is measured in CSS px.
         float length = MathF.Floor(Perimeter(centre) / scale) * scale;
         (float dash, float gap, bool round) = DashPattern(edge.Style, edge.Width, length, closed: true);
@@ -109,20 +111,14 @@ internal sealed partial class BoxPainter
         Add(new RestoreItem());
     }
 
+    // The length Skia measures for the rounded path, as Blink's Path::length does.
     private static float Perimeter(RRectD shape)
     {
-        float length = 2 * (shape.Rect.Width + shape.Rect.Height);
-        foreach (Corner c in (Corner[])[shape.TopLeft, shape.TopRight, shape.BottomRight, shape.BottomLeft])
-        {
-            // Ramanujan's approximation of a quarter ellipse replaces two straight legs.
-            float a = c.X, b = c.Y;
-            if (a > 0 && b > 0)
-            {
-                length += (MathF.PI * ((3 * (a + b)) - MathF.Sqrt(((3 * a) + b) * (a + (3 * b)))) / 4) - a - b;
-            }
-        }
-
-        return length;
+        using var rounded = SkiaRasterizer.Round(shape);
+        using var path = new SkiaSharp.SKPath();
+        path.AddRoundRect(rounded, SkiaSharp.SKPathDirection.Clockwise, 0);
+        using var measure = new SkiaSharp.SKPathMeasure(path, false);
+        return measure.Length;
     }
 
     private static (float Dash, float Gap, bool Round) DashPattern(string style, float width, float length, bool closed)

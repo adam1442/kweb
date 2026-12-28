@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>paint.background.round-space</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "paint.background.round-space",
+  "title": "Repeat modes round and space with fractional tiles",
+  "kind": "paint",
+  "features": [
+    "css:background-repeat#round",
+    "css:background-repeat#space"
+  ],
+  "probes": [
+    "[data-p]"
+  ],
+  "styles": [
+    "background-repeat",
+    "background-size"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 240,
+    "h": 100,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html, body { margin: 0; padding: 0; }
+.s { float: left; width: 70px; height: 50px; margin: 8px 0 0 8px; border: 6px solid rgba(0,0,0,.3); padding: 6px; background-image: linear-gradient(to right, red, blue); }
+</style>
+</head>
+<body>
+<div data-p class="s" style="background-size:25px 20px;background-repeat:round"></div>
+<div data-p class="s" style="background-size:25px 20px;background-repeat:space"></div>
+</body>
+</html>

@@ -25,7 +25,7 @@ public static class SkiaRasterizer
 
     private static SKRect Rect(RectD r) => new(r.X, r.Y, r.Right, r.Bottom);
 
-    private static SKRoundRect Round(RRectD shape)
+    internal static SKRoundRect Round(RRectD shape)
     {
         var result = new SKRoundRect();
         result.SetRectRadii(
