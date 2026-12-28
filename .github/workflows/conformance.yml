@@ -78,6 +78,11 @@ jobs:
           python3 tools/extract-chromium-styles.py artifacts/run-a/chromium ua. selectors. conditional. lists.
           changes="$(git status --porcelain tests/conformance/expected-chromium)"
           if [ -n "$changes" ]; then echo "$changes"; git diff tests/conformance/expected-chromium | head -100; exit 1; fi
+      - name: checked-in Chromium layout expectations equal this capture
+        run: |
+          python3 tools/extract-chromium-layout.py artifacts/run-a/chromium
+          changes="$(git status --porcelain tests/conformance/expected-layout)"
+          if [ -n "$changes" ]; then echo "$changes"; git diff tests/conformance/expected-layout | head -c 4000; exit 1; fi
       - name: summary
         run: |
           {
@@ -120,7 +125,8 @@ jobs:
           if-no-files-found: ignore
 
   kweb-layout-dumps:
-    # Block layout dumps of the layout-block cases must satisfy the result schema. Comparing them with Chromium starts with painting.
+    # Block layout dumps of the layout-block cases must satisfy the result schema and (in the unit tests) match the
+    # checked-in Chromium geometry. The full comparer with screenshots starts with painting.
     needs: validate-cases
     runs-on: ubuntu-latest
     steps:

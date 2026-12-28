@@ -5,7 +5,7 @@ using Kweb.Style;
 namespace Kweb.Layout.Boxes;
 
 /// <summary>Builds the box tree from the DOM and computed styles (css-display-3, CSS 2.1 9.2).</summary>
-internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? replaced, List<string> diagnostics)
+internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, List<string> diagnostics)
 {
     // Blink's HTML tree builder limits element nesting to 512; this also bounds layout recursion.
     private const int MaxDepth = 512;
@@ -18,7 +18,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? 
             return null;
         }
 
-        var style = LayoutStyle.From(computed);
+        var style = LayoutStyle.From(computed, options.ScrollbarWidth);
         if (style.Display == "none")
         {
             return null;
@@ -75,7 +75,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? 
             return;
         }
 
-        var style = LayoutStyle.From(computed);
+        var style = LayoutStyle.From(computed, options.ScrollbarWidth);
         if (style.Display == "none")
         {
             return;
@@ -103,7 +103,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? 
         style = Blockify(style);
         if (isReplaced)
         {
-            result.Add(new LayoutBox(BoxKind.Replaced, style, element) { NaturalSize = replaced?.GetNaturalSize(element) ?? DefaultSize(element) });
+            result.Add(new LayoutBox(BoxKind.Replaced, style, element) { NaturalSize = options.ReplacedSizes?.GetNaturalSize(element) ?? DefaultSize(element) });
             return;
         }
 
@@ -161,7 +161,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, IReplacedSizeProvider? 
             return;
         }
 
-        var style = LayoutStyle.From(generated.Style);
+        var style = LayoutStyle.From(generated.Style, options.ScrollbarWidth);
         if (style.Display == "none")
         {
             return;

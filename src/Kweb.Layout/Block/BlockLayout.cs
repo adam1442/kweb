@@ -4,7 +4,7 @@ using Kweb.Layout.Boxes;
 namespace Kweb.Layout.Block;
 
 /// <summary>Block formatting contexts (CSS 2.1 9.4.1, 9.5, 10).</summary>
-internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagnostics)
+internal sealed class BlockLayout(List<string> diagnostics)
 {
     /// <summary>Position of the box being laid out inside its block formatting context.</summary>
     private readonly record struct BfcPosition(ExclusionSpace Exclusions, LayoutUnit X, LayoutUnit Y);
@@ -53,7 +53,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
     /// Collects the margins adjoining the top of <paramref name="box"/>: its own, and through first children those of
     /// descendants. The walk stops where clearance will separate them (CSS 2.1 9.5.2).
     /// </summary>
-    private static MarginStrut StartMargins(LayoutBox box, MarginStrut strut, LayoutUnit cbWidth, ExclusionSpace exclusions, LayoutUnit baseY, ClearSides floatsSeen)
+    private static MarginStrut StartMargins(LayoutBox box, MarginStrut strut, LayoutUnit cbWidth, ExclusionSpace exclusions, LayoutUnit baseY, ClearSides floatsSeen, ref bool separated)
     {
         strut = strut.Append(box.Style.MarginTop.ResolveOrZero(cbWidth));
         BoxStrut padding = Sizing.Padding(box, cbWidth);
@@ -84,12 +84,13 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                 LayoutUnit hypothetical = baseY + strut.Append(child.Style.MarginTop.ResolveOrZero(inner)).Sum;
                 if ((child.Style.Clear & floatsSeen) != 0 || exclusions.ClearBottom(child.Style.Clear) > hypothetical)
                 {
+                    separated = true;
                     break;
                 }
             }
 
-            strut = StartMargins(child, strut, inner, exclusions, baseY, floatsSeen);
-            if (!CollapsesThrough(child))
+            strut = StartMargins(child, strut, inner, exclusions, baseY, floatsSeen, ref separated);
+            if (separated || !CollapsesThrough(child))
             {
                 break;
             }
@@ -127,10 +128,10 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
         if (box.Kind == BoxKind.Replaced)
         {
             LayoutSize size = Sizing.Replaced(box, space, s.Border + padding);
-            return new LayoutResult(Create(box, size, padding, [], LayoutUnit.Zero, LayoutUnit.Zero, new LayoutRect(s.Border.Left, s.Border.Top, size.Width - s.Border.Horizontal, size.Height - s.Border.Vertical), null), default);
+            return new LayoutResult(Create(box, size, padding, [], LayoutUnit.Zero, LayoutUnit.Zero, new LayoutRect(s.Border.Left, s.Border.Top, size.Width - s.Border.Horizontal, size.Height - s.Border.Vertical), null), default, false);
         }
 
-        LayoutUnit bar = s.NoScrollbar ? LayoutUnit.Zero : scrollbarWidth;
+        LayoutUnit bar = s.ScrollbarWidth;
         bool vertical = s.OverflowY == OverflowMode.Scroll;
         bool horizontal = s.OverflowX == OverflowMode.Scroll;
         while (true)
@@ -162,10 +163,11 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
         LayoutUnit contentTop = s.Border.Top + padding.Top;
         LayoutUnit contentLeft = s.Border.Left + padding.Left;
 
+        BoxStrut sizingEdges = s.Border + padding;
         LayoutUnit marginSum = Sizing.Margins(box, space.ContainingWidth).Vertical;
-        LayoutUnit? specified = Sizing.BlockValue(box, s.Height, space.ContainingHeight, marginSum, edges.Vertical);
-        LayoutUnit? ratio = specified is null && s.AspectRatio is > 0 ? Sizing.HeightFromRatio(s, width, edges) : null;
-        LayoutUnit? definite = (specified ?? ratio) is { } h ? Sizing.ClampHeight(box, h, space.ContainingHeight, edges.Vertical, null) : null;
+        LayoutUnit? specified = Sizing.BlockValue(box, s.Height, space.ContainingHeight, marginSum, sizingEdges.Vertical);
+        LayoutUnit? ratio = specified is null && s.AspectRatio is > 0 ? Sizing.HeightFromRatio(s, width, sizingEdges) : null;
+        LayoutUnit? definite = (specified ?? ratio) is { } h ? LayoutUnit.Max(Sizing.ClampHeight(box, h, space.ContainingHeight, sizingEdges.Vertical, null), edges.Vertical) : null;
         var childSpace = new ConstraintSpace(contentWidth, definite is { } d ? (d - edges.Vertical).ClampNegativeToZero() : null);
 
         var children = new List<Fragment>(box.Children.Count);
@@ -173,6 +175,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
         var pending = default(MarginStrut);
         bool atStart = StartCollapses(box, padding);
         bool endBlocked = false;
+        bool hasClearance = false;
         LayoutUnit endContent = contentTop;
 
         if (box.ChildrenAreInline)
@@ -210,7 +213,8 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
 
                 bool through = CollapsesThrough(child);
                 BoxStrut margins = Sizing.Margins(child, contentWidth);
-                MarginStrut start = StartMargins(child, default, contentWidth, bfc.Exclusions, bfc.Y + position, ClearSides.None);
+                bool separated = false;
+                MarginStrut start = StartMargins(child, default, contentWidth, bfc.Exclusions, bfc.Y + position, ClearSides.None, ref separated);
                 LayoutUnit top = atStart ? cursor : cursor + pending.Union(start).Sum;
                 bool cleared = false;
                 if (child.Style.Clear != ClearSides.None)
@@ -225,7 +229,8 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
 
                 (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace, bfc, contentLeft, top, margins, s.Rtl);
                 children.Add(fragment);
-                if (through)
+                // A box with clearance inside it is not collapsed through: its top and bottom margins no longer adjoin.
+                if (through && !result.HasClearance)
                 {
                     MarginStrut all = ThroughMargins(child, default, contentWidth);
                     if (cleared)
@@ -235,6 +240,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                         pending = all;
                         atStart = false;
                         endBlocked = true;
+                        hasClearance = true;
                     }
                     else if (!atStart)
                     {
@@ -247,6 +253,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                 {
                     cursor = borderTop + fragment.Rect.Height;
                     pending = result.EndMargin;
+                    hasClearance |= cleared || result.HasClearance;
                     atStart = false;
                     endBlocked = false;
                     endContent = cursor + margins.Bottom;
@@ -287,7 +294,7 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
         var size = new LayoutSize(width, height);
         LayoutRect overflow = Overflow(box, size, padding, barWidth, barHeight, children, endContent);
         LayoutUnit? baseline = children.Select(c => c.Baseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).FirstOrDefault(b => b is not null);
-        return new LayoutResult(Create(box, size, padding, [.. children], barWidth, barHeight, overflow, baseline), own);
+        return new LayoutResult(Create(box, size, padding, [.. children], barWidth, barHeight, overflow, baseline), own, hasClearance);
     }
 
     private static LayoutRect Overflow(LayoutBox box, LayoutSize size, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, List<Fragment> children, LayoutUnit endContent)
@@ -438,14 +445,13 @@ internal sealed class BlockLayout(LayoutUnit scrollbarWidth, List<string> diagno
                 }
             }
 
-            // Beside floats, the used value of an auto margin reaches the containing block edge (csswg-drafts#9174).
-            if (beside)
-            {
-                marginLeft = autoLeft ? x - contentLeft : marginLeft;
-                marginRight = autoRight ? cb - (x - contentLeft) - width : marginRight;
-            }
-
-            var used = new BoxStrut(margins.Top, marginRight, margins.Bottom, marginLeft);
+            // Chromium reports the specified value of an over-constrained margin; an auto margin reaches the containing
+            // block edge, also when floats narrow the space (csswg-drafts#9174).
+            var used = new BoxStrut(
+                margins.Top,
+                autoRight ? cb - (x - contentLeft) - width : margins.Right,
+                margins.Bottom,
+                autoLeft ? x - contentLeft : margins.Left);
             return (result.Fragment.MoveTo(x, top, used), result, top);
         }
     }

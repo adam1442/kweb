@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using Kweb.Dom;
 using Kweb.Layout.Block;
 using Kweb.Layout.Boxes;
@@ -11,8 +12,11 @@ namespace Kweb.Layout;
 /// <summary>Configuration of a <see cref="LayoutEngine"/>.</summary>
 public sealed record LayoutOptions
 {
-    /// <summary>Thickness of classic scrollbars in px; 0 models overlay scrollbars.</summary>
-    public int ScrollbarWidth { get; init; } = LayoutEngine.DefaultScrollbarWidth;
+    /// <summary>
+    /// Thickness of classic scrollbars in px. The default 0 models overlay scrollbars, which is what the headless Chromium
+    /// used as conformance reference does (ADR-0026).
+    /// </summary>
+    public int ScrollbarWidth { get; init; }
 
     /// <summary>Natural sizes of replaced elements.</summary>
     public IReplacedSizeProvider? ReplacedSizes { get; init; }
@@ -57,8 +61,7 @@ public sealed class LayoutTree
 /// <summary>Turns a styled document into a fragment tree.</summary>
 public sealed class LayoutEngine(LayoutOptions? options = null)
 {
-    /// <summary>Default classic scrollbar thickness.</summary>
-    public const int DefaultScrollbarWidth = 15;
+    private const int InlineStackDepth = 64;
 
     private readonly LayoutOptions _options = options ?? new LayoutOptions();
     private readonly ConditionalWeakTable<Document, StyleEngine> _engines = [];
@@ -85,8 +88,57 @@ public sealed class LayoutEngine(LayoutOptions? options = null)
             }
         }
 
+        return Depth(document) <= InlineStackDepth ? Run(document, viewport, styles) : OnLargeStack(() => Run(document, viewport, styles));
+    }
+
+    private static int Depth(Document document)
+    {
+        int deepest = 0;
+        var stack = new Stack<(Node Node, int Depth)>();
+        stack.Push((document, 0));
+        while (stack.Count > 0 && deepest <= InlineStackDepth)
+        {
+            (Node node, int depth) = stack.Pop();
+            deepest = Math.Max(deepest, depth);
+            for (Node? child = node.FirstChild; child is not null; child = child.NextSibling)
+            {
+                stack.Push((child, depth + 1));
+            }
+        }
+
+        return deepest;
+    }
+
+    /// <summary>Box building and layout recurse per tree level; deep trees get a thread whose stack is large enough.</summary>
+    private static LayoutTree OnLargeStack(Func<LayoutTree> work)
+    {
+        LayoutTree? result = null;
+        ExceptionDispatchInfo? failure = null;
+        var thread = new Thread(
+            () =>
+            {
+#pragma warning disable CA1031 // The exception is rethrown on the calling thread.
+                try
+                {
+                    result = work();
+                }
+                catch (Exception e)
+                {
+                    failure = ExceptionDispatchInfo.Capture(e);
+                }
+#pragma warning restore CA1031
+            },
+            16 * 1024 * 1024);
+        thread.Start();
+        thread.Join();
+        failure?.Throw();
+        return result!;
+    }
+
+    private LayoutTree Run(Document document, Viewport viewport, StyleEngine styles)
+    {
         var diagnostics = new List<string>();
-        LayoutBox? root = new BoxTreeBuilder(styles, _options.ReplacedSizes, diagnostics).Build(document);
+        LayoutBox? root = new BoxTreeBuilder(styles, _options, diagnostics).Build(document);
         var full = new LayoutSize(LayoutUnit.FromInt(viewport.Width), LayoutUnit.FromInt(viewport.Height));
         if (root is null)
         {
@@ -105,7 +157,7 @@ public sealed class LayoutEngine(LayoutOptions? options = null)
         source.Style = source.Style with { OverflowX = OverflowMode.Visible, OverflowY = OverflowMode.Visible };
 
         var bar = LayoutUnit.FromInt(_options.ScrollbarWidth);
-        var block = new BlockLayout(bar, diagnostics);
+        var block = new BlockLayout(diagnostics);
         bool vertical = y == OverflowMode.Scroll, horizontal = x == OverflowMode.Scroll;
         while (true)
         {

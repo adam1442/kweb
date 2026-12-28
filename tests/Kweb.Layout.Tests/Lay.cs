@@ -13,6 +13,14 @@ internal sealed class Lay
         Geometry = new ElementGeometry(Tree);
     }
 
+    public Lay(int scrollbarWidth, string html)
+    {
+        Document = Parse(html);
+        Engine = new LayoutEngine(new LayoutOptions { ScrollbarWidth = scrollbarWidth });
+        Tree = Engine.Layout(Document, new Viewport(800, 600));
+        Geometry = new ElementGeometry(Tree);
+    }
+
     public Document Document { get; }
 
     public LayoutEngine Engine { get; }

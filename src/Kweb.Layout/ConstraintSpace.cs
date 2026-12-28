@@ -27,4 +27,5 @@ public readonly record struct MarginStrut(LayoutUnit Positive, LayoutUnit Negati
 /// <summary>The output of laying out a box.</summary>
 /// <param name="Fragment">The fragment, positioned at the origin.</param>
 /// <param name="EndMargin">The margins adjoining the bottom of the box.</param>
-public sealed record LayoutResult(Fragment Fragment, MarginStrut EndMargin);
+/// <param name="HasClearance">Whether clearance separated margins of in-flow descendants.</param>
+public sealed record LayoutResult(Fragment Fragment, MarginStrut EndMargin, bool HasClearance);

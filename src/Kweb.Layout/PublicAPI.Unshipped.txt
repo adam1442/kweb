@@ -138,13 +138,15 @@ Kweb.Layout.LayoutRect.Y.get -> Kweb.Layout.LayoutUnit
 Kweb.Layout.LayoutRect.Y.init -> void
 Kweb.Layout.LayoutResult
 Kweb.Layout.LayoutResult.<Clone>$() -> Kweb.Layout.LayoutResult!
-Kweb.Layout.LayoutResult.Deconstruct(out Kweb.Layout.Fragment! Fragment, out Kweb.Layout.MarginStrut EndMargin) -> void
+Kweb.Layout.LayoutResult.Deconstruct(out Kweb.Layout.Fragment! Fragment, out Kweb.Layout.MarginStrut EndMargin, out bool HasClearance) -> void
 Kweb.Layout.LayoutResult.EndMargin.get -> Kweb.Layout.MarginStrut
 Kweb.Layout.LayoutResult.EndMargin.init -> void
 Kweb.Layout.LayoutResult.Equals(Kweb.Layout.LayoutResult? other) -> bool
 Kweb.Layout.LayoutResult.Fragment.get -> Kweb.Layout.Fragment!
 Kweb.Layout.LayoutResult.Fragment.init -> void
-Kweb.Layout.LayoutResult.LayoutResult(Kweb.Layout.Fragment! Fragment, Kweb.Layout.MarginStrut EndMargin) -> void
+Kweb.Layout.LayoutResult.HasClearance.get -> bool
+Kweb.Layout.LayoutResult.HasClearance.init -> void
+Kweb.Layout.LayoutResult.LayoutResult(Kweb.Layout.Fragment! Fragment, Kweb.Layout.MarginStrut EndMargin, bool HasClearance) -> void
 Kweb.Layout.LayoutSize
 Kweb.Layout.LayoutSize.Deconstruct(out Kweb.Layout.LayoutUnit Width, out Kweb.Layout.LayoutUnit Height) -> void
 Kweb.Layout.LayoutSize.Equals(Kweb.Layout.LayoutSize other) -> bool
@@ -231,7 +233,6 @@ Kweb.Layout.Viewport.Viewport() -> void
 Kweb.Layout.Viewport.Viewport(int Width, int Height) -> void
 Kweb.Layout.Viewport.Width.get -> int
 Kweb.Layout.Viewport.Width.init -> void
-const Kweb.Layout.LayoutEngine.DefaultScrollbarWidth = 15 -> int
 override Kweb.Layout.BoxStrut.GetHashCode() -> int
 override Kweb.Layout.ConstraintSpace.GetHashCode() -> int
 override Kweb.Layout.Dump.BoxMetrics.GetHashCode() -> int

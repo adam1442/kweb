@@ -74,7 +74,8 @@ internal sealed record LayoutStyle
 
     public OverflowMode OverflowY { get; init; }
 
-    public bool NoScrollbar { get; init; }
+    /// <summary>Space a scrollbar of this box takes; 0 for overlay or hidden scrollbars.</summary>
+    public LayoutUnit ScrollbarWidth { get; init; }
 
     /// <summary>Preferred aspect ratio (width / height).</summary>
     public double? AspectRatio { get; init; }
@@ -111,7 +112,7 @@ internal sealed record LayoutStyle
         PreservesNewlines = PreservesNewlines,
     };
 
-    public static LayoutStyle From(ComputedStyle s)
+    public static LayoutStyle From(ComputedStyle s, int scrollbarWidth)
     {
         string Text(string name) => s.GetPropertyValue(name);
         CssSize Size(string name) => CssSize.From(s.GetValue(name));
@@ -176,7 +177,7 @@ internal sealed record LayoutStyle
             BorderBox = Text("box-sizing") == "border-box",
             OverflowX = x,
             OverflowY = y,
-            NoScrollbar = Text("scrollbar-width") == "none",
+            ScrollbarWidth = Text("scrollbar-width") == "none" ? LayoutUnit.Zero : LayoutUnit.FromInt(scrollbarWidth),
             AspectRatio = ratio,
             AspectRatioAuto = ratioAuto,
             Rtl = rtl,

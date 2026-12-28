@@ -44,6 +44,7 @@ public class VerifyTests
         string root = Repo.Scratch();
         // The synthetic report below proves css:display with the layout cases only; other real cases that link it are left out.
         Directory.Delete(Path.Combine(root, "tests", "conformance", "cases", "style"), recursive: true);
+        Directory.Delete(Path.Combine(root, "tests", "conformance", "cases", "layout-block"), recursive: true);
         MatrixPaths paths = MatrixPaths.ForRoot(root);
         File.WriteAllText(paths.Behaviours, """{ "schema": 1, "behaviours": { "css:display": ["block", "none"] } }""");
         string report = Repo.WriteReport(

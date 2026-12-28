@@ -46,8 +46,9 @@ public sealed class EngineTests
     [Fact]
     public void Scrollbars_take_space_from_the_content_box()
     {
-        var lay = new Lay("<!doctype html><style>body{margin:0}#s{width:100px;height:50px;overflow:auto;padding:5px}</style><div id=s><div id=c style='height:80px'></div></div>");
+        var lay = new Lay(15, "<!doctype html><style>body{margin:0}#s{width:100px;height:50px;overflow:auto;padding:5px}</style><div id=s><div id=c style='height:80px'></div></div>");
         Assert.Equal("5 5 85 80", lay.Box("c"));
+        Assert.Equal("0 0 110 60", lay.Box("s"));
         Assert.Equal(95, lay.Geometry.Client(lay.Element("s")).Width);
         Assert.Equal(90, lay.Geometry.ScrollSizeRaw(lay.Element("s")).Height.Round());
     }
@@ -55,9 +56,9 @@ public sealed class EngineTests
     [Fact]
     public void A_tall_document_narrows_the_viewport_and_body_overflow_propagates()
     {
-        var tall = new Lay("<!doctype html><style>body{margin:0}</style><div id=a style='height:900px'></div>");
+        var tall = new Lay(15, "<!doctype html><style>body{margin:0}</style><div id=a style='height:900px'></div>");
         Assert.Equal("0 0 785 900", tall.Box("a"));
-        var hidden = new Lay("<!doctype html><style>body{margin:0;overflow:hidden}</style><div id=a style='height:900px'></div>");
+        var hidden = new Lay(15, "<!doctype html><style>body{margin:0;overflow:hidden}</style><div id=a style='height:900px'></div>");
         Assert.Equal("0 0 800 900", hidden.Box("a"));
     }
 

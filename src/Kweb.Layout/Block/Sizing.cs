@@ -258,9 +258,9 @@ internal static class Sizing
     {
         LayoutStyle s = child.Style;
         BoxStrut bp = s.Border + Padding(child, null);
-        if (s.OverflowY == OverflowMode.Scroll && !s.NoScrollbar)
+        if (s.OverflowY == OverflowMode.Scroll)
         {
-            bp += new BoxStrut(LayoutUnit.Zero, LayoutUnit.FromInt(LayoutEngine.DefaultScrollbarWidth), LayoutUnit.Zero, LayoutUnit.Zero);
+            bp += new BoxStrut(LayoutUnit.Zero, s.ScrollbarWidth, LayoutUnit.Zero, LayoutUnit.Zero);
         }
 
         LayoutUnit sides = bp.Horizontal;
