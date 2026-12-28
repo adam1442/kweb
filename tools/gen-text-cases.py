@@ -111,8 +111,8 @@ I("box_line-height", para("x <span style='line-height:60px'>tall</span> y<br>nex
 VA = "span { background: #def; }"
 for v in ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom", "6px", "-6px", "50%"]:
     name = v.replace("%", "pc").replace("-6px", "minus").replace("text-", "text")
-    I(f"valign_{name}", para(f"Hgx <span style='vertical-align:{v};font-size:12px;line-height:18px'>aligned</span> <span style='font-size:28px;line-height:40px'>Big</span>", width=300), [f"css:vertical-align#{v}"], css=VA)
-    I(f"valign_box-{name}", para(f"Hgx <span id='b' style='display:inline-block;width:20px;height:14px;background:#c60;vertical-align:{v}'></span> <span style='font-size:28px;line-height:40px'>Big</span>", width=300), [f"css:vertical-align#{v}"], css=VA, probes=["#p", "#p span"])
+    I(f"valign_{name}", para(f"Hgx <span style='vertical-align:{v};font-size:12px;line-height:18px'>aligned</span> <span style='font-size:28px;line-height:40px'>Big</span>", width=300), [f"css:vertical-align#{'percentage' if '%' in v else 'length' if 'px' in v else v}"], css=VA)
+    I(f"valign_box-{name}", para(f"Hgx <span id='b' style='display:inline-block;width:20px;height:14px;background:#c60;vertical-align:{v}'></span> <span style='font-size:28px;line-height:40px'>Big</span>", width=300), [f"css:vertical-align#{'percentage' if '%' in v else 'length' if 'px' in v else v}"], css=VA, probes=["#p", "#p span"])
 I("sub-sup", para("H<sub>2</sub>O and x<sup>2</sup> done", width=300), ["html:sub", "html:sup"], probes=["#p", "#p sub", "#p sup"])
 # inline-block
 IB = ".b { display: inline-block; border: 1px solid #333; padding: 2px; }"

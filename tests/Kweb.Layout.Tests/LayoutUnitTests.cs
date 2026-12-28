@@ -1,5 +1,3 @@
-using Kweb.Layout.Text;
-
 namespace Kweb.Layout.Tests;
 
 public sealed class LayoutUnitTests
@@ -45,25 +43,4 @@ public sealed class LayoutUnitTests
     [InlineData(0.1, 0.0, 1)]
     public void Snapping_depends_on_the_position(double size, double at, int expected) =>
         Assert.Equal(expected, LayoutUnit.FromDouble(size).SnapSize(LayoutUnit.FromDouble(at)));
-
-    [Fact]
-    public void Fake_shaper_is_deterministic()
-    {
-        var shaper = new FakeTextShaper();
-        var font = new FontDescription("any", 16);
-        TextMetrics m = shaper.Measure("abcd", font);
-        Assert.Equal(LayoutUnit.FromInt(64), m.Advance);
-        Assert.Equal(m.Ascent + m.Descent, LayoutUnit.FromInt(16));
-        Assert.Equal(m, shaper.Measure("abcd", font));
-    }
-}
-
-/// <summary>Every character is a square of the font size, baseline at 0.8.</summary>
-internal sealed class FakeTextShaper : ITextShaper
-{
-    public TextMetrics Measure(ReadOnlySpan<char> text, FontDescription font)
-    {
-        var ascent = LayoutUnit.FromDouble(font.Size * 0.8);
-        return new TextMetrics(LayoutUnit.FromDouble(font.Size * text.Length), ascent, LayoutUnit.FromDouble(font.Size) - ascent);
-    }
 }

@@ -218,19 +218,18 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
             bool breakable = item.Kind == ItemKind.Text && style.Wrap && !char.IsLowSurrogate(item.Char)
                 && (style.OverflowWrap is "anywhere" or "break-word" || style.WordBreak == "break-word")
                 && CharUnicodeInfo.GetUnicodeCategory(item.Char) is not (UnicodeCategory.NonSpacingMark or UnicodeCategory.EnclosingMark);
+            double before = used;
             used += Width(item, used);
-            if (breakable && i > start && _items[i - 1].Kind == ItemKind.Text)
-            {
-                if (used > room + Epsilon && cut is not null)
-                {
-                    return cut;
-                }
 
+            // Keep the last opportunity whose head fits; with none, take the first one.
+            if (breakable && i > start && _items[i - 1].Kind == ItemKind.Text && (before <= room + Epsilon || cut is null))
+            {
                 cut = i;
-                if (used > room + Epsilon)
-                {
-                    return cut;
-                }
+            }
+
+            if (used > room + Epsilon && cut is not null)
+            {
+                return cut;
             }
         }
 
