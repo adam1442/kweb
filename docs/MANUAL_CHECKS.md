@@ -88,5 +88,7 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] Show a paragraph with `p::first-line { font-size: 24px; background: #fe8 }` in `KwebView` and resize it: the styled
       text must follow whatever is on line one.
 - [ ] Show `text-emphasis: filled sesame red` with `line-height: 2.5` and compare mark position and size with Chrome
-      (not covered by a pixel case).
+      (the pixel cases use `filled circle` only).
 - [ ] Show a closed and an open `details`: compare the triangle shape and size with Chrome.
+- [ ] In `KwebView`, show a `details` without `summary`: it reads "Details" in English only (Chrome localises the label).
+- [ ] Show `<center>` with a fixed-width block and a long list with `li::marker { font-size: 32px }` and resize.

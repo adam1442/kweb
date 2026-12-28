@@ -29,7 +29,11 @@ Font and metric choices are recorded in [ADR-0029](../decisions/0029-font-metric
   [ADR-0030](../decisions/0030-first-line-and-font-relative-units.md)).
 - `ex`, `ch`, `cap`, `ic` and `lh` from the metrics of the element's primary font (`StyleEngineOptions.FontMetrics`).
 - Disclosure markers of `summary` (0.66em wide, 0.4em end margin, as Blink); closed `details` hides its content.
-- `text-emphasis` (partial): the marks are painted, but the line box does not grow to make room for them.
+- `text-emphasis`: marks over or under, with room made in the line as Chromium does
+  ([ADR-0031](../decisions/0031-emphasis-space-and-block-alignment.md)).
+- `<center>` and `text-align: -webkit-left|center|right` also align block children.
+- A `details` element without a `summary` child shows a default "Details" line.
+- A list marker taller than its text pushes the content of the item down. Empty inline elements keep an empty box.
 - Painting: decorations (line, style, colour, thickness, underline offset and position, skip-ink), `text-shadow`,
   `-webkit-text-stroke`, synthetic bold and oblique.
 
@@ -56,4 +60,5 @@ Creating and changing a selection from user input is prompt 16.
 - `text-rendering` has no effect.
 - When two ancestors style the same first line, only the innermost `::first-line` applies (the specification layers both).
 - `text-wrap: balance` measures with the element's font even when `::first-line` changes it.
-- A `details` element without a `summary` child gets no default "Details" summary.
+- The hidden content of a closed `details` has no geometry (Chromium reports boxes for it).
+- Space left free by a preceding block is not used by emphasis marks of the next block.

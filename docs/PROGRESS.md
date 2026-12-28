@@ -396,8 +396,9 @@ against Chromium with the per-feature table in the step summary, matrix verified
 ## Prompt 10 — Inline formatting, text shaping, line breaking, text painting
 
 State: **partial**. Inline layout, shaping, line breaking, `::first-line`/`::first-letter` and text painting work and every
-`text.*` and `inline.*` case passes; the items under "Not done" remain. Three agents worked on it: the first wrote the core
-(WIP 1–5), the second fixed parity and CI (WIP 6–10), the third added what was still missing (WIP 11 onwards).
+`text.*` and `inline.*` case passes; the items under "Not done" remain. Four agents worked on it: the first wrote the core
+(WIP 1–5), the second fixed parity and CI (WIP 6–10), the third added what was still missing (WIP 11–13), the fourth
+closed in-scope gaps (WIP 14 onwards).
 
 **Implemented:** `src/Kweb.Layout/Inline`, `src/Kweb.Layout/Text` (UAX #14, Unicode 17.0.0), `src/Kweb.Avalonia/Text`,
 text painting in `src/Kweb.Paint`; see [inline layout and text](reference/text.md). Added by the third session:
@@ -405,30 +406,36 @@ text painting in `src/Kweb.Paint`; see [inline layout and text](reference/text.m
 disclosure markers and hidden content of closed `details`, `text-emphasis` painting (and the properties enabled in the
 registry generator), a Chromium font metrics diagnostic in the capture, 16 cases, unit tests.
 
-**Verified (local, Linux, against the Chromium captures of CI run 52389865590):** 396 cases, 352 pass, the other 44
-listed in `tests/conformance/known-gaps/kweb.txt`, no unlisted failure. `LineBreakTest.txt` 17.0.0 passes
-(`LineBreakerTests`). The eight test projects pass. No `TextBlock` or `TextLayout` is used for page text. CI: see below.
+**Fourth session:** `br` scroll size; empty box of an inline without a line box; default "Details" summary;
+`<center>` / `text-align: -webkit-*` block alignment; `text-emphasis` now makes room in the line; tall list markers push
+content down; 13 cases and unit tests.
+
+**Verified (CI captures and report of commit WIP 18, Linux):** 409 cases, 372 pass, the other 37 are listed in
+`tests/conformance/known-gaps/kweb.txt`, no unlisted failure. `LineBreakTest.txt` 17.0.0 passes
+(`LineBreakerTests`). Support matrix regenerated from that report. No `TextBlock` or `TextLayout` is used for page
+text. CI: see below.
 
 **Not done:**
 - `initial-letter`, `text-wrap: pretty` (behaves as `wrap`), `hyphens: auto`, `text-emphasis-skip`, `text-orientation`,
   vertical text.
-- `text-emphasis` does not enlarge the line box and has no pixel case: partial.
+- `text-emphasis`: space left by a preceding block is not reused, floats on a moved line do not move.
 - Nested `::first-line` rules on one line are not layered; `text-wrap: balance` ignores the first-line font.
 - `font-size-adjust` with `from-font` or `ic-height`.
 - css-text-3 white-space examples: `text.white-space.spec-*` cases and `InlineTests` cover the processing rules; they are
   not a transcription of every example of the specification.
-- Decoration pixels: covered only by the existing cases (wavy and skip-ink have one each).
+- Decoration pixels: each line, style, thickness and underline position has at least one case, not every combination.
 - Not verified: Windows text against a Windows Chromium, DPR other than the cases use, system font fallback.
 
-**Known gaps outside this prompt:** form controls (prompt 16), tables, positioning (prompt 13), ruby, `-webkit-center`,
-default summary of `details` without `summary`, two list cases (`lists.counter-styles` needs fallback fonts,
-`lists.markers` string/image marker width), `br` scroll height.
+**Known gaps outside this prompt:** form controls (prompt 16), tables, positioning (prompt 13), ruby,
+two list cases (`lists.counter-styles` and
+`lists.markers` need system fallback fonts, prompt 18).
 
-**Known divergences:** `::first-letter` inherits from the block, not from an inline wrapping the letter. Two Blink
+**Known divergences:** the content of a closed `details` has no geometry (Chromium reports boxes for it);
+`::first-letter` inherits from the block, not from an inline wrapping the letter. Two Blink
 behaviours were copied from measurements, not from a specification: an inline gets its own box when a child inline uses
 another font, and the first-letter widens the containing inline's first client rectangle.
 
-**Decisions:** ADR-0029 (the prompt's number 0022 was taken), ADR-0030.
+**Decisions:** ADR-0029 (the prompt's number 0022 was taken), ADR-0030, ADR-0031.
 
 **Next:** prompt 16 builds selection input on `PositionAt`, `RectsForRange` and `BuildWithHighlights`; prompt 18 adds bidi
 reordering on the per-UTF-16 item list in `InlineItems`, `@font-face` loading and fallback fonts.

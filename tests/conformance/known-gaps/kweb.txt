@@ -1,7 +1,7 @@
 # Cases where kweb does not yet match Chromium: "<case id> <reason>". tools/parity-gate.py fails on unlisted failures
 # and on listed cases that pass. Tolerances and expected data are never changed to shorten this list.
 lists.counter-styles some predefined counter styles need glyphs outside the bundled fonts (system fallback, prompt 18)
-lists.markers marker width for string/image markers differs from Blink
+lists.markers non-Latin and CJK marker glyphs need system fallback fonts, which change line heights (prompt 18)
 paint.background.round-space fractional `space` tile edges differ by about half a pixel from Chromium (measured 420 of 24000 pixels, 1.75 %, limit 0.2 %)
 paint.outline.focus-ring outline-style auto (focus ring) is not drawn
 selectors.input-types form control intrinsic size and baseline; prompt 16
