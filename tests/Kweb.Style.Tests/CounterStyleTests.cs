@@ -41,6 +41,18 @@ public class CounterStyleTests
     [InlineData("nonexistent-style", 3, "3")]
     public void Predefined_styles(string style, long value, string expected) => Assert.Equal(expected, Set.Format(style, value));
 
+    // The examples of CSS Counter Styles 3, section 7.2, and the Chinese rows of the table in section 7.1.
+    [Theory]
+    [InlineData("ethiopic-numeric", 100, "\u137B")]
+    [InlineData("ethiopic-numeric", 78010092, "\u1378\u1370\u137B\u1369\u137C\u137A\u136A")]
+    [InlineData("ethiopic-numeric", 780100000092, "\u1378\u1370\u137B\u1369\u137C\u137C\u137A\u136A")]
+    [InlineData("simp-chinese-informal", 11, "十一")]
+    [InlineData("simp-chinese-informal", 101, "一百零一")]
+    [InlineData("simp-chinese-formal", 6001, "陆仟零壹")]
+    [InlineData("trad-chinese-informal", -2, "負二")]
+    [InlineData("trad-chinese-formal", 99, "玖拾玖")]
+    public void Algorithmic_styles_follow_the_specification(string style, long value, string expected) => Assert.Equal(expected, Set.Format(style, value));
+
     [Fact]
     public void Markers_use_prefix_and_suffix()
     {

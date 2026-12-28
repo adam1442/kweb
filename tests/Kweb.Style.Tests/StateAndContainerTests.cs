@@ -46,6 +46,26 @@ public class StateAndContainerTests
         Assert.Equal("rgb(0, 128, 0)", new StyleEngine(d).GetResolvedValue(d.QuerySelector("p")!, "color"));
     }
 
+    // The state of one radio button decides :indeterminate on the other buttons of its group.
+    [Fact]
+    public void Checking_one_radio_updates_indeterminate_on_the_rest_of_the_group()
+    {
+        Document d = Parse("<style>input:indeterminate + p { color: red }</style><form><div><input type=radio name=g><p></p></div><div><span><input type=radio name=g id=second></span></div></form>");
+        var engine = new StyleEngine(d);
+        Element p = d.QuerySelector("p")!;
+        Element second = d.QuerySelector("#second")!;
+        Assert.Equal("rgb(255, 0, 0)", engine.GetResolvedValue(p, "color"));
+        second.SetChecked(true);
+        Assert.Equal("rgb(0, 0, 0)", engine.GetResolvedValue(p, "color"));
+        second.SetChecked(false);
+        Assert.Equal("rgb(255, 0, 0)", engine.GetResolvedValue(p, "color"));
+        second.SetAttribute("checked", "");
+        second.SetChecked(true);
+        Assert.Equal("rgb(0, 0, 0)", engine.GetResolvedValue(p, "color"));
+        second.SetAttribute("name", "other");
+        Assert.Equal("rgb(255, 0, 0)", engine.GetResolvedValue(p, "color"));
+    }
+
     private const string OracleSheet = """
         body { counter-reset: c }
         p { counter-increment: c }

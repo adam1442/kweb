@@ -55,3 +55,11 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] **Font-relative units.** When the text stack exists, check `ex ch cap ic lh` against Chromium with the bundled fonts (today: fixed fallback ratios).
 - [ ] **Windows.** Chromium values are captured on Linux only.
 - [ ] **Performance.** Run `dotnet run -c Release --project bench/Kweb.Style.Bench` on developer hardware and compare with `docs/PERF.md`.
+
+## UA style sheet, states, counters, conditional rules (prompt 07)
+
+- [ ] **Look of the UA defaults.** When painting exists (prompt 09/10), open a page with headings, lists, tables, form controls, `hr`, `fieldset` and `dialog` in Chrome and in kweb side by side; spacing, markers and control borders should look the same.
+- [ ] **Host environment.** With the Avalonia host (prompt 09): switch the OS theme, reduced-motion and high-contrast settings, change DPI and resize the window; `@media` styled content must follow.
+- [ ] **Pointer and keyboard states.** With the input pipeline (prompt 16): `:hover`/`:active` on ancestors, `:focus-visible` after Tab but not after a mouse click, `:target` after following a fragment link.
+- [ ] **RTL lists.** Compare `<ol dir="rtl">` with `persian` and `arabic-indic` markers and a `<details dir="rtl">` disclosure triangle with Chrome (the RTL triangle is not implemented).
+- [ ] **Windows.** Chromium expectations were captured on Linux only; repeat `capture.mjs` on Windows and compare the `ua.*` results (default fonts and font sizes may differ).

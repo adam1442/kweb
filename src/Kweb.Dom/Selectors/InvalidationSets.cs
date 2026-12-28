@@ -11,6 +11,7 @@ public sealed class InvalidationSets
     private readonly Dictionary<string, HashSet<Path>> _paths = new(StringComparer.Ordinal);
     private bool _usesHas;
     private bool _usesDirection;
+    private bool _usesIndeterminate;
 
     // A step from the changed element towards the subjects that may be affected.
     private enum Move
@@ -103,7 +104,7 @@ public sealed class InvalidationSets
     {
         ArgumentNullException.ThrowIfNull(parent);
         var result = new HashSet<Element>();
-        if (_usesHas || _usesDirection || parent is not Element element)
+        if (_usesHas || _usesDirection || _usesIndeterminate || parent is not Element element)
         {
             AddSubtree(parent.RootNode, result);
             return result;
@@ -126,9 +127,9 @@ public sealed class InvalidationSets
         switch (mutation)
         {
             case { Kind: DomMutationKind.Attributes, Target: Element e, AttributeName: { } name }:
-                return ForAttribute(e, name, mutation.OldValue);
+                return WithRadioGroup(e, ForAttribute(e, name, mutation.OldValue));
             case { Kind: DomMutationKind.State, Target: Element e }:
-                return ForState(e, e.State ^ mutation.OldState);
+                return WithRadioGroup(e, ForState(e, e.State ^ mutation.OldState));
             case { Kind: DomMutationKind.ChildList }:
                 var set = new HashSet<Element>(ForChildList(mutation.Target));
                 if (mutation.AddedNode is { } added)
@@ -142,6 +143,19 @@ public sealed class InvalidationSets
             default:
                 return new HashSet<Element>();
         }
+    }
+
+    // :indeterminate on a radio button depends on the other buttons of its group, wherever they are in the tree (conservative).
+    private IReadOnlySet<Element> WithRadioGroup(Element changed, IReadOnlySet<Element> affected)
+    {
+        if (!_usesIndeterminate || !changed.IsHtml || changed.LocalName != "input")
+        {
+            return affected;
+        }
+
+        var all = new HashSet<Element>(affected);
+        AddSubtree(changed.RootNode, all);
+        return all;
     }
 
     private static void AddSubtree(Node root, HashSet<Element> set)
@@ -346,6 +360,7 @@ public sealed class InvalidationSets
                 own = ["a:open"];
                 break;
             case PseudoKind.Indeterminate:
+                _usesIndeterminate = true;
                 own = ["a:value", StateKey(ElementState.Indeterminate)];
                 break;
             default:

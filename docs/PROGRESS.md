@@ -57,8 +57,47 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 02 — Conformance harness: Chromium capture, comparer, matrix tool
 
-- State: `not-started`
-- Depends on: 01
+- State: `done` (harness, comparer, matrix tool and CI proven; kweb-side runner and any promotion of statuses belong to later prompts, see "Not done")
+
+### Implemented
+
+- Case/result formats: `tests/conformance/schema/{case,result}.schema.json`, [reference](reference/conformance-format.md); 12 seed cases under `tests/conformance/cases/` (block explicit/auto size, three margin-collapsing situations, box-sizing with padding+border, background colours, border styles, Noto Sans one line and wrapped, `display:none`, em/rem/%/vw units).
+- `tests/conformance/chromium/`: `capture.mjs` (Playwright 1.66.1 pinned + lockfile, deterministic flags, loopback server, font/two-frame wait, animation freeze, JSON + PNG), `extract.mjs` (in-page extraction incl. per-line text fragments), `validate.mjs` (schema validation of cases and results).
+- `tools/fetch-fonts.sh` (+ `--check`), fonts and OFL files in `tests/conformance/fonts/` pinned by SHA-256; `THIRD_PARTY_NOTICES.md` updated.
+- `src/Kweb.Conformance.Compare`: tolerance policy (SPEC §4, ADR-required loosening), style normaliser, box/clientRects/scroll/text comparer, own YIQ + anti-aliasing-aware pixel comparer, `report.json`, `report.html`, step-summary markdown, expected-failure handling, strict mode, exit codes.
+- `tools/matrix` (`Kweb.Matrix`): `import-webref` (snapshot of `@webref/css` 8.8.4 / `@webref/elements` 2.9.2, MIT), `compute`, `render`, `verify`; `docs/support-matrix/features.json` with 1201 rows (142 HTML elements, 842 properties, 108 pseudo-classes, 49 pseudo-elements, 5 combinators, 55 at-rules), generated Markdown tables, `behaviours.json` (empty on purpose).
+- `.github/workflows/conformance.yml` (`validate-cases`, `chromium-capture`, `determinism`, `matrix-verify`); `ci.yml` runs the two new test projects.
+- Docs: [guide](guide/conformance.md), [reference](reference/conformance-format.md), [ADR-0019](decisions/0019-conformance-harness.md), support-matrix README.
+
+### Verified
+
+- Local (SDK 11.0.101): `dotnet build` with warnings as errors for Compare, Matrix and both test projects; `Kweb.Conformance.Compare.Tests` 42/42 and `Kweb.Matrix.Tests` 26/26 passed (synthetic PNG pairs: identical, 1 px shift, AA-only, colour change, channel-delta edge; box delta exactly at tolerance; statuses from fabricated reports; hand-edited `supported` rejected; unexpected pass is an error).
+- Local (sandbox, Chrome Headless Shell 161.0.8219.4 from Playwright 1.66.1 after installing system libraries with `apt`): capture of all 12 cases twice, `validate.mjs` on both result sets (0 invalid), comparer `--strict` run-a vs run-b: 12/12 pass; screenshot of the wrapped text case inspected (Noto Sans, 4 lines). This is a local check, not the CI proof.
+- `node validate.mjs`: 12 cases valid; `tools/fetch-fonts.sh --check`: 8 files match; `tools/check_doc_links.py`: 0 broken links.
+- CI, commit `6368508`: `ci` run https://github.com/adam1442/kweb/actions/runs/52153928483 — success (ubuntu and windows build-test incl. the two new test projects, secret-scan, docs-check); `conformance` run https://github.com/adam1442/kweb/actions/runs/52153928471 — success: `validate-cases`, `chromium-capture` (12 cases twice), `determinism` (strict run-a vs run-b, exit 0), `matrix-verify`.
+- A first push (`6f3f413`) failed `build-test (windows-latest)` only: `System.Text.Json` indented output used `\r\n` on Windows so `verify` reported features.json as not byte-identical. Fixed by setting `NewLine = "\n"` (commit `6368508`).
+
+### Not done / not verified
+
+- No kweb run exists (prompt 09): the matrix is entirely `not-supported`; nothing was promoted. Compare has never seen a kweb result.
+- Determinism is proven on one machine only; cross-machine pixel identity is not claimed.
+- The YIQ weights and anti-aliasing rules were written from memory of the publications and not re-fetched in this session (consistency test only); listed in MANUAL_CHECKS.
+- `behaviours.json` is empty: no feature can become `supported` until feature prompts document behaviours.
+- Cases for SVG/MathML elements, DOM events and value keywords are not in the matrix inventory yet; units have no matrix rows (`css-unit:*` ids are accepted in cases but ignored).
+- DPR 2 cases, bidi/vertical text fragments and WPT import are not implemented.
+
+### Known divergences / traps
+
+- `html:` rows only come from `html.json` and `html-ruby-extensions.json`; 7 elements carry tier `not-supported-v1` from `priority.json`.
+- Properties missing from `priority.json` default to tier P3 (`tierBasis` says so).
+
+### Decisions
+
+ADR-0019 (capture flags, comparer algorithm, fonts, webref snapshot, status rules, feature id prefixes).
+
+### Next prompt prerequisites
+
+Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, producing result files in the same format with `engine.name = "kweb"`; then `compute`/`verify` with its `report.json`. Feature prompts add cases plus behaviour lists.
 
 ## Prompt 03 — Kweb.Syntax: error-tolerant HTML5 tokenizer and tree builder
 
@@ -196,8 +235,50 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 ## Prompt 06 — Kweb.Style: property registry, values, cascade, computed style
 
-- State: `not-started`
+- State: `partial` — every scope item has a working implementation; the gaps are listed below.
 - Depends on: 04, 05
+
+### Implemented (`src/Kweb.Style/`, `tools/gen-properties/`)
+
+- Generated registry of 842 properties and 602 type grammars from `@webref/css` 8.8.4; 262 names marked supported; CI regenerates and diffs it.
+- Grammar-driven value validation, typed values, CSS Color 4 / `color-mix()` / relative colours, math functions, units.
+- Shorthand expansion (box, border, radius, background, font, flex, grid family, place, list, transition, animation, columns, white-space, logical) and serialization.
+- Cascade (origins, importance, style attribute, `@layer`, specificity, order, nesting, `@supports`, `all`, `revert`, `revert-layer`), custom properties, `env()`, `@property`, inheritance, computed adjustments, interned `ComputedStyle`, incremental `Recalc`, resolved values with `IUsedValueProvider`, CSSOM minimum.
+- Usage: `docs/reference/css-values.md`; decisions: ADR-0024.
+
+### Verified
+
+- `Kweb.Style.Tests`: 355/355 locally (Release, warnings as errors). CI run for the pushed commit is recorded under "CI" below.
+- **Against Chromium 161.0.8219.4** (CI `chromium-captures`, `ChromiumReferenceTests`): 7 style cases, 3 547 computed values; 11 differ and are listed in `tests/Kweb.Style.Tests/chromium/known-differences.txt` (3: `ex` without real font metrics; 8: float32 precision of `color-mix()` in `oklab`/`lab`). All other values are identical, including every colour (other than those two mixes) and cascade row.
+- Test counts: about 220 value/serialization rows (colour 47, math 46, units 23, property values 27, shorthands 67, substitution 22), 33 cascade rows, 47 WPT `css/css-cascade` layer cases (`layer-basic`, `layer-important`, `layer-vs-inline-style`, unmodified at `afc9541`), shorthand expand/serialize/parse property test (1 600 inputs), calc simplification property test (2 000 expressions x 3 samples), fuzz (12 000 declarations).
+- Spec examples: the rows above are written after the behaviour described in the specifications; examples were **not** copied one by one from the spec texts.
+- Performance: see `docs/PERF.md`.
+
+### Not done / not verified
+
+- **Support matrix: everything stays `not-supported`.** The style cases are registered in `tests/conformance/cases/style/` and captured in Chromium, but the kweb-side runner that computes statuses arrives in prompt 09. The unit test comparison above is evidence, not a matrix status.
+- `@media` (07), UA style sheet and pseudo-element styles (07), `@import`, `@scope`, `@container`, `@starting-style`, animations/transitions (15), used values (08+).
+- Typed arithmetic (`10px / 2px`), `calc-size()`, `attr()`, `if()`, CSS custom functions, `image-set()`/`cross-fade()` typing (kept as generic functions), system font keywords in `font`, `font-variant` shorthand, `container` shorthand serialization.
+- Serialization of some shorthands returns "" (`background`, `grid`, `grid-template`, `border-block*`, `border-inline*` as a whole, `container`); their longhands are complete.
+- `element.style` keeps shorthands as written instead of Chromium's longhand-based `cssText`; specified values in `style` are not normalised.
+- Nested `&` two or more levels deep relies on `RuleIndex` parent handling and is not tested; `@media`/`@layer` inside style rules have no dedicated tests.
+- `light-dark()` always takes the light branch; system colours are light-scheme values, mostly not verified.
+- `color-mix()` depending on `currentcolor` is resolved at computed-value time (Chromium may keep the function); not captured.
+- `rem` inside the root element's own `font-size` and `lh` cycles have no dedicated tests. Container units use `StyleEngineOptions`, not real containers.
+- Invalidation recalculates the whole subtree of an element whose style changed.
+- Resolved values are compared with Chromium only for elements without boxes (`display: none` probes).
+
+### Next prompt's prerequisites
+
+- Prompt 07: add the UA sheet with `engine.Add(text, CssOrigin.UserAgent)` (today every element is `display: inline`), supply `StyleEngineOptions.MediaEvaluator`, and compute pseudo-element styles (`RuleMatch.PseudoElement` is currently skipped in `StyleEngine.Cascade`). `StyleEngine.Recalc` collects `<style>` elements but not `<link>`.
+- Prompt 08: implement `IUsedValueProvider` and an `IFontMetrics`.
+- New supported properties: edit `tools/gen-properties/supported.txt` and re-run the generator.
+
+### CI
+
+- Commit `e63aa89` (all code of this prompt): `ci` https://github.com/adam1442/kweb/actions/runs/52244880002 success (Ubuntu and Windows, including `Kweb.Style.Tests` and the registry regeneration check) and `conformance` https://github.com/adam1442/kweb/actions/runs/52244880030 success (Chromium capture and determinism).
+- One Matrix test fixture was isolated from the new style cases (they also link `css:display`); its assertions are unchanged.
+- Run https://github.com/adam1442/kweb/actions/runs/52245247412 (`9a7aa30`) failed on Windows only: the recursive grammar matcher hit the stack guard on a 100-layer `box-shadow` (non-deterministic; the previous run passed). Fixed in the following commit by matching long values on a 16 MB-stack thread, with a 1 000-item test run from a 256 KB thread.
 
 ## Prompt 07 — UA stylesheet, pseudo-classes/elements, counters, media/supports/container queries
 
@@ -327,94 +408,3 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 ## Audit (prompt 99) — Reusable audit: verify PROGRESS.md against reality, finish partials, refresh support matrix
 
 - State: `not-started`
-
-## Prompt 02 — Conformance harness: Chromium capture, comparer, matrix tool
-
-- State: `done` (harness, comparer, matrix tool and CI proven; kweb-side runner and any promotion of statuses belong to later prompts, see "Not done")
-
-### Implemented
-
-- Case/result formats: `tests/conformance/schema/{case,result}.schema.json`, [reference](reference/conformance-format.md); 12 seed cases under `tests/conformance/cases/` (block explicit/auto size, three margin-collapsing situations, box-sizing with padding+border, background colours, border styles, Noto Sans one line and wrapped, `display:none`, em/rem/%/vw units).
-- `tests/conformance/chromium/`: `capture.mjs` (Playwright 1.66.1 pinned + lockfile, deterministic flags, loopback server, font/two-frame wait, animation freeze, JSON + PNG), `extract.mjs` (in-page extraction incl. per-line text fragments), `validate.mjs` (schema validation of cases and results).
-- `tools/fetch-fonts.sh` (+ `--check`), fonts and OFL files in `tests/conformance/fonts/` pinned by SHA-256; `THIRD_PARTY_NOTICES.md` updated.
-- `src/Kweb.Conformance.Compare`: tolerance policy (SPEC §4, ADR-required loosening), style normaliser, box/clientRects/scroll/text comparer, own YIQ + anti-aliasing-aware pixel comparer, `report.json`, `report.html`, step-summary markdown, expected-failure handling, strict mode, exit codes.
-- `tools/matrix` (`Kweb.Matrix`): `import-webref` (snapshot of `@webref/css` 8.8.4 / `@webref/elements` 2.9.2, MIT), `compute`, `render`, `verify`; `docs/support-matrix/features.json` with 1201 rows (142 HTML elements, 842 properties, 108 pseudo-classes, 49 pseudo-elements, 5 combinators, 55 at-rules), generated Markdown tables, `behaviours.json` (empty on purpose).
-- `.github/workflows/conformance.yml` (`validate-cases`, `chromium-capture`, `determinism`, `matrix-verify`); `ci.yml` runs the two new test projects.
-- Docs: [guide](guide/conformance.md), [reference](reference/conformance-format.md), [ADR-0019](decisions/0019-conformance-harness.md), support-matrix README.
-
-### Verified
-
-- Local (SDK 11.0.101): `dotnet build` with warnings as errors for Compare, Matrix and both test projects; `Kweb.Conformance.Compare.Tests` 42/42 and `Kweb.Matrix.Tests` 26/26 passed (synthetic PNG pairs: identical, 1 px shift, AA-only, colour change, channel-delta edge; box delta exactly at tolerance; statuses from fabricated reports; hand-edited `supported` rejected; unexpected pass is an error).
-- Local (sandbox, Chrome Headless Shell 161.0.8219.4 from Playwright 1.66.1 after installing system libraries with `apt`): capture of all 12 cases twice, `validate.mjs` on both result sets (0 invalid), comparer `--strict` run-a vs run-b: 12/12 pass; screenshot of the wrapped text case inspected (Noto Sans, 4 lines). This is a local check, not the CI proof.
-- `node validate.mjs`: 12 cases valid; `tools/fetch-fonts.sh --check`: 8 files match; `tools/check_doc_links.py`: 0 broken links.
-- CI, commit `6368508`: `ci` run https://github.com/adam1442/kweb/actions/runs/52153928483 — success (ubuntu and windows build-test incl. the two new test projects, secret-scan, docs-check); `conformance` run https://github.com/adam1442/kweb/actions/runs/52153928471 — success: `validate-cases`, `chromium-capture` (12 cases twice), `determinism` (strict run-a vs run-b, exit 0), `matrix-verify`.
-- A first push (`6f3f413`) failed `build-test (windows-latest)` only: `System.Text.Json` indented output used `\r\n` on Windows so `verify` reported features.json as not byte-identical. Fixed by setting `NewLine = "\n"` (commit `6368508`).
-
-### Not done / not verified
-
-- No kweb run exists (prompt 09): the matrix is entirely `not-supported`; nothing was promoted. Compare has never seen a kweb result.
-- Determinism is proven on one machine only; cross-machine pixel identity is not claimed.
-- The YIQ weights and anti-aliasing rules were written from memory of the publications and not re-fetched in this session (consistency test only); listed in MANUAL_CHECKS.
-- `behaviours.json` is empty: no feature can become `supported` until feature prompts document behaviours.
-- Cases for SVG/MathML elements, DOM events and value keywords are not in the matrix inventory yet; units have no matrix rows (`css-unit:*` ids are accepted in cases but ignored).
-- DPR 2 cases, bidi/vertical text fragments and WPT import are not implemented.
-
-### Known divergences / traps
-
-- `html:` rows only come from `html.json` and `html-ruby-extensions.json`; 7 elements carry tier `not-supported-v1` from `priority.json`.
-- Properties missing from `priority.json` default to tier P3 (`tierBasis` says so).
-
-### Decisions
-
-ADR-0019 (capture flags, comparer algorithm, fonts, webref snapshot, status rules, feature id prefixes).
-
-### Next prompt prerequisites
-
-Prompt 09 adds the `kweb-run` job described at the top of `conformance.yml`, producing result files in the same format with `engine.name = "kweb"`; then `compute`/`verify` with its `report.json`. Feature prompts add cases plus behaviour lists.
-
-## Prompt 06 — Kweb.Style: property registry, values, cascade, computed style
-
-- State: `partial` — every scope item has a working implementation; the gaps are listed below.
-- Depends on: 04, 05
-
-### Implemented (`src/Kweb.Style/`, `tools/gen-properties/`)
-
-- Generated registry of 842 properties and 602 type grammars from `@webref/css` 8.8.4; 262 names marked supported; CI regenerates and diffs it.
-- Grammar-driven value validation, typed values, CSS Color 4 / `color-mix()` / relative colours, math functions, units.
-- Shorthand expansion (box, border, radius, background, font, flex, grid family, place, list, transition, animation, columns, white-space, logical) and serialization.
-- Cascade (origins, importance, style attribute, `@layer`, specificity, order, nesting, `@supports`, `all`, `revert`, `revert-layer`), custom properties, `env()`, `@property`, inheritance, computed adjustments, interned `ComputedStyle`, incremental `Recalc`, resolved values with `IUsedValueProvider`, CSSOM minimum.
-- Usage: `docs/reference/css-values.md`; decisions: ADR-0024.
-
-### Verified
-
-- `Kweb.Style.Tests`: 355/355 locally (Release, warnings as errors). CI run for the pushed commit is recorded under "CI" below.
-- **Against Chromium 161.0.8219.4** (CI `chromium-captures`, `ChromiumReferenceTests`): 7 style cases, 3 547 computed values; 11 differ and are listed in `tests/Kweb.Style.Tests/chromium/known-differences.txt` (3: `ex` without real font metrics; 8: float32 precision of `color-mix()` in `oklab`/`lab`). All other values are identical, including every colour (other than those two mixes) and cascade row.
-- Test counts: about 220 value/serialization rows (colour 47, math 46, units 23, property values 27, shorthands 67, substitution 22), 33 cascade rows, 47 WPT `css/css-cascade` layer cases (`layer-basic`, `layer-important`, `layer-vs-inline-style`, unmodified at `afc9541`), shorthand expand/serialize/parse property test (1 600 inputs), calc simplification property test (2 000 expressions x 3 samples), fuzz (12 000 declarations).
-- Spec examples: the rows above are written after the behaviour described in the specifications; examples were **not** copied one by one from the spec texts.
-- Performance: see `docs/PERF.md`.
-
-### Not done / not verified
-
-- **Support matrix: everything stays `not-supported`.** The style cases are registered in `tests/conformance/cases/style/` and captured in Chromium, but the kweb-side runner that computes statuses arrives in prompt 09. The unit test comparison above is evidence, not a matrix status.
-- `@media` (07), UA style sheet and pseudo-element styles (07), `@import`, `@scope`, `@container`, `@starting-style`, animations/transitions (15), used values (08+).
-- Typed arithmetic (`10px / 2px`), `calc-size()`, `attr()`, `if()`, CSS custom functions, `image-set()`/`cross-fade()` typing (kept as generic functions), system font keywords in `font`, `font-variant` shorthand, `container` shorthand serialization.
-- Serialization of some shorthands returns "" (`background`, `grid`, `grid-template`, `border-block*`, `border-inline*` as a whole, `container`); their longhands are complete.
-- `element.style` keeps shorthands as written instead of Chromium's longhand-based `cssText`; specified values in `style` are not normalised.
-- Nested `&` two or more levels deep relies on `RuleIndex` parent handling and is not tested; `@media`/`@layer` inside style rules have no dedicated tests.
-- `light-dark()` always takes the light branch; system colours are light-scheme values, mostly not verified.
-- `color-mix()` depending on `currentcolor` is resolved at computed-value time (Chromium may keep the function); not captured.
-- `rem` inside the root element's own `font-size` and `lh` cycles have no dedicated tests. Container units use `StyleEngineOptions`, not real containers.
-- Invalidation recalculates the whole subtree of an element whose style changed.
-- Resolved values are compared with Chromium only for elements without boxes (`display: none` probes).
-
-### Next prompt's prerequisites
-
-- Prompt 07: add the UA sheet with `engine.Add(text, CssOrigin.UserAgent)` (today every element is `display: inline`), supply `StyleEngineOptions.MediaEvaluator`, and compute pseudo-element styles (`RuleMatch.PseudoElement` is currently skipped in `StyleEngine.Cascade`). `StyleEngine.Recalc` collects `<style>` elements but not `<link>`.
-- Prompt 08: implement `IUsedValueProvider` and an `IFontMetrics`.
-- New supported properties: edit `tools/gen-properties/supported.txt` and re-run the generator.
-
-### CI
-
-- Commit `e63aa89` (all code of this prompt): `ci` https://github.com/adam1442/kweb/actions/runs/52244880002 success (Ubuntu and Windows, including `Kweb.Style.Tests` and the registry regeneration check) and `conformance` https://github.com/adam1442/kweb/actions/runs/52244880030 success (Chromium capture and determinism).
-- One Matrix test fixture was isolated from the new style cases (they also link `css:display`); its assertions are unchanged.
-- Run https://github.com/adam1442/kweb/actions/runs/52245247412 (`9a7aa30`) failed on Windows only: the recursive grammar matcher hit the stack guard on a 100-layer `box-shadow` (non-deterministic; the previous run passed). Fixed in the following commit by matching long values on a 16 MB-stack thread, with a 1 000-item test run from a 256 KB thread.

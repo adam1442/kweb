@@ -56,3 +56,35 @@ copies from `css/css-cascade/` of https://github.com/web-platform-tests/wpt at c
 
 `src/Kweb.Style/Generated/PropertyRegistry.g.cs` is generated from the committed snapshot of @webref/css 8.8.4 (MIT, see
 `tools/matrix/snapshot/LICENSE-webref.txt`) by `tools/gen-properties`, with the overrides in `tools/gen-properties/overrides.json`.
+
+## User agent style sheet and predefined counter styles (prompt 07)
+
+`src/Kweb.Style/ua/html.css` is embedded in Kweb.Style and contains rules derived from the Rendering section of the WHATWG
+HTML Standard (https://html.spec.whatwg.org/multipage/rendering.html), modified to match Chromium's computed values.
+The standard is CC BY 4.0; portions incorporated into source code are under the BSD 3-Clause License:
+
+Copyright © WHATWG (Apple, Google, Mozilla, Microsoft). Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met: (1) redistributions of source code must retain
+the above copyright notice, this list of conditions and the following disclaimer; (2) redistributions in binary form must
+reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other
+materials provided with the distribution; (3) neither the name of the copyright holder nor the names of its contributors may
+be used to endorse or promote products derived from this software without specific prior written permission.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+OF THE POSSIBILITY OF SUCH DAMAGE.
+
+`src/Kweb.Style/ua/counter-styles.css` includes material copied from and derived from "CSS Counter Styles Level 3"
+(https://www.w3.org/TR/css-counter-styles-3/). Copyright © 2021 World Wide Web Consortium.
+https://www.w3.org/copyright/software-license-2023/. It was modified (armenian range, hebrew zero, square symbol,
+fallbacks, rules for the algorithmic styles). Licence text: permission to copy, modify and distribute this work, with or
+without modification, for any purpose and without fee or royalty is granted provided this notice, pre-existing notices and
+a notice of changes are included on all copies. THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS
+FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS,
+COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS. COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR
+CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT. The name and trademarks of copyright holders may
+NOT be used in advertising or publicity pertaining to the work without specific, written prior permission.

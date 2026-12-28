@@ -1,4 +1,6 @@
 /* kweb user agent style sheet.
+   Includes rules derived from the WHATWG HTML Standard; Copyright © WHATWG (Apple, Google, Mozilla, Microsoft),
+   BSD 3-Clause for portions incorporated into source code (THIRD_PARTY_NOTICES.md).
    Basis: WHATWG HTML Standard, section 15 "Rendering" (https://html.spec.whatwg.org/multipage/rendering.html),
    adjusted to Chromium's computed values. Differences and sources: docs/decisions/0025-ua-stylesheet-chromium-differences.md. */
 

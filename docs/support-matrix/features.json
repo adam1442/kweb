@@ -195,8 +195,10 @@
       "tierBasis": "priority.json at_rules_and_queries.tiers.P3",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "lists.counter-style-rules"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: lists.counter-style-rules; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -810,8 +812,10 @@
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.state-active"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-active; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -876,9 +880,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
-        "selectors.state-form"
+        "selectors.state-form",
+        "selectors.structural"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.state-form, selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -944,9 +949,10 @@
       "status": "not-supported",
       "tests": [
         "selectors.state-click",
-        "selectors.state-form"
+        "selectors.state-form",
+        "selectors.state-target"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.state-click, selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 0 passing in kweb runs; not run: selectors.state-click, selectors.state-form, selectors.state-target; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -999,8 +1005,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1012,8 +1020,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1040,8 +1050,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1081,8 +1093,10 @@
       "tierBasis": "priority.json selectors.tiers.P0",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1133,8 +1147,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1178,9 +1194,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
-        "selectors.state-focus"
+        "selectors.state-focus",
+        "selectors.state-target"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-focus; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.state-focus, selectors.state-target; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1218,8 +1235,10 @@
       "tierBasis": "priority.json selectors.tiers.P2",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1323,10 +1342,11 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "selectors.state-active",
         "selectors.state-click",
         "selectors.state-hover"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.state-click, selectors.state-hover; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 0 passing in kweb runs; not run: selectors.state-active, selectors.state-click, selectors.state-hover; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1351,8 +1371,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.state-target"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-target; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1403,8 +1425,10 @@
       "tierBasis": "priority.json selectors.tiers.P2",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1416,8 +1440,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1429,8 +1455,10 @@
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1455,8 +1483,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1482,9 +1512,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
-        "selectors.state-form"
+        "selectors.state-form",
+        "selectors.structural"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.state-form, selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1587,8 +1618,10 @@
       "tierBasis": "priority.json selectors.tiers.P0",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1613,8 +1646,10 @@
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1639,8 +1674,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1665,8 +1702,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1691,8 +1730,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1704,8 +1745,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1717,8 +1760,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1730,8 +1775,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1948,8 +1995,10 @@
       "tierBasis": "priority.json selectors.tiers.P0",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -1961,8 +2010,10 @@
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -2091,8 +2142,10 @@
       "tierBasis": "priority.json selectors.tiers.P3",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.state-target"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-target; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -2196,9 +2249,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
-        "selectors.state-form"
+        "selectors.state-form",
+        "selectors.structural"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.state-form, selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -2223,8 +2277,10 @@
       "tierBasis": "priority.json selectors.tiers.P2",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "selectors.structural"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: selectors.structural; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -2262,8 +2318,11 @@
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "lists.counters",
+        "lists.generated-content"
+      ],
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.counters, lists.generated-content; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -2288,8 +2347,13 @@
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "lists.counter-style-rules",
+        "lists.counter-styles",
+        "lists.counters",
+        "lists.generated-content"
+      ],
+      "notes": "4 linked case(s), 0 passing in kweb runs; not run: lists.counter-style-rules, lists.counter-styles, lists.counters, lists.generated-content; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -2535,8 +2599,11 @@
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "lists.counter-style-rules",
+        "lists.markers"
+      ],
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.counter-style-rules, lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -6737,10 +6804,11 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.generated-content",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; not run: style.computed, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 0 passing in kweb runs; not run: lists.generated-content, style.computed, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -7234,9 +7302,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.counters",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.counters, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -7249,10 +7318,11 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.counters",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; not run: style.computed, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 0 passing in kweb runs; not run: lists.counters, style.computed, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -7265,9 +7335,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.counters",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.counters, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -9434,9 +9505,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.html-lists",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.html-lists, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -9449,9 +9521,12 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.counter-styles",
+        "lists.html-lists",
+        "lists.markers",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 0 passing in kweb runs; not run: lists.counter-styles, lists.html-lists, lists.markers, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -11364,9 +11439,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.generated-content",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.generated-content, style.initial-values; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -14826,9 +14902,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "selectors.input-types",
         "ua.button"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.button; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.input-types, ua.button; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15247,8 +15324,10 @@
         "obsolete"
       ],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.frame"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.frame; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15262,8 +15341,10 @@
         "obsolete"
       ],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.frameset"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.frameset; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15486,9 +15567,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "selectors.input-types",
         "ua.input"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.input; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.input-types, ua.input; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15517,8 +15599,10 @@
         "obsolete"
       ],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.isindex"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.isindex; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15547,8 +15631,10 @@
         "obsolete"
       ],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.keygen"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.keygen; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15591,9 +15677,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.html-lists",
         "ua.li"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.li; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.html-lists, ua.li; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15684,8 +15771,10 @@
         "obsolete"
       ],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.marquee"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.marquee; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15793,8 +15882,10 @@
         "obsolete"
       ],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.nextid"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.nextid; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -15888,9 +15979,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.html-lists",
         "ua.ol"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.ol; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.html-lists, ua.ol; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -16213,9 +16305,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "selectors.input-types",
         "ua.select"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.select; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.input-types, ua.select; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -16272,8 +16365,10 @@
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.source"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.source; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -16472,9 +16567,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "selectors.input-types",
         "ua.textarea"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.textarea; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: selectors.input-types, ua.textarea; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -16576,8 +16672,10 @@
       "tierBasis": "priority.json html_elements.tiers.not-supported-v1",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "ua.track"
+      ],
+      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.track; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {
@@ -16622,9 +16720,10 @@
       "flags": [],
       "status": "not-supported",
       "tests": [
+        "lists.html-lists",
         "ua.ul"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; not run: ua.ul; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: lists.html-lists, ua.ul; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": null
     },
     {

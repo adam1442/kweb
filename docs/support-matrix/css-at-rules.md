@@ -26,7 +26,7 @@ Source: `@webref/css` at-rules.
 | [`css-at-rule:character-variant`](https://drafts.csswg.org/css-fonts-4/#at-ruledef-font-feature-values-character-variant) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:color-profile`](https://drafts.csswg.org/css-color-5/#at-ruledef-profile) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:contents`](https://drafts.csswg.org/css-mixins-1/#at-ruledef-contents) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
-| [`css-at-rule:counter-style`](https://drafts.csswg.org/css-counter-styles-3/#at-ruledef-counter-style) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
+| [`css-at-rule:counter-style`](https://drafts.csswg.org/css-counter-styles-3/#at-ruledef-counter-style) | P3 | not-supported | 1: `lists.counter-style-rules` |  | 1 linked case(s), 0 passing in kweb runs; not run: lists.counter-style-rules; no documented behaviour list in behaviours.json, so the feature cannot be supported yet |  |
 | [`css-at-rule:custom-media`](https://drafts.csswg.org/mediaqueries-5/#at-ruledef-custom-media) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:custom-selector`](https://drafts.csswg.org/css-extensions-1/#at-ruledef-custom-selector) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:else`](https://drafts.csswg.org/css-conditional-5/#at-ruledef-else) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
