@@ -1,0 +1,285 @@
+#nullable enable
+Kweb.Layout.BoxKind
+Kweb.Layout.BoxKind.Block = 0 -> Kweb.Layout.BoxKind
+Kweb.Layout.BoxKind.Inline = 1 -> Kweb.Layout.BoxKind
+Kweb.Layout.BoxKind.LineBreak = 4 -> Kweb.Layout.BoxKind
+Kweb.Layout.BoxKind.Replaced = 3 -> Kweb.Layout.BoxKind
+Kweb.Layout.BoxKind.Text = 2 -> Kweb.Layout.BoxKind
+Kweb.Layout.BoxKind.WordBreak = 5 -> Kweb.Layout.BoxKind
+Kweb.Layout.BoxStrut
+Kweb.Layout.BoxStrut.Bottom.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.BoxStrut.Bottom.init -> void
+Kweb.Layout.BoxStrut.BoxStrut() -> void
+Kweb.Layout.BoxStrut.BoxStrut(Kweb.Layout.LayoutUnit Top, Kweb.Layout.LayoutUnit Right, Kweb.Layout.LayoutUnit Bottom, Kweb.Layout.LayoutUnit Left) -> void
+Kweb.Layout.BoxStrut.Deconstruct(out Kweb.Layout.LayoutUnit Top, out Kweb.Layout.LayoutUnit Right, out Kweb.Layout.LayoutUnit Bottom, out Kweb.Layout.LayoutUnit Left) -> void
+Kweb.Layout.BoxStrut.Equals(Kweb.Layout.BoxStrut other) -> bool
+Kweb.Layout.BoxStrut.Horizontal.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.BoxStrut.Left.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.BoxStrut.Left.init -> void
+Kweb.Layout.BoxStrut.Right.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.BoxStrut.Right.init -> void
+Kweb.Layout.BoxStrut.Top.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.BoxStrut.Top.init -> void
+Kweb.Layout.BoxStrut.Vertical.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.BreakToken
+Kweb.Layout.ConstraintSpace
+Kweb.Layout.ConstraintSpace.ConstraintSpace() -> void
+Kweb.Layout.ConstraintSpace.ConstraintSpace(Kweb.Layout.LayoutUnit ContainingWidth, Kweb.Layout.LayoutUnit? ContainingHeight) -> void
+Kweb.Layout.ConstraintSpace.ContainingHeight.get -> Kweb.Layout.LayoutUnit?
+Kweb.Layout.ConstraintSpace.ContainingHeight.init -> void
+Kweb.Layout.ConstraintSpace.ContainingWidth.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.ConstraintSpace.ContainingWidth.init -> void
+Kweb.Layout.ConstraintSpace.Deconstruct(out Kweb.Layout.LayoutUnit ContainingWidth, out Kweb.Layout.LayoutUnit? ContainingHeight) -> void
+Kweb.Layout.ConstraintSpace.Equals(Kweb.Layout.ConstraintSpace other) -> bool
+Kweb.Layout.Fragment
+Kweb.Layout.Fragment.Baseline.get -> Kweb.Layout.LayoutUnit?
+Kweb.Layout.Fragment.Border.get -> Kweb.Layout.BoxStrut
+Kweb.Layout.Fragment.BreakToken.get -> Kweb.Layout.BreakToken?
+Kweb.Layout.Fragment.Children.get -> System.Collections.Immutable.ImmutableArray<Kweb.Layout.Fragment!>
+Kweb.Layout.Fragment.ContainsLayout.get -> bool
+Kweb.Layout.Fragment.ContainsPaint.get -> bool
+Kweb.Layout.Fragment.Describe() -> string!
+Kweb.Layout.Fragment.Element.get -> Kweb.Dom.Element?
+Kweb.Layout.Fragment.HorizontalScrollbarHeight.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.Fragment.InkOverflow.get -> Kweb.Layout.LayoutRect
+Kweb.Layout.Fragment.IsFormattingContextRoot.get -> bool
+Kweb.Layout.Fragment.IsScrollContainer.get -> bool
+Kweb.Layout.Fragment.Isolation.get -> bool
+Kweb.Layout.Fragment.Kind.get -> Kweb.Layout.BoxKind
+Kweb.Layout.Fragment.Margin.get -> Kweb.Layout.BoxStrut
+Kweb.Layout.Fragment.Padding.get -> Kweb.Layout.BoxStrut
+Kweb.Layout.Fragment.Pseudo.get -> Kweb.Style.PseudoElementKind?
+Kweb.Layout.Fragment.Rect.get -> Kweb.Layout.LayoutRect
+Kweb.Layout.Fragment.ScrollableOverflow.get -> Kweb.Layout.LayoutRect
+Kweb.Layout.Fragment.VerticalScrollbarWidth.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.IReplacedSizeProvider
+Kweb.Layout.IReplacedSizeProvider.GetNaturalSize(Kweb.Dom.Element! element) -> Kweb.Layout.ReplacedSize?
+Kweb.Layout.LayoutBox
+Kweb.Layout.LayoutBox.Children.get -> System.Collections.Generic.IReadOnlyList<Kweb.Layout.LayoutBox!>!
+Kweb.Layout.LayoutBox.ChildrenAreInline.get -> bool
+Kweb.Layout.LayoutBox.Element.get -> Kweb.Dom.Element?
+Kweb.Layout.LayoutBox.IsAnonymous.get -> bool
+Kweb.Layout.LayoutBox.Kind.get -> Kweb.Layout.BoxKind
+Kweb.Layout.LayoutBox.NaturalSize.get -> Kweb.Layout.ReplacedSize?
+Kweb.Layout.LayoutBox.Pseudo.get -> Kweb.Style.PseudoElementKind?
+Kweb.Layout.LayoutBox.Text.get -> string?
+Kweb.Layout.LayoutEngine
+Kweb.Layout.LayoutEngine.Layout(Kweb.Dom.Document! document, Kweb.Layout.Viewport viewport, Kweb.Style.StyleEngine? styles = null) -> Kweb.Layout.LayoutTree!
+Kweb.Layout.LayoutEngine.LayoutEngine(Kweb.Layout.LayoutOptions? options = null) -> void
+Kweb.Layout.LayoutOptions
+Kweb.Layout.LayoutOptions.<Clone>$() -> Kweb.Layout.LayoutOptions!
+Kweb.Layout.LayoutOptions.Equals(Kweb.Layout.LayoutOptions? other) -> bool
+Kweb.Layout.LayoutOptions.LayoutOptions() -> void
+Kweb.Layout.LayoutOptions.ReplacedSizes.get -> Kweb.Layout.IReplacedSizeProvider?
+Kweb.Layout.LayoutOptions.ReplacedSizes.init -> void
+Kweb.Layout.LayoutOptions.ScrollbarWidth.get -> int
+Kweb.Layout.LayoutOptions.ScrollbarWidth.init -> void
+Kweb.Layout.LayoutPoint
+Kweb.Layout.LayoutPoint.Deconstruct(out Kweb.Layout.LayoutUnit X, out Kweb.Layout.LayoutUnit Y) -> void
+Kweb.Layout.LayoutPoint.Equals(Kweb.Layout.LayoutPoint other) -> bool
+Kweb.Layout.LayoutPoint.LayoutPoint() -> void
+Kweb.Layout.LayoutPoint.LayoutPoint(Kweb.Layout.LayoutUnit X, Kweb.Layout.LayoutUnit Y) -> void
+Kweb.Layout.LayoutPoint.X.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutPoint.X.init -> void
+Kweb.Layout.LayoutPoint.Y.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutPoint.Y.init -> void
+Kweb.Layout.LayoutRect
+Kweb.Layout.LayoutRect.Bottom.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutRect.Deconstruct(out Kweb.Layout.LayoutUnit X, out Kweb.Layout.LayoutUnit Y, out Kweb.Layout.LayoutUnit Width, out Kweb.Layout.LayoutUnit Height) -> void
+Kweb.Layout.LayoutRect.Equals(Kweb.Layout.LayoutRect other) -> bool
+Kweb.Layout.LayoutRect.Height.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutRect.Height.init -> void
+Kweb.Layout.LayoutRect.LayoutRect() -> void
+Kweb.Layout.LayoutRect.LayoutRect(Kweb.Layout.LayoutUnit X, Kweb.Layout.LayoutUnit Y, Kweb.Layout.LayoutUnit Width, Kweb.Layout.LayoutUnit Height) -> void
+Kweb.Layout.LayoutRect.Right.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutRect.Translate(Kweb.Layout.LayoutUnit dx, Kweb.Layout.LayoutUnit dy) -> Kweb.Layout.LayoutRect
+Kweb.Layout.LayoutRect.Union(Kweb.Layout.LayoutRect other) -> Kweb.Layout.LayoutRect
+Kweb.Layout.LayoutRect.Width.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutRect.Width.init -> void
+Kweb.Layout.LayoutRect.X.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutRect.X.init -> void
+Kweb.Layout.LayoutRect.Y.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutRect.Y.init -> void
+Kweb.Layout.LayoutResult
+Kweb.Layout.LayoutResult.<Clone>$() -> Kweb.Layout.LayoutResult!
+Kweb.Layout.LayoutResult.Deconstruct(out Kweb.Layout.Fragment! Fragment, out Kweb.Layout.MarginStrut EndMargin) -> void
+Kweb.Layout.LayoutResult.EndMargin.get -> Kweb.Layout.MarginStrut
+Kweb.Layout.LayoutResult.EndMargin.init -> void
+Kweb.Layout.LayoutResult.Equals(Kweb.Layout.LayoutResult? other) -> bool
+Kweb.Layout.LayoutResult.Fragment.get -> Kweb.Layout.Fragment!
+Kweb.Layout.LayoutResult.Fragment.init -> void
+Kweb.Layout.LayoutResult.LayoutResult(Kweb.Layout.Fragment! Fragment, Kweb.Layout.MarginStrut EndMargin) -> void
+Kweb.Layout.LayoutSize
+Kweb.Layout.LayoutSize.Deconstruct(out Kweb.Layout.LayoutUnit Width, out Kweb.Layout.LayoutUnit Height) -> void
+Kweb.Layout.LayoutSize.Equals(Kweb.Layout.LayoutSize other) -> bool
+Kweb.Layout.LayoutSize.Height.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutSize.Height.init -> void
+Kweb.Layout.LayoutSize.LayoutSize() -> void
+Kweb.Layout.LayoutSize.LayoutSize(Kweb.Layout.LayoutUnit Width, Kweb.Layout.LayoutUnit Height) -> void
+Kweb.Layout.LayoutSize.Width.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutSize.Width.init -> void
+Kweb.Layout.LayoutTree
+Kweb.Layout.LayoutTree.ClientSize.get -> Kweb.Layout.LayoutSize
+Kweb.Layout.LayoutTree.Diagnostics.get -> System.Collections.Immutable.ImmutableArray<string!>
+Kweb.Layout.LayoutTree.DocumentSize.get -> Kweb.Layout.LayoutSize
+Kweb.Layout.LayoutTree.Root.get -> Kweb.Layout.Fragment?
+Kweb.Layout.LayoutTree.RootBox.get -> Kweb.Layout.LayoutBox?
+Kweb.Layout.LayoutTree.Styles.get -> Kweb.Style.StyleEngine!
+Kweb.Layout.LayoutTree.Viewport.get -> Kweb.Layout.Viewport
+Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutUnit.Ceiling() -> int
+Kweb.Layout.LayoutUnit.ClampNegativeToZero() -> Kweb.Layout.LayoutUnit
+Kweb.Layout.LayoutUnit.CompareTo(Kweb.Layout.LayoutUnit other) -> int
+Kweb.Layout.LayoutUnit.Equals(Kweb.Layout.LayoutUnit other) -> bool
+Kweb.Layout.LayoutUnit.Floor() -> int
+Kweb.Layout.LayoutUnit.LayoutUnit() -> void
+Kweb.Layout.LayoutUnit.RawValue.get -> int
+Kweb.Layout.LayoutUnit.Round() -> int
+Kweb.Layout.LayoutUnit.SnapSize(Kweb.Layout.LayoutUnit location) -> int
+Kweb.Layout.LayoutUnit.ToDouble() -> double
+Kweb.Layout.MarginStrut
+Kweb.Layout.MarginStrut.Append(Kweb.Layout.LayoutUnit margin) -> Kweb.Layout.MarginStrut
+Kweb.Layout.MarginStrut.Deconstruct(out Kweb.Layout.LayoutUnit Positive, out Kweb.Layout.LayoutUnit Negative) -> void
+Kweb.Layout.MarginStrut.Equals(Kweb.Layout.MarginStrut other) -> bool
+Kweb.Layout.MarginStrut.MarginStrut() -> void
+Kweb.Layout.MarginStrut.MarginStrut(Kweb.Layout.LayoutUnit Positive, Kweb.Layout.LayoutUnit Negative) -> void
+Kweb.Layout.MarginStrut.Negative.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.MarginStrut.Negative.init -> void
+Kweb.Layout.MarginStrut.Positive.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.MarginStrut.Positive.init -> void
+Kweb.Layout.MarginStrut.Sum.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.MarginStrut.Union(Kweb.Layout.MarginStrut other) -> Kweb.Layout.MarginStrut
+Kweb.Layout.ReplacedSize
+Kweb.Layout.ReplacedSize.<Clone>$() -> Kweb.Layout.ReplacedSize!
+Kweb.Layout.ReplacedSize.Deconstruct(out double? Width, out double? Height, out double? Ratio) -> void
+Kweb.Layout.ReplacedSize.Equals(Kweb.Layout.ReplacedSize? other) -> bool
+Kweb.Layout.ReplacedSize.Height.get -> double?
+Kweb.Layout.ReplacedSize.Height.init -> void
+Kweb.Layout.ReplacedSize.Ratio.get -> double?
+Kweb.Layout.ReplacedSize.Ratio.init -> void
+Kweb.Layout.ReplacedSize.ReplacedSize(double? Width, double? Height, double? Ratio) -> void
+Kweb.Layout.ReplacedSize.Width.get -> double?
+Kweb.Layout.ReplacedSize.Width.init -> void
+Kweb.Layout.Text.FontDescription
+Kweb.Layout.Text.FontDescription.<Clone>$() -> Kweb.Layout.Text.FontDescription!
+Kweb.Layout.Text.FontDescription.Deconstruct(out string! Family, out double Size, out int Weight, out bool Italic) -> void
+Kweb.Layout.Text.FontDescription.Equals(Kweb.Layout.Text.FontDescription? other) -> bool
+Kweb.Layout.Text.FontDescription.Family.get -> string!
+Kweb.Layout.Text.FontDescription.Family.init -> void
+Kweb.Layout.Text.FontDescription.FontDescription(string! Family, double Size, int Weight = 400, bool Italic = false) -> void
+Kweb.Layout.Text.FontDescription.Italic.get -> bool
+Kweb.Layout.Text.FontDescription.Italic.init -> void
+Kweb.Layout.Text.FontDescription.Size.get -> double
+Kweb.Layout.Text.FontDescription.Size.init -> void
+Kweb.Layout.Text.FontDescription.Weight.get -> int
+Kweb.Layout.Text.FontDescription.Weight.init -> void
+Kweb.Layout.Text.ITextShaper
+Kweb.Layout.Text.ITextShaper.Measure(System.ReadOnlySpan<char> text, Kweb.Layout.Text.FontDescription! font) -> Kweb.Layout.Text.TextMetrics
+Kweb.Layout.Text.TextMetrics
+Kweb.Layout.Text.TextMetrics.Advance.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.Text.TextMetrics.Advance.init -> void
+Kweb.Layout.Text.TextMetrics.Ascent.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.Text.TextMetrics.Ascent.init -> void
+Kweb.Layout.Text.TextMetrics.Deconstruct(out Kweb.Layout.LayoutUnit Advance, out Kweb.Layout.LayoutUnit Ascent, out Kweb.Layout.LayoutUnit Descent) -> void
+Kweb.Layout.Text.TextMetrics.Descent.get -> Kweb.Layout.LayoutUnit
+Kweb.Layout.Text.TextMetrics.Descent.init -> void
+Kweb.Layout.Text.TextMetrics.Equals(Kweb.Layout.Text.TextMetrics other) -> bool
+Kweb.Layout.Text.TextMetrics.TextMetrics() -> void
+Kweb.Layout.Text.TextMetrics.TextMetrics(Kweb.Layout.LayoutUnit Advance, Kweb.Layout.LayoutUnit Ascent, Kweb.Layout.LayoutUnit Descent) -> void
+Kweb.Layout.Viewport
+Kweb.Layout.Viewport.Deconstruct(out int Width, out int Height) -> void
+Kweb.Layout.Viewport.Equals(Kweb.Layout.Viewport other) -> bool
+Kweb.Layout.Viewport.Height.get -> int
+Kweb.Layout.Viewport.Height.init -> void
+Kweb.Layout.Viewport.Viewport() -> void
+Kweb.Layout.Viewport.Viewport(int Width, int Height) -> void
+Kweb.Layout.Viewport.Width.get -> int
+Kweb.Layout.Viewport.Width.init -> void
+const Kweb.Layout.LayoutEngine.DefaultScrollbarWidth = 15 -> int
+override Kweb.Layout.BoxStrut.GetHashCode() -> int
+override Kweb.Layout.ConstraintSpace.GetHashCode() -> int
+override Kweb.Layout.LayoutOptions.Equals(object? obj) -> bool
+override Kweb.Layout.LayoutOptions.GetHashCode() -> int
+override Kweb.Layout.LayoutOptions.ToString() -> string!
+override Kweb.Layout.LayoutPoint.GetHashCode() -> int
+override Kweb.Layout.LayoutRect.GetHashCode() -> int
+override Kweb.Layout.LayoutResult.Equals(object? obj) -> bool
+override Kweb.Layout.LayoutResult.GetHashCode() -> int
+override Kweb.Layout.LayoutResult.ToString() -> string!
+override Kweb.Layout.LayoutSize.GetHashCode() -> int
+override Kweb.Layout.LayoutUnit.GetHashCode() -> int
+override Kweb.Layout.LayoutUnit.ToString() -> string!
+override Kweb.Layout.MarginStrut.GetHashCode() -> int
+override Kweb.Layout.ReplacedSize.Equals(object? obj) -> bool
+override Kweb.Layout.ReplacedSize.GetHashCode() -> int
+override Kweb.Layout.ReplacedSize.ToString() -> string!
+override Kweb.Layout.Text.FontDescription.Equals(object? obj) -> bool
+override Kweb.Layout.Text.FontDescription.GetHashCode() -> int
+override Kweb.Layout.Text.FontDescription.ToString() -> string!
+override Kweb.Layout.Text.TextMetrics.GetHashCode() -> int
+override Kweb.Layout.Viewport.GetHashCode() -> int
+static Kweb.Layout.BoxStrut.Add(Kweb.Layout.BoxStrut left, Kweb.Layout.BoxStrut right) -> Kweb.Layout.BoxStrut
+static Kweb.Layout.BoxStrut.operator !=(Kweb.Layout.BoxStrut left, Kweb.Layout.BoxStrut right) -> bool
+static Kweb.Layout.BoxStrut.operator +(Kweb.Layout.BoxStrut a, Kweb.Layout.BoxStrut b) -> Kweb.Layout.BoxStrut
+static Kweb.Layout.BoxStrut.operator ==(Kweb.Layout.BoxStrut left, Kweb.Layout.BoxStrut right) -> bool
+static Kweb.Layout.ConstraintSpace.operator !=(Kweb.Layout.ConstraintSpace left, Kweb.Layout.ConstraintSpace right) -> bool
+static Kweb.Layout.ConstraintSpace.operator ==(Kweb.Layout.ConstraintSpace left, Kweb.Layout.ConstraintSpace right) -> bool
+static Kweb.Layout.LayoutOptions.operator !=(Kweb.Layout.LayoutOptions? left, Kweb.Layout.LayoutOptions? right) -> bool
+static Kweb.Layout.LayoutOptions.operator ==(Kweb.Layout.LayoutOptions? left, Kweb.Layout.LayoutOptions? right) -> bool
+static Kweb.Layout.LayoutPoint.operator !=(Kweb.Layout.LayoutPoint left, Kweb.Layout.LayoutPoint right) -> bool
+static Kweb.Layout.LayoutPoint.operator ==(Kweb.Layout.LayoutPoint left, Kweb.Layout.LayoutPoint right) -> bool
+static Kweb.Layout.LayoutRect.operator !=(Kweb.Layout.LayoutRect left, Kweb.Layout.LayoutRect right) -> bool
+static Kweb.Layout.LayoutRect.operator ==(Kweb.Layout.LayoutRect left, Kweb.Layout.LayoutRect right) -> bool
+static Kweb.Layout.LayoutResult.operator !=(Kweb.Layout.LayoutResult? left, Kweb.Layout.LayoutResult? right) -> bool
+static Kweb.Layout.LayoutResult.operator ==(Kweb.Layout.LayoutResult? left, Kweb.Layout.LayoutResult? right) -> bool
+static Kweb.Layout.LayoutSize.operator !=(Kweb.Layout.LayoutSize left, Kweb.Layout.LayoutSize right) -> bool
+static Kweb.Layout.LayoutSize.operator ==(Kweb.Layout.LayoutSize left, Kweb.Layout.LayoutSize right) -> bool
+static Kweb.Layout.LayoutUnit.FromDouble(double pixels) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.FromDoubleCeil(double pixels) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.FromInt(int pixels) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.FromRaw(int raw) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.Max(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.MaxValue.get -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.Min(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.MinValue.get -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.Zero.get -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator !=(Kweb.Layout.LayoutUnit left, Kweb.Layout.LayoutUnit right) -> bool
+static Kweb.Layout.LayoutUnit.operator *(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator *(Kweb.Layout.LayoutUnit a, int b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator +(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator -(Kweb.Layout.LayoutUnit a) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator -(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator /(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator /(Kweb.Layout.LayoutUnit a, int b) -> Kweb.Layout.LayoutUnit
+static Kweb.Layout.LayoutUnit.operator <(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> bool
+static Kweb.Layout.LayoutUnit.operator <=(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> bool
+static Kweb.Layout.LayoutUnit.operator ==(Kweb.Layout.LayoutUnit left, Kweb.Layout.LayoutUnit right) -> bool
+static Kweb.Layout.LayoutUnit.operator >(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> bool
+static Kweb.Layout.LayoutUnit.operator >=(Kweb.Layout.LayoutUnit a, Kweb.Layout.LayoutUnit b) -> bool
+static Kweb.Layout.MarginStrut.operator !=(Kweb.Layout.MarginStrut left, Kweb.Layout.MarginStrut right) -> bool
+static Kweb.Layout.MarginStrut.operator ==(Kweb.Layout.MarginStrut left, Kweb.Layout.MarginStrut right) -> bool
+static Kweb.Layout.ReplacedSize.operator !=(Kweb.Layout.ReplacedSize? left, Kweb.Layout.ReplacedSize? right) -> bool
+static Kweb.Layout.ReplacedSize.operator ==(Kweb.Layout.ReplacedSize? left, Kweb.Layout.ReplacedSize? right) -> bool
+static Kweb.Layout.Text.FontDescription.operator !=(Kweb.Layout.Text.FontDescription? left, Kweb.Layout.Text.FontDescription? right) -> bool
+static Kweb.Layout.Text.FontDescription.operator ==(Kweb.Layout.Text.FontDescription? left, Kweb.Layout.Text.FontDescription? right) -> bool
+static Kweb.Layout.Text.TextMetrics.operator !=(Kweb.Layout.Text.TextMetrics left, Kweb.Layout.Text.TextMetrics right) -> bool
+static Kweb.Layout.Text.TextMetrics.operator ==(Kweb.Layout.Text.TextMetrics left, Kweb.Layout.Text.TextMetrics right) -> bool
+static Kweb.Layout.Viewport.operator !=(Kweb.Layout.Viewport left, Kweb.Layout.Viewport right) -> bool
+static Kweb.Layout.Viewport.operator ==(Kweb.Layout.Viewport left, Kweb.Layout.Viewport right) -> bool
+~override Kweb.Layout.BoxStrut.Equals(object obj) -> bool
+~override Kweb.Layout.BoxStrut.ToString() -> string
+~override Kweb.Layout.ConstraintSpace.Equals(object obj) -> bool
+~override Kweb.Layout.ConstraintSpace.ToString() -> string
+~override Kweb.Layout.LayoutPoint.Equals(object obj) -> bool
+~override Kweb.Layout.LayoutPoint.ToString() -> string
+~override Kweb.Layout.LayoutRect.Equals(object obj) -> bool
+~override Kweb.Layout.LayoutRect.ToString() -> string
+~override Kweb.Layout.LayoutSize.Equals(object obj) -> bool
+~override Kweb.Layout.LayoutSize.ToString() -> string
+~override Kweb.Layout.LayoutUnit.Equals(object obj) -> bool
+~override Kweb.Layout.MarginStrut.Equals(object obj) -> bool
+~override Kweb.Layout.MarginStrut.ToString() -> string
+~override Kweb.Layout.Text.TextMetrics.Equals(object obj) -> bool
+~override Kweb.Layout.Text.TextMetrics.ToString() -> string
+~override Kweb.Layout.Viewport.Equals(object obj) -> bool
+~override Kweb.Layout.Viewport.ToString() -> string

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kweb.Layout</RootNamespace>
+    <Description>kweb layout engine: LayoutUnit, box tree, CSS block layout, floats and immutable fragments.</Description>
+    <PackageTags>kweb;css;layout</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kweb.Style\Kweb.Style.csproj" />
+    <InternalsVisibleTo Include="Kweb.Layout.Tests" />
+  </ItemGroup>
+</Project>

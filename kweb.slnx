@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Kweb.Conformance.Compare/Kweb.Conformance.Compare.csproj" />
     <Project Path="src/Kweb.Dom/Kweb.Dom.csproj" />
+    <Project Path="src/Kweb.Layout/Kweb.Layout.csproj" />
     <Project Path="src/Kweb.Style/Kweb.Style.csproj" />
     <Project Path="src/Kweb.Syntax/Kweb.Syntax.csproj" />
   </Folder>

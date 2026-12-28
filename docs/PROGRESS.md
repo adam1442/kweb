@@ -455,3 +455,10 @@ Prompt 16: set `:hover`/`:active` on the element and all ancestors, `:focus-visi
 ## Audit (prompt 99) — Reusable audit: verify PROGRESS.md against reality, finish partials, refresh support matrix
 
 - State: `not-started`
+
+## Prompt 08 — Kweb.Layout: box tree, LayoutUnit, block layout, floats
+
+State: **partial (in progress)**.
+
+Done so far: `src/Kweb.Layout` (LayoutUnit, box tree, block layout, margin collapsing, floats/clearance, sizing, engine); builds clean.
+Still to do (next agent: continue here): fragment dump (`Kweb.Layout.Dump`), `tests/Kweb.Layout.Tests`, `tools/wpt-import`, `tests/conformance/cases/layout-block/`, CI steps, ADR (use 0026; 0020 is taken), docs.
