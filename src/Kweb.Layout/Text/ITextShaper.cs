@@ -24,7 +24,14 @@ public sealed record FontFace(string Key, object Handle, bool SyntheticBold = fa
 /// <param name="UnderlineThickness">Underline thickness.</param>
 /// <param name="StrikeoutPosition">Top of the strikeout above the baseline.</param>
 /// <param name="CapHeight">Height of capital letters.</param>
-public readonly record struct FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition, double CapHeight = 0);
+public readonly record struct FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition, double CapHeight = 0)
+{
+    /// <summary>Ascent of the em box: the OS/2 typographic ascender and descender scaled to sum to the size.</summary>
+    public double EmAscent { get; init; }
+
+    /// <summary>Descent of the em box.</summary>
+    public double EmDescent { get; init; }
+}
 
 /// <summary>One positioned glyph of a shaped run.</summary>
 /// <param name="Id">Glyph id in the face.</param>

@@ -299,6 +299,16 @@ internal sealed partial class InlineLayout
 
         if (!real)
         {
+            // An inline element that generates no line box still has an empty box at the line start (CSSOM View).
+            for (int i = line.Start; i < line.End; i++)
+            {
+                if (_items[i] is { Kind: ItemKind.Open, Box: { Element: not null, Pseudo: null } empty })
+                {
+                    var rect = new LayoutRect(LayoutUnit.FromDouble(line.Indent + line.Left), line.Top, LayoutUnit.Zero, LayoutUnit.Zero);
+                    _fragments.Add(EmptyInline(empty, rect));
+                }
+            }
+
             foreach ((Item item, double at) in outOfFlow)
             {
                 _fragments.Add(block.OutOfFlow(item.Box, space, LayoutUnit.FromDouble(at), line.Top));
@@ -443,7 +453,8 @@ internal sealed partial class InlineLayout
             Truncate(runs, line.Available, clamp: true);
         }
 
-        LayoutUnit lineTop = line.Top;
+        double annotation = _annotated ? Annotate(root, height) : 0;
+        LayoutUnit lineTop = line.Top + LayoutUnit.FromDouble(annotation);
         LayoutUnit baseline = lineTop + LayoutUnit.FromDouble(root.Baseline);
         if (_firstLine is { Style.Computed: { } paint } && HasDecoration(_firstLine))
         {
@@ -465,8 +476,93 @@ internal sealed partial class InlineLayout
             _fragments.Add(block.OutOfFlow(item.Box, space, LayoutUnit.FromDouble(at + offset), lineTop));
         }
 
-        return (LayoutUnit.FromDouble(height), baseline);
+        return (LayoutUnit.FromDouble(height + annotation), baseline);
     }
+
+    // Blink ComputeAnnotationOverflow and SetAnnotationOverflow, restricted to emphasis marks: a mark that does not fit
+    // in the half leading pushes the line down, after borrowing the space the previous line left free. Returns the shift.
+    private double Annotate(Span root, double height)
+    {
+        double contentOver = root.Baseline, contentUnder = root.Baseline;
+        bool markOver = false, markUnder = false;
+        void Walk(Span span)
+        {
+            foreach (object child in span.Content)
+            {
+                if (child is Span inner)
+                {
+                    Walk(inner);
+                    continue;
+                }
+
+                double over, under;
+                if (child is Atom atom)
+                {
+                    over = span.Baseline + atom.Shift - atom.Ascent;
+                    under = span.Baseline + atom.Shift + atom.Descent;
+                }
+                else if (child is Run run)
+                {
+                    TextStyle style = run.Box.Style.TextStyle;
+                    FontMetricsData metrics = shaper.Metrics(run.Face, style.Font.Size);
+                    (double ascent, double descent) = Round(metrics);
+                    over = span.Baseline - ascent + Math.Floor(Math.Max(0, ascent - metrics.EmAscent));
+                    under = span.Baseline + descent - Math.Floor(Math.Max(0, descent - metrics.EmDescent));
+                    ComputedStyle? computed = run.Box.Style.Computed;
+                    if (HasEmphasis(computed))
+                    {
+                        // The mark is the em box of a font of half the size.
+                        double mark = Math.Round(style.Font.Size / 2, MidpointRounding.AwayFromZero);
+                        if (computed!.GetPropertyValue("text-emphasis-position").Contains("under", StringComparison.Ordinal))
+                        {
+                            under = span.Baseline + descent + mark;
+                            markUnder = true;
+                        }
+                        else
+                        {
+                            over = span.Baseline - ascent - mark;
+                            markOver = true;
+                        }
+                    }
+                }
+                else
+                {
+                    continue;
+                }
+
+                contentOver = Math.Min(contentOver, over);
+                contentUnder = Math.Max(contentUnder, under);
+            }
+        }
+
+        Walk(root);
+        double size = _style.Font.Size;
+        if (contentUnder - contentOver < size)
+        {
+            double half = Math.Max(0, (height - size) / 2);
+            (contentOver, contentUnder) = (half, height - half);
+        }
+
+        contentOver = markOver ? contentOver : Math.Max(contentOver, 0);
+        contentUnder = markUnder ? contentUnder : Math.Min(contentUnder, height);
+        double overflowOver = Math.Max(0, -contentOver), spaceOver = Math.Max(0, contentOver);
+        double shift = overflowOver;
+        if (_annotationSpace < 0 && spaceOver > 0)
+        {
+            shift = -Math.Min(spaceOver, -_annotationSpace);
+        }
+
+        if (overflowOver > 0 && _annotationSpace > 0)
+        {
+            shift = Math.Max(0, overflowOver - _annotationSpace);
+        }
+
+        _annotationSpace = height - contentUnder;
+        return shift;
+    }
+
+    private static bool HasEmphasis(ComputedStyle? computed) =>
+        computed?.GetPropertyValue("text-emphasis-style") is { Length: > 0 } style && style != "none";
 
     // Distributes the free space over the expansion opportunities (inter-word only).
     private static void Justify(Span root, double extra)
@@ -550,6 +646,14 @@ internal sealed partial class InlineLayout
             break;
         }
     }
+
+    private Fragment EmptyInline(LayoutBox box, LayoutRect rect) => new()
+    {
+        Element = box.Element,
+        Kind = BoxKind.Inline,
+        Rect = rect,
+        Margin = Sizing.Margins(box, space.ContainingWidth),
+    };
 
     // Blink creates no box fragment for an inline element without box decorations; its rects are those of its content.
     private static bool HasDecoration(LayoutBox box) => box.Style.Computed is { } style
@@ -655,7 +759,7 @@ internal sealed partial class InlineLayout
     }
 
     // css-text-decor-4 3: a mark at half the font size is centred over (or under) each character that is not a space or
-    // punctuation. The marks are painted only; they do not yet make the line box taller.
+    // punctuation. Annotate makes room for them in the line.
     private EmphasisMarks? Emphasis(Run run, double ascent, double descent)
     {
         ComputedStyle? computed = run.Box.Style.Computed;

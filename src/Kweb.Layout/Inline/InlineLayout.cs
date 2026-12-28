@@ -22,6 +22,8 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
     private readonly List<Fragment> _fragments = [];
     private readonly Dictionary<Item, Fragment> _atomics = [];
     private List<Item> _items = [];
+    private bool _annotated;
+    private double _annotationSpace;
 
     private sealed record Line(int Start, int End, double Left, double Available, double Indent, LayoutUnit Top, bool Forced, bool Last);
 
@@ -29,6 +31,7 @@ internal sealed partial class InlineLayout(BlockLayout block, ITextShaper shaper
     {
         _items = InlineItems.Build(container, shaper);
         LayoutAtomics();
+        _annotated = _items.Exists(i => HasEmphasis(i.Box.Style.Computed));
         double available = space.ContainingWidth.ToDouble();
         if (_style.WrapStyle == "balance" && exclusions.IsEmpty && !_items.Exists(i => i.Kind == ItemKind.Float))
         {

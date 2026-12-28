@@ -237,7 +237,7 @@ public sealed class ElementGeometry
             return _tree.DocumentSize;
         }
 
-        if (Fragment(element) is not { } f || f.Kind == BoxKind.Inline)
+        if (Fragment(element) is not { } f || f.Kind is BoxKind.Inline or BoxKind.LineBreak)
         {
             return default;
         }

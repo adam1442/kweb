@@ -242,7 +242,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
                     }
                 }
 
-                (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace, bfc, contentLeft, top, margins, s.Rtl);
+                (Fragment fragment, LayoutResult result, LayoutUnit borderTop) = InFlow(child, childSpace, bfc, contentLeft, top, margins, s.Rtl, s.TextStyle.Align);
                 children.Add(fragment);
                 // A box with clearance inside it is not collapsed through: its top and bottom margins no longer adjoin.
                 if (through && !result.HasClearance)
@@ -402,7 +402,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
     }
 
     /// <summary>An in-flow block-level child: width, auto margins (CSS 2.1 10.3.3) and position beside floats (9.5).</summary>
-    private (Fragment Fragment, LayoutResult Result, LayoutUnit Top) InFlow(LayoutBox child, ConstraintSpace space, BfcPosition bfc, LayoutUnit contentLeft, LayoutUnit top, BoxStrut margins, bool rtl)
+    private (Fragment Fragment, LayoutResult Result, LayoutUnit Top) InFlow(LayoutBox child, ConstraintSpace space, BfcPosition bfc, LayoutUnit contentLeft, LayoutUnit top, BoxStrut margins, bool rtl, string parentAlign)
     {
         ReportUnsupported(child);
         LayoutStyle s = child.Style;
@@ -465,8 +465,18 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
                 marginRight = room - width - marginLeft;
             }
 
+            // text-align: -webkit-* of the containing block moves block children whose inline margins are not auto
+            // (Blink WebkitTextAlignAndJustifySelfOffset).
+            LayoutUnit shift = autoLeft || autoRight ? LayoutUnit.Zero : parentAlign switch
+            {
+                "-webkit-center" => free.ClampNegativeToZero() / 2,
+                "-webkit-right" when !rtl => free.ClampNegativeToZero(),
+                "-webkit-left" when rtl => free.ClampNegativeToZero(),
+                _ => LayoutUnit.Zero,
+            };
+
             // The containing block's direction decides which side is the start.
-            LayoutUnit x = left - bfc.X + (rtl ? room - width - marginRight : marginLeft);
+            LayoutUnit x = left - bfc.X + (rtl ? room - width - marginRight - shift : marginLeft + shift);
             var position = new BfcPosition(bfc.Exclusions, bfc.X + x, bfc.Y + top);
             LayoutResult result = Layout(child, space, width, position);
             if (avoidsFloats && result.Fragment.Rect.Height > probe)

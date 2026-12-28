@@ -205,6 +205,11 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
 
         Pseudo(element, PseudoElementKind.Before, result);
+        if (element.LocalName == "details" && !element.Children.Any(c => c.LocalName == "summary"))
+        {
+            result.Add(DefaultSummary(element, style));
+        }
+
         foreach (Node node in Content(element))
         {
             if (node is Kweb.Dom.Text text)
@@ -222,6 +227,17 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
 
         Pseudo(element, PseudoElementKind.After, result);
         return result;
+    }
+
+    // Blink's user-agent shadow tree: a details element without a summary child shows one that reads "Details".
+    private static LayoutBox DefaultSummary(Element element, LayoutStyle style)
+    {
+        var marker = new LayoutBox(BoxKind.Inline, style.Anonymous(), pseudo: PseudoElementKind.Marker) { ChildrenAreInline = true };
+        marker.Add(new LayoutBox(BoxKind.Text, style.Anonymous()) { Text = element.HasAttribute("open") ? "\u25BE " : "\u25B8 " });
+        var summary = new LayoutBox(BoxKind.Block, style.Anonymous()) { ChildrenAreInline = true };
+        summary.Add(marker);
+        summary.Add(new LayoutBox(BoxKind.Text, style.Anonymous()) { Text = "Details" });
+        return summary;
     }
 
     // HTML rendering of details: the first summary child comes first; the rest only takes part while the element is open.

@@ -110,6 +110,8 @@ public sealed class AvaloniaTextShaper : ITextShaper
             m.UnderlineThickness ?? (float)(size / 14),
             -(m.StrikeoutPosition ?? (float)(-size * 0.3)),
             m.CapHeight);
+        (double emAscent, double emDescent) = EmBox(Typefaces[face.Key].Skia, -m.Ascent, m.Descent, size);
+        result = result with { EmAscent = emAscent, EmDescent = emDescent };
         _metrics[(face.Key, size)] = result;
         return result;
     }
@@ -156,6 +158,24 @@ public sealed class AvaloniaTextShaper : ITextShaper
         }
 
         return faces.OrderBy(Stretch).ThenBy(s => s.Italic == want.Italic ? 0 : 1).ThenBy(Weight).First();
+    }
+
+    // Blink SimpleFontData::ComputeNormalizedTypoAscentAndDescent: OS/2 sTypoAscender/Descender (offset 68), else the
+    // font metrics, scaled so that the two sum to the size.
+    private static (double Ascent, double Descent) EmBox(SKTypeface typeface, double ascent, double descent, double size)
+    {
+        if (typeface.TryGetTableData(0x4F532F32, out byte[] os2) && os2.Length >= 72)
+        {
+            double typoAscent = System.Buffers.Binary.BinaryPrimitives.ReadInt16BigEndian(os2.AsSpan(68));
+            double typoDescent = -System.Buffers.Binary.BinaryPrimitives.ReadInt16BigEndian(os2.AsSpan(70));
+            if (typoAscent > 0 && typoAscent + typoDescent > 0)
+            {
+                (ascent, descent) = (typoAscent, typoDescent);
+            }
+        }
+
+        double scale = ascent + descent > 0 ? size / (ascent + descent) : 0;
+        return (ascent * scale, descent * scale);
     }
 
     private KwebFace? Face(string family, FontDescription font)

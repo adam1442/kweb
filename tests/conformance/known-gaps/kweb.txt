@@ -12,28 +12,21 @@ selectors.state-form form control intrinsic size; prompt 16
 selectors.state-target target state is not applied by the runner actions; prompt 16
 style.color color-mix() in lab differs by 0.001: Chromium converts in single precision
 ua.audio form control / embedded content intrinsic size and painting; prompt 16
-ua.br br offset/client geometry differs
 ua.caption table layout is not implemented
-ua.center UA -webkit-center alignment is not applied
 ua.col table layout is not implemented
 ua.colgroup table layout is not implemented
-ua.details element box generation or rendering differs: rect.h: reference 18, candidate 0
 ua.dialog absolute positioning; prompt 13
 ua.frame element box generation or rendering differs: rect.h: reference 300, candidate 0
 ua.frameset element box generation or rendering differs: rect.h: reference 300, candidate 0
 ua.input form control / embedded content intrinsic size and painting; prompt 16
-ua.keygen form control / embedded content intrinsic size and painting; prompt 16
 ua.legend form control / embedded content intrinsic size and painting; prompt 16
-ua.map element box generation or rendering differs: hasBox differs: True vs False
 ua.marquee marquee has no intrinsic behaviour
 ua.meter meter/progress widgets and baseline; prompt 16
 ua.object form control / embedded content intrinsic size and painting; prompt 16
 ua.progress meter/progress widgets and baseline; prompt 16
 ua.rt ruby layout is not implemented
-ua.ruby ruby layout is not implemented
 ua.select form control / embedded content intrinsic size and painting; prompt 16
 ua.source element box generation or rendering differs: background-color: reference , candidate rgba(0, 0, 0, 0)
-ua.spacer element box generation or rendering differs: hasBox differs: True vs False
 ua.table table layout is not implemented
 ua.tbody table layout is not implemented
 ua.td table layout is not implemented

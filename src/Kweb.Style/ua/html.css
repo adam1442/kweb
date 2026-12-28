@@ -18,6 +18,8 @@ article, aside, h1, h2, h3, h4, h5, h6, hgroup, nav, section { display: block; u
 dir, dd, dl, dt, menu, ol, ul { display: block; unicode-bidi: isolate }
 li { display: list-item; unicode-bidi: isolate }
 details { display: block }
+/* Blink: <center> also aligns block children (text-align: -webkit-center). */
+center { text-align: -webkit-center }
 summary { display: list-item; unicode-bidi: isolate; counter-increment: list-item 0; list-style: disclosure-closed inside }
 details[open] > summary { list-style-type: disclosure-open }
 [dir=ltr i] { direction: ltr; unicode-bidi: isolate }

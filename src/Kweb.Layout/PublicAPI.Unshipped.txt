@@ -494,3 +494,7 @@ static Kweb.Layout.Text.EmphasisMarks.operator !=(Kweb.Layout.Text.EmphasisMarks
 static Kweb.Layout.Text.EmphasisMarks.operator ==(Kweb.Layout.Text.EmphasisMarks? left, Kweb.Layout.Text.EmphasisMarks? right) -> bool
 Kweb.Layout.Text.TextContent.Emphasis.get -> Kweb.Layout.Text.EmphasisMarks?
 Kweb.Layout.Text.EmphasisMarks.<Clone>$() -> Kweb.Layout.Text.EmphasisMarks!
+Kweb.Layout.Text.FontMetricsData.EmAscent.get -> double
+Kweb.Layout.Text.FontMetricsData.EmAscent.init -> void
+Kweb.Layout.Text.FontMetricsData.EmDescent.get -> double
+Kweb.Layout.Text.FontMetricsData.EmDescent.init -> void
