@@ -37,6 +37,17 @@ function startServer(root) {
 const freezeCss = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}';
 const twoFrames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 
+// Blink keeps some layout decisions (an inline's own box fragment) made while a web font was still loading, which made
+// getClientRects() differ between runs. Rebuilding the layout tree once the fonts are loaded removes that dependency.
+function relayout() {
+  const root = document.documentElement;
+  const style = root.getAttribute('style');
+  root.style.display = 'none';
+  void root.offsetHeight;
+  if (style === null) root.removeAttribute('style');
+  else root.setAttribute('style', style);
+}
+
 async function settle(page) {
   await page.evaluate(async () => { await document.fonts.ready; });
   await page.evaluate(twoFrames);
@@ -123,6 +134,8 @@ async function main() {
         page.on('pageerror', (e) => pageErrors.push(e.message));
         const rel = relative(conformanceRoot, file).split(sep).join('/');
         await page.goto(`${base}/${rel}`, { waitUntil: 'load' });
+        await settle(page);
+        await page.evaluate(relayout);
         await settle(page);
         if (!meta.animations) {
           await page.addStyleTag({ content: freezeCss });
