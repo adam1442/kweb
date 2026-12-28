@@ -301,7 +301,7 @@ Only the first `@counter-style` rule of a sheet could be registered; `symbolic`/
 
 ### Verified
 
-- Local (SDK 11.0.101): full `kweb.slnx` Release build with 0 warnings; `Kweb.Style.Tests` 716/716, `Kweb.Dom.Tests` 302/302, `Kweb.Matrix.Tests` 26/26, `Kweb.Conformance.Compare.Tests` 42/42; matrix `verify` passes; documentation links ok. These results are for the Debug/Release builds of this session; CI evidence is under "CI".
+- Local (SDK 11.0.101): full `kweb.slnx` Release build with 0 warnings; `Kweb.Style.Tests` 716/716, `Kweb.Dom.Tests` 302/302, `Kweb.Matrix.Tests` 26/26, `Kweb.Conformance.Compare.Tests` 42/42; matrix `verify` passes; documentation links ok. Test counts are from Debug builds (Matrix and Compare from Release); CI evidence is under "CI".
 - Against Chromium 161.0.8219.4: computed values and generated text of the `ua`, `selectors`, `lists`, `conditional` cases; accepted differences are listed one by one in `tests/conformance/expected-chromium/known-differences.txt`. `persian` markers use Extended Arabic-Indic digits in both.
 - Invalidation oracle: random state changes agree with a fresh engine (4 seeds × 150 steps), including generated content.
 
@@ -324,6 +324,7 @@ ADR-0025 (the prompt's file name `0019-…` was already taken).
 ### CI
 
 - Commit `047bbd5`: `ci` https://github.com/adam1442/kweb/actions/runs/52330821765 success; `conformance` https://github.com/adam1442/kweb/actions/runs/52330821767: `chromium-capture` (incl. the expectation check), `validate-cases`, `matrix-verify` success, `determinism` failed on the scrolling `marquee` text (fixed in the following commit).
+- Commit `cf9fbeb`: `ci` https://github.com/adam1442/kweb/actions/runs/52331652051 success (Linux and Windows); `conformance` https://github.com/adam1442/kweb/actions/runs/52331652055 success (all jobs, incl. `determinism` and the expectation check).
 
 ### Next prompt prerequisites
 
