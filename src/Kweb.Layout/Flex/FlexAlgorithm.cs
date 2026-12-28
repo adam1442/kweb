@@ -327,14 +327,16 @@ internal sealed partial class FlexAlgorithm
         LayoutStyle s = it.Style;
         if (_row)
         {
+            // 9.2 3.B: a preferred aspect ratio and a definite cross size give the flex base size.
+            double? ratio = s.AspectRatio is > 0 && !(s.AspectRatioAuto && it.Box.NaturalSize?.Ratio is > 0) ? s.AspectRatio : it.Box.NaturalSize?.Ratio;
+            if (ratio is > 0 && s.Width.IsAuto && DefiniteCrossSizeOf(it) is { } cross)
+            {
+                return Sizing.WidthFromRatio(s with { AspectRatio = ratio, AspectRatioAuto = false, BorderBox = false }, cross, it.BorderPadding);
+            }
+
             if (it.Box.Kind == BoxKind.Replaced)
             {
                 return WithoutMainLimits(it, () => Sizing.Replaced(it.Box, ItemSpace(null), it.BorderPadding).Width);
-            }
-
-            if (s.AspectRatio is > 0 && DefiniteCrossSizeOf(it) is { } cross)
-            {
-                return Sizing.WidthFromRatio(s, cross, it.BorderPadding);
             }
 
             return Sizing.Intrinsic(it.Box).Max + it.MainBp;
@@ -343,9 +345,10 @@ internal sealed partial class FlexAlgorithm
         if (it.Box.Kind == BoxKind.Replaced)
         {
             LayoutUnit width = ColumnItemWidth(it, _contentWidth);
-            if (s.Height.IsAuto && s.AspectRatio is > 0)
+            double? ratio = s.AspectRatio is > 0 && !(s.AspectRatioAuto && it.Box.NaturalSize?.Ratio is > 0) ? s.AspectRatio : it.Box.NaturalSize?.Ratio;
+            if (s.Height.IsAuto && ratio is > 0)
             {
-                return Sizing.HeightFromRatio(s, width, it.BorderPadding);
+                return Sizing.HeightFromRatio(s with { AspectRatio = ratio, AspectRatioAuto = false, BorderBox = false }, width, it.BorderPadding);
             }
 
             return WithoutMainLimits(it, () => Sizing.Replaced(it.Box, ItemSpace(null, width), it.BorderPadding).Height);
