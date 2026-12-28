@@ -44,3 +44,15 @@ Licence expressions are those declared by the packages/repositories (npm manifes
 
 - The css-parsing-tests corpus (https://github.com/SimonSapin/css-parsing-tests, Simon Sapin, dedicated to the public domain under CC0 1.0; the repository `LICENSE` reads "Written in 2013 by Simon Sapin ... dedicated ... to the public domain worldwide") is downloaded at a pinned commit by `tools/fetch-testdata.sh` into the gitignored `tests/testdata/`; it is not redistributed in this repository.
 
+
+## web-platform-tests (test data only)
+
+`tests/Kweb.Style.Tests/wpt/layer-basic.html`, `layer-important.html` and `layer-vs-inline-style.html` are unmodified
+copies from `css/css-cascade/` of https://github.com/web-platform-tests/wpt at commit
+`afc95417eede8a4adacc640c8e6434f409cf257a`. BSD 3-Clause, Copyright web-platform-tests contributors; full text in
+[`tests/Kweb.Style.Tests/wpt/LICENSE.md`](tests/Kweb.Style.Tests/wpt/LICENSE.md). Not shipped in any package.
+
+## @webref/css (generated registry)
+
+`src/Kweb.Style/Generated/PropertyRegistry.g.cs` is generated from the committed snapshot of @webref/css 8.8.4 (MIT, see
+`tools/matrix/snapshot/LICENSE-webref.txt`) by `tools/gen-properties`, with the overrides in `tools/gen-properties/overrides.json`.

@@ -8,6 +8,7 @@
   <Folder Name="/bench/">
     <Project Path="bench/Kweb.Dom.Bench/Kweb.Dom.Bench.csproj" />
     <Project Path="bench/Kweb.Syntax.Bench/Kweb.Syntax.Bench.csproj" />
+    <Project Path="bench/Kweb.Style.Bench/Kweb.Style.Bench.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Kweb.Conformance.Compare.Tests/Kweb.Conformance.Compare.Tests.csproj" />
