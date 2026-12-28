@@ -144,10 +144,10 @@ I("quotes_q", para("He said <q>hello <q>nested</q> there</q>.", width=300), ["ht
 I("decor_propagation", para("under <span style='color:red;font-size:24px'>bigger child</span> line", "text-decoration:underline", 300), ["css:text-decoration-line#underline"])
 # ::first-letter, font-size-adjust, locale casing, sub and sup
 FL = "p::first-letter { font-size: 32px; color: #c00; }"
-I("first-letter_plain", para(f"<span>{P}</span>", width=220), ["css:selector#::first-letter"], css=FL)
-I("first-letter_punctuation", para("<span>\u201cQuoted\u201d opening words of a paragraph that wraps.</span>", width=200), ["css:selector#::first-letter"], css=FL)
-I("first-letter_float", para(f"<span>{P}</span>", width=220), ["css:selector#::first-letter"], css="p::first-letter { float: left; font-size: 48px; line-height: 48px; margin-right: 4px; }")
-I("first-letter_nested", "<div id='p' style='width:200px'><p><span>Nested block text that wraps onto lines.</span></p></div>", ["css:selector#::first-letter"], css="#p::first-letter { font-size: 28px; }")
+I("first-letter_plain", para(f"<span>{P}</span>", width=220), ["css-pseudo-element:first-letter"], css=FL)
+I("first-letter_punctuation", para("<span>\u201cQuoted\u201d opening words of a paragraph that wraps.</span>", width=200), ["css-pseudo-element:first-letter"], css=FL)
+I("first-letter_float", para(f"<span>{P}</span>", width=220), ["css-pseudo-element:first-letter"], css="p::first-letter { float: left; font-size: 48px; line-height: 48px; margin-right: 4px; }")
+I("first-letter_nested", "<div id='p' style='width:200px'><p><span>Nested block text that wraps onto lines.</span></p></div>", ["css-pseudo-element:first-letter"], css="#p::first-letter { font-size: 28px; }")
 T("adjust_ex-height", para("<span>Adjusted x-height text</span> and normal text", "font-size-adjust:0.7", 320), ["css:font-size-adjust"])
 T("transform_lithuanian", "<p id='p' lang='lt' style='text-transform:lowercase'><span>I\u0300 J\u0303 \u00cc \u00cd \u0128 IX</span></p><p id='q' lang='lt' style='text-transform:uppercase'><span>i\u0307\u0301 j\u0307</span></p>", ["css:text-transform#lowercase"], probes=["#p", "#p span", "#q span"])
 I("valign_sub-sup", para("x<sub><span>2</span></sub> + y<sup><span>10</span></sup> = z<sup><sup>3</sup></sup> and water H<sub>2</sub>O", width=160), ["html:sub", "html:sup"])
