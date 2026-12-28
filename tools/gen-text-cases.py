@@ -151,4 +151,23 @@ I("first-letter_nested", "<div id='p' style='width:200px'><p><span>Nested block 
 T("adjust_ex-height", para("<span>Adjusted x-height text</span> and normal text", "font-size-adjust:0.7", 320), ["css:font-size-adjust"])
 T("transform_lithuanian", "<p id='p' lang='lt' style='text-transform:lowercase'><span>I\u0300 J\u0303 \u00cc \u00cd \u0128 IX</span></p><p id='q' lang='lt' style='text-transform:uppercase'><span>i\u0307\u0301 j\u0307</span></p>", ["css:text-transform#lowercase"], probes=["#p", "#p span", "#q span"])
 I("valign_sub-sup", para("x<sub><span>2</span></sub> + y<sup><span>10</span></sup> = z<sup><sup>3</sup></sup> and water H<sub>2</sub>O", width=160), ["html:sub", "html:sup"])
+# text-emphasis: the marks make room for themselves (css-text-decor-4 3.4)
+E = "p { text-emphasis: filled circle #c00; }"
+THREE = "<span>Emphasised words that wrap onto several lines of text</span>"
+T("emphasis_over", para(THREE), ["css:text-emphasis-style"], css=E)
+T("emphasis_normal-height", para(THREE, "line-height:normal"), ["css:text-emphasis-style"], css=E)
+T("emphasis_under", para(THREE, "text-emphasis-position:under right"), ["css:text-emphasis-position"], css=E)
+T("emphasis_roomy", para(THREE, "line-height:40px"), ["css:text-emphasis-style"], css=E)
+T("emphasis_partial-line", para("plain words first and then <span style='text-emphasis:filled circle'>marked words</span> and plain words again after them", "line-height:20px"), ["css:text-emphasis-style"])
+T("decoration_position-under", para("<span>Underlined gypsy quay</span>", "text-decoration:underline;text-underline-position:under"), ["css:text-underline-position"])
+T("decoration_thick", para("<span>Thick decoration line</span>", "text-decoration:underline double #06c;text-decoration-thickness:4px"), ["css:text-decoration-thickness"])
+T("decoration_combined", para("<span style='text-decoration:line-through #c00'>both lines here</span>", "text-decoration:underline overline #06c"), ["css:text-decoration-line#overline"])
+# block alignment of <center> and text-align: -webkit-*, empty inlines, default summary, styled markers
+C = ".b { width: 100px; height: 20px; background: #9cf; }"
+I("center_element", "<center id='p'><div class='b'></div><div class='b' style='margin-left:10px'></div>text</center>", ["html:center"], css=C, probes=["#p", "#p div"])
+I("center_webkit-right", "<div id='p' style='text-align:-webkit-right;width:300px'><div class='b'></div><div class='b' style='width:400px'></div><div class='b' style='margin-right:auto'></div></div>", ["css:text-align"], css=C, probes=["#p", "#p div"])
+I("empty_only", "<div id='p'><span></span></div><div id='q'>next <span></span> line</div>", ["css:display"], probes=["#p", "#p span", "#q span"])
+I("details_default-summary", "<details id='p'><p>hidden</p></details><details id='q' open><p>shown</p></details>", ["html:details"], probes=["#p", "#q", "#q p"])
+L2 = "ul { margin: 0 0 8px; padding-left: 40px; } li::marker { color: #c00; font-size: 24px; }"
+I("marker_styled", "<ul id='p' style='list-style-type:decimal'><li>first item</li><li>second item</li></ul>", ["css-pseudo-element:marker"], css=L2, probes=["#p", "#p li"])
 print(count, "cases")

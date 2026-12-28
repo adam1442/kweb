@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>inline.center.webkit-right</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "inline.center.webkit-right",
+  "title": "inline.center.webkit-right",
+  "kind": "mixed",
+  "features": [
+    "css:text-align"
+  ],
+  "probes": [
+    "#p",
+    "#p div"
+  ],
+  "styles": [
+    "font-size",
+    "line-height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+    @font-face { font-family: "Noto Sans Mono"; src: url("../../fonts/NotoSansMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    body { margin: 8px; font-family: "Noto Sans"; font-size: 16px; line-height: 24px; color: #111; }
+    p { margin: 0 0 8px; }
+    .b { width: 100px; height: 20px; background: #9cf; }
+</style>
+</head>
+<body>
+<div id='p' style='text-align:-webkit-right;width:300px'><div class='b'></div><div class='b' style='width:400px'></div><div class='b' style='margin-right:auto'></div></div>
+</body>
+</html>
