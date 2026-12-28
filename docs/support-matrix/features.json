@@ -194,12 +194,12 @@
       "tier": "P3",
       "tierBasis": "priority.json at_rules_and_queries.tiers.P3",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "lists.counter-style-rules"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: lists.counter-style-rules; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-at-rule:custom-media",
@@ -1340,14 +1340,14 @@
       "tier": "P0",
       "tierBasis": "priority.json selectors.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "selectors.state-active",
         "selectors.state-click",
         "selectors.state-hover"
       ],
-      "notes": "3 linked case(s), 0 passing in kweb runs; failing: selectors.state-active, selectors.state-click, selectors.state-hover; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "3 linked case(s), 1 passing in kweb runs; failing: selectors.state-active, selectors.state-click; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-pseudo-class:in-range",
@@ -2317,13 +2317,13 @@
       "tier": "P1",
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "lists.counters",
         "lists.generated-content"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; failing: lists.counters, lists.generated-content; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-pseudo-element:backdrop",
@@ -2346,15 +2346,15 @@
       "tier": "P1",
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "lists.counter-style-rules",
         "lists.counter-styles",
         "lists.counters",
         "lists.generated-content"
       ],
-      "notes": "4 linked case(s), 0 passing in kweb runs; failing: lists.counter-style-rules, lists.counter-styles, lists.counters, lists.generated-content; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "4 linked case(s), 3 passing in kweb runs; failing: lists.counter-styles; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-pseudo-element:checkmark",
@@ -2533,10 +2533,15 @@
       "tier": "P1",
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "inline.first-letter.float",
+        "inline.first-letter.nested",
+        "inline.first-letter.plain",
+        "inline.first-letter.punctuation"
+      ],
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-pseudo-element:first-line",
@@ -2598,13 +2603,13 @@
       "tier": "P1",
       "tierBasis": "priority.json selectors.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "lists.counter-style-rules",
         "lists.markers"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; failing: lists.counter-style-rules, lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css-pseudo-element:nth-fragment()",
@@ -3512,10 +3517,12 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 113 (webkit-line-clamp)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "text.overflow.line-clamp"
+      ],
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:-webkit-mask",
@@ -3808,10 +3815,12 @@
       "tier": "P2",
       "tierBasis": "priority.json css_properties rank 420 (webkit-text-stroke)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "text.stroke.basic"
+      ],
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:-webkit-text-stroke-color",
@@ -6029,10 +6038,13 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 318 (box-decoration-break)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "inline.box.split-clone",
+        "inline.box.split-slice"
+      ],
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:box-shadow",
@@ -6841,7 +6853,7 @@
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "4 linked case(s), 3 passing in kweb runs; failing: lists.generated-content; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -7338,7 +7350,7 @@
         "lists.counters",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.counters; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -7355,7 +7367,7 @@
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: lists.counters; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -7371,7 +7383,7 @@
         "lists.counters",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.counters; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -7494,6 +7506,12 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.block.baseline-last-line",
+        "inline.block.baseline-overflow",
+        "inline.block.empty",
+        "inline.block.line-of-many",
+        "inline.block.shrink",
+        "inline.block.wraps-inside",
         "layout-block.bfc-beside-float",
         "layout-block.bfc-flow-root",
         "layout-block.display-contents",
@@ -7504,7 +7522,7 @@
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "9 linked case(s), 9 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "15 linked case(s), 15 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -7951,6 +7969,9 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.float.left",
+        "inline.float.mid-line",
+        "inline.float.right",
         "layout-block.bfc-beside-float",
         "layout-block.bfc-flow-root",
         "layout-block.bfc-overflow-hidden",
@@ -7963,7 +7984,7 @@
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "11 linked case(s), 11 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "14 linked case(s), 14 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8085,10 +8106,11 @@
         "style.computed",
         "style.initial-values",
         "style.shorthands",
+        "text.font.mixed-families",
         "text.noto-sans.one-line",
         "text.noto-sans.wrapped"
       ],
-      "notes": "5 linked case(s), 3 passing in kweb runs; failing: text.noto-sans.one-line, text.noto-sans.wrapped; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8112,10 +8134,12 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 392 (font-kerning)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "text.font.kerning-none"
+      ],
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:font-language-override",
@@ -8166,12 +8190,13 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.box.mixed-sizes",
         "style.computed",
         "style.initial-values",
         "style.math-units",
         "text.noto-sans.one-line"
       ],
-      "notes": "4 linked case(s), 2 passing in kweb runs; failing: style.math-units, text.noto-sans.one-line; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 4 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8182,10 +8207,12 @@
       "tier": "P2",
       "tierBasis": "priority.json css_properties rank 398 (font-size-adjust)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "text.adjust.ex-height"
+      ],
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:font-stretch",
@@ -8216,9 +8243,10 @@
       "status": "partial",
       "tests": [
         "style.initial-values",
+        "text.font.weight-style",
         "text.noto-sans.one-line"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: text.noto-sans.one-line; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8417,9 +8445,11 @@
       "tests": [
         "style.computed",
         "style.initial-values",
+        "text.font.synthetic",
+        "text.font.weight-style",
         "text.noto-sans.one-line"
       ],
-      "notes": "3 linked case(s), 2 passing in kweb runs; failing: text.noto-sans.one-line; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -8903,9 +8933,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.break.hyphens-none",
+        "text.break.soft-hyphen"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -9370,9 +9402,10 @@
       "status": "partial",
       "tests": [
         "style.computed",
-        "style.initial-values"
+        "style.initial-values",
+        "text.spacing.letter"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -9398,9 +9431,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.break.hyphen-and-punctuation",
+        "text.line-break.anywhere"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -9452,13 +9487,30 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.box.line-height",
         "style.computed",
         "style.initial-values",
         "style.shorthands",
+        "text.line-height.1",
+        "text.line-height.1-5",
+        "text.line-height.10px",
+        "text.line-height.200pc",
+        "text.metrics.face-bold",
+        "text.metrics.face-italic",
+        "text.metrics.face-liberation",
+        "text.metrics.face-vazirmatn",
+        "text.metrics.mono-normal",
+        "text.metrics.normal-10",
+        "text.metrics.normal-13",
+        "text.metrics.normal-16",
+        "text.metrics.normal-19",
+        "text.metrics.normal-24",
+        "text.metrics.normal-33",
+        "text.metrics.normal-48",
         "text.noto-sans.one-line",
         "text.noto-sans.wrapped"
       ],
-      "notes": "5 linked case(s), 3 passing in kweb runs; failing: text.noto-sans.one-line, text.noto-sans.wrapped; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "22 linked case(s), 22 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -9553,10 +9605,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.list.inside",
         "lists.html-lists",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.html-lists; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -9569,12 +9622,17 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.list.circle",
+        "inline.list.decimal",
+        "inline.list.disc",
+        "inline.list.lower-roman",
+        "inline.list.square",
         "lists.counter-styles",
         "lists.html-lists",
         "lists.markers",
         "style.initial-values"
       ],
-      "notes": "4 linked case(s), 1 passing in kweb runs; failing: lists.counter-styles, lists.html-lists, lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "9 linked case(s), 7 passing in kweb runs; failing: lists.counter-styles, lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10833,9 +10891,11 @@
       "status": "partial",
       "tests": [
         "style.initial-values",
-        "text.noto-sans.wrapped"
+        "text.noto-sans.wrapped",
+        "text.overflow-wrap.anywhere",
+        "text.overflow-wrap.break-word"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: text.noto-sans.wrapped; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10972,12 +11032,13 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.box.edges",
         "layout-block.box-sizing",
         "layout-block.width-percent",
         "layout.box-sizing.content-vs-border",
         "style.shorthands"
       ],
-      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -11541,7 +11602,7 @@
         "lists.generated-content",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.generated-content; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13115,9 +13176,10 @@
       "status": "partial",
       "tests": [
         "style.computed",
-        "style.initial-values"
+        "style.initial-values",
+        "text.white-space.tab-size"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13146,9 +13208,15 @@
       "status": "partial",
       "tests": [
         "style.computed",
-        "style.initial-values"
+        "style.initial-values",
+        "text.align.center",
+        "text.align.end",
+        "text.align.justify",
+        "text.align.left",
+        "text.align.right",
+        "text.align.start"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "8 linked case(s), 8 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13174,9 +13242,10 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.align.last-center"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13323,9 +13392,13 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "inline.decor.propagation",
+        "style.initial-values",
+        "text.decoration.line-through",
+        "text.decoration.overline",
+        "text.decoration.underline"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13403,9 +13476,13 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.decoration.style-dashed",
+        "text.decoration.style-dotted",
+        "text.decoration.style-double",
+        "text.decoration.style-wavy"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13418,9 +13495,10 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.decoration.thickness-offset"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13525,9 +13603,13 @@
       "status": "partial",
       "tests": [
         "style.initial-values",
-        "style.math-units"
+        "style.math-units",
+        "text.indent.each-line",
+        "text.indent.hanging",
+        "text.indent.length",
+        "text.indent.percent"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "6 linked case(s), 5 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13566,9 +13648,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.overflow.clip",
+        "text.overflow.ellipsis"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13595,9 +13679,10 @@
       "status": "partial",
       "tests": [
         "style.computed",
-        "style.initial-values"
+        "style.initial-values",
+        "text.shadow.basic"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13649,9 +13734,14 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.transform.capitalize",
+        "text.transform.lithuanian",
+        "text.transform.lowercase",
+        "text.transform.turkish",
+        "text.transform.uppercase"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13664,9 +13754,10 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.decoration.thickness-offset"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -13690,10 +13781,13 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 180 (text-wrap)",
       "flags": [],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "partial",
+      "tests": [
+        "text.wrap.balance",
+        "text.wrap.nowrap"
+      ],
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "css:text-wrap-mode",
@@ -14124,10 +14218,32 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.valign.50pc",
+        "inline.valign.6px",
+        "inline.valign.baseline",
+        "inline.valign.bottom",
+        "inline.valign.box-50pc",
+        "inline.valign.box-6px",
+        "inline.valign.box-baseline",
+        "inline.valign.box-bottom",
+        "inline.valign.box-middle",
+        "inline.valign.box-minus",
+        "inline.valign.box-sub",
+        "inline.valign.box-super",
+        "inline.valign.box-textbottom",
+        "inline.valign.box-texttop",
+        "inline.valign.box-top",
+        "inline.valign.middle",
+        "inline.valign.minus",
+        "inline.valign.sub",
+        "inline.valign.super",
+        "inline.valign.textbottom",
+        "inline.valign.texttop",
+        "inline.valign.top",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "24 linked case(s), 24 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14365,9 +14481,17 @@
       "status": "partial",
       "tests": [
         "style.shorthands",
-        "text.noto-sans.wrapped"
+        "text.noto-sans.wrapped",
+        "text.white-space.across-elements",
+        "text.white-space.break-spaces",
+        "text.white-space.normal",
+        "text.white-space.nowrap",
+        "text.white-space.pre",
+        "text.white-space.pre-line",
+        "text.white-space.pre-wrap",
+        "text.white-space.trailing-hang"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: text.noto-sans.wrapped; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "10 linked case(s), 10 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14421,6 +14545,7 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.block.min-max-content",
         "layout-block.auto-margins",
         "layout-block.float-shrink-to-fit",
         "layout-block.intrinsic-keywords",
@@ -14434,7 +14559,7 @@
         "style.variables",
         "units.em-rem-percent-vw"
       ],
-      "notes": "12 linked case(s), 11 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "13 linked case(s), 12 passing in kweb runs; failing: style.math-units; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14475,9 +14600,12 @@
       "flags": [],
       "status": "partial",
       "tests": [
-        "style.initial-values"
+        "style.initial-values",
+        "text.word-break.break-all",
+        "text.word-break.keep-all",
+        "text.word-break.normal"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14504,9 +14632,10 @@
       "status": "partial",
       "tests": [
         "style.computed",
-        "style.initial-values"
+        "style.initial-values",
+        "text.spacing.word"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -14694,12 +14823,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.a"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.a; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:abbr",
@@ -14709,12 +14838,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.abbr"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.abbr; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:acronym",
@@ -14726,12 +14855,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.acronym"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.acronym; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:address",
@@ -14741,12 +14870,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.address"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.address; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:applet",
@@ -14758,12 +14887,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.applet"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.applet; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:area",
@@ -14788,12 +14917,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.article"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.article; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:aside",
@@ -14803,12 +14932,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.aside"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.aside; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:audio",
@@ -14833,12 +14962,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.b"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.b; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:base",
@@ -14880,12 +15009,12 @@
       "tier": "P3",
       "tierBasis": "priority.json html_elements.tiers.P3",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.bdi"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.bdi; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:bdo",
@@ -14895,12 +15024,12 @@
       "tier": "P3",
       "tierBasis": "priority.json html_elements.tiers.P3",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.bdo"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.bdo; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:bgsound",
@@ -14929,12 +15058,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.big"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.big; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:blink",
@@ -14946,12 +15075,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.blink"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.blink; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:blockquote",
@@ -14961,12 +15090,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.blockquote"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.blockquote; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:body",
@@ -14976,12 +15105,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.body"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.body; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:br",
@@ -14991,12 +15120,13 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
+        "text.break.br-wbr",
         "ua.br"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.br; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 1 passing in kweb runs; failing: ua.br; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:button",
@@ -15006,13 +15136,13 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "selectors.input-types",
         "ua.button"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; failing: selectors.input-types, ua.button; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 1 passing in kweb runs; failing: selectors.input-types; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:canvas",
@@ -15022,12 +15152,12 @@
       "tier": "not-supported-v1",
       "tierBasis": "priority.json html_elements.tiers.not-supported-v1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.canvas"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.canvas; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:caption",
@@ -15069,12 +15199,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.cite"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.cite; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:code",
@@ -15084,12 +15214,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.code"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.code; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:col",
@@ -15129,12 +15259,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.data"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.data; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:datalist",
@@ -15159,12 +15289,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.dd"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.dd; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:del",
@@ -15174,12 +15304,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.del"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.del; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:details",
@@ -15204,12 +15334,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.dfn"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.dfn; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:dialog",
@@ -15315,7 +15445,7 @@
         "ua.div",
         "units.em-rem-percent-vw"
       ],
-      "notes": "61 linked case(s), 59 passing in kweb runs; failing: text.noto-sans.wrapped, ua.div; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "61 linked case(s), 61 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -15341,12 +15471,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.dt"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.dt; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:em",
@@ -15356,13 +15486,13 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "text.noto-sans.one-line",
         "ua.em"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; failing: text.noto-sans.one-line, ua.em; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:embed",
@@ -15387,12 +15517,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.fieldset"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.fieldset; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:figcaption",
@@ -15402,12 +15532,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.figcaption"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.figcaption; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:figure",
@@ -15434,12 +15564,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.font"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.font; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:footer",
@@ -15449,12 +15579,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.footer"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.footer; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:form",
@@ -15464,12 +15594,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.form"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:frame",
@@ -15513,12 +15643,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.h1"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.h1; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:h2",
@@ -15528,12 +15658,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.h2"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.h2; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:h3",
@@ -15543,12 +15673,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.h3"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.h3; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:h4",
@@ -15558,12 +15688,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.h4"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.h4; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:h5",
@@ -15573,12 +15703,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.h5"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.h5; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:h6",
@@ -15588,12 +15718,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.h6"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.h6; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:head",
@@ -15618,12 +15748,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.header"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.header; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:hgroup",
@@ -15633,12 +15763,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.hgroup"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.hgroup; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:hr",
@@ -15663,12 +15793,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.html"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.html; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:i",
@@ -15678,12 +15808,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.i"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.i; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:iframe",
@@ -15693,12 +15823,12 @@
       "tier": "not-supported-v1",
       "tierBasis": "priority.json html_elements.tiers.not-supported-v1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.iframe"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.iframe; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:img",
@@ -15708,12 +15838,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.img"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.img; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:input",
@@ -15739,12 +15869,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.ins"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.ins; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:isindex",
@@ -15756,12 +15886,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.isindex"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.isindex; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:kbd",
@@ -15771,12 +15901,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.kbd"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.kbd; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:keygen",
@@ -15803,12 +15933,12 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.label"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.label; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:legend",
@@ -15833,13 +15963,13 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "lists.html-lists",
         "ua.li"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; failing: lists.html-lists, ua.li; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:link",
@@ -15866,12 +15996,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.listing"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.listing; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:main",
@@ -15881,12 +16011,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.main"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.main; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:map",
@@ -15911,12 +16041,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.mark"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.mark; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:marquee",
@@ -15960,12 +16090,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.menuitem"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.menuitem; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:meta",
@@ -16007,12 +16137,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.multicol"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.multicol; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:nav",
@@ -16022,12 +16152,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.nav"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.nav; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:nextid",
@@ -16039,12 +16169,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.nextid"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.nextid; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:nobr",
@@ -16056,12 +16186,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.nobr"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.nobr; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:noembed",
@@ -16140,7 +16270,7 @@
         "lists.html-lists",
         "ua.ol"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.html-lists; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -16181,12 +16311,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.output"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.output; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:p",
@@ -16196,14 +16326,15 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
+        "text.break.nbsp",
         "text.noto-sans.one-line",
         "text.noto-sans.wrapped",
         "ua.p"
       ],
-      "notes": "3 linked case(s), 0 passing in kweb runs; failing: text.noto-sans.one-line, text.noto-sans.wrapped, ua.p; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:param",
@@ -16230,12 +16361,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.picture"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.picture; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:plaintext",
@@ -16247,12 +16378,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.plaintext"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.plaintext; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:pre",
@@ -16262,12 +16393,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.pre"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.pre; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:progress",
@@ -16292,12 +16423,13 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
+        "inline.quotes.q",
         "ua.q"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.q; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:rb",
@@ -16309,12 +16441,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.rb"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.rb; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:rp",
@@ -16356,12 +16488,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.rtc"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.rtc; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:ruby",
@@ -16386,12 +16518,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.s"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.s; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:samp",
@@ -16401,12 +16533,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.samp"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.samp; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:script",
@@ -16431,12 +16563,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.search"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.search; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:section",
@@ -16446,12 +16578,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.section"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.section; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:select",
@@ -16477,12 +16609,12 @@
       "tier": "P3",
       "tierBasis": "not listed in priority.json (default P3)",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.selectedcontent"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.selectedcontent; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:slot",
@@ -16492,12 +16624,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.slot"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.slot; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:small",
@@ -16507,12 +16639,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.small"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.small; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:source",
@@ -16556,10 +16688,12 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "inline.box.empty",
+        "inline.box.nested",
         "layout.display.none",
         "ua.span"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: ua.span; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -16572,12 +16706,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.strike"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.strike; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:strong",
@@ -16587,13 +16721,13 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "text.noto-sans.one-line",
         "ua.strong"
       ],
-      "notes": "2 linked case(s), 0 passing in kweb runs; failing: text.noto-sans.one-line, ua.strong; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:style",
@@ -16618,12 +16752,14 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
+        "inline.sub-sup",
+        "inline.valign.sub-sup",
         "ua.sub"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.sub; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:summary",
@@ -16648,12 +16784,14 @@
       "tier": "P1",
       "tierBasis": "priority.json html_elements.tiers.P1",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
+        "inline.sub-sup",
+        "inline.valign.sub-sup",
         "ua.sup"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.sup; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:table",
@@ -16784,12 +16922,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.time"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.time; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:title",
@@ -16846,12 +16984,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.tt"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.tt; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:u",
@@ -16861,12 +16999,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.u"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.u; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:ul",
@@ -16881,7 +17019,7 @@
         "lists.html-lists",
         "ua.ul"
       ],
-      "notes": "2 linked case(s), 1 passing in kweb runs; failing: lists.html-lists; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -16892,12 +17030,12 @@
       "tier": "P2",
       "tierBasis": "priority.json html_elements.tiers.P2",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.var"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.var; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:video",
@@ -16924,9 +17062,10 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "text.break.br-wbr",
         "ua.wbr"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -16939,12 +17078,12 @@
       "flags": [
         "obsolete"
       ],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.xmp"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.xmp; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     }
   ]
 }

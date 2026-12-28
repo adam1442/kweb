@@ -10,15 +10,13 @@ cases pass. See [docs/SPEC.md](docs/SPEC.md) and [docs/ARCHITECTURE.md](docs/ARC
 
 ## Status — please read
 
-This repository is at the very beginning (see [docs/PROGRESS.md](docs/PROGRESS.md)).
+kweb is in early development (see [docs/PROGRESS.md](docs/PROGRESS.md)). HTML and CSS parsing, DOM, style, block and
+inline layout with [text](docs/reference/text.md), painting and a headless runner exist and are compared with Chromium in
+CI. What is supported is listed in the computed [support matrix](docs/support-matrix/matrix.md).
 
-| Area | State |
-|---|---|
-| Repository, central package pinning, CI, documentation foundation | done (prompt 01) |
-| `Kweb.Syntax` text primitives (`SourceText`, `TextSpan`, `Diagnostic`, …) | done, unit tested |
-| HTML parser, CSS parser, DOM, style, layout, paint, Avalonia host, tooling, IDE integration | **not started** |
+Positioning, flex, grid, tables, form controls, bidirectional text, tooling and IDE integration are **not implemented**.
+Nothing here should be read as a claim of general browser compatibility.
 
-kweb cannot render anything yet. Nothing in this repository should be read as a claim of browser compatibility.
 Items that need a human to look at them are tracked in [docs/MANUAL_CHECKS.md](docs/MANUAL_CHECKS.md) and are never
 assumed to work.
 

@@ -107,8 +107,28 @@ public sealed class ElementGeometry
         ? [.. list.SelectMany(Rects)]
         : [];
 
+    // A ::first-letter box inside a culled inline has no rectangle of its own; it widens the next one (measured in Blink).
+    private static IEnumerable<LayoutRect> CulledRects(Placed p)
+    {
+        LayoutUnit? letterLeft = null;
+        foreach (Fragment child in p.Fragment.Children)
+        {
+            if (child.Pseudo == PseudoElementKind.FirstLetter)
+            {
+                letterLeft = p.X + child.Rect.X;
+                continue;
+            }
+
+            foreach (LayoutRect rect in Rects(new Placed(child, p.X + child.Rect.X, p.Y + child.Rect.Y)))
+            {
+                yield return letterLeft is { } left ? new LayoutRect(left, rect.Y, rect.X + rect.Width - left, rect.Height) : rect;
+                letterLeft = null;
+            }
+        }
+    }
+
     private static IEnumerable<LayoutRect> Rects(Placed p) => p.Fragment.IsCulled && p.Fragment.Children.Length > 0
-        ? p.Fragment.Children.SelectMany(c => Rects(new Placed(c, p.X + c.Rect.X, p.Y + c.Rect.Y)))
+        ? CulledRects(p)
         : p.Fragment.Truncation is { } cut
         // Blink reports the hidden original, the truncated part and the ellipsis.
         ? [

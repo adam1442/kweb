@@ -18,12 +18,13 @@ string json = FragmentDump.Write(document, tree, new DumpRequest(id, caseMetadat
 - Margin collapsing, floats, `clear`/clearance, formatting context roots beside floats, shrink-to-fit.
 - Scrollable overflow, scroll containers, viewport overflow propagation, classic scrollbar gutters, `contain`, `isolation`.
 
+Inline formatting contexts are described in [inline layout and text](text.md).
+
 ## Not implemented
 
-- Line boxes and text (`inline-content-not-laid-out`): inline content has no height and inline elements have no rectangles. `ITextShaper` is defined for it; `ExclusionSpace.Band` is the line shortening hook.
 - `position: relative|sticky` offsets and `absolute|fixed` insets and containing blocks: positioned boxes sit at their static position, shrink-to-fit.
 - Flex, grid and table layout (laid out as block flow, reported as `unsupported-display:*`).
-- Vertical writing modes, quirks mode, `text-align: -webkit-*` block alignment, outside list markers, form control intrinsic sizes, `contain-intrinsic-size`, `content-visibility`, fragmentation.
+- Vertical writing modes, quirks mode, `text-align: -webkit-*` block alignment, form control intrinsic sizes, `contain-intrinsic-size`, `content-visibility`, fragmentation.
 - `scrollbar-width: thin` is treated as `auto`.
 
 ## Known limitations

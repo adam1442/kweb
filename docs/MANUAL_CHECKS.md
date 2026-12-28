@@ -75,3 +75,10 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] **Look of the paint cases.** Run the runner on `tests/conformance/cases/paint` and view the PNGs next to Chrome: corners of mixed and dashed/dotted borders, blurred shadows, conic and radial gradients.
 - [ ] **Desktop window.** Host a `KwebView` in an `Avalonia.Desktop` app on Windows, resize it and move it between monitors with different scaling: borders stay crisp, content reflows, no stale frames. No sample app exists yet and this was never run in a real window.
 - [ ] **Theme.** Switch the OS light/dark theme while the view is open; `prefers-color-scheme` rules must follow.
+
+## Inline layout and text (prompt 10)
+
+- [ ] **Text rasterisation.** View the runner PNGs of `tests/conformance/cases/text` and `inline` next to Chrome at 100% and 200%: glyph weight, anti-aliasing, underline and wavy decoration position and shape, text shadows.
+- [ ] **Windows text.** Repeat `capture.mjs` on Windows and compare `text.*` and `inline.*`: default fonts, line heights and line breaks may differ; only Linux Chromium is verified.
+- [ ] **Desktop window.** Host a `KwebView` with paragraphs on Windows, resize it and change display scaling: text reflows and stays sharp.
+- [ ] **System font fallback.** Show emoji and CJK text with fonts that lack them: a system font must be used and nothing must crash (not covered by CI).

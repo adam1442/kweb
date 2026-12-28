@@ -568,7 +568,9 @@ internal sealed partial class InlineLayout
                     Border = border,
                     Padding = padding,
                     Children = [.. Emit(inner, left, top, offset, lineTop)],
-                    IsCulled = border == default && padding == default && margins == default && !HasDecoration(box),
+                    // Blink gives an inline its own box fragment when a child inline uses another font (measured, text.font.mixed-families).
+                    IsCulled = border == default && padding == default && margins == default && !HasDecoration(box)
+                        && !box.Children.Any(c => c.Kind == BoxKind.Inline && c.Pseudo is null && c.Style.TextStyle.Font != box.Style.TextStyle.Font),
                     ScrollableOverflow = new LayoutRect(LayoutUnit.Zero, LayoutUnit.Zero, width, height),
                 });
             }

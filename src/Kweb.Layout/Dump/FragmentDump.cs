@@ -172,9 +172,16 @@ public static class FragmentDump
 
             foreach ((_, _, int[] span, double[] e) in lines.Where(l => l.Edges[0] <= l.Edges[1] && l.Source[1] >= 0))
             {
+                // Combining marks removed by text-transform still belong to the range of their base.
+                int last = span[1];
+                while (last + 1 < text.Data.Length && System.Globalization.CharUnicodeInfo.GetUnicodeCategory(text.Data[last + 1]) == System.Globalization.UnicodeCategory.NonSpacingMark)
+                {
+                    last++;
+                }
+
                 json.WriteStartObject();
                 json.WriteNumber("node", index);
-                json.WriteString("text", text.Data[span[0]..(span[1] + 1)].Trim());
+                json.WriteString("text", text.Data[span[0]..(last + 1)].Trim());
                 json.WritePropertyName("rect");
                 json.WriteStartObject();
                 json.WriteNumber("x", Math.Round(e[0], 4));
