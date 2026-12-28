@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>conditional.media</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "conditional.media",
+  "title": "@media features, range syntax and error handling at 400x300",
+  "kind": "style",
+  "features": ["css-at-rule:media"],
+  "probes": ["[data-p]"],
+  "styles": ["color"],
+  "wpt": null,
+  "animations": true,
+  "viewport": { "w": 400, "h": 300, "dpr": 1 }
+}
+</script>
+<style>
+  div { display: block; color: rgb(255, 0, 0) }
+  @media (min-width: 300px) { #m1 { color: rgb(0, 128, 0) } }
+  @media (min-width: 500px) { #m2 { color: rgb(0, 0, 255) } }
+  @media (width >= 400px) and (width < 401px) { #m3 { color: rgb(0, 128, 0) } }
+  @media (300px <= width <= 399px) { #m4 { color: rgb(0, 0, 255) } }
+  @media (400px <= width <= 400px) { #m5 { color: rgb(0, 128, 0) } }
+  @media (orientation: landscape) { #m6 { color: rgb(0, 128, 0) } }
+  @media (aspect-ratio > 1/1) { #m7 { color: rgb(0, 128, 0) } }
+  @media screen and (prefers-color-scheme: light) { #m8 { color: rgb(0, 128, 0) } }
+  @media print { #m9 { color: rgb(0, 0, 255) } }
+  @media not all and (monochrome) { #m10 { color: rgb(0, 128, 0) } }
+  @media (min-width: banana) { #m11 { color: rgb(0, 0, 255) } }
+  @media (foo: bar), (min-width: 1px) { #m12 { color: rgb(0, 128, 0) } }
+  @media not (foo: bar) { #m13 { color: rgb(0, 0, 255) } }
+  @media (prefers-reduced-motion: no-preference) { #m14 { color: rgb(0, 128, 0) } }
+  @media (min-resolution: 1dppx) and (max-resolution: 1x) { #m15 { color: rgb(0, 128, 0) } }
+  @media (color) { #m16 { color: rgb(0, 128, 0) } }
+  @media (hover: hover) and (pointer: fine) { #m17 { color: rgb(0, 128, 0) } }
+</style>
+</head>
+<body>
+<div data-p id="m1"></div><div data-p id="m2"></div><div data-p id="m3"></div><div data-p id="m4"></div><div data-p id="m5"></div>
+<div data-p id="m6"></div><div data-p id="m7"></div><div data-p id="m8"></div><div data-p id="m9"></div><div data-p id="m10"></div>
+<div data-p id="m11"></div><div data-p id="m12"></div><div data-p id="m13"></div><div data-p id="m14"></div><div data-p id="m15"></div>
+<div data-p id="m16"></div><div data-p id="m17"></div>
+</body>
+</html>

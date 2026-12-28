@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.state-form</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.state-form",
+  "title": "form related pseudo-classes without interaction",
+  "kind": "style",
+  "features": ["css-pseudo-class:checked", "css-pseudo-class:disabled", "css-pseudo-class:enabled", "css-pseudo-class:required", "css-pseudo-class:optional", "css-pseudo-class:read-only", "css-pseudo-class:read-write", "css-pseudo-class:default", "css-pseudo-class:placeholder-shown", "css-pseudo-class:any-link", "css-pseudo-class:link", "css-pseudo-class:visited"],
+  "probes": ["[data-p]"],
+  "styles": ["color", "background-color", "text-decoration-line"],
+  "wpt": null,
+  "animations": true,
+  "viewport": { "w": 400, "h": 300, "dpr": 1 }
+}
+</script>
+<style>
+  :checked { color: rgb(0, 128, 0) } :disabled { background-color: rgb(200, 200, 200) } :enabled { text-decoration-line: underline }
+  :required { color: rgb(255, 0, 0) } :optional { text-decoration-line: line-through }
+  :read-only { background-color: rgb(1, 2, 3) } :read-write { background-color: rgb(4, 5, 6) }
+  :default { color: rgb(7, 8, 9) } :placeholder-shown { background-color: rgb(10, 11, 12) }
+  a:link { color: rgb(13, 14, 15) } a:visited { color: rgb(16, 17, 18) } :any-link { text-decoration-line: overline }
+  div, p { display: block }
+</style>
+</head>
+<body>
+<form>
+<input data-p type="checkbox" checked>
+<input data-p type="checkbox">
+<input data-p type="text" disabled>
+<input data-p type="text" required>
+<input data-p type="text" readonly>
+<input data-p type="text" placeholder="p">
+<input data-p type="text" placeholder="p" value="v">
+<textarea data-p></textarea>
+<select data-p><option data-p>a</option><option data-p selected>b</option></select>
+<button data-p type="submit">go</button>
+<button data-p type="submit">second</button>
+<input data-p type="radio" name="g">
+<a data-p href="#x">link</a>
+<a data-p>no href</a>
+<p data-p>plain paragraph</p>
+<div data-p contenteditable="true">editable</div>
+</form>
+</body>
+</html>

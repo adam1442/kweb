@@ -23,7 +23,7 @@ internal static class Util
     public static (Document Document, StyleEngine Engine) Load(string body, string css = "", StyleEngineOptions? options = null)
     {
         Document d = DomBuilder.FromSyntax(HtmlParser.Parse(SourceText.From($"<!DOCTYPE html><html><head></head><body>{body}</body></html>")).Root).Document;
-        var engine = new StyleEngine(d, options);
+        var engine = new StyleEngine(d, options ?? new StyleEngineOptions { UserAgentStyleSheet = false });
         if (css.Length > 0)
         {
             engine.Add(css);

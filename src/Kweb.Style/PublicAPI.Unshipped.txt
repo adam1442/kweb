@@ -10,6 +10,21 @@ Kweb.Style.ComputedStyle.CustomPropertyNames.get -> System.Collections.Generic.I
 Kweb.Style.ComputedStyle.FontSize.get -> double
 Kweb.Style.ComputedStyle.GetPropertyValue(string! name) -> string!
 Kweb.Style.ComputedStyle.GetValue(string! name) -> Kweb.Style.CssValue?
+Kweb.Style.CounterStyle
+Kweb.Style.CounterStyle.Name.get -> string!
+Kweb.Style.CounterStyleSet
+Kweb.Style.CounterStyleSet.Add(string! ruleText) -> bool
+Kweb.Style.CounterStyleSet.Contains(string! name) -> bool
+Kweb.Style.CounterStyleSet.CounterStyleSet() -> void
+Kweb.Style.CounterStyleSet.Format(string! name, long value) -> string!
+Kweb.Style.CounterStyleSet.Marker(string! name, long value) -> string!
+Kweb.Style.CounterSystem
+Kweb.Style.CounterSystem.Additive = 5 -> Kweb.Style.CounterSystem
+Kweb.Style.CounterSystem.Alphabetic = 3 -> Kweb.Style.CounterSystem
+Kweb.Style.CounterSystem.Cyclic = 0 -> Kweb.Style.CounterSystem
+Kweb.Style.CounterSystem.Fixed = 1 -> Kweb.Style.CounterSystem
+Kweb.Style.CounterSystem.Numeric = 4 -> Kweb.Style.CounterSystem
+Kweb.Style.CounterSystem.Symbolic = 2 -> Kweb.Style.CounterSystem
 Kweb.Style.CssAngle
 Kweb.Style.CssAngle.CssAngle(double value, string! unit = "deg") -> void
 Kweb.Style.CssCalc
@@ -177,12 +192,46 @@ Kweb.Style.FallbackFontMetrics.IdeographicAdvance(double fontSize) -> double
 Kweb.Style.FallbackFontMetrics.NormalLineHeight(double fontSize) -> double
 Kweb.Style.FallbackFontMetrics.XHeight(double fontSize) -> double
 Kweb.Style.FallbackFontMetrics.ZeroAdvance(double fontSize) -> double
+Kweb.Style.GeneratedBox
+Kweb.Style.GeneratedBox.<Clone>$() -> Kweb.Style.GeneratedBox!
+Kweb.Style.GeneratedBox.AltText.get -> string?
+Kweb.Style.GeneratedBox.AltText.init -> void
+Kweb.Style.GeneratedBox.Deconstruct(out Kweb.Dom.Element! Originating, out Kweb.Style.PseudoElementKind Kind, out Kweb.Style.ComputedStyle! Style, out System.Collections.Generic.IReadOnlyList<Kweb.Style.GeneratedPart!>! Parts, out string? AltText) -> void
+Kweb.Style.GeneratedBox.Equals(Kweb.Style.GeneratedBox? other) -> bool
+Kweb.Style.GeneratedBox.GeneratedBox(Kweb.Dom.Element! Originating, Kweb.Style.PseudoElementKind Kind, Kweb.Style.ComputedStyle! Style, System.Collections.Generic.IReadOnlyList<Kweb.Style.GeneratedPart!>! Parts, string? AltText) -> void
+Kweb.Style.GeneratedBox.Kind.get -> Kweb.Style.PseudoElementKind
+Kweb.Style.GeneratedBox.Kind.init -> void
+Kweb.Style.GeneratedBox.Originating.get -> Kweb.Dom.Element!
+Kweb.Style.GeneratedBox.Originating.init -> void
+Kweb.Style.GeneratedBox.Parts.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.GeneratedPart!>!
+Kweb.Style.GeneratedBox.Parts.init -> void
+Kweb.Style.GeneratedBox.Style.get -> Kweb.Style.ComputedStyle!
+Kweb.Style.GeneratedBox.Style.init -> void
+Kweb.Style.GeneratedImage
+Kweb.Style.GeneratedImage.Deconstruct(out string! Url) -> void
+Kweb.Style.GeneratedImage.Equals(Kweb.Style.GeneratedImage? other) -> bool
+Kweb.Style.GeneratedImage.GeneratedImage(string! Url) -> void
+Kweb.Style.GeneratedImage.Url.get -> string!
+Kweb.Style.GeneratedImage.Url.init -> void
+Kweb.Style.GeneratedPart
+Kweb.Style.GeneratedPart.GeneratedPart() -> void
+Kweb.Style.GeneratedPart.GeneratedPart(Kweb.Style.GeneratedPart! original) -> void
+Kweb.Style.GeneratedText
+Kweb.Style.GeneratedText.Deconstruct(out string! Text) -> void
+Kweb.Style.GeneratedText.Equals(Kweb.Style.GeneratedText? other) -> bool
+Kweb.Style.GeneratedText.GeneratedText(string! Text) -> void
+Kweb.Style.GeneratedText.Text.get -> string!
+Kweb.Style.GeneratedText.Text.init -> void
+Kweb.Style.IContainerQueryEvaluator
+Kweb.Style.IContainerQueryEvaluator.Evaluate(Kweb.Dom.Element! subject, Kweb.Syntax.Css.CssContainerQuery! query) -> bool?
 Kweb.Style.IFontMetrics
 Kweb.Style.IFontMetrics.CapHeight(double fontSize) -> double
 Kweb.Style.IFontMetrics.IdeographicAdvance(double fontSize) -> double
 Kweb.Style.IFontMetrics.NormalLineHeight(double fontSize) -> double
 Kweb.Style.IFontMetrics.XHeight(double fontSize) -> double
 Kweb.Style.IFontMetrics.ZeroAdvance(double fontSize) -> double
+Kweb.Style.IStyleResourceLoader
+Kweb.Style.IStyleResourceLoader.LoadStyleSheet(string! url, string? baseUrl) -> string?
 Kweb.Style.IUsedValueProvider
 Kweb.Style.IUsedValueProvider.GetUsedValue(Kweb.Dom.Element! element, string! property) -> string?
 Kweb.Style.LengthContext
@@ -218,6 +267,92 @@ Kweb.Style.LengthContext.ViewportHeight.get -> double
 Kweb.Style.LengthContext.ViewportHeight.init -> void
 Kweb.Style.LengthContext.ViewportWidth.get -> double
 Kweb.Style.LengthContext.ViewportWidth.init -> void
+Kweb.Style.Media.ColorGamut
+Kweb.Style.Media.ColorGamut.P3 = 1 -> Kweb.Style.Media.ColorGamut
+Kweb.Style.Media.ColorGamut.Rec2020 = 2 -> Kweb.Style.Media.ColorGamut
+Kweb.Style.Media.ColorGamut.Srgb = 0 -> Kweb.Style.Media.ColorGamut
+Kweb.Style.Media.ColorScheme
+Kweb.Style.Media.ColorScheme.Dark = 1 -> Kweb.Style.Media.ColorScheme
+Kweb.Style.Media.ColorScheme.Light = 0 -> Kweb.Style.Media.ColorScheme
+Kweb.Style.Media.ContrastPreference
+Kweb.Style.Media.ContrastPreference.Custom = 3 -> Kweb.Style.Media.ContrastPreference
+Kweb.Style.Media.ContrastPreference.Less = 2 -> Kweb.Style.Media.ContrastPreference
+Kweb.Style.Media.ContrastPreference.More = 1 -> Kweb.Style.Media.ContrastPreference
+Kweb.Style.Media.ContrastPreference.NoPreference = 0 -> Kweb.Style.Media.ContrastPreference
+Kweb.Style.Media.DisplayMode
+Kweb.Style.Media.DisplayMode.Browser = 0 -> Kweb.Style.Media.DisplayMode
+Kweb.Style.Media.DisplayMode.Fullscreen = 3 -> Kweb.Style.Media.DisplayMode
+Kweb.Style.Media.DisplayMode.MinimalUi = 1 -> Kweb.Style.Media.DisplayMode
+Kweb.Style.Media.DisplayMode.Standalone = 2 -> Kweb.Style.Media.DisplayMode
+Kweb.Style.Media.HoverCapability
+Kweb.Style.Media.HoverCapability.Hover = 1 -> Kweb.Style.Media.HoverCapability
+Kweb.Style.Media.HoverCapability.None = 0 -> Kweb.Style.Media.HoverCapability
+Kweb.Style.Media.MediaEnvironment
+Kweb.Style.Media.MediaEnvironment.<Clone>$() -> Kweb.Style.Media.MediaEnvironment!
+Kweb.Style.Media.MediaEnvironment.AnyHover.get -> Kweb.Style.Media.HoverCapability
+Kweb.Style.Media.MediaEnvironment.AnyHover.init -> void
+Kweb.Style.Media.MediaEnvironment.AnyPointer.get -> Kweb.Style.Media.PointerCapability
+Kweb.Style.Media.MediaEnvironment.AnyPointer.init -> void
+Kweb.Style.Media.MediaEnvironment.ChangedFeatures(Kweb.Style.Media.MediaEnvironment! other) -> System.Collections.Generic.IReadOnlySet<string!>!
+Kweb.Style.Media.MediaEnvironment.ColorBits.get -> int
+Kweb.Style.Media.MediaEnvironment.ColorBits.init -> void
+Kweb.Style.Media.MediaEnvironment.ColorIndex.get -> int
+Kweb.Style.Media.MediaEnvironment.ColorIndex.init -> void
+Kweb.Style.Media.MediaEnvironment.Contrast.get -> Kweb.Style.Media.ContrastPreference
+Kweb.Style.Media.MediaEnvironment.Contrast.init -> void
+Kweb.Style.Media.MediaEnvironment.DeviceHeight.get -> double
+Kweb.Style.Media.MediaEnvironment.DeviceHeight.init -> void
+Kweb.Style.Media.MediaEnvironment.DeviceWidth.get -> double
+Kweb.Style.Media.MediaEnvironment.DeviceWidth.init -> void
+Kweb.Style.Media.MediaEnvironment.Display.get -> Kweb.Style.Media.DisplayMode
+Kweb.Style.Media.MediaEnvironment.Display.init -> void
+Kweb.Style.Media.MediaEnvironment.EffectiveDeviceHeight.get -> double
+Kweb.Style.Media.MediaEnvironment.EffectiveDeviceWidth.get -> double
+Kweb.Style.Media.MediaEnvironment.Equals(Kweb.Style.Media.MediaEnvironment? other) -> bool
+Kweb.Style.Media.MediaEnvironment.ForcedColors.get -> bool
+Kweb.Style.Media.MediaEnvironment.ForcedColors.init -> void
+Kweb.Style.Media.MediaEnvironment.Gamut.get -> Kweb.Style.Media.ColorGamut
+Kweb.Style.Media.MediaEnvironment.Gamut.init -> void
+Kweb.Style.Media.MediaEnvironment.Height.get -> double
+Kweb.Style.Media.MediaEnvironment.Height.init -> void
+Kweb.Style.Media.MediaEnvironment.Hover.get -> Kweb.Style.Media.HoverCapability
+Kweb.Style.Media.MediaEnvironment.Hover.init -> void
+Kweb.Style.Media.MediaEnvironment.MediaEnvironment() -> void
+Kweb.Style.Media.MediaEnvironment.MediaType.get -> string!
+Kweb.Style.Media.MediaEnvironment.MediaType.init -> void
+Kweb.Style.Media.MediaEnvironment.MonochromeBits.get -> int
+Kweb.Style.Media.MediaEnvironment.MonochromeBits.init -> void
+Kweb.Style.Media.MediaEnvironment.Pointer.get -> Kweb.Style.Media.PointerCapability
+Kweb.Style.Media.MediaEnvironment.Pointer.init -> void
+Kweb.Style.Media.MediaEnvironment.ReducedMotion.get -> bool
+Kweb.Style.Media.MediaEnvironment.ReducedMotion.init -> void
+Kweb.Style.Media.MediaEnvironment.Resolution.get -> double
+Kweb.Style.Media.MediaEnvironment.Resolution.init -> void
+Kweb.Style.Media.MediaEnvironment.Scheme.get -> Kweb.Style.Media.ColorScheme
+Kweb.Style.Media.MediaEnvironment.Scheme.init -> void
+Kweb.Style.Media.MediaEnvironment.Scripting.get -> Kweb.Style.Media.ScriptingSupport
+Kweb.Style.Media.MediaEnvironment.Scripting.init -> void
+Kweb.Style.Media.MediaEnvironment.Update.get -> Kweb.Style.Media.UpdateFrequency
+Kweb.Style.Media.MediaEnvironment.Update.init -> void
+Kweb.Style.Media.MediaEnvironment.Width.get -> double
+Kweb.Style.Media.MediaEnvironment.Width.init -> void
+Kweb.Style.Media.MediaQueryEvaluator
+Kweb.Style.Media.MediaResult
+Kweb.Style.Media.MediaResult.False = 0 -> Kweb.Style.Media.MediaResult
+Kweb.Style.Media.MediaResult.True = 1 -> Kweb.Style.Media.MediaResult
+Kweb.Style.Media.MediaResult.Unknown = 2 -> Kweb.Style.Media.MediaResult
+Kweb.Style.Media.PointerCapability
+Kweb.Style.Media.PointerCapability.Coarse = 1 -> Kweb.Style.Media.PointerCapability
+Kweb.Style.Media.PointerCapability.Fine = 2 -> Kweb.Style.Media.PointerCapability
+Kweb.Style.Media.PointerCapability.None = 0 -> Kweb.Style.Media.PointerCapability
+Kweb.Style.Media.ScriptingSupport
+Kweb.Style.Media.ScriptingSupport.Enabled = 2 -> Kweb.Style.Media.ScriptingSupport
+Kweb.Style.Media.ScriptingSupport.InitialOnly = 1 -> Kweb.Style.Media.ScriptingSupport
+Kweb.Style.Media.ScriptingSupport.None = 0 -> Kweb.Style.Media.ScriptingSupport
+Kweb.Style.Media.UpdateFrequency
+Kweb.Style.Media.UpdateFrequency.Fast = 2 -> Kweb.Style.Media.UpdateFrequency
+Kweb.Style.Media.UpdateFrequency.None = 0 -> Kweb.Style.Media.UpdateFrequency
+Kweb.Style.Media.UpdateFrequency.Slow = 1 -> Kweb.Style.Media.UpdateFrequency
 Kweb.Style.PropertyDefinition
 Kweb.Style.PropertyDefinition.AnimationType.get -> string?
 Kweb.Style.PropertyDefinition.AppliesTo.get -> string?
@@ -233,6 +368,22 @@ Kweb.Style.PropertyDefinition.Percentages.get -> string?
 Kweb.Style.PropertyDefinition.Supported.get -> bool
 Kweb.Style.PropertyDefinition.Syntax.get -> string?
 Kweb.Style.PropertyRegistry
+Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.After = 1 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.Backdrop = 7 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.Before = 0 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.FileSelectorButton = 8 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.FirstLetter = 4 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.FirstLine = 3 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.Marker = 2 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.Placeholder = 5 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementKind.Selection = 6 -> Kweb.Style.PseudoElementKind
+Kweb.Style.PseudoElementNames
+Kweb.Style.RegisteredRules
+Kweb.Style.RegisteredRules.CounterStyles.get -> Kweb.Style.CounterStyleSet!
+Kweb.Style.RegisteredRules.FontFaces.get -> System.Collections.Generic.IReadOnlyList<Kweb.Syntax.Css.CssDeclarationBlockRuleSyntax!>!
+Kweb.Style.RegisteredRules.Keyframes.get -> System.Collections.Generic.Dictionary<string!, Kweb.Syntax.Css.CssKeyframesRuleSyntax!>!
+Kweb.Style.RegisteredRules.RegisteredRules() -> void
 Kweb.Style.StyleDiagnostic
 Kweb.Style.StyleDiagnostic.<Clone>$() -> Kweb.Style.StyleDiagnostic!
 Kweb.Style.StyleDiagnostic.Code.get -> string!
@@ -247,25 +398,39 @@ Kweb.Style.StyleEngine.Add(Kweb.Style.CssStyleSheet! sheet) -> void
 Kweb.Style.StyleEngine.Add(string! text, Kweb.Style.CssOrigin origin = Kweb.Style.CssOrigin.Author) -> Kweb.Style.CssStyleSheet!
 Kweb.Style.StyleEngine.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.StyleDiagnostic!>!
 Kweb.Style.StyleEngine.GetComputedStyle(Kweb.Dom.Element! element) -> Kweb.Style.ComputedStyle?
+Kweb.Style.StyleEngine.GetGeneratedBox(Kweb.Dom.Element! element, Kweb.Style.PseudoElementKind kind) -> Kweb.Style.GeneratedBox?
+Kweb.Style.StyleEngine.GetPseudoStyle(Kweb.Dom.Element! element, Kweb.Style.PseudoElementKind kind) -> Kweb.Style.ComputedStyle?
 Kweb.Style.StyleEngine.GetResolvedValue(Kweb.Dom.Element! element, string! name) -> string!
+Kweb.Style.StyleEngine.InvalidateContainerQueries(Kweb.Dom.Element! container) -> void
 Kweb.Style.StyleEngine.LastRecalcCount.get -> int
 Kweb.Style.StyleEngine.Recalc() -> void
 Kweb.Style.StyleEngine.Register(Kweb.Style.CustomPropertyRegistration! registration) -> void
+Kweb.Style.StyleEngine.Registered.get -> Kweb.Style.RegisteredRules!
 Kweb.Style.StyleEngine.Remove(Kweb.Style.CssStyleSheet! sheet) -> bool
+Kweb.Style.StyleEngine.SetMediaEnvironment(Kweb.Style.Media.MediaEnvironment! environment) -> bool
 Kweb.Style.StyleEngine.StyleEngine(Kweb.Dom.Document! document, Kweb.Style.StyleEngineOptions? options = null) -> void
 Kweb.Style.StyleEngine.StyleSheets.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.CssStyleSheet!>!
 Kweb.Style.StyleEngine.UsedValues.get -> Kweb.Style.IUsedValueProvider?
 Kweb.Style.StyleEngine.UsedValues.set -> void
 Kweb.Style.StyleEngineOptions
 Kweb.Style.StyleEngineOptions.<Clone>$() -> Kweb.Style.StyleEngineOptions!
+Kweb.Style.StyleEngineOptions.ContainerQueries.get -> Kweb.Style.IContainerQueryEvaluator?
+Kweb.Style.StyleEngineOptions.ContainerQueries.init -> void
 Kweb.Style.StyleEngineOptions.Environment.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
 Kweb.Style.StyleEngineOptions.Environment.init -> void
 Kweb.Style.StyleEngineOptions.Equals(Kweb.Style.StyleEngineOptions? other) -> bool
 Kweb.Style.StyleEngineOptions.Lengths.get -> Kweb.Style.LengthContext!
 Kweb.Style.StyleEngineOptions.Lengths.init -> void
+Kweb.Style.StyleEngineOptions.Loader.get -> Kweb.Style.IStyleResourceLoader?
+Kweb.Style.StyleEngineOptions.Loader.init -> void
+Kweb.Style.StyleEngineOptions.Media.get -> Kweb.Style.Media.MediaEnvironment?
+Kweb.Style.StyleEngineOptions.Media.init -> void
 Kweb.Style.StyleEngineOptions.MediaEvaluator.get -> System.Func<Kweb.Syntax.Css.CssMediaRuleSyntax!, bool>?
 Kweb.Style.StyleEngineOptions.MediaEvaluator.init -> void
 Kweb.Style.StyleEngineOptions.StyleEngineOptions() -> void
+Kweb.Style.StyleEngineOptions.UserAgentStyleSheet.get -> bool
+Kweb.Style.StyleEngineOptions.UserAgentStyleSheet.init -> void
+abstract Kweb.Style.GeneratedPart.<Clone>$() -> Kweb.Style.GeneratedPart!
 override Kweb.Style.CssColor.GetHashCode() -> int
 override Kweb.Style.CssColor.ToString() -> string!
 override Kweb.Style.CssGradientStop.Equals(object? obj) -> bool
@@ -277,15 +442,35 @@ override Kweb.Style.CssValue.ToString() -> string!
 override Kweb.Style.CustomPropertyRegistration.Equals(object? obj) -> bool
 override Kweb.Style.CustomPropertyRegistration.GetHashCode() -> int
 override Kweb.Style.CustomPropertyRegistration.ToString() -> string!
+override Kweb.Style.GeneratedBox.Equals(object? obj) -> bool
+override Kweb.Style.GeneratedBox.GetHashCode() -> int
+override Kweb.Style.GeneratedBox.ToString() -> string!
+override Kweb.Style.GeneratedImage.<Clone>$() -> Kweb.Style.GeneratedImage!
+override Kweb.Style.GeneratedImage.Equals(object? obj) -> bool
+override Kweb.Style.GeneratedImage.GetHashCode() -> int
+override Kweb.Style.GeneratedImage.ToString() -> string!
+override Kweb.Style.GeneratedPart.Equals(object? obj) -> bool
+override Kweb.Style.GeneratedPart.GetHashCode() -> int
+override Kweb.Style.GeneratedPart.ToString() -> string!
+override Kweb.Style.GeneratedText.<Clone>$() -> Kweb.Style.GeneratedText!
+override Kweb.Style.GeneratedText.Equals(object? obj) -> bool
+override Kweb.Style.GeneratedText.GetHashCode() -> int
+override Kweb.Style.GeneratedText.ToString() -> string!
 override Kweb.Style.LengthContext.Equals(object? obj) -> bool
 override Kweb.Style.LengthContext.GetHashCode() -> int
 override Kweb.Style.LengthContext.ToString() -> string!
+override Kweb.Style.Media.MediaEnvironment.Equals(object? obj) -> bool
+override Kweb.Style.Media.MediaEnvironment.GetHashCode() -> int
+override Kweb.Style.Media.MediaEnvironment.ToString() -> string!
 override Kweb.Style.StyleDiagnostic.Equals(object? obj) -> bool
 override Kweb.Style.StyleDiagnostic.GetHashCode() -> int
 override Kweb.Style.StyleDiagnostic.ToString() -> string!
 override Kweb.Style.StyleEngineOptions.Equals(object? obj) -> bool
 override Kweb.Style.StyleEngineOptions.GetHashCode() -> int
 override Kweb.Style.StyleEngineOptions.ToString() -> string!
+override sealed Kweb.Style.GeneratedImage.Equals(Kweb.Style.GeneratedPart? other) -> bool
+override sealed Kweb.Style.GeneratedText.Equals(Kweb.Style.GeneratedPart? other) -> bool
+static Kweb.Style.CounterStyleSet.PredefinedNames.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
 static Kweb.Style.CssColor.FromRgb(double r, double g, double b, double a = 1) -> Kweb.Style.CssColor
 static Kweb.Style.CssColor.Transparent.get -> Kweb.Style.CssColor
 static Kweb.Style.CssColor.operator !=(Kweb.Style.CssColor left, Kweb.Style.CssColor right) -> bool
@@ -298,13 +483,35 @@ static Kweb.Style.CssStyleDeclarationExtensions.SetProperty(this Kweb.Dom.CssSty
 static Kweb.Style.CustomPropertyRegistration.operator !=(Kweb.Style.CustomPropertyRegistration? left, Kweb.Style.CustomPropertyRegistration? right) -> bool
 static Kweb.Style.CustomPropertyRegistration.operator ==(Kweb.Style.CustomPropertyRegistration? left, Kweb.Style.CustomPropertyRegistration? right) -> bool
 static Kweb.Style.FallbackFontMetrics.Instance.get -> Kweb.Style.FallbackFontMetrics!
+static Kweb.Style.GeneratedBox.operator !=(Kweb.Style.GeneratedBox? left, Kweb.Style.GeneratedBox? right) -> bool
+static Kweb.Style.GeneratedBox.operator ==(Kweb.Style.GeneratedBox? left, Kweb.Style.GeneratedBox? right) -> bool
+static Kweb.Style.GeneratedImage.operator !=(Kweb.Style.GeneratedImage? left, Kweb.Style.GeneratedImage? right) -> bool
+static Kweb.Style.GeneratedImage.operator ==(Kweb.Style.GeneratedImage? left, Kweb.Style.GeneratedImage? right) -> bool
+static Kweb.Style.GeneratedPart.operator !=(Kweb.Style.GeneratedPart? left, Kweb.Style.GeneratedPart? right) -> bool
+static Kweb.Style.GeneratedPart.operator ==(Kweb.Style.GeneratedPart? left, Kweb.Style.GeneratedPart? right) -> bool
+static Kweb.Style.GeneratedText.operator !=(Kweb.Style.GeneratedText? left, Kweb.Style.GeneratedText? right) -> bool
+static Kweb.Style.GeneratedText.operator ==(Kweb.Style.GeneratedText? left, Kweb.Style.GeneratedText? right) -> bool
 static Kweb.Style.LengthContext.operator !=(Kweb.Style.LengthContext? left, Kweb.Style.LengthContext? right) -> bool
 static Kweb.Style.LengthContext.operator ==(Kweb.Style.LengthContext? left, Kweb.Style.LengthContext? right) -> bool
+static Kweb.Style.Media.MediaEnvironment.operator !=(Kweb.Style.Media.MediaEnvironment? left, Kweb.Style.Media.MediaEnvironment? right) -> bool
+static Kweb.Style.Media.MediaEnvironment.operator ==(Kweb.Style.Media.MediaEnvironment? left, Kweb.Style.Media.MediaEnvironment? right) -> bool
+static Kweb.Style.Media.MediaQueryEvaluator.Evaluate(Kweb.Syntax.Css.CssCondition! condition, Kweb.Style.Media.MediaEnvironment! environment) -> Kweb.Style.Media.MediaResult
+static Kweb.Style.Media.MediaQueryEvaluator.Evaluate(Kweb.Syntax.Css.CssMediaQuery! query, Kweb.Style.Media.MediaEnvironment! environment) -> Kweb.Style.Media.MediaResult
+static Kweb.Style.Media.MediaQueryEvaluator.FeaturesOf(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!> queries) -> System.Collections.Generic.IReadOnlySet<string!>!
+static Kweb.Style.Media.MediaQueryEvaluator.ForEnvironment(Kweb.Style.Media.MediaEnvironment! environment) -> System.Func<Kweb.Syntax.Css.CssMediaRuleSyntax!, bool>!
+static Kweb.Style.Media.MediaQueryEvaluator.Matches(System.Collections.Immutable.ImmutableArray<Kweb.Syntax.Css.CssMediaQuery!> queries, Kweb.Style.Media.MediaEnvironment! environment) -> bool
+static Kweb.Style.Media.MediaQueryEvaluator.Matches(string! queryText, Kweb.Style.Media.MediaEnvironment! environment) -> bool
+static Kweb.Style.Media.MediaQueryEvaluator.SupportedFeatures.get -> System.Collections.Generic.IReadOnlySet<string!>!
 static Kweb.Style.PropertyRegistry.All.get -> System.Collections.Generic.IReadOnlyList<Kweb.Style.PropertyDefinition!>!
 static Kweb.Style.PropertyRegistry.DataVersion.get -> string!
 static Kweb.Style.PropertyRegistry.Find(string! name) -> Kweb.Style.PropertyDefinition?
+static Kweb.Style.PseudoElementNames.Of(Kweb.Style.PseudoElementKind kind) -> string!
+static Kweb.Style.PseudoElementNames.TryParse(string! text, out Kweb.Style.PseudoElementKind kind) -> bool
 static Kweb.Style.StyleDiagnostic.operator !=(Kweb.Style.StyleDiagnostic? left, Kweb.Style.StyleDiagnostic? right) -> bool
 static Kweb.Style.StyleDiagnostic.operator ==(Kweb.Style.StyleDiagnostic? left, Kweb.Style.StyleDiagnostic? right) -> bool
 static Kweb.Style.StyleEngineOptions.operator !=(Kweb.Style.StyleEngineOptions? left, Kweb.Style.StyleEngineOptions? right) -> bool
 static Kweb.Style.StyleEngineOptions.operator ==(Kweb.Style.StyleEngineOptions? left, Kweb.Style.StyleEngineOptions? right) -> bool
+virtual Kweb.Style.GeneratedPart.EqualityContract.get -> System.Type!
+virtual Kweb.Style.GeneratedPart.Equals(Kweb.Style.GeneratedPart? other) -> bool
+virtual Kweb.Style.GeneratedPart.PrintMembers(System.Text.StringBuilder! builder) -> bool
 ~override Kweb.Style.CssColor.Equals(object obj) -> bool

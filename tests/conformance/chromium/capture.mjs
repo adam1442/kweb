@@ -85,6 +85,17 @@ async function main() {
           await page.addStyleTag({ content: freezeCss });
           await settle(page);
         }
+        for (const action of meta.actions ?? []) {
+          if (action.type === 'hover') await page.hover(action.selector);
+          else if (action.type === 'focus') await page.focus(action.selector);
+          else if (action.type === 'click') await page.click(action.selector);
+          else if (action.type === 'type') await page.type(action.selector, action.text ?? '');
+          await settle(page);
+        }
+        if ((meta.actions ?? []).length > 0) {
+          // The helper hook: the applied actions are visible to the document, like the kweb runner exposes them.
+          await page.evaluate((n) => { document.documentElement.setAttribute('data-kweb-state', String(n)); }, meta.actions.length);
+        }
         const extracted = await page.evaluate(extractInPage, meta);
         const empty = extracted.probes.filter((p) => p.elements.length === 0).map((p) => p.selector);
         if (empty.length > 0) throw new Error(`probe(s) matched no element: ${empty.join(', ')}`);

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>selectors.state-dynamic</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "selectors.state-dynamic",
+  "title": ":hover :active :focus :focus-within :focus-visible driven by actions",
+  "kind": "style",
+  "features": ["css-pseudo-class:hover", "css-pseudo-class:focus", "css-pseudo-class:focus-within", "css-pseudo-class:focus-visible"],
+  "probes": ["[data-p]"],
+  "styles": ["color", "background-color", "outline-style", "text-decoration-line"],
+  "actions": [
+    { "type": "hover", "selector": "#hv" },
+    { "type": "focus", "selector": "#fi" },
+    { "type": "click", "selector": "#cb" }
+  ],
+  "wpt": null,
+  "animations": true,
+  "viewport": { "w": 400, "h": 300, "dpr": 1 }
+}
+</script>
+<style>
+  div, label { display: block }
+  #hv { height: 20px } #hv:hover { color: rgb(0, 128, 0) } #hv-not { height: 20px } #hv-not:hover { color: rgb(255, 0, 0) }
+  #fw:focus-within { background-color: rgb(255, 255, 0) } #fi:focus { color: rgb(0, 0, 255) } #fi:focus-visible { text-decoration-line: underline }
+  #cb:checked + #after { color: rgb(0, 128, 0) }
+</style>
+</head>
+<body>
+<div data-p id="hv">hover target</div>
+<div data-p id="hv-not">not hovered</div>
+<div data-p id="fw"><input data-p id="fi" type="text"></div>
+<input data-p id="cb" type="checkbox"><div data-p id="after">after checkbox</div>
+</body>
+</html>

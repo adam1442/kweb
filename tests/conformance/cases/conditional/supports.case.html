@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>conditional.supports</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "conditional.supports",
+  "title": "@supports property, selector(), not/and/or",
+  "kind": "style",
+  "features": ["css-at-rule:supports"],
+  "probes": ["[data-p]"],
+  "styles": ["color"],
+  "wpt": null,
+  "animations": true,
+  "viewport": { "w": 400, "h": 300, "dpr": 1 }
+}
+</script>
+<style>
+  div { display: block; color: rgb(255, 0, 0) }
+  @supports (display: block) { #s1 { color: rgb(0, 128, 0) } }
+  @supports (display: bogus-value) { #s2 { color: rgb(0, 0, 255) } }
+  @supports (not-a-property: 1) { #s3 { color: rgb(0, 0, 255) } }
+  @supports not (not-a-property: 1) { #s4 { color: rgb(0, 128, 0) } }
+  @supports (display: block) and (color: red) { #s5 { color: rgb(0, 128, 0) } }
+  @supports (not-a-property: 1) or (color: red) { #s6 { color: rgb(0, 128, 0) } }
+  @supports selector(a:hover) { #s7 { color: rgb(0, 128, 0) } }
+  @supports selector(:not-a-pseudo) { #s8 { color: rgb(0, 0, 255) } }
+  @supports selector(a > b) { #s9 { color: rgb(0, 128, 0) } }
+  @supports (color: red !important) { #s10 { color: rgb(0, 128, 0) } }
+  @supports ((color: red)) { #s11 { color: rgb(0, 128, 0) } }
+  @supports (--custom: anything) { #s12 { color: rgb(0, 128, 0) } }
+</style>
+</head>
+<body>
+<div data-p id="s1"></div><div data-p id="s2"></div><div data-p id="s3"></div><div data-p id="s4"></div><div data-p id="s5"></div><div data-p id="s6"></div>
+<div data-p id="s7"></div><div data-p id="s8"></div><div data-p id="s9"></div><div data-p id="s10"></div><div data-p id="s11"></div><div data-p id="s12"></div>
+</body>
+</html>

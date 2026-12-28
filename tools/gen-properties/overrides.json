@@ -28,9 +28,18 @@
     "max-width": "none | <length-percentage [0,∞]> | min-content | max-content | fit-content | stretch",
     "max-height": "none | <length-percentage [0,∞]> | min-content | max-content | fit-content | stretch",
     "flex-basis": "auto | content | <length-percentage [0,∞]> | min-content | max-content | fit-content",
-    "margin-top": "<length-percentage> | auto", "margin-right": "<length-percentage> | auto", "margin-bottom": "<length-percentage> | auto", "margin-left": "<length-percentage> | auto",
-    "padding-top": "<length-percentage [0,∞]>", "padding-right": "<length-percentage [0,∞]>", "padding-bottom": "<length-percentage [0,∞]>", "padding-left": "<length-percentage [0,∞]>",
-    "top": "<length-percentage> | auto", "right": "<length-percentage> | auto", "bottom": "<length-percentage> | auto", "left": "<length-percentage> | auto"
+    "margin-top": "<length-percentage> | auto",
+    "margin-right": "<length-percentage> | auto",
+    "margin-bottom": "<length-percentage> | auto",
+    "margin-left": "<length-percentage> | auto",
+    "padding-top": "<length-percentage [0,∞]>",
+    "padding-right": "<length-percentage [0,∞]>",
+    "padding-bottom": "<length-percentage [0,∞]>",
+    "padding-left": "<length-percentage [0,∞]>",
+    "top": "<length-percentage> | auto",
+    "right": "<length-percentage> | auto",
+    "bottom": "<length-percentage> | auto",
+    "left": "<length-percentage> | auto"
   },
   "initial": {
     "color": "canvastext",
@@ -39,7 +48,10 @@
     "vertical-align": "baseline",
     "box-shadow": "none",
     "background-position": "0% 0%",
-    "border-top-color": "currentcolor", "border-right-color": "currentcolor", "border-bottom-color": "currentcolor", "border-left-color": "currentcolor",
+    "border-top-color": "currentcolor",
+    "border-right-color": "currentcolor",
+    "border-bottom-color": "currentcolor",
+    "border-left-color": "currentcolor",
     "outline-color": "currentcolor",
     "animation-delay": "0s",
     "column-width": "auto",
@@ -50,9 +62,46 @@
     "quotes": "auto"
   },
   "longhands": {
-    "font": ["font-style", "font-variant-caps", "font-weight", "font-stretch", "font-size", "line-height", "font-family"],
-    "border": ["border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color"],
-    "white-space": ["white-space-collapse", "text-wrap-mode"],
-    "background": ["background-image", "background-position", "background-size", "background-repeat", "background-attachment", "background-origin", "background-clip", "background-color"]
+    "font": [
+      "font-style",
+      "font-variant-caps",
+      "font-weight",
+      "font-stretch",
+      "font-size",
+      "line-height",
+      "font-family"
+    ],
+    "border": [
+      "border-top-width",
+      "border-right-width",
+      "border-bottom-width",
+      "border-left-width",
+      "border-top-style",
+      "border-right-style",
+      "border-bottom-style",
+      "border-left-style",
+      "border-top-color",
+      "border-right-color",
+      "border-bottom-color",
+      "border-left-color"
+    ],
+    "white-space": [
+      "white-space-collapse",
+      "text-wrap-mode"
+    ],
+    "background": [
+      "background-image",
+      "background-position",
+      "background-size",
+      "background-repeat",
+      "background-attachment",
+      "background-origin",
+      "background-clip",
+      "background-color"
+    ]
+  },
+  "typeSyntax": {
+    "attr()": "attr( <ident> <attr-type>? [ , <declaration-value>? ]? )",
+    "attr-type": "raw-string | number | <custom-ident>"
   }
 }

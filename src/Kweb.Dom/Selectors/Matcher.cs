@@ -406,6 +406,8 @@ internal static class SelectorMatcher
                 return IsReadWrite(e);
             case PseudoKind.ReadOnly:
                 return e.IsHtml && !IsReadWrite(e);
+            case PseudoKind.Default:
+                return IsDefault(e);
             case PseudoKind.Open:
                 return e.Kind is HtmlElementKind.Details or HtmlElementKind.Dialog && e.HasAttribute("open");
             case PseudoKind.Indeterminate:
@@ -537,6 +539,48 @@ internal static class SelectorMatcher
                 && !ReferenceEquals(child, p.Children.FirstOrDefault(c => c.Kind == HtmlElementKind.Legend)))
             {
                 return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsDefault(Element e)
+    {
+        if (!e.IsHtml)
+        {
+            return false;
+        }
+
+        string type = DomNames.AsciiLower(e.GetAttribute("type") ?? string.Empty);
+        if (e.LocalName == "option")
+        {
+            return e.HasAttribute("selected");
+        }
+
+        if (e.LocalName == "input" && type is "checkbox" or "radio")
+        {
+            return e.HasAttribute("checked");
+        }
+
+        bool submit = (e.LocalName == "button" && type is "" or "submit") || (e.LocalName == "input" && type is "submit" or "image");
+        if (!submit)
+        {
+            return false;
+        }
+
+        for (Element? f = e.ParentElement; f is not null; f = f.ParentElement)
+        {
+            if (f.LocalName == "form")
+            {
+                foreach (Element d in f.DescendantElements())
+                {
+                    string t = DomNames.AsciiLower(d.GetAttribute("type") ?? string.Empty);
+                    if ((d.LocalName == "button" && t is "" or "submit") || (d.LocalName == "input" && t is "submit" or "image"))
+                    {
+                        return ReferenceEquals(d, e);
+                    }
+                }
             }
         }
 

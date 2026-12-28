@@ -62,6 +62,7 @@ def main():
             f"{lit(p.get('computedValue'))}, {lit(p.get('animationType'))}, {lit(p.get('logicalPropertyGroup'))}, {lit(ov['legacyAlias'].get(name, p.get('legacyAliasOf')))}),")
     lines += ["    ];", "",
               "    public static Dictionary<string, string> CreateTypes() => new(StringComparer.Ordinal)", "    {"]
+    types.update(ov.get("typeSyntax", {}))
     for name in sorted(types):
         lines.append(f"        [{lit(name)}] = {lit(types[name])},")
     lines += ["    };", "}", ""]

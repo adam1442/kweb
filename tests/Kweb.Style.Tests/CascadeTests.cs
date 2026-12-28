@@ -44,7 +44,7 @@ public class CascadeTests
     [InlineData("#t { @supports (display: grid) { color: green } }", "", Green)]
     [InlineData("#t{color:green} @supports (nope: 1) { #t{color:red} }", "", Green)]
     [InlineData("#t{color:green} @supports not (display: grid) { #t{color:red} }", "", Green)]
-    [InlineData("#t{color:green} @media screen { #t{color:red} }", "", Green)]
+    [InlineData("#t{color:green} @media print { #t{color:red} }", "", Green)]
     public void Cascade_order(string css, string inline, string expected) =>
         Assert.Equal(expected, Get(css, "color", $"<div id=p><div id=t class='a b' style='{inline}'></div></div>"));
 

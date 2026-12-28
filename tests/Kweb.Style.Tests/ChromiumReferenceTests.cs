@@ -22,7 +22,7 @@ public class ChromiumReferenceTests
     {
         string html = File.ReadAllText(Path.Combine(RepoRoot(), "tests", "conformance", "cases", "style", id["style.".Length..] + ".html"));
         Document d = Kweb.Dom.DomBuilder.FromSyntax(Kweb.Syntax.Html.HtmlParser.Parse(Kweb.Syntax.SourceText.From(html)).Root).Document;
-        var engine = new StyleEngine(d, new StyleEngineOptions { Lengths = new LengthContext { ViewportWidth = 400, ViewportHeight = 300 } });
+        var engine = new StyleEngine(d, new StyleEngineOptions { UserAgentStyleSheet = false, Lengths = new LengthContext { ViewportWidth = 400, ViewportHeight = 300 } });
         using var reference = JsonDocument.Parse(File.ReadAllText(Path.Combine(Directory_, id + ".json")));
         var elements = d.QuerySelectorAll("[data-p]").ToList();
         var expected = reference.RootElement.GetProperty("elements").EnumerateArray().ToList();

@@ -4,6 +4,7 @@ namespace Kweb.Dom.Selectors;
 
 internal enum PseudoKind
 {
+    Default,
     Never, Root, Scope, Empty, FirstChild, LastChild, OnlyChild, FirstOfType, LastOfType, OnlyOfType, Defined, Link,
     Disabled, Enabled, Checked, Required, Optional, ReadOnly, ReadWrite, Open, Indeterminate, State,
 }
@@ -192,6 +193,7 @@ internal sealed class CompiledSelector
             "read-write" => Of(PseudoKind.ReadWrite),
             "open" => Of(PseudoKind.Open),
             "indeterminate" => Of(PseudoKind.Indeterminate),
+            "default" => Of(PseudoKind.Default),
             "hover" => Flag(ElementState.Hover),
             "active" => Flag(ElementState.Active),
             "focus" => Flag(ElementState.Focus),

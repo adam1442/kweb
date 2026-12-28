@@ -5,6 +5,8 @@
     <PackageTags>kweb;css;cascade;style</PackageTags>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="ua\html.css" LogicalName="Kweb.Style.ua.html.css" />
+    <EmbeddedResource Include="ua\counter-styles.css" LogicalName="Kweb.Style.ua.counter-styles.css" />
     <ProjectReference Include="..\Kweb.Dom\Kweb.Dom.csproj" />
     <InternalsVisibleTo Include="Kweb.Style.Tests" />
     <InternalsVisibleTo Include="Kweb.Style.Bench" />

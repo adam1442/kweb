@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using System.Collections.Immutable;
 using Kweb.Dom;
 using Kweb.Dom.Selectors;
+using Kweb.Style.Media;
 using Kweb.Syntax.Css;
 
 namespace Kweb.Style;
@@ -21,8 +22,40 @@ public sealed record StyleEngineOptions
         ["safe-area-inset-left"] = "0px",
     };
 
-    /// <summary>Decides <c>@media</c> rules. Until media queries are implemented (prompt 07) none match.</summary>
+    /// <summary>Overrides how <c>@media</c> rules are decided; by default <see cref="Media"/> is used.</summary>
     public Func<CssMediaRuleSyntax, bool>? MediaEvaluator { get; init; }
+
+    /// <summary>The host environment that media queries are evaluated against (a default screen when null).</summary>
+    public MediaEnvironment? Media { get; init; }
+
+    /// <summary>Whether the user agent style sheet (<c>ua/html.css</c>) is part of the cascade.</summary>
+    public bool UserAgentStyleSheet { get; init; } = true;
+
+    /// <summary>Layout hook answering <c>@container</c> queries; without one such rules never apply.</summary>
+    public IContainerQueryEvaluator? ContainerQueries { get; init; }
+
+    /// <summary>Loads the text of <c>@import</c>ed style sheets; without a loader imports are reported and skipped.</summary>
+    public IStyleResourceLoader? Loader { get; init; }
+}
+
+/// <summary>Layout supplied answers to <c>@container</c> queries (resolved in the layout prompts).</summary>
+public interface IContainerQueryEvaluator
+{
+    /// <summary>Whether a query holds for the nearest matching container of <paramref name="subject"/>.</summary>
+    /// <param name="subject">The element the rule would style.</param>
+    /// <param name="query">The container query.</param>
+    /// <returns>True/false, or null when there is no matching container.</returns>
+    bool? Evaluate(Element subject, CssContainerQuery query);
+}
+
+/// <summary>The resource loader abstraction used for <c>@import</c> (and later fonts and images).</summary>
+public interface IStyleResourceLoader
+{
+    /// <summary>Loads a style sheet.</summary>
+    /// <param name="url">The URL exactly as written in the <c>@import</c> rule.</param>
+    /// <param name="baseUrl">The URL of the importing sheet, if known.</param>
+    /// <returns>The CSS text, or null when it cannot be loaded.</returns>
+    string? LoadStyleSheet(string url, string? baseUrl);
 }
 
 /// <summary>A problem found while collecting style rules.</summary>
@@ -38,10 +71,10 @@ public interface IUsedValueProvider
 }
 
 /// <summary>The cascade: style sheets plus a document give a <see cref="ComputedStyle"/> per element.</summary>
-public sealed class StyleEngine : IDomObserver
+public sealed partial class StyleEngine : IDomObserver
 {
     private readonly Document _document;
-    private readonly StyleEngineOptions _options;
+    private StyleEngineOptions _options;
     private readonly List<CssStyleSheet> _sheets = [];
     private readonly Dictionary<Element, ComputedStyle> _styles = new(ReferenceEqualityComparer.Instance);
     private readonly HashSet<Element> _dirty = new(ReferenceEqualityComparer.Instance);
@@ -53,6 +86,9 @@ public sealed class StyleEngine : IDomObserver
     private Dictionary<string, CustomPropertyRegistration> _registrations = new(StringComparer.Ordinal);
     private RuleIndex<Rule> _index = new();
     private InvalidationSets _invalidation = new();
+    private readonly HashSet<string> _mediaFeatures = new(StringComparer.Ordinal);
+    private readonly List<CssContainerQuery> _containers = [];
+    private RegisteredRules _registered = new();
     private bool _rulesDirty = true;
     private bool _allDirty = true;
     private ComputedStyle? _initial;
@@ -65,6 +101,11 @@ public sealed class StyleEngine : IDomObserver
         ArgumentNullException.ThrowIfNull(document);
         _document = document;
         _options = options ?? new StyleEngineOptions();
+        if (_options.Media is { } media)
+        {
+            _options = _options with { Lengths = _options.Lengths with { ViewportWidth = media.Width, ViewportHeight = media.Height } };
+        }
+
         document.AddObserver(this);
     }
 
@@ -76,6 +117,9 @@ public sealed class StyleEngine : IDomObserver
 
     /// <summary>Layout hook for resolved values.</summary>
     public IUsedValueProvider? UsedValues { get; set; }
+
+    /// <summary>Rules the cascade does not apply itself: <c>@font-face</c>, <c>@keyframes</c>, <c>@counter-style</c>.</summary>
+    public RegisteredRules Registered => _registered;
 
     /// <summary>Number of elements whose style was computed by the last <see cref="Recalc"/>.</summary>
     public int LastRecalcCount { get; private set; }
@@ -130,6 +174,8 @@ public sealed class StyleEngine : IDomObserver
 
     void IDomObserver.OnMutations(IReadOnlyList<DomMutation> mutations)
     {
+        _generatedValid = false;
+        _pseudoCache.Clear();
         foreach (DomMutation m in mutations)
         {
             // <style> content changes rebuild the rules.
@@ -162,6 +208,12 @@ public sealed class StyleEngine : IDomObserver
     public void Recalc()
     {
         _document.FlushMutations();
+        if (_rulesDirty || _allDirty || _dirty.Count > 0)
+        {
+            _generatedValid = false;
+            _pseudoCache.Clear();
+        }
+
         if (_rulesDirty)
         {
             Rebuild();
@@ -311,8 +363,19 @@ public sealed class StyleEngine : IDomObserver
         _index = new RuleIndex<Rule>();
         _invalidation = new InvalidationSets();
         _registrations = new(StringComparer.Ordinal);
+        _mediaFeatures.Clear();
+        _containers.Clear();
+        _registered = new RegisteredRules();
+        _generated.Clear();
+        _generatedValid = false;
+        _hasContainerRules = false;
 
         var sheets = new List<(CssStyleSheet Sheet, int Position)>();
+        if (_options.UserAgentStyleSheet)
+        {
+            sheets.Add((new CssStyleSheet(UserAgent.Text, CssOrigin.UserAgent), sheets.Count));
+        }
+
         foreach (Element e in _document.DescendantElements())
         {
             if (e.LocalName == "style")
@@ -335,10 +398,7 @@ public sealed class StyleEngine : IDomObserver
                 layers[sheet.Origin] = layer = new Layer();
             }
 
-            foreach (CssRule r in sheet.CssRules)
-            {
-                Collect(r.Syntax, sheet.Origin, layer, null, pending);
-            }
+            CollectSheet(sheet, layer, pending, 0);
         }
 
         foreach (Layer root in layers.Values)
@@ -357,6 +417,65 @@ public sealed class StyleEngine : IDomObserver
         {
             _registrations[name] = r;
         }
+    }
+
+    private const int MaxImportDepth = 8;
+
+    // Rules of one sheet, with @import rules (which must precede other rules) replaced by the imported sheet's rules.
+    private void CollectSheet(CssStyleSheet sheet, Layer layer, List<(CssSelectorList, CssSelectorList?, Rule)> pending, int depth)
+    {
+        foreach (CssRule r in sheet.CssRules)
+        {
+            switch (r.Syntax)
+            {
+                case CssImportRuleSyntax import:
+                    Import(import, sheet.Origin, layer, pending, depth);
+                    break;
+                case CssAtRuleSyntax { Name: var n } at when n.Equals("counter-style", StringComparison.OrdinalIgnoreCase):
+                    _registered.AddCounterStyle(r.Source, Report);
+                    break;
+                default:
+                    Collect(r.Syntax, sheet.Origin, layer, null, pending);
+                    break;
+            }
+        }
+    }
+
+    private void Import(CssImportRuleSyntax import, CssOrigin origin, Layer layer, List<(CssSelectorList, CssSelectorList?, Rule)> pending, int depth)
+    {
+        _mediaFeatures.UnionWith(MediaQueryEvaluator.FeaturesOf(import.Media));
+        if (!MediaQueryEvaluator.Matches(import.Media, _options.Media ?? new MediaEnvironment()) || (import.Supports is { } cond && !Supports(cond)))
+        {
+            return;
+        }
+
+        if (_options.Loader is not { } loader)
+        {
+            Report("KWEB2106", "@import \"" + import.Url + "\" was skipped: no resource loader is configured.");
+            return;
+        }
+
+        if (depth >= MaxImportDepth || loader.LoadStyleSheet(import.Url, null) is not { } text)
+        {
+            Report("KWEB2107", "@import \"" + import.Url + "\" could not be loaded.");
+            return;
+        }
+
+        Layer target = import.HasLayer ? layer.Child(import.LayerName) : layer;
+        CollectSheet(new CssStyleSheet(text, origin), target, pending, depth + 1);
+    }
+
+    private bool AppliesInContainers(Element element, Rule rule)
+    {
+        foreach (CssContainerQuery q in rule.Containers)
+        {
+            if (_options.ContainerQueries?.Evaluate(element, q) != true)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void Report(string code, string message) => _diagnostics.Add(new StyleDiagnostic(code, message));
@@ -387,11 +506,8 @@ public sealed class StyleEngine : IDomObserver
 
                 break;
             case CssMediaRuleSyntax m:
-                if (_options.MediaEvaluator is null)
-                {
-                    Report("KWEB2103", "@media is not evaluated yet; the rule was skipped.");
-                }
-                else if (_options.MediaEvaluator(m))
+                _mediaFeatures.UnionWith(MediaQueryEvaluator.FeaturesOf(m.Queries));
+                if ((_options.MediaEvaluator ?? MediaQueryEvaluator.ForEnvironment(_options.Media ?? new MediaEnvironment()))(m))
                 {
                     Group(m.Items, origin, layer, parent, into);
                 }
@@ -400,7 +516,19 @@ public sealed class StyleEngine : IDomObserver
             case CssDeclarationBlockRuleSyntax { Kind: CssDeclarationBlockKind.Property, PropertyName: { } property } block:
                 RegisterRule(property, block);
                 break;
-            case CssDeclarationBlockRuleSyntax or CssKeyframesRuleSyntax or CssCharsetRuleSyntax:
+            case CssDeclarationBlockRuleSyntax { Kind: CssDeclarationBlockKind.FontFace } face:
+                _registered.AddFontFace(face);
+                break;
+            case CssKeyframesRuleSyntax keyframes:
+                _registered.Keyframes[keyframes.AnimationName] = keyframes;
+                break;
+            case CssContainerRuleSyntax container:
+                _hasContainerRules = true;
+                _containers.Add(container.Query);
+                Group(container.Items, origin, layer, parent, into);
+                _containers.RemoveAt(_containers.Count - 1);
+                break;
+            case CssDeclarationBlockRuleSyntax or CssCharsetRuleSyntax or CssImportRuleSyntax:
                 break;
             case CssAtRuleSyntax at:
                 Report("KWEB2104", $"@{at.Name} is not supported; the rule was skipped.");
@@ -431,7 +559,7 @@ public sealed class StyleEngine : IDomObserver
         {
             if (run.Count > 0)
             {
-                into.Add((selectors, parent, new Rule(origin, layer, into.Count, run.Where(d => !d.Important).ToList(), run.Where(d => d.Important).ToList())));
+                into.Add((selectors, parent, new Rule(origin, layer, into.Count, run.Where(d => !d.Important).ToList(), run.Where(d => d.Important).ToList()) { Containers = [.. _containers] }));
                 run = [];
             }
         }
@@ -465,7 +593,7 @@ public sealed class StyleEngine : IDomObserver
             default:
                 if (c.Selectors is not null)
                 {
-                    return true;
+                    return SelectorSupport.Supports(c.Selectors);
                 }
 
                 if (c.Name.Length == 0 || c.Values.IsDefaultOrEmpty)
@@ -555,19 +683,20 @@ public sealed class StyleEngine : IDomObserver
         return existing;
     }
 
-    private ComputedStyle Cascade(Element element, ComputedStyle? parentStyle, ComputedStyle? rootStyle, List<RuleMatch<Rule>> matches)
+    private ComputedStyle Cascade(Element element, ComputedStyle? parentStyle, ComputedStyle? rootStyle, List<RuleMatch<Rule>> matches, string? pseudo = null)
     {
         // One entry per rule with its highest specificity.
         var best = new Dictionary<Rule, CssSpecificity>(ReferenceEqualityComparer.Instance);
         foreach (RuleMatch<Rule> m in matches)
         {
-            if (m.PseudoElement is null && (!best.TryGetValue(m.Data, out CssSpecificity s) || m.Specificity > s))
+            if (string.Equals(m.PseudoElement, pseudo, StringComparison.OrdinalIgnoreCase) && AppliesInContainers(element, m.Data)
+                && (!best.TryGetValue(m.Data, out CssSpecificity s) || m.Specificity > s))
             {
                 best[m.Data] = m.Specificity;
             }
         }
 
-        List<Declaration>[] inline = Inline(element);
+        List<Declaration>[] inline = pseudo is null ? Inline(element) : [[], []];
         var ordered = new List<Applied>();
         List<KeyValuePair<Rule, CssSpecificity>> rules = [.. best];
 
@@ -642,6 +771,8 @@ public sealed class StyleEngine : IDomObserver
         public List<Declaration> Normal { get; } = normal;
 
         public List<Declaration> Important { get; } = important;
+
+        public ImmutableArray<CssContainerQuery> Containers { get; init; } = [];
     }
 
     // css-cascade-5 §6.4: sublayers order before the styles directly in their parent; unlayered is last.
