@@ -71,7 +71,28 @@ internal static partial class CaseRenderer
                 continue;
             }
 
-            /// <summary>Diagnostic: the unrounded metrics kweb reads for every bundled font, for tracing 1px differences.</summary>
+            // Chromium on the reference runner resolves its default serif font to Liberation Serif.
+            foreach (string family in new[] { "Times New Roman", "serif" })
+            {
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Regular.ttf"));
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Bold.ttf"), 700);
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Italic.ttf"), italic: true);
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-BoldItalic.ttf"), 700, italic: true);
+            }
+
+            foreach (string family in new[] { "sans-serif", "system-ui" })
+            {
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Regular.ttf"));
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Bold.ttf"), 700);
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Italic.ttf"), italic: true);
+            }
+
+            document.TextShaper.AddFace("monospace", Path.Combine(fonts, "LiberationMono-Regular.ttf"));
+            return;
+        }
+    }
+
+    /// <summary>Diagnostic: the unrounded metrics kweb reads for every bundled font, for tracing 1px differences.</summary>
     /// <param name="file">A case file below the conformance directory.</param>
     /// <param name="outDirectory">Output directory.</param>
     /// <returns>True when the bundled fonts were found.</returns>
@@ -100,27 +121,6 @@ internal static partial class CaseRenderer
         }
 
         return false;
-    }
-
-    // Chromium on the reference runner resolves its default serif font to Liberation Serif.
-            foreach (string family in new[] { "Times New Roman", "serif" })
-            {
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Regular.ttf"));
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Bold.ttf"), 700);
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-Italic.ttf"), italic: true);
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "LiberationSerif-BoldItalic.ttf"), 700, italic: true);
-            }
-
-            foreach (string family in new[] { "sans-serif", "system-ui" })
-            {
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Regular.ttf"));
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Bold.ttf"), 700);
-                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Italic.ttf"), italic: true);
-            }
-
-            document.TextShaper.AddFace("monospace", Path.Combine(fonts, "LiberationMono-Regular.ttf"));
-            return;
-        }
     }
 
     // Hover, focus and click are applied as element state; real input arrives with prompt 16.
