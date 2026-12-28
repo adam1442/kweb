@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.overflow-scroll</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.overflow-scroll",
+  "title": "overflow:scroll reserves scrollbars",
+  "kind": "layout",
+  "features": [
+    "css:overflow",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="o" style="width:120px;height:90px;overflow:scroll"><div id="c" style="height:20px"></div></div>
+</body>
+</html>

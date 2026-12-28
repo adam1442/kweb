@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.bfc-flow-root</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.bfc-flow-root",
+  "title": "flow-root contains floats",
+  "kind": "layout",
+  "features": [
+    "css:display",
+    "css:float",
+    "html:div"
+  ],
+  "probes": [
+    "#r",
+    "#a",
+    "#p",
+    "#b",
+    "#n"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="r" style="display:flow-root;padding:2px"><div id="a" style="float:left;width:60px;height:40px"></div></div><div id="p" style=""><div id="b" style="float:left;width:60px;height:40px"></div></div><div id="n" style="height:5px;clear:both"></div>
+</body>
+</html>

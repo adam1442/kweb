@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.direction-rtl</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.direction-rtl",
+  "title": "Over-constrained and floated blocks in rtl",
+  "kind": "layout",
+  "features": [
+    "css:direction",
+    "css:float",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#a",
+    "#b",
+    "#f"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+#o{direction:rtl;width:300px}
+</style>
+</head>
+<body>
+<div id="o" style=""><div id="a" style="width:100px;height:10px"></div><div id="b" style="width:100px;height:10px;margin-right:20px"></div><div id="f" style="float:inline-start;width:30px;height:10px"></div></div>
+</body>
+</html>

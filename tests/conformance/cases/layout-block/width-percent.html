@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.width-percent</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.width-percent",
+  "title": "Percentage width, margin and padding use the inline size",
+  "kind": "layout",
+  "features": [
+    "css:width",
+    "css:padding",
+    "css:margin",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#a",
+    "#b"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left",
+    "padding-top"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+#o{width:240px;height:200px}
+</style>
+</head>
+<body>
+<div id="o" style=""><div id="a" style="width:50%;margin-left:10%;padding-top:10%;height:10px"></div><div id="b" style="width:33.3333%;height:10px;margin-top:5%"></div></div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.height-percent</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.height-percent",
+  "title": "Percentage heights of definite and indefinite blocks",
+  "kind": "layout",
+  "features": [
+    "css:height",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#a",
+    "#b",
+    "#u",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+#o{height:120px}#u{}
+</style>
+</head>
+<body>
+<div id="o" style=""><div id="a" style="height:50%"></div><div id="b" style="height:25%;min-height:40px"></div></div><div id="u" style=""><div id="c" style="height:50%"></div></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.float-clearance-parent</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.float-clearance-parent",
+  "title": "Clearance separates a child margin from its parent",
+  "kind": "layout",
+  "features": [
+    "css:clear",
+    "css:margin",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#p",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="a" style="float:left;width:60px;height:40px"></div><div id="p" style=""><div id="c" style="clear:left;margin-top:20px;height:10px"></div></div>
+</body>
+</html>

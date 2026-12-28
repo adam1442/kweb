@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.float-clear</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.float-clear",
+  "title": "clear:left, right and both",
+  "kind": "layout",
+  "features": [
+    "css:clear",
+    "css:float",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#x",
+    "#l",
+    "#r",
+    "#b"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="a" style="float:left;width:60px;height:40px"></div><div id="x" style="float:right;width:80px;height:60px"></div><div id="l" style="clear:left;height:5px"></div><div id="r" style="clear:right;height:5px"></div><div id="b" style="clear:both;height:5px"></div>
+</body>
+</html>

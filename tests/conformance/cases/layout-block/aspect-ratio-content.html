@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.aspect-ratio-content</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.aspect-ratio-content",
+  "title": "aspect-ratio automatic minimum size",
+  "kind": "layout",
+  "features": [
+    "css:aspect-ratio",
+    "css:overflow",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+div div{height:80px}
+</style>
+</head>
+<body>
+<div id="a" style="width:100px;aspect-ratio:2"><div></div></div><div id="b" style="width:100px;aspect-ratio:2;overflow:hidden"><div></div></div>
+</body>
+</html>

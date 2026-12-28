@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.margin-last-child-equal</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.margin-last-child-equal",
+  "title": "Margin collapsing: last-child, 15px and 15px",
+  "kind": "layout",
+  "features": [
+    "css:margin",
+    "html:div"
+  ],
+  "probes": [
+    "#s",
+    "#p",
+    "#c",
+    "#n"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="s" style="height:40px"></div><div id="p" style="margin-bottom:15px"><div id="c" style="height:10px;margin-bottom:15px"></div></div><div id="n" style="height:10px"></div>
+</body>
+</html>

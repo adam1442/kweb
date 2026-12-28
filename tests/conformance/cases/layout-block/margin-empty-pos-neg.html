@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.margin-empty-pos-neg</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.margin-empty-pos-neg",
+  "title": "Margin collapsing: empty, 30px and -10px",
+  "kind": "layout",
+  "features": [
+    "css:margin",
+    "html:div"
+  ],
+  "probes": [
+    "#s",
+    "#e",
+    "#n"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="s" style="height:40px"></div><div id="e" style="margin-top:30px;margin-bottom:-10px"></div><div id="n" style="height:10px"></div>
+</body>
+</html>

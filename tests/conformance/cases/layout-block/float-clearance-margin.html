@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.float-clearance-margin</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.float-clearance-margin",
+  "title": "Clearance and a large top margin",
+  "kind": "layout",
+  "features": [
+    "css:clear",
+    "css:margin",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#s",
+    "#c",
+    "#e"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="a" style="float:left;width:60px;height:40px"></div><div id="s" style="height:10px"></div><div id="c" style="clear:left;margin-top:10px;height:10px"></div><div id="e" style="margin-top:60px;height:10px"></div>
+</body>
+</html>

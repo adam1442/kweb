@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.min-max-width</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.min-max-width",
+  "title": "min-width and max-width",
+  "kind": "layout",
+  "features": [
+    "css:min-width",
+    "css:max-width",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+div{height:10px}
+</style>
+</head>
+<body>
+<div id="a" style="max-width:100px"></div><div id="b" style="width:10px;min-width:50%"></div><div id="c" style="width:100px;min-width:200px;max-width:50px"></div>
+</body>
+</html>

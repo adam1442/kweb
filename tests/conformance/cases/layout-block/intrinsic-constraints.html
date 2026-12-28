@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.intrinsic-constraints</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.intrinsic-constraints",
+  "title": "Intrinsic keywords in min-width and max-width",
+  "kind": "layout",
+  "features": [
+    "css:min-width",
+    "css:max-width",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="a" style="max-width:max-content;overflow:hidden"><div style="float:left;width:60px;height:10px"></div><div style="float:left;width:90px;height:10px"></div></div><div id="b" style="width:10px;min-width:min-content;overflow:hidden"><div style="float:left;width:60px;height:10px"></div><div style="float:left;width:90px;height:10px"></div></div>
+</body>
+</html>

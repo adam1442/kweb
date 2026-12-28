@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.min-max-height</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.min-max-height",
+  "title": "min-height and max-height",
+  "kind": "layout",
+  "features": [
+    "css:min-height",
+    "css:max-height",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b",
+    "#c",
+    "#k",
+    "#n"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="a" style="min-height:30px"></div><div id="b" style="height:100px;max-height:20px"></div><div id="c" style="max-height:15px"><div id="k" style="height:40px"></div></div><div id="n" style="height:5px"></div>
+</body>
+</html>

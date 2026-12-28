@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.overflow-visible</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.overflow-visible",
+  "title": "Visible overflow enlarges the scrollable area",
+  "kind": "layout",
+  "features": [
+    "css:overflow",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="o" style="width:100px;height:30px"><div id="c" style="width:150px;height:60px"></div></div>
+</body>
+</html>

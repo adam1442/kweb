@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.box-sizing</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.box-sizing",
+  "title": "box-sizing with padding and border",
+  "kind": "layout",
+  "features": [
+    "css:box-sizing",
+    "css:padding",
+    "css:border-width",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+div{border:3px solid;padding:7px;width:100px;height:40px}
+</style>
+</head>
+<body>
+<div id="a" style=""></div><div id="b" style="box-sizing:border-box"></div><div id="c" style="box-sizing:border-box;width:5px;height:5px"></div>
+</body>
+</html>

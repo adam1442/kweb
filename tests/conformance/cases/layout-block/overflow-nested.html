@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.overflow-nested</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.overflow-nested",
+  "title": "Nested scroll containers",
+  "kind": "layout",
+  "features": [
+    "css:overflow",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#i",
+    "#c",
+    "#t"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="o" style="width:100px;height:80px;overflow:auto;padding:5px"><div id="i" style="height:60px;overflow:hidden"><div id="c" style="height:90px;width:200px"></div></div><div id="t" style="height:70px"></div></div>
+</body>
+</html>

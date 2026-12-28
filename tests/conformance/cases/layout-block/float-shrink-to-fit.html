@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.float-shrink-to-fit</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.float-shrink-to-fit",
+  "title": "Auto width floats shrink to fit",
+  "kind": "layout",
+  "features": [
+    "css:float",
+    "css:width",
+    "html:div"
+  ],
+  "probes": [
+    "#f",
+    "#a",
+    "#b",
+    "#c"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="f" style="float:left;padding:3px"><div id="a" style="width:70px;height:5px"></div><div id="b" style="float:left;width:40px;height:5px"></div><div id="c" style="float:left;width:45px;height:5px"></div></div>
+</body>
+</html>

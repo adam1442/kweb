@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.float-margins</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.float-margins",
+  "title": "Float margins do not collapse",
+  "kind": "layout",
+  "features": [
+    "css:float",
+    "css:margin",
+    "html:div"
+  ],
+  "probes": [
+    "#s",
+    "#a",
+    "#n"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="s" style="height:10px;margin-bottom:10px"></div><div id="a" style="float:left;width:30px;height:20px;margin:7px"></div><div id="n" style="height:5px;margin-top:4px"></div>
+</body>
+</html>

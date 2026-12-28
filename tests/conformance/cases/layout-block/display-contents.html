@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.display-contents</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.display-contents",
+  "title": "display:contents and none",
+  "kind": "layout",
+  "features": [
+    "css:display",
+    "html:div"
+  ],
+  "probes": [
+    "#o",
+    "#a",
+    "#h",
+    "#b"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="o" style="padding:4px"><div style="display:contents"><div id="a" style="height:10px"></div></div><div id="h" style="display:none;height:10px"></div><div id="b" style="height:10px"></div></div>
+</body>
+</html>

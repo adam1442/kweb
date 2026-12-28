@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.intrinsic-keywords</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.intrinsic-keywords",
+  "title": "min-content, max-content, fit-content and stretch",
+  "kind": "layout",
+  "features": [
+    "css:width",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b",
+    "#c",
+    "#e"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+
+</style>
+</head>
+<body>
+<div id="a" style="width:min-content;overflow:hidden"><div style="float:left;width:60px;height:10px"></div><div style="float:left;width:90px;height:10px"></div></div><div id="b" style="width:max-content;overflow:hidden"><div style="float:left;width:60px;height:10px"></div><div style="float:left;width:90px;height:10px"></div></div><div id="c" style="width:fit-content;overflow:hidden"><div style="float:left;width:60px;height:10px"></div><div style="float:left;width:90px;height:10px"></div></div><div id="e" style="width:stretch;margin:0 10px;height:5px"></div>
+</body>
+</html>

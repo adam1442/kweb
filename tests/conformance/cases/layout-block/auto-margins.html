@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout-block.auto-margins</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "layout-block.auto-margins",
+  "title": "Auto margins centre and push",
+  "kind": "layout",
+  "features": [
+    "css:margin",
+    "css:width",
+    "html:div"
+  ],
+  "probes": [
+    "#a",
+    "#b",
+    "#c",
+    "#m"
+  ],
+  "styles": [
+    "width",
+    "height",
+    "margin-top",
+    "margin-left"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+html,body{margin:0;padding:0}div{background:rgb(0 0 0 / 10%)}
+div{height:10px}
+</style>
+</head>
+<body>
+<div id="a" style="width:100px;margin:0 auto"></div><div id="b" style="width:100px;margin-left:auto"></div><div id="c" style="width:500px;margin:0 auto"></div><div id="m" style="max-width:150px;margin:0 auto"></div>
+</body>
+</html>
