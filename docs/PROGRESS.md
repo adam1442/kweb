@@ -169,6 +169,7 @@ One section per prompt. State is `not-started | done | partial | blocked`. "Veri
 
 - Local, SDK 11.0.101, Release, warnings as errors: `Kweb.Dom.Tests` 302/302 (includes a 100 000-deep nesting test); `Kweb.Syntax.Tests` 1117/1117 after the serializer change. Includes the differential test (100 seeds x 5 trees x 20 selectors = 10 000 pairs, naive matcher vs matcher and `RuleIndex` with filter), the invalidation oracle (100 seeds x 60 mutations), and random id-index consistency.
 - CI, commit `49070dd`: run https://github.com/adam1442/kweb/actions/runs/52234251794 (`ci`) succeeded.
+- CI, commit `665dc77` (all code of this prompt): run https://github.com/adam1442/kweb/actions/runs/52234721754 (`ci`, Ubuntu and Windows) and `conformance` run 52234721721 succeeded.
 - Benchmark: 5 000 x 5 000 in 124.5 ms median with the filter (sandbox).
 
 ### Not done / not verified
