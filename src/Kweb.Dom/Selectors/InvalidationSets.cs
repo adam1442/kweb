@@ -50,6 +50,13 @@ public sealed class InvalidationSets
         ArgumentNullException.ThrowIfNull(name);
         var result = new HashSet<Element>();
         string lower = DomNames.AsciiLower(name);
+        if (_usesDirection && lower is "dir" or "type" or "value")
+        {
+            // dir=auto looks at descendants, so these can change the direction of ancestors too.
+            AddSubtree(element.RootNode, result);
+            return result;
+        }
+
         Apply("a:" + lower, element, result);
         if (lower == "class")
         {

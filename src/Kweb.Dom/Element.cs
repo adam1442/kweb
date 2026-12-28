@@ -183,7 +183,7 @@ public sealed class Element : Node
         get
         {
             string name = Prefix is null ? LocalName : Prefix + ":" + LocalName;
-            return IsHtml ? string.Concat(name.Select(char.ToUpperInvariant)) : name;
+            return IsHtml ? string.Concat(name.Select(c => char.IsAsciiLetterLower(c) ? (char)(c & ~0x20) : c)) : name;
         }
     }
 

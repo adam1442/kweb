@@ -111,6 +111,22 @@ public sealed class InvalidationTests
         Assert.Empty(sets.ForState(li, ElementState.Hover));
     }
 
+    [Fact]
+    public void Direction_changes_on_a_descendant_invalidate_dir_auto_ancestors()
+    {
+        Document document = new RandomDom(1).Tree(1);
+        Element root = document.DocumentElement!;
+        root.InnerHtml = "<div dir=auto><b>\u05d0</b><i>a</i></div>";
+        var sets = new InvalidationSets();
+        sets.Add(CssSelectors.Parse(":dir(rtl)")!);
+        Element div = root.QuerySelector("div")!;
+        Assert.True(div.Matches(":dir(rtl)"));
+        Element b = root.QuerySelector("b")!;
+        b.SetAttribute("dir", "rtl");
+        Assert.False(div.Matches(":dir(rtl)"));
+        Assert.Contains(div, sets.ForAttribute(b, "dir", null));
+    }
+
     private static Dictionary<Element, string> Snapshot(Document document, List<(string Text, SelectorQuery Query)> queries) =>
         document.DescendantElements().ToDictionary(e => e, e => string.Concat(queries.Select(q => q.Query.Matches(e, (Element?)null) ? '1' : '0')));
 

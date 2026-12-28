@@ -5,6 +5,7 @@
     <Project Path="src/Kweb.Syntax/Kweb.Syntax.csproj" />
   </Folder>
   <Folder Name="/bench/">
+    <Project Path="bench/Kweb.Dom.Bench/Kweb.Dom.Bench.csproj" />
     <Project Path="bench/Kweb.Syntax.Bench/Kweb.Syntax.Bench.csproj" />
   </Folder>
   <Folder Name="/tests/">
