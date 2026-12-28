@@ -451,3 +451,7 @@ determinism, kweb runs, known-gaps gate and matrix verification on Ubuntu and Wi
 
 **Harness:** the Chromium capture rebuilds the layout tree after web fonts load and writes `font-metrics-chromium.txt`
 (diagnostic, never compared). No expected value or tolerance was edited by hand.
+
+**CI evidence, fourth session** (commit `f50ae0f`, both workflows green): ci
+https://github.com/adam1442/kweb/actions/runs/52400950184, conformance
+https://github.com/adam1442/kweb/actions/runs/52400950284.
