@@ -95,6 +95,14 @@ internal static class Computer
                 return s is { } pct ? new CssPercentage(pct) : result;
             case "word-spacing" when result is CssKeyword { Name: "normal" }:
                 return new CssLength(0);
+            case "border-spacing" when result is CssList { Separator: CssSeparator.Space, Items: [var bx, var by] } && bx.Equals(by):
+                return bx;
+            case "grid-auto-flow" when result is CssList { Items: [CssKeyword { Name: "row" }, CssKeyword { Name: "dense" } dense] }:
+                return dense;
+            case "transform-origin" when result is CssKeyword or CssList { Items.Length: 2 }:
+                return Position(result);
+            case "justify-items" when result is CssKeyword { Name: "legacy" }:
+                return new CssKeyword("normal");
             case "background-position" or "object-position":
                 return result is CssList { Separator: CssSeparator.Comma } layers
                     ? new CssList([.. layers.Items.Select(Position)], CssSeparator.Comma)

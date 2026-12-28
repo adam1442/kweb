@@ -640,6 +640,24 @@ internal static class Shorthands
         return r;
     }
 
+    private static List<string> TopLevel(string list)
+    {
+        var parts = new List<string>();
+        int depth = 0, start = 0;
+        for (int i = 0; i < list.Length; i++)
+        {
+            depth += list[i] == '(' ? 1 : list[i] == ')' ? -1 : 0;
+            if (list[i] == ',' && depth == 0)
+            {
+                parts.Add(list[start..i].Trim());
+                start = i + 1;
+            }
+        }
+
+        parts.Add(list[start..].Trim());
+        return parts;
+    }
+
     /// <summary>Serializes a shorthand from longhand serializations; empty when it cannot represent them.</summary>
     public static string Serialize(string name, Func<string, string?> get)
     {
@@ -657,10 +675,70 @@ internal static class Shorthands
 
         static string Quad(IReadOnlyList<string> q) => q[1] != q[3] ? $"{q[0]} {q[1]} {q[2]} {q[3]}" : q[0] != q[2] ? $"{q[0]} {q[1]} {q[2]}" : q[0] != q[1] ? $"{q[0]} {q[1]}" : q[0];
         static string Two(string a, string b) => a == b ? a : a + " " + b;
+        static string Layered(string[] longhands, string[] v, string[] order, string fallback)
+        {
+            int count = TopLevel(v[Array.IndexOf(longhands, order[0])]).Count;
+            var lists = order.Select(o => TopLevel(v[Array.IndexOf(longhands, o)])).ToArray();
+            var layers = new List<string>();
+            for (int i = 0; i < count; i++)
+            {
+                var parts = new List<string>();
+                for (int k = 0; k < order.Length; k++)
+                {
+                    string value = lists[k][i % lists[k].Count];
+                    // A delay is ambiguous without the duration before it.
+                    bool needed = value != PropertyRegistry.Find(order[k])!.Initial
+                        || (order[k].EndsWith("duration", StringComparison.Ordinal) && lists[k + 2][i % lists[k + 2].Count] != "0s");
+                    if (needed)
+                    {
+                        parts.Add(value);
+                    }
+                }
+
+                layers.Add(parts.Count == 0 ? fallback : string.Join(" ", parts));
+            }
+
+            return string.Join(", ", layers);
+        }
+
+        static string Lines(string[] v, int[] startOf)
+        {
+            // Trailing lines equal to what omission implies are dropped (css-grid-2 §8.3).
+            int n = v.Length;
+            while (n > 1)
+            {
+                string from = v[startOf[n - 1]];
+                string implied = from == "auto" || char.IsAsciiDigit(from[0]) || from[0] == '-' || from.StartsWith("span", StringComparison.Ordinal) ? "auto" : from;
+                if (v[n - 1] != implied)
+                {
+                    break;
+                }
+
+                n--;
+            }
+
+            return string.Join(" / ", v.Take(n));
+        }
+
         switch (name)
         {
             case "margin" or "padding" or "inset" or "border-width" or "border-style" or "border-color":
                 return Quad(v);
+            case "transition":
+                return Layered(longhands, v, ["transition-property", "transition-duration", "transition-timing-function", "transition-delay", "transition-behavior"], "all");
+            case "animation":
+                return Layered(longhands, v, ["animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-name"], "none");
+            case "grid-row" or "grid-column":
+                return Lines(v, [0, 0]);
+            case "grid-area":
+                return Lines(v, [0, 0, 0, 1]);
+            case "flex-flow":
+                return v[0] + " " + v[1];
+            case "list-style":
+                return $"{v[1]} {v[2]} {v[0]}";
+            case "text-decoration":
+                string[] set = [.. v.Where((x, i) => x != (i == 0 ? "none" : i == 1 ? "auto" : i == 2 ? "solid" : "currentcolor"))];
+                return set.Length == 0 ? "none" : string.Join(" ", set);
             case "margin-block" or "margin-inline" or "padding-block" or "padding-inline" or "inset-block" or "inset-inline" or "gap" or "overflow"
                 or "place-content" or "place-items" or "place-self" or "border-block-width" or "border-block-style" or "border-block-color"
                 or "border-inline-width" or "border-inline-style" or "border-inline-color":
@@ -675,8 +753,6 @@ internal static class Shorthands
                 return h == vert ? h : h + " / " + vert;
             case "flex":
                 return $"{v[0]} {v[1]} {v[2]}";
-            case "grid-row" or "grid-column" or "grid-area":
-                return string.Join(" / ", v);
             case "white-space":
                 return (v[0], v[1]) switch
                 {
@@ -690,7 +766,7 @@ internal static class Shorthands
             case "font":
                 string prefix = string.Concat(v.Take(4).Where(x => x is not ("normal" or "400" or "100%")).Select(x => x + " "));
                 return prefix + v[4] + (v[5] == "normal" ? string.Empty : " / " + v[5]) + " " + v[6];
-            case "flex-flow" or "columns" or "text-decoration" or "list-style":
+            case "columns":
                 string[] shown = [.. v.Where((x, i) => x != PropertyRegistry.Find(longhands[i])?.Initial?.ToLowerInvariant())];
                 return shown.Length == 0 ? v[0] : string.Join(" ", shown);
             case "border-top" or "border-right" or "border-bottom" or "border-left" or "outline" or "column-rule"

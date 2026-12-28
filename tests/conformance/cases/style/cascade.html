@@ -18,6 +18,7 @@
     "color"
   ],
   "wpt": null,
+  "animations": true,
   "viewport": {
     "w": 400,
     "h": 300,
@@ -26,7 +27,7 @@
 }
 </script>
 <style>
-    div, p { display: block; }
+    div, p { display: block; unicode-bidi: normal; }
     @layer one, two;
     @layer two { #c2 { color: red } .c1 { color: green } }
     @layer one { #c1 { color: red } }

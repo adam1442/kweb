@@ -1,0 +1,46 @@
+{
+ "caseId": "style.cascade",
+ "elements": [
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  },
+  {
+   "color": "rgb(0, 128, 0)"
+  }
+ ],
+ "engine": {
+  "driver": "playwright 1.66.1",
+  "name": "chromium",
+  "version": "161.0.8219.4"
+ }
+}

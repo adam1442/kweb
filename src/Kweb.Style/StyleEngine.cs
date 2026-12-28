@@ -267,6 +267,10 @@ public sealed class StyleEngine : IDomObserver
             CssValue? v = style.GetValue(n);
             return v switch
             {
+                // The automatic minimum size only exists for flex and grid items (css-sizing-3 §5.1).
+                CssKeyword { Name: "auto" } when n.StartsWith("min-", StringComparison.Ordinal) && !IsItem(element) => "0px",
+                // text-decoration omits a colour that is still currentcolor.
+                CssColorKeyword { Name: "currentcolor" } when name == "text-decoration" => "currentcolor",
                 CssColorKeyword { Name: "currentcolor" } => style.Color.ToString(),
                 CssNumber number when n == "line-height" => CssFormat.Number(number.Value * style.FontSize) + "px",
                 _ => v?.Text,
@@ -275,6 +279,8 @@ public sealed class StyleEngine : IDomObserver
 
         return PropertyRegistry.Find(name) is { IsShorthand: true } ? Shorthands.Serialize(name, Resolve) : Resolve(name) ?? string.Empty;
     }
+
+    private bool IsItem(Element element) => element.ParentElement is { } p && _styles.GetValueOrDefault(p)?.GetPropertyValue("display") is "flex" or "inline-flex" or "grid" or "inline-grid";
 
     private void Rebuild()
     {
@@ -509,7 +515,8 @@ public sealed class StyleEngine : IDomObserver
             // Widths of invisible borders compute to zero.
             foreach (PropertyDefinition p in PropertyRegistry.ResetSlots.Where(p => Computer.IsWidthProperty(p.Name)))
             {
-                reset[p.Slot] = new CssLength(p.Name == "outline-width" ? 3 : 0);
+                // Chromium does not zero outline and column-rule widths when the style is none.
+                reset[p.Slot] = new CssLength(p.Name is "outline-width" or "column-rule-width" ? 3 : 0);
             }
 
             _initial = new ComputedStyle(Intern(inherited), Intern(reset), FrozenDictionary<string, CssValue>.Empty, 16);
@@ -826,6 +833,7 @@ public sealed class StyleEngine : IDomObserver
             Apply("line-height", inherited, reset, context, CssColor.FromRgb(0, 0, 0));
             double line = UsedLineHeight(inherited[PropertyRegistry.Find("line-height")!.Slot], size, context);
             context = context with { LineHeight = line, RootLineHeight = _isRoot ? line : context.RootLineHeight };
+            ComputeRegistered(context);
             Apply("color", inherited, reset, context, _parent.Color);
             CssColor color = (inherited[PropertyRegistry.Find("color")!.Slot] as CssColorValue)?.Color ?? _parent.Color;
 
@@ -942,8 +950,7 @@ public sealed class StyleEngine : IDomObserver
             }
 
             CssValue? Initial(CustomPropertyRegistration r) => r.InitialValue is null ? null
-                : new CssUnparsed(Shorthands.Tokens(r.InitialValue), r.Parse(Shorthands.Tokens(r.InitialValue)) is { } v && !r.IsUniversal
-                    ? Typed(v, _parent.FontSize).Text : r.InitialValue.Trim());
+                : new CssUnparsed(Shorthands.Tokens(r.InitialValue), r.InitialValue.Trim());
 
             foreach ((string name, CustomPropertyRegistration r) in registrations)
             {
@@ -1013,9 +1020,9 @@ public sealed class StyleEngine : IDomObserver
                 }
 
                 text = text?.Replace("/**/", string.Empty, StringComparison.Ordinal).Trim();
-                if (text is not null && r is { IsUniversal: false })
+                if (text is not null && r is { IsUniversal: false } && r.Parse(Shorthands.Tokens(text)) is null)
                 {
-                    text = r.Parse(Shorthands.Tokens(text)) is { } typed ? Typed(typed, _parent.FontSize).Text : null;
+                    text = null;
                 }
 
                 if (text is not null)
@@ -1045,12 +1052,28 @@ public sealed class StyleEngine : IDomObserver
             _custom = values.ToFrozenDictionary(StringComparer.Ordinal);
         }
 
-        // Registered values are computed against the parent font size (font-size is not yet known).
-        private CssValue Typed(CssValue v, double fontSize)
+        // Registered values are computed against the element's own font, so this runs after font-size and line-height.
+        private void ComputeRegistered(LengthContext context)
         {
-            var property = PropertyRegistry.Find("text-indent")!;
-            LengthContext context = _engine._options.Lengths with { FontSize = fontSize, RootFontSize = _root?.FontSize ?? 16 };
-            return Computer.Compute(property, v, context, _parent.Color);
+            Dictionary<string, CssValue>? changed = null;
+            foreach ((string name, CustomPropertyRegistration r) in _engine._registrations)
+            {
+                if (!r.IsUniversal && _custom.GetValueOrDefault(name) is CssUnparsed raw && r.Parse(raw.Tokens) is { } typed)
+                {
+                    string text = Computer.Compute(PropertyRegistry.Find("text-indent")!, typed, context, _parent.Color).Text;
+                    if (text != raw.Source)
+                    {
+                        changed ??= new(_custom, StringComparer.Ordinal);
+                        changed[name] = new CssUnparsed(Shorthands.Tokens(text), text);
+                        _customText[name] = text;
+                    }
+                }
+            }
+
+            if (changed is not null)
+            {
+                _custom = changed.ToFrozenDictionary(StringComparer.Ordinal);
+            }
         }
 
         // Computed-value adjustments that depend on several properties.
@@ -1060,7 +1083,7 @@ public sealed class StyleEngine : IDomObserver
             string Get(string n) => (P(n).Inherited ? inherited : reset)[P(n).Slot].Text;
             void Set(string n, CssValue v) => (P(n).Inherited ? inherited : reset)[P(n).Slot] = v;
 
-            foreach (string side in (ReadOnlySpan<string>)["border-top", "border-right", "border-bottom", "border-left", "column-rule"])
+            foreach (string side in (ReadOnlySpan<string>)["border-top", "border-right", "border-bottom", "border-left"])
             {
                 if (Get(side + "-style") is "none" or "hidden")
                 {

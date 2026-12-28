@@ -1,0 +1,262 @@
+{
+ "caseId": "style.color",
+ "elements": [
+  {
+   "background-color": "rgb(255, 0, 0)",
+   "border-top-color": "rgb(255, 0, 0)",
+   "color": "rgb(255, 0, 0)",
+   "outline-color": "rgb(255, 0, 0)"
+  },
+  {
+   "background-color": "rgb(102, 51, 153)",
+   "border-top-color": "rgb(102, 51, 153)",
+   "color": "rgb(102, 51, 153)",
+   "outline-color": "rgb(102, 51, 153)"
+  },
+  {
+   "background-color": "rgba(0, 0, 0, 0)",
+   "border-top-color": "rgba(0, 0, 0, 0)",
+   "color": "rgba(0, 0, 0, 0)",
+   "outline-color": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "background-color": "rgb(255, 0, 0)",
+   "border-top-color": "rgb(255, 0, 0)",
+   "color": "rgb(255, 0, 0)",
+   "outline-color": "rgb(255, 0, 0)"
+  },
+  {
+   "background-color": "rgba(0, 255, 0, 0.533)",
+   "border-top-color": "rgba(0, 255, 0, 0.533)",
+   "color": "rgba(0, 255, 0, 0.533)",
+   "outline-color": "rgba(0, 255, 0, 0.533)"
+  },
+  {
+   "background-color": "rgba(0, 255, 0, 0.5)",
+   "border-top-color": "rgba(0, 255, 0, 0.5)",
+   "color": "rgba(0, 255, 0, 0.5)",
+   "outline-color": "rgba(0, 255, 0, 0.5)"
+  },
+  {
+   "background-color": "rgba(18, 52, 86, 0.47)",
+   "border-top-color": "rgba(18, 52, 86, 0.47)",
+   "color": "rgba(18, 52, 86, 0.47)",
+   "outline-color": "rgba(18, 52, 86, 0.47)"
+  },
+  {
+   "background-color": "rgb(255, 0, 128)",
+   "border-top-color": "rgb(255, 0, 128)",
+   "color": "rgb(255, 0, 128)",
+   "outline-color": "rgb(255, 0, 128)"
+  },
+  {
+   "background-color": "rgba(1, 2, 3, 0.4)",
+   "border-top-color": "rgba(1, 2, 3, 0.4)",
+   "color": "rgba(1, 2, 3, 0.4)",
+   "outline-color": "rgba(1, 2, 3, 0.4)"
+  },
+  {
+   "background-color": "rgba(1, 2, 3, 0.333)",
+   "border-top-color": "rgba(1, 2, 3, 0.333)",
+   "color": "rgba(1, 2, 3, 0.333)",
+   "outline-color": "rgba(1, 2, 3, 0.333)"
+  },
+  {
+   "background-color": "rgba(1, 2, 3, 0.5)",
+   "border-top-color": "rgba(1, 2, 3, 0.5)",
+   "color": "rgba(1, 2, 3, 0.5)",
+   "outline-color": "rgba(1, 2, 3, 0.5)"
+  },
+  {
+   "background-color": "color(srgb none 0.00784314 0.0117647)",
+   "border-top-color": "color(srgb none 0.00784314 0.0117647)",
+   "color": "color(srgb none 0.00784314 0.0117647)",
+   "outline-color": "color(srgb none 0.00784314 0.0117647)"
+  },
+  {
+   "background-color": "rgb(255, 0, 0)",
+   "border-top-color": "rgb(255, 0, 0)",
+   "color": "rgb(255, 0, 0)",
+   "outline-color": "rgb(255, 0, 0)"
+  },
+  {
+   "background-color": "rgb(2, 2, 4)",
+   "border-top-color": "rgb(2, 2, 4)",
+   "color": "rgb(2, 2, 4)",
+   "outline-color": "rgb(2, 2, 4)"
+  },
+  {
+   "background-color": "rgb(0, 128, 0)",
+   "border-top-color": "rgb(0, 128, 0)",
+   "color": "rgb(0, 128, 0)",
+   "outline-color": "rgb(0, 128, 0)"
+  },
+  {
+   "background-color": "rgb(64, 191, 64)",
+   "border-top-color": "rgb(64, 191, 64)",
+   "color": "rgb(64, 191, 64)",
+   "outline-color": "rgb(64, 191, 64)"
+  },
+  {
+   "background-color": "rgba(0, 0, 255, 0.25)",
+   "border-top-color": "rgba(0, 0, 255, 0.25)",
+   "color": "rgba(0, 0, 255, 0.25)",
+   "outline-color": "rgba(0, 0, 255, 0.25)"
+  },
+  {
+   "background-color": "rgb(128, 128, 128)",
+   "border-top-color": "rgb(128, 128, 128)",
+   "color": "rgb(128, 128, 128)",
+   "outline-color": "rgb(128, 128, 128)"
+  },
+  {
+   "background-color": "rgb(26, 145, 204)",
+   "border-top-color": "rgb(26, 145, 204)",
+   "color": "rgb(26, 145, 204)",
+   "outline-color": "rgb(26, 145, 204)"
+  },
+  {
+   "background-color": "lab(50 40 -20)",
+   "border-top-color": "lab(50 40 -20)",
+   "color": "lab(50 40 -20)",
+   "outline-color": "lab(50 40 -20)"
+  },
+  {
+   "background-color": "lab(29.2345 39.3825 20.0664)",
+   "border-top-color": "lab(29.2345 39.3825 20.0664)",
+   "color": "lab(29.2345 39.3825 20.0664)",
+   "outline-color": "lab(29.2345 39.3825 20.0664)"
+  },
+  {
+   "background-color": "lch(52.2345 72.2 56.2 / 0.5)",
+   "border-top-color": "lch(52.2345 72.2 56.2 / 0.5)",
+   "color": "lch(52.2345 72.2 56.2 / 0.5)",
+   "outline-color": "lch(52.2345 72.2 56.2 / 0.5)"
+  },
+  {
+   "background-color": "oklab(0.40101 0.1147 0.0453)",
+   "border-top-color": "oklab(0.40101 0.1147 0.0453)",
+   "color": "oklab(0.40101 0.1147 0.0453)",
+   "outline-color": "oklab(0.40101 0.1147 0.0453)"
+  },
+  {
+   "background-color": "oklch(0.7 0.15 200)",
+   "border-top-color": "oklch(0.7 0.15 200)",
+   "color": "oklch(0.7 0.15 200)",
+   "outline-color": "oklch(0.7 0.15 200)"
+  },
+  {
+   "background-color": "oklch(0.5 none 0)",
+   "border-top-color": "oklch(0.5 none 0)",
+   "color": "oklch(0.5 none 0)",
+   "outline-color": "oklch(0.5 none 0)"
+  },
+  {
+   "background-color": "color(display-p3 1 0.5 0)",
+   "border-top-color": "color(display-p3 1 0.5 0)",
+   "color": "color(display-p3 1 0.5 0)",
+   "outline-color": "color(display-p3 1 0.5 0)"
+  },
+  {
+   "background-color": "color(srgb 0.5 0 0 / 0.25)",
+   "border-top-color": "color(srgb 0.5 0 0 / 0.25)",
+   "color": "color(srgb 0.5 0 0 / 0.25)",
+   "outline-color": "color(srgb 0.5 0 0 / 0.25)"
+  },
+  {
+   "background-color": "color(xyz-d65 0.1 0.2 0.3)",
+   "border-top-color": "color(xyz-d65 0.1 0.2 0.3)",
+   "color": "color(xyz-d65 0.1 0.2 0.3)",
+   "outline-color": "color(xyz-d65 0.1 0.2 0.3)"
+  },
+  {
+   "background-color": "color(srgb 0.5 0 0.5)",
+   "border-top-color": "color(srgb 0.5 0 0.5)",
+   "color": "color(srgb 0.5 0 0.5)",
+   "outline-color": "color(srgb 0.5 0 0.5)"
+  },
+  {
+   "background-color": "color(srgb 0.25 0 0.75)",
+   "border-top-color": "color(srgb 0.25 0 0.75)",
+   "color": "color(srgb 0.25 0 0.75)",
+   "outline-color": "color(srgb 0.25 0 0.75)"
+  },
+  {
+   "background-color": "color(srgb 0.5 0 0.5 / 0.4)",
+   "border-top-color": "color(srgb 0.5 0 0.5 / 0.4)",
+   "color": "color(srgb 0.5 0 0.5 / 0.4)",
+   "outline-color": "color(srgb 0.5 0 0.5 / 0.4)"
+  },
+  {
+   "background-color": "oklab(0.539974 0.0962086 -0.0928316)",
+   "border-top-color": "oklab(0.539974 0.0962086 -0.0928316)",
+   "color": "oklab(0.539974 0.0962086 -0.0928316)",
+   "outline-color": "oklab(0.539974 0.0962086 -0.0928316)"
+  },
+  {
+   "background-color": "color(srgb 1 1 0)",
+   "border-top-color": "color(srgb 1 1 0)",
+   "color": "color(srgb 1 1 0)",
+   "outline-color": "color(srgb 1 1 0)"
+  },
+  {
+   "background-color": "oklch(0.5 0.1 190)",
+   "border-top-color": "oklch(0.5 0.1 190)",
+   "color": "oklch(0.5 0.1 190)",
+   "outline-color": "oklch(0.5 0.1 190)"
+  },
+  {
+   "background-color": "lab(49.9994 0.00940263 -0.000554323)",
+   "border-top-color": "lab(49.9994 0.00940263 -0.000554323)",
+   "color": "lab(49.9994 0.00940263 -0.000554323)",
+   "outline-color": "lab(49.9994 0.00940263 -0.000554323)"
+  },
+  {
+   "background-color": "color(srgb 0 0 1)",
+   "border-top-color": "color(srgb 0 0 1)",
+   "color": "color(srgb 0 0 1)",
+   "outline-color": "color(srgb 0 0 1)"
+  },
+  {
+   "background-color": "oklch(0.6 0.1 100)",
+   "border-top-color": "oklch(0.6 0.1 100)",
+   "color": "oklch(0.6 0.1 100)",
+   "outline-color": "oklch(0.6 0.1 100)"
+  },
+  {
+   "background-color": "rgb(0, 0, 0)",
+   "border-top-color": "rgb(0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "outline-color": "rgb(0, 0, 0)"
+  },
+  {
+   "background-color": "rgb(0, 0, 238)",
+   "border-top-color": "rgb(0, 0, 238)",
+   "color": "rgb(0, 0, 238)",
+   "outline-color": "rgb(0, 0, 238)"
+  },
+  {
+   "background-color": "rgb(239, 239, 239)",
+   "border-top-color": "rgb(239, 239, 239)",
+   "color": "rgb(239, 239, 239)",
+   "outline-color": "rgb(239, 239, 239)"
+  },
+  {
+   "background-color": "rgb(128, 128, 128)",
+   "border-top-color": "rgb(128, 128, 128)",
+   "color": "rgb(128, 128, 128)",
+   "outline-color": "rgb(128, 128, 128)"
+  },
+  {
+   "background-color": "rgb(0, 0, 0)",
+   "border-top-color": "rgb(0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "outline-color": "rgb(0, 0, 0)"
+  }
+ ],
+ "engine": {
+  "driver": "playwright 1.66.1",
+  "name": "chromium",
+  "version": "161.0.8219.4"
+ }
+}

@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using Kweb.Dom;
 using Kweb.Style;
 using Kweb.Syntax;
@@ -8,7 +7,18 @@ namespace Kweb.Style.Tests;
 
 internal static class Util
 {
-    public static string RepoRoot([CallerFilePath] string here = "") => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", ".."));
+    public static string RepoRoot()
+    {
+        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
+        {
+            if (File.Exists(Path.Combine(d.FullName, "kweb.slnx")))
+            {
+                return d.FullName;
+            }
+        }
+
+        throw new DirectoryNotFoundException("kweb.slnx not found above the test binaries");
+    }
 
     public static (Document Document, StyleEngine Engine) Load(string body, string css = "", StyleEngineOptions? options = null)
     {

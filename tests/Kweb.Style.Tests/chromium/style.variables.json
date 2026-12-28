@@ -1,0 +1,106 @@
+{
+ "caseId": "style.variables",
+ "elements": [
+  {
+   "--a": "10px",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "10px"
+  },
+  {
+   "--a": "",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "7px"
+  },
+  {
+   "--a": "2",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "10px"
+  },
+  {
+   "--a": "",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "4px"
+  },
+  {
+   "--a": "20",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "auto"
+  },
+  {
+   "--a": "red",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "auto"
+  },
+  {
+   "--a": "foo  bar",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "auto"
+  },
+  {
+   "--a": "",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "3px"
+  },
+  {
+   "--a": "",
+   "--b": "",
+   "--len": "20px",
+   "color": "rgb(0, 0, 0)",
+   "height": "20px",
+   "width": "auto"
+  },
+  {
+   "--a": "",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "auto"
+  },
+  {
+   "--a": "green",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 128, 0)",
+   "height": "auto",
+   "width": "auto"
+  },
+  {
+   "--a": "",
+   "--b": "",
+   "--len": "5px",
+   "color": "rgb(0, 0, 0)",
+   "height": "auto",
+   "width": "5px"
+  }
+ ],
+ "engine": {
+  "driver": "playwright 1.66.1",
+  "name": "chromium",
+  "version": "161.0.8219.4"
+ }
+}

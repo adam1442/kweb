@@ -26,8 +26,8 @@ internal static class CssFormat
         }
 
         int digits = Math.Clamp(5 - (int)Math.Floor(Math.Log10(Math.Abs(v))), 0, 15);
-        double r = Math.Round(v, Math.Min(digits, 6), MidpointRounding.AwayFromZero);
-        return r == 0 ? "0" : r.ToString("0.######", CultureInfo.InvariantCulture);
+        double r = Math.Round(v, digits, MidpointRounding.AwayFromZero);
+        return r == 0 ? "0" : r.ToString("0.###############", CultureInfo.InvariantCulture);
     }
 
     public static string String(string s)

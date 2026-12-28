@@ -63,7 +63,7 @@ public class ShorthandTests
     [InlineData("grid-template: 10px 20px / 1fr 2fr", "grid-template-columns", "1fr 2fr")]
     [InlineData("grid-template: \"a b\" 10px \"c d\" / 1fr 1fr", "grid-template-areas", "\"a b\" \"c d\"")]
     [InlineData("grid-template: \"a b\" 10px \"c d\" / 1fr 1fr", "grid-template-rows", "10px auto")]
-    [InlineData("grid: auto-flow dense 10px / 1fr", "grid-auto-flow", "row dense")]
+    [InlineData("grid: auto-flow dense 10px / 1fr", "grid-auto-flow", "dense")]
     [InlineData("grid: auto-flow dense 10px / 1fr", "grid-auto-rows", "10px")]
     [InlineData("grid: 1px / auto-flow 2px", "grid-auto-columns", "2px")]
     [InlineData("margin-block: 1px 2px", "margin-bottom", "2px")]

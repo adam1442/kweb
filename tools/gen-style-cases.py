@@ -10,7 +10,7 @@ OUT = ROOT / "tests/conformance/cases/style"
 def case(cid, title, props, rows, css="", body=None):
     features = sorted({"css:" + p for p in props if not p.startswith("--")})
     meta = {"id": cid, "title": title, "kind": "style", "features": features, "probes": ["[data-p]"],
-            "styles": props, "wpt": None, "viewport": {"w": 400, "h": 300, "dpr": 1}}
+            "styles": props, "wpt": None, "animations": True, "viewport": {"w": 400, "h": 300, "dpr": 1}}
     if body is None:
         body = "\n".join('<div data-p style="%s"></div>' % r.replace("&", "&amp;").replace('"', "&quot;") for r in rows)
     html = f"""<!doctype html>
@@ -22,7 +22,7 @@ def case(cid, title, props, rows, css="", body=None):
 {json.dumps(meta, indent=2)}
 </script>
 <style>
-    div, p {{ display: block; }}
+    div, p {{ display: block; unicode-bidi: normal; }}
 {css}</style>
 </head>
 <body>
@@ -63,7 +63,7 @@ shorthands = ["margin: 1px 2px 3px", "padding: 1px 2px", "border: 1px solid red"
               "columns: 3 100px", "white-space: pre-wrap", "white-space: nowrap", "transition: opacity 1s ease-in 2s, color 200ms",
               "animation: 3s infinite alternate slide", "grid-area: main", "grid-row: 1 / 3", "grid-template: 10px 20px / 1fr 2fr",
               "grid: auto-flow dense 10px / 1fr", "margin-inline: 1px 2px", "direction: rtl; margin-inline: 1px 2px", "inset: 1px 2px; position: absolute",
-              "font: italic bold 20px/1.5 serif", "font: 12px monospace", "background: url(a.png) no-repeat left top / cover, linear-gradient(red, blue) #fff"]
+              "font: italic bold 20px/1.5 serif", "font: 12px monospace", "background: radial-gradient(red, blue) no-repeat left top / cover, linear-gradient(red, blue) #fff"]
 case("style.shorthands", "shorthand expansion and serialization",
      ["margin", "margin-left", "margin-right", "padding", "border", "border-top-width", "border-top-style", "border-top-color", "border-width",
       "border-radius", "outline", "flex", "flex-flow", "gap", "place-items", "place-content", "overflow", "text-decoration", "list-style",

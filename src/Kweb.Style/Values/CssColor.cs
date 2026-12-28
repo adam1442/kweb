@@ -64,7 +64,7 @@ public readonly record struct CssColor(CssColorSpace Space, double C1, double C2
     public (byte R, byte G, byte B, byte A) ToRgba32()
     {
         CssColor c = ConvertTo(CssColorSpace.Srgb);
-        static byte B(double v) => (byte)Math.Clamp(Math.Round(Z(v) * 255, MidpointRounding.AwayFromZero), 0, 255);
+        static byte B(double v) => (byte)Math.Clamp(Math.Round((Z(v) * 255) + 1e-7, MidpointRounding.AwayFromZero), 0, 255);
         return (B(c.C1), B(c.C2), B(c.C3), B(c.Alpha));
     }
 

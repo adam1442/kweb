@@ -234,6 +234,12 @@ internal static class ColorParser
             alpha = double.IsNaN(al) ? al : Math.Clamp(al, 0, 1);
         }
 
+        if (space == CssColorSpace.Legacy && origin is null && (double.IsNaN(alpha) || channel.Any(double.IsNaN)))
+        {
+            // Chromium keeps missing components of modern rgb() as color(srgb ...).
+            return new CssColor(CssColorSpace.Srgb, channel[0] / 255, channel[1] / 255, channel[2] / 255, alpha);
+        }
+
         if (space == CssColorSpace.Legacy)
         {
             var rgb = new CssColor(CssColorSpace.Legacy, Math.Clamp(channel[0] / 255, 0, 1), Math.Clamp(channel[1] / 255, 0, 1), Math.Clamp(channel[2] / 255, 0, 1), alpha);

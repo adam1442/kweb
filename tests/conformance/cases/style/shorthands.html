@@ -88,6 +88,7 @@
     "background-color"
   ],
   "wpt": null,
+  "animations": true,
   "viewport": {
     "w": 400,
     "h": 300,
@@ -96,7 +97,7 @@
 }
 </script>
 <style>
-    div, p { display: block; }
+    div, p { display: block; unicode-bidi: normal; }
 </style>
 </head>
 <body>
@@ -136,7 +137,7 @@
 <div data-p style="inset: 1px 2px; position: absolute"></div>
 <div data-p style="font: italic bold 20px/1.5 serif"></div>
 <div data-p style="font: 12px monospace"></div>
-<div data-p style="background: url(a.png) no-repeat left top / cover, linear-gradient(red, blue) #fff"></div>
+<div data-p style="background: radial-gradient(red, blue) no-repeat left top / cover, linear-gradient(red, blue) #fff"></div>
 </div>
 </body>
 </html>

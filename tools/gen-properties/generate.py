@@ -59,7 +59,7 @@ def main():
         lines.append(
             f"        new({lit(name)}, {lit(syntax)}, {lit(initial)}, {'true' if p.get('inherited') == 'yes' else 'false'}, "
             f"{'true' if name in supported else 'false'}, {arr}, {lit(p.get('appliesTo'))}, {lit(p.get('percentages'))}, "
-            f"{lit(p.get('computedValue'))}, {lit(p.get('animationType'))}, {lit(p.get('logicalPropertyGroup'))}, {lit(p.get('legacyAliasOf'))}),")
+            f"{lit(p.get('computedValue'))}, {lit(p.get('animationType'))}, {lit(p.get('logicalPropertyGroup'))}, {lit(ov['legacyAlias'].get(name, p.get('legacyAliasOf')))}),")
     lines += ["    ];", "",
               "    public static Dictionary<string, string> CreateTypes() => new(StringComparer.Ordinal)", "    {"]
     for name in sorted(types):
