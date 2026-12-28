@@ -99,6 +99,10 @@ internal sealed record LayoutStyle
 
     public bool ListMarkerInside { get; init; }
 
+    public TextStyle TextStyle { get; init; } = new();
+
+    public Kweb.Style.ComputedStyle? Computed { get; init; }
+
     public bool IsOutOfFlow => Position is "absolute" or "fixed";
 
     public bool IsScrollContainer => OverflowX is OverflowMode.Hidden or OverflowMode.Scroll or OverflowMode.Auto
@@ -108,6 +112,8 @@ internal sealed record LayoutStyle
     public LayoutStyle Anonymous() => new()
     {
         Rtl = Rtl,
+        TextStyle = TextStyle with { VerticalAlign = "baseline", CloneDecorationBreak = false },
+        Computed = Computed,
         PreservesWhiteSpace = PreservesWhiteSpace,
         PreservesNewlines = PreservesNewlines,
     };
@@ -141,6 +147,8 @@ internal sealed record LayoutStyle
         return new LayoutStyle
         {
             Display = display,
+            TextStyle = TextStyle.From(s),
+            Computed = s,
             Position = position,
             Float = floatText switch
             {

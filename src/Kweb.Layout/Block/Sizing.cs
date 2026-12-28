@@ -207,6 +207,10 @@ internal static class Sizing
             LayoutSize size = Replaced(box, new ConstraintSpace(LayoutUnit.Zero, null), default);
             min = max = size.Width;
         }
+        else if (!box.Style.SizeContainment && box.ChildrenAreInline && box.Shaper is { } shaper)
+        {
+            (min, max) = Inline.InlineLayout.Intrinsic(box, shaper);
+        }
         else if (!box.Style.SizeContainment && !box.ChildrenAreInline)
         {
             LayoutUnit leftFloats = LayoutUnit.Zero, rightFloats = LayoutUnit.Zero;
@@ -254,7 +258,7 @@ internal static class Sizing
     }
 
     /// <summary>The margin-box min/max contribution of a child; percentages behave as auto (css-sizing-3 5.2).</summary>
-    private static (LayoutUnit Min, LayoutUnit Max) Contribution(LayoutBox child)
+    public static (LayoutUnit Min, LayoutUnit Max) Contribution(LayoutBox child)
     {
         LayoutStyle s = child.Style;
         BoxStrut bp = s.Border + Padding(child, null);

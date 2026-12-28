@@ -200,11 +200,9 @@ Kweb.Layout.ReplacedSize.Width.get -> double?
 Kweb.Layout.ReplacedSize.Width.init -> void
 Kweb.Layout.Text.FontDescription
 Kweb.Layout.Text.FontDescription.<Clone>$() -> Kweb.Layout.Text.FontDescription!
-Kweb.Layout.Text.FontDescription.Deconstruct(out string! Family, out double Size, out int Weight, out bool Italic) -> void
 Kweb.Layout.Text.FontDescription.Equals(Kweb.Layout.Text.FontDescription? other) -> bool
 Kweb.Layout.Text.FontDescription.Family.get -> string!
 Kweb.Layout.Text.FontDescription.Family.init -> void
-Kweb.Layout.Text.FontDescription.FontDescription(string! Family, double Size, int Weight = 400, bool Italic = false) -> void
 Kweb.Layout.Text.FontDescription.Italic.get -> bool
 Kweb.Layout.Text.FontDescription.Italic.init -> void
 Kweb.Layout.Text.FontDescription.Size.get -> double
@@ -212,18 +210,6 @@ Kweb.Layout.Text.FontDescription.Size.init -> void
 Kweb.Layout.Text.FontDescription.Weight.get -> int
 Kweb.Layout.Text.FontDescription.Weight.init -> void
 Kweb.Layout.Text.ITextShaper
-Kweb.Layout.Text.ITextShaper.Measure(System.ReadOnlySpan<char> text, Kweb.Layout.Text.FontDescription! font) -> Kweb.Layout.Text.TextMetrics
-Kweb.Layout.Text.TextMetrics
-Kweb.Layout.Text.TextMetrics.Advance.get -> Kweb.Layout.LayoutUnit
-Kweb.Layout.Text.TextMetrics.Advance.init -> void
-Kweb.Layout.Text.TextMetrics.Ascent.get -> Kweb.Layout.LayoutUnit
-Kweb.Layout.Text.TextMetrics.Ascent.init -> void
-Kweb.Layout.Text.TextMetrics.Deconstruct(out Kweb.Layout.LayoutUnit Advance, out Kweb.Layout.LayoutUnit Ascent, out Kweb.Layout.LayoutUnit Descent) -> void
-Kweb.Layout.Text.TextMetrics.Descent.get -> Kweb.Layout.LayoutUnit
-Kweb.Layout.Text.TextMetrics.Descent.init -> void
-Kweb.Layout.Text.TextMetrics.Equals(Kweb.Layout.Text.TextMetrics other) -> bool
-Kweb.Layout.Text.TextMetrics.TextMetrics() -> void
-Kweb.Layout.Text.TextMetrics.TextMetrics(Kweb.Layout.LayoutUnit Advance, Kweb.Layout.LayoutUnit Ascent, Kweb.Layout.LayoutUnit Descent) -> void
 Kweb.Layout.Viewport
 Kweb.Layout.Viewport.Deconstruct(out int Width, out int Height) -> void
 Kweb.Layout.Viewport.Equals(Kweb.Layout.Viewport other) -> bool
@@ -257,7 +243,6 @@ override Kweb.Layout.ReplacedSize.ToString() -> string!
 override Kweb.Layout.Text.FontDescription.Equals(object? obj) -> bool
 override Kweb.Layout.Text.FontDescription.GetHashCode() -> int
 override Kweb.Layout.Text.FontDescription.ToString() -> string!
-override Kweb.Layout.Text.TextMetrics.GetHashCode() -> int
 override Kweb.Layout.Viewport.GetHashCode() -> int
 static Kweb.Layout.BoxStrut.Add(Kweb.Layout.BoxStrut left, Kweb.Layout.BoxStrut right) -> Kweb.Layout.BoxStrut
 static Kweb.Layout.BoxStrut.operator !=(Kweb.Layout.BoxStrut left, Kweb.Layout.BoxStrut right) -> bool
@@ -308,8 +293,6 @@ static Kweb.Layout.ReplacedSize.operator !=(Kweb.Layout.ReplacedSize? left, Kweb
 static Kweb.Layout.ReplacedSize.operator ==(Kweb.Layout.ReplacedSize? left, Kweb.Layout.ReplacedSize? right) -> bool
 static Kweb.Layout.Text.FontDescription.operator !=(Kweb.Layout.Text.FontDescription? left, Kweb.Layout.Text.FontDescription? right) -> bool
 static Kweb.Layout.Text.FontDescription.operator ==(Kweb.Layout.Text.FontDescription? left, Kweb.Layout.Text.FontDescription? right) -> bool
-static Kweb.Layout.Text.TextMetrics.operator !=(Kweb.Layout.Text.TextMetrics left, Kweb.Layout.Text.TextMetrics right) -> bool
-static Kweb.Layout.Text.TextMetrics.operator ==(Kweb.Layout.Text.TextMetrics left, Kweb.Layout.Text.TextMetrics right) -> bool
 static Kweb.Layout.Viewport.operator !=(Kweb.Layout.Viewport left, Kweb.Layout.Viewport right) -> bool
 static Kweb.Layout.Viewport.operator ==(Kweb.Layout.Viewport left, Kweb.Layout.Viewport right) -> bool
 ~override Kweb.Layout.BoxStrut.Equals(object obj) -> bool
@@ -327,8 +310,6 @@ static Kweb.Layout.Viewport.operator ==(Kweb.Layout.Viewport left, Kweb.Layout.V
 ~override Kweb.Layout.LayoutUnit.Equals(object obj) -> bool
 ~override Kweb.Layout.MarginStrut.Equals(object obj) -> bool
 ~override Kweb.Layout.MarginStrut.ToString() -> string
-~override Kweb.Layout.Text.TextMetrics.Equals(object obj) -> bool
-~override Kweb.Layout.Text.TextMetrics.ToString() -> string
 ~override Kweb.Layout.Viewport.Equals(object obj) -> bool
 ~override Kweb.Layout.Viewport.ToString() -> string
 Kweb.Layout.Text.LineBreakOptions
@@ -351,3 +332,142 @@ Kweb.Layout.Text.LineBreakOptions.Deconstruct(out bool IdeographicCj, out bool B
 Kweb.Layout.Text.LineBreakOptions.IdeographicCj.get -> bool
 Kweb.Layout.Text.LineBreakOptions.IdeographicCj.init -> void
 Kweb.Layout.Text.LineBreakOptions.LineBreakOptions(bool IdeographicCj = false, bool BreakAll = false, bool KeepAll = false, bool Anywhere = false) -> void
+Kweb.Layout.Fragment.Content.get -> Kweb.Layout.Text.TextContent?
+Kweb.Layout.Fragment.LastBaseline.get -> Kweb.Layout.LayoutUnit?
+Kweb.Layout.LayoutOptions.TextShaper.get -> Kweb.Layout.Text.ITextShaper?
+Kweb.Layout.LayoutOptions.TextShaper.init -> void
+Kweb.Layout.Text.FontDescription.Deconstruct(out string! Family, out double Size, out int Weight, out bool Italic, out double Stretch) -> void
+Kweb.Layout.Text.FontDescription.FontDescription(string! Family, double Size, int Weight = 400, bool Italic = false, double Stretch = 100) -> void
+Kweb.Layout.Text.FontDescription.Stretch.get -> double
+Kweb.Layout.Text.FontDescription.Stretch.init -> void
+Kweb.Layout.Text.FontFace
+Kweb.Layout.Text.FontFace.<Clone>$() -> Kweb.Layout.Text.FontFace!
+Kweb.Layout.Text.FontFace.Deconstruct(out string! Key, out object! Handle, out bool SyntheticBold, out bool SyntheticOblique) -> void
+Kweb.Layout.Text.FontFace.Equals(Kweb.Layout.Text.FontFace? other) -> bool
+Kweb.Layout.Text.FontFace.FontFace(string! Key, object! Handle, bool SyntheticBold = false, bool SyntheticOblique = false) -> void
+Kweb.Layout.Text.FontFace.Handle.get -> object!
+Kweb.Layout.Text.FontFace.Handle.init -> void
+Kweb.Layout.Text.FontFace.Key.get -> string!
+Kweb.Layout.Text.FontFace.Key.init -> void
+Kweb.Layout.Text.FontFace.SyntheticBold.get -> bool
+Kweb.Layout.Text.FontFace.SyntheticBold.init -> void
+Kweb.Layout.Text.FontFace.SyntheticOblique.get -> bool
+Kweb.Layout.Text.FontFace.SyntheticOblique.init -> void
+Kweb.Layout.Text.FontMetricsData
+Kweb.Layout.Text.FontMetricsData.Ascent.get -> double
+Kweb.Layout.Text.FontMetricsData.Ascent.init -> void
+Kweb.Layout.Text.FontMetricsData.Deconstruct(out double Ascent, out double Descent, out double LineGap, out double XHeight, out double UnderlinePosition, out double UnderlineThickness, out double StrikeoutPosition) -> void
+Kweb.Layout.Text.FontMetricsData.Descent.get -> double
+Kweb.Layout.Text.FontMetricsData.Descent.init -> void
+Kweb.Layout.Text.FontMetricsData.Equals(Kweb.Layout.Text.FontMetricsData other) -> bool
+Kweb.Layout.Text.FontMetricsData.FontMetricsData() -> void
+Kweb.Layout.Text.FontMetricsData.FontMetricsData(double Ascent, double Descent, double LineGap, double XHeight, double UnderlinePosition, double UnderlineThickness, double StrikeoutPosition) -> void
+Kweb.Layout.Text.FontMetricsData.LineGap.get -> double
+Kweb.Layout.Text.FontMetricsData.LineGap.init -> void
+Kweb.Layout.Text.FontMetricsData.StrikeoutPosition.get -> double
+Kweb.Layout.Text.FontMetricsData.StrikeoutPosition.init -> void
+Kweb.Layout.Text.FontMetricsData.UnderlinePosition.get -> double
+Kweb.Layout.Text.FontMetricsData.UnderlinePosition.init -> void
+Kweb.Layout.Text.FontMetricsData.UnderlineThickness.get -> double
+Kweb.Layout.Text.FontMetricsData.UnderlineThickness.init -> void
+Kweb.Layout.Text.FontMetricsData.XHeight.get -> double
+Kweb.Layout.Text.FontMetricsData.XHeight.init -> void
+Kweb.Layout.Text.ITextShaper.Match(Kweb.Layout.Text.FontDescription! font, int codePoint) -> Kweb.Layout.Text.FontFace!
+Kweb.Layout.Text.ITextShaper.Metrics(Kweb.Layout.Text.FontFace! face, double size) -> Kweb.Layout.Text.FontMetricsData
+Kweb.Layout.Text.ITextShaper.Shape(string! text, Kweb.Layout.Text.FontFace! face, double size, System.Collections.Generic.IReadOnlyList<string!>! features) -> System.Collections.Generic.IReadOnlyList<Kweb.Layout.Text.ShapedGlyph>!
+Kweb.Layout.Text.PlacedCharacter
+Kweb.Layout.Text.PlacedCharacter.Deconstruct(out int SourceOffset, out double X, out double Width) -> void
+Kweb.Layout.Text.PlacedCharacter.Equals(Kweb.Layout.Text.PlacedCharacter other) -> bool
+Kweb.Layout.Text.PlacedCharacter.PlacedCharacter() -> void
+Kweb.Layout.Text.PlacedCharacter.PlacedCharacter(int SourceOffset, double X, double Width) -> void
+Kweb.Layout.Text.PlacedCharacter.SourceOffset.get -> int
+Kweb.Layout.Text.PlacedCharacter.SourceOffset.init -> void
+Kweb.Layout.Text.PlacedCharacter.Width.get -> double
+Kweb.Layout.Text.PlacedCharacter.Width.init -> void
+Kweb.Layout.Text.PlacedCharacter.X.get -> double
+Kweb.Layout.Text.PlacedCharacter.X.init -> void
+Kweb.Layout.Text.PlacedGlyph
+Kweb.Layout.Text.PlacedGlyph.Deconstruct(out ushort Id, out double X, out double Y) -> void
+Kweb.Layout.Text.PlacedGlyph.Equals(Kweb.Layout.Text.PlacedGlyph other) -> bool
+Kweb.Layout.Text.PlacedGlyph.Id.get -> ushort
+Kweb.Layout.Text.PlacedGlyph.Id.init -> void
+Kweb.Layout.Text.PlacedGlyph.PlacedGlyph() -> void
+Kweb.Layout.Text.PlacedGlyph.PlacedGlyph(ushort Id, double X, double Y) -> void
+Kweb.Layout.Text.PlacedGlyph.X.get -> double
+Kweb.Layout.Text.PlacedGlyph.X.init -> void
+Kweb.Layout.Text.PlacedGlyph.Y.get -> double
+Kweb.Layout.Text.PlacedGlyph.Y.init -> void
+Kweb.Layout.Text.ShapedGlyph
+Kweb.Layout.Text.ShapedGlyph.Advance.get -> double
+Kweb.Layout.Text.ShapedGlyph.Advance.init -> void
+Kweb.Layout.Text.ShapedGlyph.Cluster.get -> int
+Kweb.Layout.Text.ShapedGlyph.Cluster.init -> void
+Kweb.Layout.Text.ShapedGlyph.Deconstruct(out ushort Id, out int Cluster, out double Advance, out double OffsetX, out double OffsetY) -> void
+Kweb.Layout.Text.ShapedGlyph.Equals(Kweb.Layout.Text.ShapedGlyph other) -> bool
+Kweb.Layout.Text.ShapedGlyph.Id.get -> ushort
+Kweb.Layout.Text.ShapedGlyph.Id.init -> void
+Kweb.Layout.Text.ShapedGlyph.OffsetX.get -> double
+Kweb.Layout.Text.ShapedGlyph.OffsetX.init -> void
+Kweb.Layout.Text.ShapedGlyph.OffsetY.get -> double
+Kweb.Layout.Text.ShapedGlyph.OffsetY.init -> void
+Kweb.Layout.Text.ShapedGlyph.ShapedGlyph() -> void
+Kweb.Layout.Text.ShapedGlyph.ShapedGlyph(ushort Id, int Cluster, double Advance, double OffsetX = 0, double OffsetY = 0) -> void
+Kweb.Layout.Text.TextContent
+Kweb.Layout.Text.TextContent.Ascent.get -> double
+Kweb.Layout.Text.TextContent.Ascent.init -> void
+Kweb.Layout.Text.TextContent.Characters.get -> System.Collections.Immutable.ImmutableArray<Kweb.Layout.Text.PlacedCharacter>
+Kweb.Layout.Text.TextContent.Characters.init -> void
+Kweb.Layout.Text.TextContent.Decorations.get -> System.Collections.Immutable.ImmutableArray<Kweb.Layout.Text.TextDecoration!>
+Kweb.Layout.Text.TextContent.Face.get -> Kweb.Layout.Text.FontFace!
+Kweb.Layout.Text.TextContent.Face.init -> void
+Kweb.Layout.Text.TextContent.FontSize.get -> double
+Kweb.Layout.Text.TextContent.FontSize.init -> void
+Kweb.Layout.Text.TextContent.Glyphs.get -> System.Collections.Immutable.ImmutableArray<Kweb.Layout.Text.PlacedGlyph>
+Kweb.Layout.Text.TextContent.Glyphs.init -> void
+Kweb.Layout.Text.TextContent.Metrics.get -> Kweb.Layout.Text.FontMetricsData
+Kweb.Layout.Text.TextContent.Metrics.init -> void
+Kweb.Layout.Text.TextContent.PositionAt(double x) -> int
+Kweb.Layout.Text.TextContent.RangeExtent(int start, int end) -> (double X, double Width)
+Kweb.Layout.Text.TextContent.Source.get -> Kweb.Dom.Text?
+Kweb.Layout.Text.TextContent.Style.get -> Kweb.Style.ComputedStyle?
+Kweb.Layout.Text.TextContent.Text.get -> string!
+Kweb.Layout.Text.TextContent.Text.init -> void
+Kweb.Layout.Text.TextDecoration
+Kweb.Layout.Text.TextDecoration.<Clone>$() -> Kweb.Layout.Text.TextDecoration!
+Kweb.Layout.Text.TextDecoration.Deconstruct(out Kweb.Style.ComputedStyle! Style) -> void
+Kweb.Layout.Text.TextDecoration.Equals(Kweb.Layout.Text.TextDecoration? other) -> bool
+Kweb.Layout.Text.TextDecoration.Style.get -> Kweb.Style.ComputedStyle!
+Kweb.Layout.Text.TextDecoration.Style.init -> void
+Kweb.Layout.Text.TextDecoration.TextDecoration(Kweb.Style.ComputedStyle! Style) -> void
+override Kweb.Layout.Text.FontFace.Equals(object? obj) -> bool
+override Kweb.Layout.Text.FontFace.GetHashCode() -> int
+override Kweb.Layout.Text.FontFace.ToString() -> string!
+override Kweb.Layout.Text.FontMetricsData.GetHashCode() -> int
+override Kweb.Layout.Text.PlacedCharacter.GetHashCode() -> int
+override Kweb.Layout.Text.PlacedGlyph.GetHashCode() -> int
+override Kweb.Layout.Text.ShapedGlyph.GetHashCode() -> int
+override Kweb.Layout.Text.TextDecoration.Equals(object? obj) -> bool
+override Kweb.Layout.Text.TextDecoration.GetHashCode() -> int
+override Kweb.Layout.Text.TextDecoration.ToString() -> string!
+static Kweb.Layout.Text.FontFace.operator !=(Kweb.Layout.Text.FontFace? left, Kweb.Layout.Text.FontFace? right) -> bool
+static Kweb.Layout.Text.FontFace.operator ==(Kweb.Layout.Text.FontFace? left, Kweb.Layout.Text.FontFace? right) -> bool
+static Kweb.Layout.Text.FontMetricsData.operator !=(Kweb.Layout.Text.FontMetricsData left, Kweb.Layout.Text.FontMetricsData right) -> bool
+static Kweb.Layout.Text.FontMetricsData.operator ==(Kweb.Layout.Text.FontMetricsData left, Kweb.Layout.Text.FontMetricsData right) -> bool
+static Kweb.Layout.Text.PlacedCharacter.operator !=(Kweb.Layout.Text.PlacedCharacter left, Kweb.Layout.Text.PlacedCharacter right) -> bool
+static Kweb.Layout.Text.PlacedCharacter.operator ==(Kweb.Layout.Text.PlacedCharacter left, Kweb.Layout.Text.PlacedCharacter right) -> bool
+static Kweb.Layout.Text.PlacedGlyph.operator !=(Kweb.Layout.Text.PlacedGlyph left, Kweb.Layout.Text.PlacedGlyph right) -> bool
+static Kweb.Layout.Text.PlacedGlyph.operator ==(Kweb.Layout.Text.PlacedGlyph left, Kweb.Layout.Text.PlacedGlyph right) -> bool
+static Kweb.Layout.Text.ShapedGlyph.operator !=(Kweb.Layout.Text.ShapedGlyph left, Kweb.Layout.Text.ShapedGlyph right) -> bool
+static Kweb.Layout.Text.ShapedGlyph.operator ==(Kweb.Layout.Text.ShapedGlyph left, Kweb.Layout.Text.ShapedGlyph right) -> bool
+static Kweb.Layout.Text.TextDecoration.operator !=(Kweb.Layout.Text.TextDecoration? left, Kweb.Layout.Text.TextDecoration? right) -> bool
+static Kweb.Layout.Text.TextDecoration.operator ==(Kweb.Layout.Text.TextDecoration? left, Kweb.Layout.Text.TextDecoration? right) -> bool
+~override Kweb.Layout.Text.FontMetricsData.Equals(object obj) -> bool
+~override Kweb.Layout.Text.FontMetricsData.ToString() -> string
+~override Kweb.Layout.Text.PlacedCharacter.Equals(object obj) -> bool
+~override Kweb.Layout.Text.PlacedCharacter.ToString() -> string
+~override Kweb.Layout.Text.PlacedGlyph.Equals(object obj) -> bool
+~override Kweb.Layout.Text.PlacedGlyph.ToString() -> string
+~override Kweb.Layout.Text.ShapedGlyph.Equals(object obj) -> bool
+~override Kweb.Layout.Text.ShapedGlyph.ToString() -> string
+Kweb.Layout.Dump.ElementGeometry.TextFragments(Kweb.Dom.Text! node) -> System.Collections.Generic.IReadOnlyList<(Kweb.Layout.Fragment! Fragment, Kweb.Layout.LayoutUnit X, Kweb.Layout.LayoutUnit Y)>!
+Kweb.Layout.Text.TextContent.Symbol.get -> string?

@@ -1,13 +1,14 @@
 using System.Collections.Immutable;
 using Kweb.Layout.Boxes;
+using Kweb.Layout.Inline;
 
 namespace Kweb.Layout.Block;
 
 /// <summary>Block formatting contexts (CSS 2.1 9.4.1, 9.5, 10).</summary>
-internal sealed class BlockLayout(List<string> diagnostics)
+internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextShaper? shaper)
 {
     /// <summary>Position of the box being laid out inside its block formatting context.</summary>
-    private readonly record struct BfcPosition(ExclusionSpace Exclusions, LayoutUnit X, LayoutUnit Y);
+    internal readonly record struct BfcPosition(ExclusionSpace Exclusions, LayoutUnit X, LayoutUnit Y);
 
     public static bool IsFormattingContext(LayoutBox box) => box.Kind == BoxKind.Replaced || box.IsFloating || box.Style.IsOutOfFlow
         || box.Style.IsScrollContainer || box.Style.LayoutContainment || box.Style.PaintContainment || box.Style.SizeContainment
@@ -178,7 +179,21 @@ internal sealed class BlockLayout(List<string> diagnostics)
         bool hasClearance = false;
         LayoutUnit endContent = contentTop;
 
-        if (box.ChildrenAreInline)
+        LayoutUnit? lineBaseline = null, lastLineBaseline = null;
+        if (box.ChildrenAreInline && shaper is not null)
+        {
+            InlineResult lines = new Inline.InlineLayout(this, shaper, box, childSpace, bfc.Exclusions, bfc.X + contentLeft, bfc.Y + contentTop).Layout();
+            children.AddRange(lines.Fragments.Select(f => f.MoveTo(f.Rect.X + contentLeft, f.Rect.Y + contentTop, f.Margin)));
+            lineBaseline = lines.FirstBaseline + contentTop;
+            lastLineBaseline = lines.LastBaseline + contentTop;
+            if (lines.HasLines)
+            {
+                atStart = false;
+                cursor = contentTop + lines.Height;
+                endContent = cursor;
+            }
+        }
+        else if (box.ChildrenAreInline)
         {
             if (HasLineContent(box))
             {
@@ -293,8 +308,14 @@ internal sealed class BlockLayout(List<string> diagnostics)
 
         var size = new LayoutSize(width, height);
         LayoutRect overflow = Overflow(box, size, padding, barWidth, barHeight, children, endContent);
-        LayoutUnit? baseline = children.Select(c => c.Baseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).FirstOrDefault(b => b is not null);
-        return new LayoutResult(Create(box, size, padding, [.. children], barWidth, barHeight, overflow, baseline), own, hasClearance);
+        LayoutUnit? baseline = lineBaseline ?? children.Select(c => c.Baseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).FirstOrDefault(b => b is not null);
+        LayoutUnit? last = lastLineBaseline ?? children.Select(c => c.LastBaseline is { } b ? c.Rect.Y + b : (LayoutUnit?)null).LastOrDefault(b => b is not null);
+        if (box.OutsideMarker is { } markerBox && shaper is not null)
+        {
+            children.Add(Inline.InlineLayout.Marker(this, shaper, markerBox, contentLeft, baseline ?? (contentTop + Inline.InlineLayout.StrutBaseline(shaper, box))));
+        }
+
+        return new LayoutResult(Create(box, size, padding, [.. children], barWidth, barHeight, overflow, baseline, last), own, hasClearance);
     }
 
     private static LayoutRect Overflow(LayoutBox box, LayoutSize size, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, List<Fragment> children, LayoutUnit endContent)
@@ -331,7 +352,7 @@ internal sealed class BlockLayout(List<string> diagnostics)
         return new LayoutRect(paddingBox.X, paddingBox.Y, right - paddingBox.X, bottom - paddingBox.Y);
     }
 
-    private static Fragment Create(LayoutBox box, LayoutSize size, BoxStrut padding, ImmutableArray<Fragment> children, LayoutUnit barWidth, LayoutUnit barHeight, LayoutRect overflow, LayoutUnit? baseline) => new()
+    private static Fragment Create(LayoutBox box, LayoutSize size, BoxStrut padding, ImmutableArray<Fragment> children, LayoutUnit barWidth, LayoutUnit barHeight, LayoutRect overflow, LayoutUnit? baseline, LayoutUnit? lastBaseline = null) => new()
     {
         Element = box.Element,
         Pseudo = box.Pseudo,
@@ -339,6 +360,7 @@ internal sealed class BlockLayout(List<string> diagnostics)
         Rect = new LayoutRect(LayoutUnit.Zero, LayoutUnit.Zero, size.Width, size.Height),
         Children = children,
         Baseline = baseline,
+        LastBaseline = lastBaseline,
         Border = box.Style.Border,
         Padding = padding,
         VerticalScrollbarWidth = barWidth,
@@ -463,7 +485,7 @@ internal sealed class BlockLayout(List<string> diagnostics)
     }
 
     /// <summary>CSS 2.1 9.5.1 and 10.3.5: a float is shrink-to-fit and placed by the exclusion space of its context.</summary>
-    private Fragment Float(LayoutBox child, ConstraintSpace space, BfcPosition bfc, LayoutUnit contentLeft, LayoutUnit y)
+    internal Fragment Float(LayoutBox child, ConstraintSpace space, BfcPosition bfc, LayoutUnit contentLeft, LayoutUnit y)
     {
         ReportUnsupported(child);
         BoxStrut margins = Sizing.Margins(child, space.ContainingWidth);
@@ -480,7 +502,7 @@ internal sealed class BlockLayout(List<string> diagnostics)
     }
 
     /// <summary>An absolutely positioned box with auto insets: shrink-to-fit at its static position. Insets are not applied.</summary>
-    private Fragment OutOfFlow(LayoutBox child, ConstraintSpace space, LayoutUnit x, LayoutUnit y)
+    internal Fragment OutOfFlow(LayoutBox child, ConstraintSpace space, LayoutUnit x, LayoutUnit y)
     {
         ReportUnsupported(child);
         BoxStrut margins = Sizing.Margins(child, space.ContainingWidth);

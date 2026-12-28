@@ -31,11 +31,19 @@ public sealed class ElementGeometry
         }
     }
 
+    private readonly Dictionary<Kweb.Dom.Text, List<(Fragment Fragment, LayoutUnit X, LayoutUnit Y)>> _text = [];
+
+    /// <summary>The fragments of a DOM text node in viewport coordinates, in line order.</summary>
+    /// <param name="node">The text node.</param>
+    /// <returns>The fragments.</returns>
+    public IReadOnlyList<(Fragment Fragment, LayoutUnit X, LayoutUnit Y)> TextFragments(Kweb.Dom.Text node) =>
+        _text.TryGetValue(node, out var runs) ? runs : [];
+
     private void Index(Fragment fragment, LayoutUnit x, LayoutUnit y)
     {
         x += fragment.Rect.X;
         y += fragment.Rect.Y;
-        if (fragment.Element is { } element && fragment.Pseudo is null)
+        if (fragment.Element is { } element && fragment.Pseudo is null && fragment.Kind != BoxKind.Text)
         {
             if (!_map.TryGetValue(element, out List<Placed>? list))
             {
@@ -43,6 +51,16 @@ public sealed class ElementGeometry
             }
 
             list.Add(new Placed(fragment, x, y));
+        }
+
+        if (fragment.Content?.Source is { } source)
+        {
+            if (!_text.TryGetValue(source, out var runs))
+            {
+                _text[source] = runs = [];
+            }
+
+            runs.Add((fragment, x, y));
         }
 
         foreach (Fragment child in fragment.Children)

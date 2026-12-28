@@ -20,7 +20,6 @@ public sealed class KwebView : Control
     public static readonly StyledProperty<KwebDocument?> DocumentProperty =
         AvaloniaProperty.Register<KwebView, KwebDocument?>(nameof(Document));
 
-    private readonly LayoutEngine _engine = new();
     private DisplayList? _list;
     private (Size Size, double Scale, ThemeVariant? Theme) _laidOut;
     private bool _dirty = true;
@@ -132,7 +131,7 @@ public sealed class KwebView : Control
             Resolution = scale,
             Scheme = ActualThemeVariant == ThemeVariant.Dark ? ColorScheme.Dark : ColorScheme.Light,
         });
-        LayoutTree = _engine.Layout(document.Document, new Viewport(width, height), document.Styles);
+        LayoutTree = new LayoutEngine(new LayoutOptions { TextShaper = Document.TextShaper }).Layout(document.Document, new Viewport(width, height), document.Styles);
         _list = DisplayListBuilder.Build(LayoutTree, scale);
         InvalidateVisual();
     }

@@ -1,20 +1,28 @@
+using System.Text.RegularExpressions;
+using Kweb.Avalonia.Text;
 using Kweb.Dom;
 using Kweb.Style;
 using Kweb.Style.Media;
 using Kweb.Syntax;
+using Kweb.Syntax.Css;
 using Kweb.Syntax.Html;
 
 namespace Kweb.Avalonia;
 
 /// <summary>A parsed document with its style engine. Use from the UI thread.</summary>
-public sealed class KwebDocument
+public sealed partial class KwebDocument
 {
     private KwebDocument(Document document, Uri? baseUri)
     {
         Document = document;
         Styles = new StyleEngine(document, new StyleEngineOptions { Loader = new FileLoader(baseUri), Media = new MediaEnvironment() });
         LinkStyleSheets(baseUri);
+        Styles.Recalc();
+        LoadFontFaces(baseUri);
     }
+
+    /// <summary>Shaping and fonts of this document: system fonts plus its local <c>@font-face</c> files.</summary>
+    public AvaloniaTextShaper TextShaper { get; } = new();
 
     /// <summary>Raised after <see cref="Invalidate"/> or a state change made through this class.</summary>
     public event EventHandler? Changed;
@@ -70,6 +78,36 @@ public sealed class KwebDocument
         element.SetState(ElementState.Focus, value);
         Invalidate();
     }
+
+    // Only local url() sources are loaded here; remote fonts and font loading states arrive with prompt 18.
+    private void LoadFontFaces(Uri? baseUri)
+    {
+        foreach (CssDeclarationBlockRuleSyntax rule in Styles.Registered.FontFaces)
+        {
+            var values = rule.Declarations.ToDictionary(d => d.NormalizedName, d => CssSerializer.SerializeValues(d.Value).Trim(), StringComparer.Ordinal);
+            if (baseUri is null || !values.TryGetValue("font-family", out string? family) || !values.TryGetValue("src", out string? src))
+            {
+                continue;
+            }
+
+            foreach (Match match in Url().Matches(src))
+            {
+                if (Uri.TryCreate(baseUri, match.Groups[1].Value, out Uri? target) && target.IsFile && File.Exists(target.LocalPath))
+                {
+                    string weight = values.GetValueOrDefault("font-weight", "400").Split(' ')[0];
+                    TextShaper.AddFace(
+                        family.Trim('"', '\''),
+                        target.LocalPath,
+                        weight == "bold" ? 700 : int.TryParse(weight, out int w) ? w : 400,
+                        values.GetValueOrDefault("font-style", "normal") != "normal");
+                    break;
+                }
+            }
+        }
+    }
+
+    [GeneratedRegex("url\\(\\s*[\"']?([^\"')]+)[\"']?\\s*\\)")]
+    private static partial Regex Url();
 
     // Linked sheets are inserted as <style> elements after their <link> so that the cascade order is kept.
     private void LinkStyleSheets(Uri? baseUri)

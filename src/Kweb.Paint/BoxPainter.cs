@@ -14,6 +14,9 @@ internal readonly record struct BoxGeometry(RRectD Border, RRectD Padding, RRect
 /// <summary>Emits the decorations of boxes: shadows, backgrounds, borders and outlines.</summary>
 internal sealed partial class BoxPainter(float scale)
 {
+    public float DeviceScale => scale;
+
+
     private readonly ImmutableArray<PaintItem>.Builder _items = ImmutableArray.CreateBuilder<PaintItem>();
     private readonly ImmutableArray<HitRegion>.Builder _hits = ImmutableArray.CreateBuilder<HitRegion>();
     private readonly SortedSet<string> _diagnostics = new(StringComparer.Ordinal);

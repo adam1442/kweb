@@ -18,6 +18,9 @@ public sealed record LayoutOptions
     /// </summary>
     public int ScrollbarWidth { get; init; }
 
+    /// <summary>Font access and shaping. Without it inline content is not laid out (reported as a diagnostic).</summary>
+    public Text.ITextShaper? TextShaper { get; init; }
+
     /// <summary>Natural sizes of replaced elements.</summary>
     public IReplacedSizeProvider? ReplacedSizes { get; init; }
 }
@@ -157,7 +160,7 @@ public sealed class LayoutEngine(LayoutOptions? options = null)
         source.Style = source.Style with { OverflowX = OverflowMode.Visible, OverflowY = OverflowMode.Visible };
 
         var bar = LayoutUnit.FromInt(_options.ScrollbarWidth);
-        var block = new BlockLayout(diagnostics);
+        var block = new BlockLayout(diagnostics, _options.TextShaper);
         bool vertical = y == OverflowMode.Scroll, horizontal = x == OverflowMode.Scroll;
         while (true)
         {

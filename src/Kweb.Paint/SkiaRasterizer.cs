@@ -79,6 +79,12 @@ public static class SkiaRasterizer
                     break;
                 }
 
+            case GlyphItem glyphs:
+                Text.TextRasterizer.Draw(glyphs, canvas);
+                break;
+            case DecorationItem decoration:
+                Text.TextRasterizer.Draw(decoration, canvas);
+                break;
             case FillItem f:
                 {
                     using SKPaint paint = Fill(f.Color);

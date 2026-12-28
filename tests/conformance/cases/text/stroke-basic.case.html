@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text.stroke.basic</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "text.stroke.basic",
+  "title": "text.stroke.basic",
+  "kind": "mixed",
+  "features": [
+    "css:-webkit-text-stroke#width"
+  ],
+  "probes": [
+    "#p",
+    "#p span"
+  ],
+  "styles": [
+    "font-size",
+    "line-height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+    @font-face { font-family: "Noto Sans Mono"; src: url("../../fonts/NotoSansMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    body { margin: 8px; font-family: "Noto Sans"; font-size: 16px; line-height: 24px; color: #111; }
+    p { margin: 0 0 8px; }
+    
+</style>
+</head>
+<body>
+<p id="p" style="width:180px;-webkit-text-stroke:1px #06c;font-size:32px;line-height:40px"><span>Stroked</span></p>
+</body>
+</html>

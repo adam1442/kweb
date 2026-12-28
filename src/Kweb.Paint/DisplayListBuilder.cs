@@ -99,6 +99,13 @@ public static class DisplayListBuilder
             ImmutableArray<Clip> inner = WithOwnClip(parent, clips);
             foreach (Fragment fragment in parent.Fragment.Children)
             {
+                if (fragment.Content is not null)
+                {
+                    double tx = parent.X + fragment.Rect.X.ToDouble(), ty = parent.Y + fragment.Rect.Y.ToDouble();
+                    flow.Inlines.Add(new Group(new Node(fragment, parent.Style, tx, ty, default), inner, false));
+                    continue;
+                }
+
                 ComputedStyle? style = StyleOf(fragment);
                 if (style is null)
                 {
@@ -143,6 +150,21 @@ public static class DisplayListBuilder
         public void Emit(Group group)
         {
             Node node = group.Node;
+            if (node.Fragment.Content is { } text)
+            {
+                Clipped(group.Clips, () => painter.Text(text, node.X, node.Y, node.Fragment.Rect.Width.ToDouble(), node.Fragment.Rect.Height.ToDouble()));
+                if (node.Fragment.Element is { } owner && text.Style?.GetPropertyValue("pointer-events") != "none")
+                {
+                    var area = new RectD(
+                        (float)(node.X * painter.DeviceScale),
+                        (float)(node.Y * painter.DeviceScale),
+                        (float)(node.Fragment.Rect.Width.ToDouble() * painter.DeviceScale),
+                        (float)(node.Fragment.Rect.Height.ToDouble() * painter.DeviceScale));
+                    painter.Hit(new HitRegion(owner, new RRectD(area), [.. group.Clips.Select(c => c.Shape)]));
+                }
+
+                return;
+            }
             float opacity = node.Style.GetValue("opacity") switch
             {
                 CssNumber n => (float)Math.Clamp(n.Value, 0, 1),

@@ -35,6 +35,7 @@ internal static partial class CaseRenderer
 
         var document = KwebDocument.Load(file);
         var diagnostics = new List<string>();
+        MapDefaultFonts(file, document);
         var view = new KwebView { Document = document };
         var window = new Window { Width = width, Height = height, Content = view };
         window.SetRenderScaling(dpr);
@@ -57,6 +58,29 @@ internal static partial class CaseRenderer
         }
 
         return (id, diagnostics);
+    }
+
+    // There are no system fonts on the headless reference setup, so default and generic families use the bundled ones.
+    private static void MapDefaultFonts(string file, KwebDocument document)
+    {
+        for (var dir = new DirectoryInfo(Path.GetDirectoryName(Path.GetFullPath(file))!); dir is not null; dir = dir.Parent)
+        {
+            string fonts = Path.Combine(dir.FullName, "fonts");
+            if (!File.Exists(Path.Combine(fonts, "NotoSans-Regular.ttf")))
+            {
+                continue;
+            }
+
+            foreach (string family in new[] { "Times New Roman", "serif", "sans-serif", "system-ui" })
+            {
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Regular.ttf"));
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Bold.ttf"), 700);
+                document.TextShaper.AddFace(family, Path.Combine(fonts, "NotoSans-Italic.ttf"), italic: true);
+            }
+
+            document.TextShaper.AddFace("monospace", Path.Combine(fonts, "NotoSansMono-Regular.ttf"));
+            return;
+        }
     }
 
     // Hover, focus and click are applied as element state; real input arrives with prompt 16.

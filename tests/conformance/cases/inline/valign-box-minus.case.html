@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>inline.valign.box-minus</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "inline.valign.box-minus",
+  "title": "inline.valign.box-minus",
+  "kind": "mixed",
+  "features": [
+    "css:vertical-align#-6px"
+  ],
+  "probes": [
+    "#p",
+    "#p span"
+  ],
+  "styles": [
+    "font-size",
+    "line-height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+    @font-face { font-family: "Noto Sans Mono"; src: url("../../fonts/NotoSansMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    body { margin: 8px; font-family: "Noto Sans"; font-size: 16px; line-height: 24px; color: #111; }
+    p { margin: 0 0 8px; }
+    span { background: #def; }
+</style>
+</head>
+<body>
+<p id="p" style="width:300px;">Hgx <span id='b' style='display:inline-block;width:20px;height:14px;background:#c60;vertical-align:-6px'></span> <span style='font-size:28px;line-height:40px'>Big</span></p>
+</body>
+</html>

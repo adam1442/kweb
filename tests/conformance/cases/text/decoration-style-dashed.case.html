@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text.decoration.style-dashed</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "text.decoration.style-dashed",
+  "title": "text.decoration.style-dashed",
+  "kind": "mixed",
+  "features": [
+    "css:text-decoration-style#dashed"
+  ],
+  "probes": [
+    "#p",
+    "#p span"
+  ],
+  "styles": [
+    "font-size",
+    "line-height"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 400,
+    "h": 300,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+    @font-face { font-family: "Noto Sans Mono"; src: url("../../fonts/NotoSansMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    body { margin: 8px; font-family: "Noto Sans"; font-size: 16px; line-height: 24px; color: #111; }
+    p { margin: 0 0 8px; }
+    
+</style>
+</head>
+<body>
+<p id="p" style="width:180px;text-decoration:underline dashed #c00"><span>Decorated text</span></p>
+</body>
+</html>

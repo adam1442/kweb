@@ -71,6 +71,17 @@ public sealed class LayoutBox
     /// <summary>Text of a text box.</summary>
     public string? Text { get; internal init; }
 
+    internal Text.ITextShaper? Shaper { get; set; }
+
+    /// <summary>The DOM text node of a text box.</summary>
+    internal Kweb.Dom.Text? Source { get; init; }
+
+    /// <summary>Decorations that apply to the text of this box.</summary>
+    internal System.Collections.Immutable.ImmutableArray<Text.TextDecoration> Decorations { get; set; } = [];
+
+    /// <summary>The marker of a list item with <c>list-style-position: outside</c>.</summary>
+    internal LayoutBox? OutsideMarker { get; set; }
+
     /// <summary>Natural size of a replaced box.</summary>
     public ReplacedSize? NaturalSize { get; internal init; }
 

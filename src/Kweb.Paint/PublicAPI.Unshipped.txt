@@ -357,3 +357,71 @@ Kweb.Paint.ClipPolygonItem.Points.get -> System.Collections.Immutable.ImmutableA
 Kweb.Paint.ClipPolygonItem.Points.init -> void
 Kweb.Paint.ClipPolygonItem.Antialias.get -> bool
 Kweb.Paint.ClipPolygonItem.Antialias.init -> void
+Kweb.Paint.DecorationItem
+Kweb.Paint.DecorationItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.DecorationItem.Color.init -> void
+Kweb.Paint.DecorationItem.Deconstruct(out float Left, out float Top, out float Width, out float Thickness, out string! Style, out Kweb.Paint.Rgba Color, out Kweb.Paint.GlyphItem? SkipInk) -> void
+Kweb.Paint.DecorationItem.DecorationItem(float Left, float Top, float Width, float Thickness, string! Style, Kweb.Paint.Rgba Color, Kweb.Paint.GlyphItem? SkipInk = null) -> void
+Kweb.Paint.DecorationItem.Equals(Kweb.Paint.DecorationItem? other) -> bool
+Kweb.Paint.DecorationItem.Left.get -> float
+Kweb.Paint.DecorationItem.Left.init -> void
+Kweb.Paint.DecorationItem.SkipInk.get -> Kweb.Paint.GlyphItem?
+Kweb.Paint.DecorationItem.SkipInk.init -> void
+Kweb.Paint.DecorationItem.Style.get -> string!
+Kweb.Paint.DecorationItem.Style.init -> void
+Kweb.Paint.DecorationItem.Thickness.get -> float
+Kweb.Paint.DecorationItem.Thickness.init -> void
+Kweb.Paint.DecorationItem.Top.get -> float
+Kweb.Paint.DecorationItem.Top.init -> void
+Kweb.Paint.DecorationItem.Width.get -> float
+Kweb.Paint.DecorationItem.Width.init -> void
+Kweb.Paint.GlyphItem
+Kweb.Paint.GlyphItem.Color.get -> Kweb.Paint.Rgba
+Kweb.Paint.GlyphItem.Color.init -> void
+Kweb.Paint.GlyphItem.Deconstruct(out object! Face, out float Size, out System.Collections.Immutable.ImmutableArray<ushort> Glyphs, out System.Collections.Immutable.ImmutableArray<float> X, out System.Collections.Immutable.ImmutableArray<float> Y, out Kweb.Paint.Rgba Color, out bool Embolden, out bool Skew, out float Sigma, out float StrokeWidth) -> void
+Kweb.Paint.GlyphItem.Embolden.get -> bool
+Kweb.Paint.GlyphItem.Embolden.init -> void
+Kweb.Paint.GlyphItem.Equals(Kweb.Paint.GlyphItem? other) -> bool
+Kweb.Paint.GlyphItem.Face.get -> object!
+Kweb.Paint.GlyphItem.Face.init -> void
+Kweb.Paint.GlyphItem.GlyphItem(object! Face, float Size, System.Collections.Immutable.ImmutableArray<ushort> Glyphs, System.Collections.Immutable.ImmutableArray<float> X, System.Collections.Immutable.ImmutableArray<float> Y, Kweb.Paint.Rgba Color, bool Embolden = false, bool Skew = false, float Sigma = 0, float StrokeWidth = 0) -> void
+Kweb.Paint.GlyphItem.Glyphs.get -> System.Collections.Immutable.ImmutableArray<ushort>
+Kweb.Paint.GlyphItem.Glyphs.init -> void
+Kweb.Paint.GlyphItem.Sigma.get -> float
+Kweb.Paint.GlyphItem.Sigma.init -> void
+Kweb.Paint.GlyphItem.Size.get -> float
+Kweb.Paint.GlyphItem.Size.init -> void
+Kweb.Paint.GlyphItem.Skew.get -> bool
+Kweb.Paint.GlyphItem.Skew.init -> void
+Kweb.Paint.GlyphItem.StrokeWidth.get -> float
+Kweb.Paint.GlyphItem.StrokeWidth.init -> void
+Kweb.Paint.GlyphItem.X.get -> System.Collections.Immutable.ImmutableArray<float>
+Kweb.Paint.GlyphItem.X.init -> void
+Kweb.Paint.GlyphItem.Y.get -> System.Collections.Immutable.ImmutableArray<float>
+Kweb.Paint.GlyphItem.Y.init -> void
+Kweb.Paint.Text.SkiaTypeface
+Kweb.Paint.Text.SkiaTypeface.<Clone>$() -> Kweb.Paint.Text.SkiaTypeface!
+Kweb.Paint.Text.SkiaTypeface.Deconstruct(out SkiaSharp.SKTypeface! Typeface) -> void
+Kweb.Paint.Text.SkiaTypeface.Equals(Kweb.Paint.Text.SkiaTypeface? other) -> bool
+Kweb.Paint.Text.SkiaTypeface.SkiaTypeface(SkiaSharp.SKTypeface! Typeface) -> void
+Kweb.Paint.Text.SkiaTypeface.Typeface.get -> SkiaSharp.SKTypeface!
+Kweb.Paint.Text.SkiaTypeface.Typeface.init -> void
+override Kweb.Paint.DecorationItem.<Clone>$() -> Kweb.Paint.DecorationItem!
+override Kweb.Paint.DecorationItem.Equals(object? obj) -> bool
+override Kweb.Paint.DecorationItem.GetHashCode() -> int
+override Kweb.Paint.DecorationItem.ToString() -> string!
+override Kweb.Paint.GlyphItem.<Clone>$() -> Kweb.Paint.GlyphItem!
+override Kweb.Paint.GlyphItem.Equals(object? obj) -> bool
+override Kweb.Paint.GlyphItem.GetHashCode() -> int
+override Kweb.Paint.GlyphItem.ToString() -> string!
+override Kweb.Paint.Text.SkiaTypeface.Equals(object? obj) -> bool
+override Kweb.Paint.Text.SkiaTypeface.GetHashCode() -> int
+override Kweb.Paint.Text.SkiaTypeface.ToString() -> string!
+override sealed Kweb.Paint.DecorationItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+override sealed Kweb.Paint.GlyphItem.Equals(Kweb.Paint.PaintItem? other) -> bool
+static Kweb.Paint.DecorationItem.operator !=(Kweb.Paint.DecorationItem? left, Kweb.Paint.DecorationItem? right) -> bool
+static Kweb.Paint.DecorationItem.operator ==(Kweb.Paint.DecorationItem? left, Kweb.Paint.DecorationItem? right) -> bool
+static Kweb.Paint.GlyphItem.operator !=(Kweb.Paint.GlyphItem? left, Kweb.Paint.GlyphItem? right) -> bool
+static Kweb.Paint.GlyphItem.operator ==(Kweb.Paint.GlyphItem? left, Kweb.Paint.GlyphItem? right) -> bool
+static Kweb.Paint.Text.SkiaTypeface.operator !=(Kweb.Paint.Text.SkiaTypeface? left, Kweb.Paint.Text.SkiaTypeface? right) -> bool
+static Kweb.Paint.Text.SkiaTypeface.operator ==(Kweb.Paint.Text.SkiaTypeface? left, Kweb.Paint.Text.SkiaTypeface? right) -> bool

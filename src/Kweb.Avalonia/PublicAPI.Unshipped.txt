@@ -25,3 +25,10 @@ static Kweb.Avalonia.BundledFontCollection.Register() -> Kweb.Avalonia.BundledFo
 static Kweb.Avalonia.KwebDocument.Load(string! path) -> Kweb.Avalonia.KwebDocument!
 static Kweb.Avalonia.KwebDocument.Parse(string! html, System.Uri? baseUri = null) -> Kweb.Avalonia.KwebDocument!
 static readonly Kweb.Avalonia.KwebView.DocumentProperty -> Avalonia.StyledProperty<Kweb.Avalonia.KwebDocument?>!
+Kweb.Avalonia.KwebDocument.TextShaper.get -> Kweb.Avalonia.Text.AvaloniaTextShaper!
+Kweb.Avalonia.Text.AvaloniaTextShaper
+Kweb.Avalonia.Text.AvaloniaTextShaper.AddFace(string! family, string! path, int weight = 400, bool italic = false, double stretch = 100) -> void
+Kweb.Avalonia.Text.AvaloniaTextShaper.AvaloniaTextShaper() -> void
+Kweb.Avalonia.Text.AvaloniaTextShaper.Match(Kweb.Layout.Text.FontDescription! font, int codePoint) -> Kweb.Layout.Text.FontFace!
+Kweb.Avalonia.Text.AvaloniaTextShaper.Metrics(Kweb.Layout.Text.FontFace! face, double size) -> Kweb.Layout.Text.FontMetricsData
+Kweb.Avalonia.Text.AvaloniaTextShaper.Shape(string! text, Kweb.Layout.Text.FontFace! face, double size, System.Collections.Generic.IReadOnlyList<string!>! features) -> System.Collections.Generic.IReadOnlyList<Kweb.Layout.Text.ShapedGlyph>!

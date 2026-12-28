@@ -46,6 +46,12 @@ public sealed class Fragment
     /// <summary>First baseline relative to the border box top; null when there is none.</summary>
     public LayoutUnit? Baseline { get; internal init; }
 
+    /// <summary>Last baseline relative to the border box top (the baseline of an inline-block); null when there is none.</summary>
+    public LayoutUnit? LastBaseline { get; internal init; }
+
+    /// <summary>Glyphs and characters of a text fragment.</summary>
+    public Text.TextContent? Content { get; internal init; }
+
     /// <summary>Scrollable overflow rectangle relative to the border box (css-overflow-3).</summary>
     public LayoutRect ScrollableOverflow { get; internal init; }
 
