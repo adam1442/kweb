@@ -47,3 +47,10 @@ Scrolling (prompt 13) will need retained layers or list re-building on scroll.
 
 - https://docs.avaloniaui.net/docs/concepts/headless/ — `UseSkia`, `UseHeadlessDrawing = false`, `CaptureRenderedFrame`, `HeadlessUnitTestSession` (retrieved 2026-12-28)
 - https://github.com/AvaloniaUI/Avalonia — `ICustomDrawOperation` and `ISkiaSharpApiLeaseFeature` API of the pinned 12.2.2 packages (compiled against; retrieved 2026-12-28)
+
+## Appendix: Chromium colour of `currentcolor` 3D borders
+
+The Chromium captures of `ua.hr` and `paint.border.currentcolor` show rgb(154) / rgb(238) for inset, outset, groove
+and ridge borders whose colour is `currentcolor`, whatever `color` is; an explicit colour is shaded from itself. kweb
+therefore shades from `#eeeeee` in that case. The evidence is the CI capture (official engine behaviour). The internal
+Blink code path was not read; outlines were not measured and keep their previous shading.

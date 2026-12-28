@@ -5898,13 +5898,14 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "paint.border.currentcolor",
         "paint.border.mixed",
         "paint.border.shading",
         "style.color",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "5 linked case(s), 4 passing in kweb runs; failing: style.color",
+      "notes": "6 linked case(s), 5 passing in kweb runs; failing: style.color",
       "lastVerified": "2026-12-28"
     },
     {
@@ -5917,9 +5918,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "paint.overflow.radius",
+        "paint.shadow.radius",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -6043,10 +6046,11 @@
       "tests": [
         "paint.shadow.inset",
         "paint.shadow.outer",
+        "paint.shadow.radius",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "all 4 linked case(s) pass; all 8 documented behaviour(s) covered",
+      "notes": "all 5 linked case(s) pass; all 8 documented behaviour(s) covered",
       "lastVerified": "2026-12-28"
     },
     {
@@ -10844,10 +10848,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "paint.overflow.radius",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
       "lastVerified": "2026-12-28"
     },
     {
@@ -15643,12 +15648,12 @@
       "tier": "P0",
       "tierBasis": "priority.json html_elements.tiers.P0",
       "flags": [],
-      "status": "not-supported",
+      "status": "partial",
       "tests": [
         "ua.hr"
       ],
-      "notes": "1 linked case(s), 0 passing in kweb runs; failing: ua.hr; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": null
+      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "html:html",

@@ -350,3 +350,40 @@ State: **done** for the block layout scope, with the limits listed below (CI evi
 **Next (prompt 09):** paint `LayoutTree.Root` (offsets are relative to the parent border box; `Border`, `Padding`, `ScrollableOverflow`, `IsScrollContainer`, `Isolation` are on the fragment); add the kweb runner job using `FragmentDump.Write`, pass the screenshot file name, then run the comparer and matrix compute. Check `LayoutTree.Diagnostics` in the runner. Prompt 10 plugs line layout into `BlockLayout.Contents` (`ChildrenAreInline` branch), `Sizing.Intrinsic` and `ExclusionSpace.Band`.
 
 **CI evidence** (commit `884d768`, all jobs green): ci https://github.com/adam1442/kweb/actions/runs/52338859462 (build and tests on Ubuntu and Windows, including `Kweb.Layout.Tests`), conformance https://github.com/adam1442/kweb/actions/runs/52338859804 (Chromium capture equals the checked-in expectations, kweb dumps validate, determinism).
+
+## Prompt 09 — Kweb.Paint, Kweb.Avalonia host and headless runner — first Chromium parity
+
+State: **partial**. The paint/host/runner/CI slice works and every `layout*` case passes; the items under "Not done"
+remain. Two agents worked on it: the first wrote the code (commits WIP 1–4), the second finished CI, matrix and docs.
+
+**Implemented:** `src/Kweb.Paint` (display list, Appendix E order, backgrounds, gradients, borders, radius, shadows,
+outlines, opacity, clips, hit-test data, Skia rasterizer), `src/Kweb.Avalonia` (`KwebView`, `KwebDocument`, font
+collection), `src/Kweb.Conformance.Runner`, `kweb-run`/`compare` CI jobs, `tools/parity-gate.py`, paint cases,
+evidence-based matrix (ADR-0028). Second session: `#eeeeee` base for `currentcolor` 3D borders, end padding in
+scrollable overflow with negative child margins, paint and Avalonia tests added to `ci.yml` (they were not run before;
+three goldens were stale), [painting reference](reference/painting.md).
+
+**Verified (local, Linux, against the Chromium capture artifact of CI):** 253 cases, 119 pass, the rest listed in
+`tests/conformance/known-gaps/kweb.txt`. By group: layout-block 52/52, layout 7/7, paint 24/26, style 5/7,
+conditional 2/2, units 1/1, ua 28/142, lists 0/6, selectors 0/8, text 0/2. Matrix: 10 supported, 255 partial,
+936 not-supported.
+
+**Not done:**
+- Text is not laid out or drawn (prompt 10): most `ua`, all `lists`, `selectors`, `text` cases.
+- `outline-style: auto` focus ring is not drawn (`paint.outline.focus-ring`).
+- `background-repeat: space` with fractional tiles differs (`paint.background.round-space`, 420 of 24000 pixels).
+- Relative/absolute/fixed/sticky offsets are not laid out (prompt 13). The painter already orders positioned boxes and
+  `z-index`; prompt 13 must reuse that, not add a second ordering.
+- `color-mix()` in lab differs by 0.001 (`style.color`); `ex` needs font metrics (`style.math-units`); `fieldset`
+  padding serialisation differs by 0.006px (`ua.fieldset`); tables (`ua.table` and parts) need table layout.
+- `actions[]`: only hover, focus and click as state flags (input: prompt 16).
+- Not verified: pixel parity on Windows against a Windows Chromium (reference is Linux), DPR other than 1 and 2.
+
+**Decisions:** ADR-0027 (render path; the prompt's number 0021 was taken), ADR-0028.
+
+**Divergence log:** dash phase/geometry, groove/ridge split, double borders under 3px, `round`/`space` split,
+computed gradient serialisation (first session); `currentcolor` 3D borders and scrollable overflow (second session).
+
+**Next (prompt 10):** add glyph-run items to `DisplayList` and `SkiaRasterizer`; register fonts through
+`BundledFontCollection`; remove gap lines as cases pass, then regenerate evidence and matrix
+([conformance guide](guide/conformance.md)).

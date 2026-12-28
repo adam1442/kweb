@@ -6,7 +6,7 @@ lists.counters inline content and text are not laid out; prompt 10
 lists.generated-content inline content and text are not laid out; prompt 10
 lists.html-lists inline content and text are not laid out; prompt 10
 lists.markers inline content and text are not laid out; prompt 10
-paint.background.round-space fractional round/space tiles are resampled differently (measured 0.3 % pixels before the split, limit 0.2 %)
+paint.background.round-space fractional `space` tile edges differ by about half a pixel from Chromium (measured 420 of 24000 pixels, 1.75 %, limit 0.2 %)
 paint.outline.focus-ring outline-style auto (focus ring) is not drawn
 selectors.input-types inline content and text are not laid out; prompt 10
 selectors.state-active inline content and text are not laid out; prompt 10

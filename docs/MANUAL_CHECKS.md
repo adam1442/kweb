@@ -69,3 +69,9 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] **Classic scrollbars.** In headed Chrome on Windows, open `tests/conformance/cases/layout-block/overflow-scroll.html`, `overflow-nested.html` and `overflow-viewport.html`; compare `clientWidth/Height` and `scrollWidth/Height` with kweb using `LayoutOptions.ScrollbarWidth` set to the measured thickness (the CI reference has none).
 - [ ] **Windows geometry.** Chromium layout expectations were captured on Linux only; repeat `capture.mjs` on Windows and compare the `layout-block.*` results.
 - [ ] **High DPI.** Capture a percentage-width case at `dpr` 1.25 and 1.5 in Chrome and compare (all current cases are `dpr` 1).
+
+## Painting and Avalonia host (prompt 09)
+
+- [ ] **Look of the paint cases.** Run the runner on `tests/conformance/cases/paint` and view the PNGs next to Chrome: corners of mixed and dashed/dotted borders, blurred shadows, conic and radial gradients.
+- [ ] **Desktop window.** Host a `KwebView` in an `Avalonia.Desktop` app on Windows, resize it and move it between monitors with different scaling: borders stay crisp, content reflows, no stale frames. No sample app exists yet and this was never run in a real window.
+- [ ] **Theme.** Switch the OS light/dark theme while the view is open; `prefers-color-scheme` rules must follow.

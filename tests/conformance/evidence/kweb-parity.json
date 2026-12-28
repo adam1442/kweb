@@ -1,4 +1,4 @@
-{"schema":1,"generatedAt":"2026-12-28T17:27:00Z","reference":{"name":"chromium","version":"161.0.8219.4","driver":"playwright 1.66.1"},"candidate":{"name":"kweb","version":"0.1.0","driver":null},"cases":[
+{"schema":1,"generatedAt":"2026-12-28T17:56:33Z","reference":{"name":"chromium","version":"161.0.8219.4","driver":"playwright 1.66.1"},"candidate":{"name":"kweb","version":"0.1.0","driver":null},"cases":[
 {"id":"conditional.media","verdict":"pass","features":["css-at-rule:media"]},
 {"id":"conditional.supports","verdict":"pass","features":["css-at-rule:supports"]},
 {"id":"layout-block.aspect-ratio","verdict":"pass","features":["css:aspect-ratio","html:div"]},
@@ -71,6 +71,7 @@
 {"id":"paint.background.layers","verdict":"pass","features":["css:background-position#keywords","css:background-position#lengths","css:background-size#lengths","css:background-repeat#no-repeat","css:background-repeat#repeat","css:background-origin#boxes","css:background-clip#padding-box","css:background-clip#content-box","css:background-image#layers"]},
 {"id":"paint.background.round-space","verdict":"fail","features":["css:background-repeat#round","css:background-repeat#space"]},
 {"id":"paint.border-style.basic","verdict":"pass","features":["css:border-style#solid","css:border-style#dashed","css:border-style#dotted","css:border-style#double","css:border-style#none","css:border-width#length","css:border-color#color"]},
+{"id":"paint.border.currentcolor","verdict":"pass","features":["css:border-top-color"]},
 {"id":"paint.border.mixed","verdict":"pass","features":["css:border-top-width#per-side","css:border-top-color#per-side"]},
 {"id":"paint.border.radius","verdict":"pass","features":["css:border-radius#circular","css:border-radius#elliptical","css:border-radius#percentage","css:border-radius#overlap","css:border-radius#inner"]},
 {"id":"paint.border.radius-styles","verdict":"pass","features":["css:border-radius#dashed","css:border-radius#mixed-colors"]},
@@ -83,8 +84,10 @@
 {"id":"paint.outline.basic","verdict":"pass","features":["css:outline#solid","css:outline#dashed","css:outline#dotted","css:outline#double","css:outline#radius","css:outline-offset#positive","css:outline-offset#negative"]},
 {"id":"paint.outline.focus-ring","verdict":"fail","features":["css:outline#auto"]},
 {"id":"paint.overflow.clip","verdict":"pass","features":["css:overflow#hidden","css:overflow#radius","css:overflow#clip","css:overflow#scroll-clip","css:overflow#visible"]},
+{"id":"paint.overflow.radius","verdict":"pass","features":["css:overflow-x","css:border-top-left-radius"]},
 {"id":"paint.shadow.inset","verdict":"pass","features":["css:box-shadow#inset","css:box-shadow#inset-blur","css:box-shadow#inset-radius"]},
 {"id":"paint.shadow.outer","verdict":"pass","features":["css:box-shadow#offset","css:box-shadow#blur","css:box-shadow#spread","css:box-shadow#multiple","css:box-shadow#radius-outer"]},
+{"id":"paint.shadow.radius","verdict":"pass","features":["css:box-shadow","css:border-top-left-radius"]},
 {"id":"paint.snapping.fractional","verdict":"pass","features":["css:width#pixel-snapping"]},
 {"id":"paint.stacking.order","verdict":"pass","features":["css:z-index#negative","css:z-index#positive","css:z-index#auto","css:z-index#nested","css:z-index#opacity-context"]},
 {"id":"paint.state.hover","verdict":"pass","features":["css:background-color#hover"]},
@@ -164,7 +167,7 @@
 {"id":"ua.head","verdict":"pass","features":["html:head"]},
 {"id":"ua.header","verdict":"fail","features":["html:header"]},
 {"id":"ua.hgroup","verdict":"fail","features":["html:hgroup"]},
-{"id":"ua.hr","verdict":"fail","features":["html:hr"]},
+{"id":"ua.hr","verdict":"pass","features":["html:hr"]},
 {"id":"ua.html","verdict":"fail","features":["html:html"]},
 {"id":"ua.i","verdict":"fail","features":["html:i"]},
 {"id":"ua.iframe","verdict":"fail","features":["html:iframe"]},
