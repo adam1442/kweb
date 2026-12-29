@@ -8,13 +8,13 @@ Source: `@webref/css` at-rules.
 |---|---|---|---|---|---|---|
 | [`css-at-rule:font-face`](https://drafts.csswg.org/css-fonts-4/#at-font-face-rule) | P0 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:import`](https://drafts.csswg.org/css-cascade-6/#at-ruledef-import) | P0 | not-supported | 0 |  | no conformance case is linked to this feature |  |
-| [`css-at-rule:media`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-media) | P0 | partial | 1: `conditional.media` |  | 1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet | 2026-12-28 |
+| [`css-at-rule:media`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-media) | P0 | partial | 1: `conditional.media` |  | 1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet | 2026-12-29 |
 | [`css-at-rule:charset`](https://drafts.csswg.org/css-syntax-3/#at-ruledef-charset) | P1 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:keyframes`](https://drafts.csswg.org/css-animations-1/#at-ruledef-keyframes) | P1 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:container`](https://drafts.csswg.org/css-conditional-5/#at-ruledef-container) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:layer`](https://drafts.csswg.org/css-cascade-5/#at-ruledef-layer) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:namespace`](https://drafts.csswg.org/css-namespaces-3/#at-ruledef-namespace) | P2 | not-supported | 0 |  | no conformance case is linked to this feature |  |
-| [`css-at-rule:supports`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-supports) | P2 | partial | 1: `conditional.supports` |  | 1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet | 2026-12-28 |
+| [`css-at-rule:supports`](https://drafts.csswg.org/css-conditional-3/#at-ruledef-supports) | P2 | partial | 1: `conditional.supports` |  | 1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet | 2026-12-29 |
 | [`css-at-rule:-webkit-keyframes`](https://compat.spec.whatwg.org/#at-ruledef--webkit-keyframes) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:annotation`](https://drafts.csswg.org/css-fonts-4/#at-ruledef-font-feature-values-annotation) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:apply`](https://drafts.csswg.org/css-mixins-1/#at-ruledef-apply) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
@@ -26,7 +26,7 @@ Source: `@webref/css` at-rules.
 | [`css-at-rule:character-variant`](https://drafts.csswg.org/css-fonts-4/#at-ruledef-font-feature-values-character-variant) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:color-profile`](https://drafts.csswg.org/css-color-5/#at-ruledef-profile) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:contents`](https://drafts.csswg.org/css-mixins-1/#at-ruledef-contents) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
-| [`css-at-rule:counter-style`](https://drafts.csswg.org/css-counter-styles-3/#at-ruledef-counter-style) | P3 | partial | 1: `lists.counter-style-rules` |  | 1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet | 2026-12-28 |
+| [`css-at-rule:counter-style`](https://drafts.csswg.org/css-counter-styles-3/#at-ruledef-counter-style) | P3 | partial | 1: `lists.counter-style-rules` |  | 1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet | 2026-12-29 |
 | [`css-at-rule:custom-media`](https://drafts.csswg.org/mediaqueries-5/#at-ruledef-custom-media) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:custom-selector`](https://drafts.csswg.org/css-extensions-1/#at-ruledef-custom-selector) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |
 | [`css-at-rule:else`](https://drafts.csswg.org/css-conditional-5/#at-ruledef-else) | P3 | not-supported | 0 |  | no conformance case is linked to this feature |  |

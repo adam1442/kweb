@@ -39,3 +39,5 @@ Inline formatting contexts are described in [inline layout and text](text.md).
 - `tests/Kweb.Layout.Tests`: unit tests, the `layout-block` conformance cases against checked-in Chromium geometry, and imported WPT check-layout tests.
 - Update the WPT copies: `dotnet run --project tools/wpt-import -- <wpt checkout> <commit> tests/Kweb.Layout.Tests/Wpt css/CSS2/normal-flow css/CSS2/margin-padding-clear css/CSS2/floats css/CSS2/floats-clear css/css-sizing`
 - Regenerate cases: `python3 tools/gen-layout-cases/generate.py`; refresh expectations from the `chromium-captures` artifact with `python3 tools/extract-chromium-layout.py <artifact>/run-a/chromium`.
+
+Flex containers: see [flexbox](flexbox.md).

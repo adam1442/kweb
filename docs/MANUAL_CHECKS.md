@@ -92,3 +92,14 @@ None of these was run: no browser is available in the sandbox and there is no Ch
 - [ ] Show a closed and an open `details`: compare the triangle shape and size with Chrome.
 - [ ] In `KwebView`, show a `details` without `summary`: it reads "Details" in English only (Chrome localises the label).
 - [ ] Show `<center>` with a fixed-width block and a long list with `li::marker { font-size: 32px }` and resize.
+
+## Flexbox (prompt 11)
+
+- [ ] **Look of the flex cases.** Run the runner on `tests/conformance/cases/flex` and view the PNGs next to Chrome:
+      colours, item edges and baselines of the text cases (`baseline-*`, `text-*`) must coincide.
+- [ ] **Windows.** The Chromium capture is from Linux; repeat `capture.mjs` on Windows and compare the `flex.*` results
+      (text cases depend on the bundled fonts only, the others on nothing).
+- [ ] **Live resize.** Host a `KwebView` with a wrapping flex container (`flex-wrap: wrap; gap: 8px`) on Windows and resize
+      the window: lines must re-wrap without flicker or stale geometry.
+- [ ] **Scrolling items.** In a flex row with `overflow: auto` items, scroll with wheel and touch: the items must scroll, not
+      the container.
