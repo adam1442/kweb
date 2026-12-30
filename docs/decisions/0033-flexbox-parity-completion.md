@@ -55,9 +55,9 @@ intrinsic width of multi-line column containers. Importing more WPT tests found 
 
 ## Consequences
 
-- 34 imported css-flexbox tests (33 pass); 202 are excluded with a reason each. Writing modes (about 95 tests), replaced and
+- 34 imported css-flexbox tests (33 pass; the 34th passes since ADR-0034); 202 are excluded with a reason each. Writing modes (about 95 tests), replaced and
   form elements (about 48), scripted tests and text in other fonts remain out of reach until those features exist.
-- `align-items: baseline` in the cross axis of column containers is not implemented.
+- `align-items: baseline` in the cross axis of column containers was not implemented when this ADR was written; see ADR-0034.
 
 ## Sources
 

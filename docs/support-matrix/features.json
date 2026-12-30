@@ -4060,7 +4060,16 @@
         "flex.align-items-unsafe-center",
         "flex.aspect-ratio-stretch-cross",
         "flex.baseline-baseline",
+        "flex.baseline-column-auto-margin",
         "flex.baseline-column-is-start",
+        "flex.baseline-column-margins-baseline",
+        "flex.baseline-column-margins-last-baseline",
+        "flex.baseline-column-rtl-baseline",
+        "flex.baseline-column-rtl-last-baseline",
+        "flex.baseline-column-wrap-intrinsic-baseline",
+        "flex.baseline-column-wrap-intrinsic-last-baseline",
+        "flex.baseline-column-wrap-reverse-baseline",
+        "flex.baseline-column-wrap-reverse-last-baseline",
         "flex.baseline-first-baseline",
         "flex.baseline-inline-flex",
         "flex.baseline-last-baseline",
@@ -4076,7 +4085,7 @@
         "flex.stretch-child-percent",
         "style.initial-values"
       ],
-      "notes": "all 32 linked case(s) pass; all 6 documented behaviour(s) covered",
+      "notes": "all 41 linked case(s) pass; all 6 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -4091,10 +4100,11 @@
       "tests": [
         "flex.align-self-override",
         "flex.align-self-wrap-reverse",
+        "flex.baseline-column-self",
         "flex.baseline-self",
         "style.initial-values"
       ],
-      "notes": "all 4 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "all 5 linked case(s) pass; all 1 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -7960,10 +7970,14 @@
         "flex.item-contains-child-margins",
         "flex.margin-percent",
         "flex.nested-shrink-to-fit-item",
+        "flex.percent-margin-column",
+        "flex.percent-margin-column-auto-height",
+        "flex.percent-margin-column-auto-margin",
+        "flex.percent-margin-column-wrap",
         "flex.text-item-max-content-width",
         "style.initial-values"
       ],
-      "notes": "all 22 linked case(s) pass; all 5 documented behaviour(s) covered",
+      "notes": "all 26 linked case(s) pass; all 5 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8082,6 +8096,8 @@
         "flex.min-height-column-content",
         "flex.min-height-column-specified",
         "flex.overflow-scroll-item",
+        "flex.percent-min-max-column",
+        "flex.percent-min-max-row",
         "flex.shrink-content-floor",
         "flex.shrink-factors",
         "flex.shrink-min-width-freeze",
@@ -8092,7 +8108,7 @@
         "flex.text-item-shrink-wrap",
         "style.initial-values"
       ],
-      "notes": "all 12 linked case(s) pass; all 3 documented behaviour(s) covered",
+      "notes": "all 14 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8105,6 +8121,8 @@
       "flags": [],
       "status": "supported",
       "tests": [
+        "flex.baseline-column-wrap-reverse-baseline",
+        "flex.baseline-column-wrap-reverse-last-baseline",
         "flex.collapse-multi-line",
         "flex.collapse-single-line",
         "flex.column-wrap-float-intrinsic",
@@ -8129,7 +8147,7 @@
         "flex.overflow-container-hidden",
         "style.initial-values"
       ],
-      "notes": "all 23 linked case(s) pass; all 3 documented behaviour(s) covered",
+      "notes": "all 25 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
