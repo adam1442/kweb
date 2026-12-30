@@ -349,12 +349,17 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
                 box.OutsideMarker = marker.Count > 0 ? marker[0] : null;
             }
 
-            if (styles.GetPseudoStyle(element, PseudoElementKind.FirstLetter) is { } letter)
+            // css-pseudo-4 2.1 and 2.2: ::first-line and ::first-letter apply to block containers only; flex and grid containers (css-grid-1 3) ignore them.
+            if (style.Display is not ("flex" or "inline-flex" or "grid" or "inline-grid"))
             {
-                FirstLetter(box, element, LayoutStyle.From(letter, options.ScrollbarWidth));
+                if (styles.GetPseudoStyle(element, PseudoElementKind.FirstLetter) is { } letter)
+                {
+                    FirstLetter(box, element, LayoutStyle.From(letter, options.ScrollbarWidth));
+                }
+
+                FirstLine(box, element);
             }
 
-            FirstLine(box, element);
             result.Add(box);
         }
     }

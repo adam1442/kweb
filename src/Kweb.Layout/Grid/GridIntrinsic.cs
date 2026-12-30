@@ -15,7 +15,7 @@ internal static class GridIntrinsic
         LayoutUnit Measure(SizingMode mode)
         {
             (List<Track> tracks, double[] gaps) = grid.BuildTracks(0, null, gap);
-            var sizer = new TrackSizer(tracks, gaps, [.. grid.Items.Select(i => ColumnItem(i, tracks))], mode, 0);
+            var sizer = new TrackSizer(tracks, gaps, [.. grid.Items.Select(i => ColumnItem(i, tracks, gaps))], mode, 0);
             sizer.Run();
             return LayoutUnit.FromDouble(tracks.Sum(t => t.Base) + sizer.GapTotal);
         }
@@ -36,7 +36,7 @@ internal static class GridIntrinsic
     }
 
     /// <summary>6.6 and 11.5: the contributions of an item to the column tracks it spans.</summary>
-    public static SizingItem ColumnItem(GridItem item, List<Track> columns)
+    public static SizingItem ColumnItem(GridItem item, List<Track> columns, double[] gaps)
     {
         List<Track> spanned = columns.GetRange(item.Start[0], item.Span[0]);
         bool autoMinimum = !item.Style.IsScrollContainer && spanned.Any(t => t.MinKind == BreadthKind.Auto)
@@ -46,7 +46,7 @@ internal static class GridIntrinsic
         return new SizingItem(
             item.Start[0],
             item.End(0),
-            () => InlineMinimum(item, autoMinimum, Get(), FixedSpanLimit(spanned)).ToDouble(),
+            () => InlineMinimum(item, autoMinimum, Get(), FixedSpanLimit(spanned, gaps, item.Start[0])).ToDouble(),
             () => Get().Min.ToDouble(),
             () => Get().Max.ToDouble());
     }
@@ -77,6 +77,21 @@ internal static class GridIntrinsic
         return limit is { } cap ? LayoutUnit.Max(sides + margins, LayoutUnit.Min(contribution.Min, LayoutUnit.FromDouble(cap) + margins + sides)) : contribution.Min;
     }
 
-    /// <summary>6.6: the size necessary to fit the span of an item whose spanned tracks all have a fixed maximum (null otherwise).</summary>
-    public static double? FixedSpanLimit(List<Track> spanned) => spanned.All(t => t.MaxKind == BreadthKind.Fixed) ? spanned.Sum(t => t.MaxPx) : null;
+    /// <summary>6.6: the stretch fit into the grid area of an item whose spanned tracks all have a fixed maximum (null otherwise).</summary>
+    public static double? FixedSpanLimit(List<Track> spanned, double[] gaps, int first)
+    {
+        if (!spanned.All(t => t.MaxKind == BreadthKind.Fixed))
+        {
+            return null;
+        }
+
+        // The sum of the maximums plus the gutters between the spanned tracks (gaps[i] lies between track i and i + 1).
+        double gutters = 0;
+        for (int i = first; i < first + spanned.Count - 1 && i < gaps.Length; i++)
+        {
+            gutters += gaps[i];
+        }
+
+        return spanned.Sum(t => t.MaxPx) + gutters;
+    }
 }

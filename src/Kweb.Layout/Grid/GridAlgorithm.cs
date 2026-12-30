@@ -69,7 +69,7 @@ internal sealed class GridAlgorithm
 
         // 11.1 step 1: columns.
         (List<Track> columns, double[] columnGaps) = _grid.BuildTracks(0, _contentWidth.ToDouble(), columnGap);
-        var columnSizer = new TrackSizer(columns, columnGaps, [.. _grid.Items.Select(i => GridIntrinsic.ColumnItem(i, columns))], SizingMode.Definite, _contentWidth.ToDouble());
+        var columnSizer = new TrackSizer(columns, columnGaps, [.. _grid.Items.Select(i => GridIntrinsic.ColumnItem(i, columns, columnGaps))], SizingMode.Definite, _contentWidth.ToDouble());
         columnSizer.Run();
         if (StretchesAutoTracks(_style.JustifyContent))
         {
@@ -116,7 +116,7 @@ internal sealed class GridAlgorithm
     private (List<Track> Tracks, double[] Gaps) SizeRows(SizingMode mode, double available, double gap, double? basis)
     {
         (List<Track> rows, double[] gaps) = _grid.BuildTracks(1, basis, gap);
-        var sizer = new TrackSizer(rows, gaps, [.. _grid.Items.Select(i => RowItem(i, rows))], mode, available);
+        var sizer = new TrackSizer(rows, gaps, [.. _grid.Items.Select(i => RowItem(i, rows, gaps))], mode, available);
         sizer.Run();
         if (mode == SizingMode.Definite && StretchesAutoTracks(_style.AlignContent))
         {
@@ -284,7 +284,7 @@ internal sealed class GridAlgorithm
         return fragment;
     }
 
-    private SizingItem RowItem(GridItem it, List<Track> rows)
+    private SizingItem RowItem(GridItem it, List<Track> rows, double[] gaps)
     {
         List<Track> spanned = rows.GetRange(it.Start[1], it.Span[1]);
         bool autoMinimum = !it.Style.IsScrollContainer && spanned.Any(t => t.MinKind == BreadthKind.Auto)
@@ -313,7 +313,7 @@ internal sealed class GridAlgorithm
             }
 
             // 6.6: with only fixed maximums in the span, the automatic minimum is clamped to what fits the span (never below the box's own sides).
-            return GridIntrinsic.FixedSpanLimit(spanned) is { } cap
+            return GridIntrinsic.FixedSpanLimit(spanned, gaps, it.Start[1]) is { } cap
                 ? Math.Max((sides + margins).ToDouble() + it.ShimStart + it.ShimEnd, Math.Min(Content(), cap + (sides + margins).ToDouble() + it.ShimStart + it.ShimEnd))
                 : Content();
         }

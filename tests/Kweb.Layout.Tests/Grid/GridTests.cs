@@ -243,4 +243,23 @@ public sealed class GridTests
         var padded = new Lay(Page(Grid, "<div class=i id=b style=\"padding:5px\">" + content + "</div>"));
         Assert.Equal("0 0 10 20", padded.Box("b"));
     }
+
+    [Fact]
+    public void FirstLineAndFirstLetterDoNotApplyToGridContainers()
+    {
+        // css-grid-1 3: a grid container is not a block container, so ::first-line (line-height 100px) does not reach the items (WPT grid-container-ignores-first-line-001).
+        var lay = new Lay("<!doctype html><style>body{margin:0;font:10px/20px Ahem} #c::first-line{line-height:100px} #c::first-letter{font-size:40px}</style>"
+            + "<div id=c style=\"display:grid;width:300px;grid-template-columns:100px 100px\"><div id=a>One</div><div id=b>Two</div></div>", shaper: new AhemTextShaper());
+        Assert.Equal("0 0 100 20", lay.Box("a"));
+        Assert.Equal("100 0 100 20", lay.Box("b"));
+    }
+
+    [Fact]
+    public void AutomaticMinimumOfASpanningItemIncludesTheGutters()
+    {
+        // 6.6: two 10px tracks and a 5px gutter fit 25px, so the 100px of content is clamped to 25px (the area it spans).
+        var lay = new Lay(Page("display:grid;width:300px;grid-template-columns:minmax(auto,10px) minmax(auto,10px);column-gap:5px",
+            "<div class=i id=a style=\"grid-column:1 / 3\"><div style=\"width:100px;height:10px\"></div></div>"));
+        Assert.Equal("0 0 25 10", lay.Box("a"));
+    }
 }

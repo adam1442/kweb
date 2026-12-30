@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grid.first-line-first-letter-ignored</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "grid.first-line-first-letter-ignored",
+  "title": "first-line-first-letter-ignored",
+  "kind": "layout",
+  "features": [
+    "css:display#grid"
+  ],
+  "probes": [
+    "#c",
+    "#c > *",
+    "#d"
+  ],
+  "styles": [],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+    @font-face { font-family: "Noto Sans"; src: url("../../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+    body { margin: 0; font-family: 'Noto Sans'; line-height: normal; }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    #c > :nth-child(9) { background: #90a4ae; }
+    #c > :nth-child(10) { background: #f06292; }
+    #c > :nth-child(11) { background: #aed581; }
+    #c > :nth-child(12) { background: #7986cb; }
+    
+</style>
+</head>
+<body>
+<style>#c { line-height: 20px; } #c::first-line, #d::first-line { line-height: 100px; color: red; } #c::first-letter, #d::first-letter { font-size: 40px; }</style><div id="c" style="display:grid;width:300px;grid-template-columns:100px 100px"><div>The first item.</div><div>The second item.</div></div><div id="d" style="display:grid;width:300px;line-height:20px">Anonymous item.</div>
+</body>
+</html>
