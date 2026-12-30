@@ -35,13 +35,16 @@ public class VerifyTests
         string root = Repo.Scratch();
         string features = Path.Combine(root, "docs", "support-matrix", "features.json");
         string text = File.ReadAllText(features);
-        var status = new System.Text.RegularExpressions.Regex("(\"id\": \"css:display\",[\\s\\S]*?\"status\": \")partial\"");
+        // Any row that the committed evidence proves as partial works; picking it from the file keeps this test independent of
+        // which features happen to be partial at a given time.
+        string id = FeaturesFile.Parse(text).Features.First(r => r.Status == Statuses.Partial).Id;
+        var status = new System.Text.RegularExpressions.Regex("(\"id\": \"" + System.Text.RegularExpressions.Regex.Escape(id) + "\",[\\s\\S]*?\"status\": \")partial\"");
         Assert.Matches(status, text);
         File.WriteAllText(features, status.Replace(text, "$1supported\"", 1));
 
         string[] problems = Verify(root, Evidence);
 
-        Assert.Contains(problems, p => p.Contains("'css:display' claims status 'supported' but the results prove 'partial'", StringComparison.Ordinal));
+        Assert.Contains(problems, p => p.Contains($"'{id}' claims status 'supported' but the results prove 'partial'", StringComparison.Ordinal));
         Directory.Delete(root, true);
     }
 
@@ -75,7 +78,11 @@ public class VerifyTests
             ("layout.block.explicit-size", "pass", ["css:display#block"]),
             ("layout.display.none", "pass", ["css:display#none"]));
 
-        // features.json still says not-supported, so the files are stale with respect to the report.
+        // The committed features.json is regenerated from the full evidence; put the row back to the state before this report proved it,
+        // so the files are stale with respect to the report.
+        string stale = paths.Features;
+        File.WriteAllText(stale, new System.Text.RegularExpressions.Regex("(\"id\": \"css:display\",[\\s\\S]*?\"status\": \")[a-z-]+\"")
+            .Replace(File.ReadAllText(stale), "$1partial\"", 1));
         Assert.Contains(Verify(root, report), p => p.Contains("'css:display' claims status 'partial' but the results prove 'supported'", StringComparison.Ordinal));
 
         ComputeResult computed = Verifier.Build(paths, [ReportReader.Read(report)]);
