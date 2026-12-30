@@ -84,18 +84,20 @@ internal sealed class GridAlgorithm
         double[] rowGaps;
         if (_definiteContentHeight is { } fixedHeight)
         {
-            (rows, rowGaps) = SizeRows(SizingMode.Definite, fixedHeight.ToDouble(), rowGap);
+            (rows, rowGaps) = SizeRows(SizingMode.Definite, fixedHeight.ToDouble(), rowGap, fixedHeight.ToDouble());
             contentHeight = fixedHeight;
         }
         else
         {
-            (rows, rowGaps) = SizeRows(SizingMode.Indefinite, 0, rowGap);
+            (rows, rowGaps) = SizeRows(SizingMode.Indefinite, 0, rowGap, null);
             double total = rows.Sum(t => t.Base) + rowGaps.Sum();
             double clamped = Math.Max(minInner.ToDouble(), maxInner is { } m ? Math.Min(total, m) : total);
-            if (Math.Abs(clamped - total) > 1e-6)
+            bool percentRows = _grid.Style.Rows.HasPercentage || _grid.Style.AutoRows.Any(HasPercentage);
+            if (Math.Abs(clamped - total) > 1e-6 || percentRows)
             {
-                // 11.6 and 11.7: redo with the clamped inner size as the (now definite) available space.
-                (rows, rowGaps) = SizeRows(SizingMode.Definite, clamped, rowGap);
+                // 11.6 and 11.7: redo with the clamped inner size as the (now definite) available space; percentage rows, which
+                // behaved as auto while the height was indefinite, now resolve against that height (second pass, 11.1 note).
+                (rows, rowGaps) = SizeRows(SizingMode.Definite, clamped, rowGap, percentRows ? clamped : null);
             }
 
             contentHeight = Round(clamped);
@@ -105,9 +107,13 @@ internal sealed class GridAlgorithm
         return BuildResult(contentHeight);
     }
 
-    private (List<Track> Tracks, double[] Gaps) SizeRows(SizingMode mode, double available, double gap)
+    private static bool HasPercentage(TrackSize t) => HasPercentage(t.Min) || HasPercentage(t.Max);
+
+    private static bool HasPercentage(Breadth b) => b.Kind is BreadthKind.Fixed or BreadthKind.FitContent && b.Size.HasPercent;
+
+    private (List<Track> Tracks, double[] Gaps) SizeRows(SizingMode mode, double available, double gap, double? basis)
     {
-        (List<Track> rows, double[] gaps) = _grid.BuildTracks(1, _definiteContentHeight?.ToDouble(), gap);
+        (List<Track> rows, double[] gaps) = _grid.BuildTracks(1, basis, gap);
         var sizer = new TrackSizer(rows, gaps, [.. _grid.Items.Select(i => RowItem(i, rows))], mode, available);
         sizer.Run();
         if (mode == SizingMode.Definite && StretchesAutoTracks(_style.AlignContent))

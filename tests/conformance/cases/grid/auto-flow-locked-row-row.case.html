@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grid.auto-flow-locked-row-row</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "grid.auto-flow-locked-row-row",
+  "title": "auto-flow-locked-row-row",
+  "kind": "layout",
+  "features": [
+    "css:grid-auto-flow#row"
+  ],
+  "probes": [
+    "#c",
+    "#c > *"
+  ],
+  "styles": [],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    body { margin: 0;  }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    #c > :nth-child(9) { background: #90a4ae; }
+    #c > :nth-child(10) { background: #f06292; }
+    #c > :nth-child(11) { background: #aed581; }
+    #c > :nth-child(12) { background: #7986cb; }
+    
+</style>
+</head>
+<body>
+<div id="c" style="display:grid;grid-template-columns:repeat(3, 60px);grid-auto-flow:row;grid-auto-rows:25px"><div id="i1" style="grid-row:2"></div><div id="i2" style=""></div><div id="i3" style="grid-row:2"></div><div id="i4" style=""></div><div id="i5" style="grid-row:1;grid-column:2"></div><div id="i6" style="grid-row:2"></div></div>
+</body>
+</html>

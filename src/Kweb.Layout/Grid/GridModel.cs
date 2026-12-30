@@ -55,6 +55,12 @@ internal sealed class GridTemplate
     /// <summary>The keyword <c>subgrid</c> or <c>masonry</c> was given (not supported, KWEB2310).</summary>
     public string? Unsupported { get; init; }
 
+    /// <summary>Whether a track size contains a percentage (it needs a definite container size).</summary>
+    public bool HasPercentage => Flatten(Entries).Any(t => (t.Min.Kind is BreadthKind.Fixed or BreadthKind.FitContent && t.Min.Size.HasPercent) || (t.Max.Kind is BreadthKind.Fixed or BreadthKind.FitContent && t.Max.Size.HasPercent));
+
+    private static IEnumerable<TrackSize> Flatten(IEnumerable<TemplateEntry> entries) =>
+        entries.SelectMany(e => e switch { TrackEntry t => [t.Size], RepeatEntry r => Flatten(r.Body), _ => Enumerable.Empty<TrackSize>() });
+
     public RepeatEntry? AutoRepeat => Entries.OfType<RepeatEntry>().FirstOrDefault(r => r.IsAuto);
 
     /// <summary>The tracks outside the auto-repeat notation (used to compute the number of repetitions).</summary>

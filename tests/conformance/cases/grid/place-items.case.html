@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grid.place-items</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "grid.place-items",
+  "title": "place-items",
+  "kind": "layout",
+  "features": [
+    "css:place-items#both"
+  ],
+  "probes": [
+    "#c",
+    "#c > *"
+  ],
+  "styles": [
+    "place-items"
+  ],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    body { margin: 0;  }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    #c > :nth-child(9) { background: #90a4ae; }
+    #c > :nth-child(10) { background: #f06292; }
+    #c > :nth-child(11) { background: #aed581; }
+    #c > :nth-child(12) { background: #7986cb; }
+    
+</style>
+</head>
+<body>
+<div id="c" style="display:grid;width:400px;height:200px;grid-template-columns:repeat(2, 150px);grid-template-rows:repeat(2, 70px);place-items:center end"><div id="i1" style="width:50px;height:30px"></div><div id="i2" style="width:80px;height:20px"></div><div id="i3" style="width:30px;height:50px"></div><div id="i4" style="width:60px;height:40px"></div></div>
+</body>
+</html>

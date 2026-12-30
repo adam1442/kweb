@@ -3,24 +3,36 @@
   "description": "Documented behaviour ids per feature id. A feature can only become 'supported' when every id listed here has a passing kweb conformance case whose features[] entry is '<feature id>#<behaviour id>'. Feature prompts add their lists together with their cases; an empty list means the feature cannot be supported yet.",
   "behaviours": {
     "css:align-content": [
-      "center",
-      "flex-end",
-      "flex-start",
-      "space-around",
-      "space-between",
-      "space-evenly",
-      "stretch"
+      "center-grid",
+      "end-grid",
+      "flex-end-grid",
+      "normal-grid",
+      "space-around-grid",
+      "space-between-grid",
+      "space-evenly-grid",
+      "start-grid",
+      "stretch-grid"
     ],
     "css:align-items": [
-      "baseline",
+      "baseline-grid",
       "center",
+      "end",
       "flex-end",
       "flex-start",
-      "last-baseline",
+      "last-baseline-grid",
+      "normal",
+      "self-end",
+      "start",
       "stretch"
     ],
     "css:align-self": [
-      "override"
+      "auto-margins",
+      "baseline-grid",
+      "override",
+      "stretch"
+    ],
+    "css:aspect-ratio": [
+      "grid"
     ],
     "css:background-clip": [
       "border-box",
@@ -103,8 +115,18 @@
       "radius-outer",
       "spread"
     ],
+    "css:box-sizing": [
+      "grid-item"
+    ],
     "css:column-gap": [
-      "items"
+      "length"
+    ],
+    "css:direction": [
+      "grid"
+    ],
+    "css:display": [
+      "grid",
+      "inline-grid"
     ],
     "css:flex": [
       "keywords",
@@ -143,19 +165,100 @@
       "wrap-reverse"
     ],
     "css:gap": [
+      "both",
+      "column",
+      "length",
+      "percent"
+    ],
+    "css:grid": [
+      "auto-flow"
+    ],
+    "css:grid-area": [
+      "lines",
+      "named"
+    ],
+    "css:grid-auto-columns": [
+      "pattern"
+    ],
+    "css:grid-auto-flow": [
+      "column",
+      "dense",
+      "row"
+    ],
+    "css:grid-auto-rows": [
+      "pattern"
+    ],
+    "css:grid-column": [
+      "line",
+      "named",
       "shorthand"
     ],
+    "css:grid-row": [
+      "line",
+      "shorthand"
+    ],
+    "css:grid-template": [
+      "areas",
+      "tracks"
+    ],
+    "css:grid-template-areas": [
+      "named-areas"
+    ],
+    "css:grid-template-columns": [
+      "auto",
+      "fr",
+      "length",
+      "max-content",
+      "min-content",
+      "minmax",
+      "named-lines",
+      "repeat",
+      "subgrid"
+    ],
+    "css:grid-template-rows": [
+      "auto",
+      "fr",
+      "length",
+      "repeat"
+    ],
     "css:justify-content": [
-      "auto-margins",
+      "center-grid",
+      "end-grid",
+      "flex-end-grid",
+      "normal-grid",
+      "space-around-grid",
+      "space-between-grid",
+      "space-evenly-grid",
+      "start-grid",
+      "stretch-grid"
+    ],
+    "css:justify-items": [
       "center",
+      "end",
       "flex-end",
       "flex-start",
-      "left-right",
-      "safe",
-      "space-around",
-      "space-between",
-      "space-evenly",
+      "left",
+      "normal",
+      "right",
+      "self-end",
+      "self-start",
+      "start",
       "stretch"
+    ],
+    "css:justify-self": [
+      "auto-margins",
+      "normal",
+      "override",
+      "stretch"
+    ],
+    "css:max-width": [
+      "grid-item"
+    ],
+    "css:min-height": [
+      "grid-item"
+    ],
+    "css:min-width": [
+      "grid-item"
     ],
     "css:opacity": [
       "group",
@@ -163,8 +266,7 @@
       "zero"
     ],
     "css:order": [
-      "negative",
-      "reorder"
+      "grid"
     ],
     "css:outline": [
       "auto",
@@ -179,25 +281,22 @@
       "positive"
     ],
     "css:overflow": [
-      "clip",
-      "hidden",
-      "radius",
-      "scroll-clip",
-      "user-scrolling",
-      "visible"
+      "grid-item"
     ],
     "css:place-content": [
-      "shorthand"
+      "both"
     ],
     "css:place-items": [
-      "shorthand"
+      "both"
     ],
     "css:place-self": [
-      "shorthand"
+      "both"
+    ],
+    "css:position": [
+      "grid-abspos"
     ],
     "css:row-gap": [
-      "column-axis",
-      "lines"
+      "length"
     ],
     "css:visibility": [
       "collapse",

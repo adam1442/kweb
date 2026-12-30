@@ -36,33 +36,40 @@ public sealed partial class WptCheckLayoutTests
         }
 
         Assert.True(assertions > 0, "no annotation was checked");
-        if (KnownFailures().ContainsKey(file))
+        if (KnownFailures("flexbox").ContainsKey(file) || KnownFailures("grid").ContainsKey(file))
         {
-            Assert.True(failures.Count > 0, $"{file} passes now: remove it from tests/wpt/css-flexbox.known-failures.json");
+            Assert.True(failures.Count > 0, $"{file} passes now: remove it from tests/wpt/css-flexbox.known-failures.json or css-grid.known-failures.json");
             return;
         }
 
         Assert.True(failures.Count == 0, string.Join('\n', failures));
     }
 
-    private static Dictionary<string, string> KnownFailures()
+    private static Dictionary<string, string> KnownFailures(string suite)
     {
-        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wpt", "css-flexbox.known-failures.json")));
+        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wpt", $"css-{suite}.known-failures.json")));
         return document.RootElement.GetProperty("failures").EnumerateArray().ToDictionary(f => f.GetProperty("file").GetString()!, f => f.GetProperty("reason").GetString()!);
     }
 
     /// <summary>The reviewed manifest names the imported css-flexbox tests: all of them are present and at least 95 % pass.</summary>
     [Fact]
-    public void Flexbox_pass_rate()
+    public void Flexbox_pass_rate() => AssertPassRate("flexbox");
+
+    /// <summary>The reviewed manifest names the imported css-grid tests: all of them are present and at least 95 % pass.</summary>
+    [Fact]
+    public void Grid_pass_rate() => AssertPassRate("grid");
+
+    private static void AssertPassRate(string suite)
     {
-        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wpt", "css-flexbox.manifest.json")));
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wpt", $"css-{suite}.manifest.json")));
         string[] included = [.. manifest.RootElement.GetProperty("included").EnumerateArray().Select(i => i.GetProperty("file").GetString()!)];
+        Dictionary<string, string> known = KnownFailures(suite);
         Assert.NotEmpty(included);
         Assert.All(included, f => Assert.True(File.Exists(Path.Combine(Root, f)), f + " is in the manifest but was not imported"));
-        Assert.Empty(Directory.GetFiles(Root, "css-flexbox_*.html").Select(Path.GetFileName).Except(included));
-        Assert.All(KnownFailures().Keys, f => Assert.Contains(f, included));
-        double rate = 100.0 * (included.Length - KnownFailures().Count) / included.Length;
-        Console.WriteLine($"css-flexbox WPT check-layout tests: {included.Length - KnownFailures().Count} of {included.Length} pass ({rate:F1} %), {manifest.RootElement.GetProperty("excluded").GetArrayLength()} excluded");
+        Assert.Empty(Directory.GetFiles(Root, $"css-{suite}_*.html").Select(Path.GetFileName).Except(included));
+        Assert.All(known.Keys, f => Assert.Contains(f, included));
+        double rate = 100.0 * (included.Length - known.Count) / included.Length;
+        Console.WriteLine($"css-{suite} WPT check-layout tests: {included.Length - known.Count} of {included.Length} pass ({rate:F1} %), {manifest.RootElement.GetProperty("excluded").GetArrayLength()} excluded");
         Assert.True(rate >= 95.0, $"pass rate {rate:F1} % is below 95 %");
     }
 

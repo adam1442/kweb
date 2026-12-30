@@ -93,7 +93,7 @@ static string? Skip(string source, string file, string root, out string html)
         return "no annotations";
     }
 
-    if (Regex.IsMatch(html, @"<(img|svg|video|iframe|input|button|textarea|select|fieldset|table)\b", RegexOptions.IgnoreCase))
+    if (Regex.IsMatch(html, @"<(img|svg|video|iframe|canvas|object|embed|input|button|textarea|select|fieldset|table)\b", RegexOptions.IgnoreCase))
     {
         return "replaced, form or table elements";
     }
@@ -101,6 +101,11 @@ static string? Skip(string source, string file, string root, out string html)
     if (Regex.IsMatch(html, @"writing-mode|@font-face\s*\{(?![^}]*Ahem)", RegexOptions.IgnoreCase))
     {
         return "writing modes or web fonts other than Ahem";
+    }
+
+    if (Regex.IsMatch(html, @"display\s*:\s*(inline-)?(grid-lanes|masonry)|grid-template-(columns|rows)\s*:[^;}]*\b(masonry|grid-lanes)\b", RegexOptions.IgnoreCase))
+    {
+        return "masonry (display: grid-lanes) is not supported (listed in the support matrix)";
     }
 
     if (Regex.IsMatch(html, @"flex-wrap\s*:\s*(wrap\s+balance|balance)|text-wrap\s*:\s*balance|\bbalance\b", RegexOptions.IgnoreCase))

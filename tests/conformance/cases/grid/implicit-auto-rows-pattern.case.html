@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grid.implicit-auto-rows-pattern</title>
+<script type="application/json" id="kweb-case">
+{
+  "id": "grid.implicit-auto-rows-pattern",
+  "title": "implicit-auto-rows-pattern",
+  "kind": "layout",
+  "features": [
+    "css:grid-auto-rows#pattern"
+  ],
+  "probes": [
+    "#c",
+    "#c > *"
+  ],
+  "styles": [],
+  "wpt": null,
+  "viewport": {
+    "w": 600,
+    "h": 400,
+    "dpr": 1
+  }
+}
+</script>
+<style>
+    body { margin: 0;  }
+    #c { background: #eee; }
+    #c > :nth-child(1) { background: #e57373; }
+    #c > :nth-child(2) { background: #64b5f6; }
+    #c > :nth-child(3) { background: #81c784; }
+    #c > :nth-child(4) { background: #ffd54f; }
+    #c > :nth-child(5) { background: #ba68c8; }
+    #c > :nth-child(6) { background: #4db6ac; }
+    #c > :nth-child(7) { background: #ff8a65; }
+    #c > :nth-child(8) { background: #a1887f; }
+    #c > :nth-child(9) { background: #90a4ae; }
+    #c > :nth-child(10) { background: #f06292; }
+    #c > :nth-child(11) { background: #aed581; }
+    #c > :nth-child(12) { background: #7986cb; }
+    
+</style>
+</head>
+<body>
+<div id="c" style="display:grid;width:200px;grid-template-columns:100px 100px;grid-auto-rows:30px 50px"><div id="i1" style=""></div><div id="i2" style=""></div><div id="i3" style=""></div><div id="i4" style=""></div><div id="i5" style=""></div><div id="i6" style=""></div></div>
+</body>
+</html>
