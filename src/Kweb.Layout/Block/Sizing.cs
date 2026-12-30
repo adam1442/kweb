@@ -125,6 +125,20 @@ internal static class Sizing
         return LayoutUnit.Max(result, minimum ?? sides);
     }
 
+    /// <summary>Applies min-width and max-width to a border-box width (CSS 2.1 10.4); the maximum wins over nothing, the minimum over the maximum.</summary>
+    public static LayoutUnit ClampWidth(LayoutBox box, LayoutUnit width, LayoutUnit cb, LayoutUnit available, BoxStrut bp)
+    {
+        LayoutStyle s = box.Style;
+        LayoutUnit sides = bp.Horizontal;
+        LayoutUnit result = width;
+        if (InlineValue(box, s.MaxWidth, cb, available, sides, sides) is { } maximum)
+        {
+            result = LayoutUnit.Min(result, maximum);
+        }
+
+        return LayoutUnit.Max(result, InlineValue(box, s.MinWidth, cb, available, sides, sides) ?? sides);
+    }
+
     /// <summary>Applies min-height and max-height to a border-box height (CSS 2.1 10.7).</summary>
     public static LayoutUnit ClampHeight(LayoutBox box, LayoutUnit height, LayoutUnit? cbHeight, LayoutUnit sides, LayoutUnit? contentHeight)
     {

@@ -206,4 +206,18 @@ public sealed class GridTests
         Assert.Equal("0 25.890625 100 20", lay.Box("b"));
         Assert.Equal("0 0 800 45", lay.Box("c"));
     }
+
+    [Fact]
+    public void AspectRatioItemsFollowTheirStretchedAxis()
+    {
+        // 150x70 cells. Both axes stretched explicitly: the area is filled and the ratio is ignored. Normal inline alignment next to an
+        // explicit block stretch behaves as start: height 70, width 70 * 3 = 210 (observed in Chromium, tests/conformance grid.normal-replaced-like-start).
+        var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:150px 150px;grid-template-rows:70px 70px",
+            Item("a", "height:auto;aspect-ratio:2") + Item("b", "height:auto;aspect-ratio:1;width:40px")
+            + Item("d", "height:auto;aspect-ratio:1;justify-self:stretch;align-self:stretch") + Item("e", "height:auto;aspect-ratio:3;align-self:stretch")));
+        Assert.Equal("0 0 150 75", lay.Box("a"));
+        Assert.Equal("150 0 40 40", lay.Box("b"));
+        Assert.Equal("0 70 150 70", lay.Box("d"));
+        Assert.Equal("150 70 210 70", lay.Box("e"));
+    }
 }

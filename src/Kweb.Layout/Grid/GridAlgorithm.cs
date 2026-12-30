@@ -212,11 +212,13 @@ internal sealed class GridAlgorithm
         }
 
         (string keyword, bool safe) = Flex.FlexAlgorithm.ParseAlignment(value);
-        // css-grid-1 6.2: only replaced items with a natural size behave as start; other items, including those with a preferred aspect ratio, are sized like blocks (stretched).
-        bool intrinsicRatio = it.Box.Kind == BoxKind.Replaced;
+        // css-grid-1 6.2: replaced items behave as start. An item with a preferred aspect ratio is stretched in the inline axis only while
+        // the block axis is normal too; an explicit block-axis alignment makes the width follow from the ratio instead (observed in Chromium).
+        bool replaced = it.Box.Kind == BoxKind.Replaced;
+        bool ratioItem = !replaced && it.Style.AspectRatio is > 0;
         keyword = keyword switch
         {
-            "normal" => intrinsicRatio ? "start" : "stretch",
+            "normal" => replaced || (ratioItem && inlineAxis && !IsNormal(it, false)) ? "start" : "stretch",
             "flex-start" or "start" => "start",
             "flex-end" or "end" => "end",
             "self-start" => inlineAxis && it.Style.Rtl != _rtl ? "end" : "start",
@@ -227,6 +229,18 @@ internal sealed class GridAlgorithm
             _ => "start",
         };
         return (keyword, safe);
+    }
+
+    /// <summary>Whether the self-alignment of an item in one axis is the keyword <c>normal</c> (after <c>auto</c> resolved to the container's value).</summary>
+    private bool IsNormal(GridItem it, bool inlineAxis)
+    {
+        string value = inlineAxis ? it.Placement.JustifySelf : it.Style.AlignSelf;
+        if (value == "auto")
+        {
+            value = inlineAxis ? _grid.Style.JustifyItems : _style.AlignItems;
+        }
+
+        return Flex.FlexAlgorithm.ParseAlignment(value).Keyword == "normal";
     }
 
     private static LayoutUnit AlignOffset(string keyword, bool safe, LayoutUnit free) => keyword switch
@@ -375,13 +389,21 @@ internal sealed class GridAlgorithm
         BoxStrut bp = s.Border + Sizing.Padding(it.Box, areaWidth);
         LayoutUnit width = UsedWidth(it, areaWidth);
 
-        // Block axis: stretch fills the area (css-grid-1 6.2), within min-height and max-height.
+        // Block axis: stretch fills the area (css-grid-1 6.2), within min-height and max-height. An item with an aspect ratio is only
+        // forced to the area height when the block-axis alignment is an explicit stretch (a normal one sizes it from its width).
         (string blockKeyword, bool blockSafe) = SelfAlignment(it, false);
         bool autoTop = s.MarginTop.IsAuto, autoBottom = s.MarginBottom.IsAuto;
         LayoutUnit? forcedHeight = null;
-        if (blockKeyword == "stretch" && s.Height.IsAuto && !autoTop && !autoBottom && s.AspectRatio is not > 0)
+        bool ratio = s.AspectRatio is > 0 && it.Box.Kind != BoxKind.Replaced;
+        if (blockKeyword == "stretch" && s.Height.IsAuto && !autoTop && !autoBottom && (!ratio || !IsNormal(it, false)))
         {
             forcedHeight = Sizing.ClampHeight(it.Box, (areaHeight - m.Vertical - LayoutUnit.FromDouble(it.ShimStart + it.ShimEnd)).ClampNegativeToZero(), areaHeight, bp.Vertical, null);
+            if (ratio && s.Width.IsAuto && SelfAlignment(it, true).Keyword != "stretch")
+            {
+                // The block size is definite, so the inline size is transferred through the ratio (css-sizing-4 5.1).
+                LayoutUnit available = (areaWidth - m.Horizontal).ClampNegativeToZero();
+                width = Sizing.ClampWidth(it.Box, Sizing.WidthFromRatio(s, forcedHeight.Value, bp), areaWidth, available, bp);
+            }
         }
 
         bool replaced = it.Box.Kind == BoxKind.Replaced;
