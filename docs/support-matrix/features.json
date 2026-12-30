@@ -8963,11 +8963,15 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 386 (grid-column-end)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
+        "grid.longhand-end-line",
+        "grid.longhand-end-named",
+        "grid.longhand-end-span",
+        "grid.longhand-start-end-pair",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "all 5 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8980,10 +8984,12 @@
       "flags": [
         "legacy-alias-of:column-gap"
       ],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "supported",
+      "tests": [
+        "grid.legacy-gap-grid-column-gap"
+      ],
+      "notes": "all 1 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-column-start",
@@ -8993,11 +8999,15 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 340 (grid-column-start)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
+        "grid.longhand-start-end-pair",
+        "grid.longhand-start-line",
+        "grid.longhand-start-named",
+        "grid.longhand-start-span",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "all 5 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -9010,10 +9020,12 @@
       "flags": [
         "legacy-alias-of:gap"
       ],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "supported",
+      "tests": [
+        "grid.legacy-gap-grid-gap"
+      ],
+      "notes": "all 1 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-row",
@@ -9051,11 +9063,15 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 387 (grid-row-end)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
+        "grid.longhand-end-line",
+        "grid.longhand-end-named",
+        "grid.longhand-end-span",
+        "grid.longhand-start-end-pair",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "all 5 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {
@@ -9068,10 +9084,12 @@
       "flags": [
         "legacy-alias-of:row-gap"
       ],
-      "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
-      "lastVerified": null
+      "status": "supported",
+      "tests": [
+        "grid.legacy-gap-grid-row-gap"
+      ],
+      "notes": "all 1 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-row-start",
@@ -9081,11 +9099,15 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 299 (grid-row-start)",
       "flags": [],
-      "status": "partial",
+      "status": "supported",
       "tests": [
+        "grid.longhand-start-end-pair",
+        "grid.longhand-start-line",
+        "grid.longhand-start-named",
+        "grid.longhand-start-span",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "all 5 linked case(s) pass; all 3 documented behaviour(s) covered",
       "lastVerified": "2026-12-30"
     },
     {

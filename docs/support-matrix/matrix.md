@@ -11,7 +11,7 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 | kind | features | supported | partial | not-supported |
 |---|---|---|---|---|
 | html-element | 142 | 0 | 116 | 26 |
-| css-property | 842 | 49 | 198 | 595 |
+| css-property | 842 | 56 | 194 | 592 |
 | css-pseudo-class | 108 | 0 | 25 | 83 |
 | css-pseudo-element | 49 | 0 | 5 | 44 |
 | css-combinator | 5 | 0 | 0 | 5 |
@@ -21,8 +21,8 @@ Data: w3c/webref snapshot, `@webref/css` 8.8.4, `@webref/elements` 2.9.2 (retrie
 
 | tier | features | supported | partial | not-supported |
 |---|---|---|---|---|
-| P0 | 184 | 30 | 112 | 42 |
-| P1 | 230 | 18 | 117 | 95 |
+| P0 | 184 | 33 | 112 | 39 |
+| P1 | 230 | 22 | 113 | 95 |
 | P2 | 289 | 1 | 51 | 237 |
 | P3 | 491 | 0 | 64 | 427 |
 | not-supported-v1 | 7 | 0 | 3 | 4 |

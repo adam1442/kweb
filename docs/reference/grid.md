@@ -31,6 +31,8 @@ margins; baseline alignment in the row axis (first and last); `direction: rtl` (
   `grid.subgrid-columns`.
 - Vertical writing modes, column re-resolution when an item's inline size depends on its row (11.1 steps 3 and 4), baseline
   alignment in the column axis (horizontal writing modes fall back to start), fragmentation.
-- Insets of absolutely positioned children (prompt 13): only the static position is computed.
+- Insets of absolutely positioned children (prompt 13): only the static position is computed. When the grid container is positioned,
+  its grid area (9.2: `auto` and unknown lines are the padding edge) is the containing block of positioned children (ADR-0036).
+- 16 imported-candidate WPT tests fail today and are listed in `tests/wpt/css-grid.pending.txt` (see PROGRESS).
 - `grid-template-*` computed values are not resolved to used track sizes (`getComputedStyle` of a grid container in Chromium
   returns px); see the support matrix.

@@ -123,4 +123,6 @@ None of these was run: no browser is available in the sandbox and there is no Ch
       scroll, not the container.
 - [ ] **Subgrid diagnostic.** Open a page using `grid-template-columns: subgrid` in the previewer: the layout differs from Chrome
       (known gap) and `KWEB2310` is listed.
+- [ ] **Positioned children in a grid.** Open a page with a `position: relative` grid and `position: absolute` children that use
+      `grid-column: 2 / 3` and `width: 100%`: each child must fill its grid area in kweb and in Chrome (insets are prompt 13).
 
