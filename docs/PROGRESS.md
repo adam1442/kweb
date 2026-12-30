@@ -528,3 +528,10 @@ free space to 1/64 independently, Blink distributes the remaining space item by 
 `unsupported-display:grid` diagnostic. Whenever cases change, regenerate evidence and matrix from the CI report
 (`python3 tools/slim-report.py <report.json> tests/conformance/evidence/kweb-parity.json`, then
 `dotnet run --project tools/matrix -c Release -- compute --reports <report.json>` and `render`).
+
+**CI after the matrix** (commit `6670a90`, both workflows green): ci https://github.com/adam1442/kweb/actions/runs/52710599808
+(build and tests on Ubuntu and Windows including `Kweb.Matrix.Tests` against the committed evidence, `FlexTests`,
+`SpecExampleTests`, `ColumnBaselineTests`, `DifferentialFlexTests`, WPT check-layout 34/34), conformance
+https://github.com/adam1442/kweb/actions/runs/52710599787 (Chromium capture, kweb on both OSes, parity gate with the known-gaps
+list, committed support matrix verified against the fresh report). Earlier red runs of this session were the expected results of
+adding cases before regenerating the matrix (52708487819: 3 column-baseline cases showed the Chromium rule, fixed in `9f51e37`).
