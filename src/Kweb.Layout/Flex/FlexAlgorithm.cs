@@ -690,15 +690,16 @@ internal sealed partial class FlexAlgorithm
     /// <summary>
     /// The distance from the margin-box cross-start edge to the baseline. In a row container it is the item's own
     /// baseline (synthesized from the border box when it has none). In a column container the cross axis is the inline
-    /// axis of the items, which has no baselines, so they are synthesized from the border edges of the box
-    /// (css-align-3 9.1: flex items synthesize from their border edges): first baseline = inline-start edge, last
-    /// baseline = inline-end edge. <c>wrap-reverse</c> makes the inline-start edge the cross-end one.
+    /// axis of the items, which has no baselines; Chromium synthesizes one from the border box: the line-left border
+    /// edge, for first and last baselines alike, in either direction (ADR-0034). Only the placement of the group differs
+    /// (first: against the cross-start edge of the line, last: against the cross-end edge). The cross-start edge is the
+    /// physical right edge when <c>_crossFlipped</c> (wrap-reverse, or rtl without it).
     /// </summary>
     private LayoutUnit BaselineFromCrossStart(Item it, bool last, LayoutUnit crossSize)
     {
         if (!_row)
         {
-            return it.CrossMarginStart + (last ^ _wrapReverse ? crossSize : LayoutUnit.Zero);
+            return it.CrossMarginStart + (_crossFlipped ? crossSize : LayoutUnit.Zero);
         }
 
         Fragment f = it.Fragment!;

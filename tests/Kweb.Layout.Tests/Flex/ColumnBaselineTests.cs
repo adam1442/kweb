@@ -4,9 +4,9 @@ namespace Kweb.Layout.Tests.Flex;
 
 /// <summary>
 /// Baseline alignment in the cross axis of column containers (ADR-0034). The cross axis of a column container is the
-/// inline axis of its items, which has no baselines, so they are synthesized from the border edges of the item:
-/// first baseline = inline-start edge, last baseline = inline-end edge (css-align-3 9.1: flex items synthesize from
-/// their border edges). Chromium parity is proven by tests/conformance/cases/flex/baseline-column-*.
+/// inline axis of its items, which has no baselines, so one is synthesized from the border box: as Chromium does it is
+/// the line-left border edge for first and last baselines alike (css-align-3 9.1: flex items synthesize from their
+/// border edges); a last baseline only moves the group to the cross-end edge of the line. Chromium parity is proven by tests/conformance/cases/flex/baseline-column-*.
 /// </summary>
 public sealed class ColumnBaselineTests
 {
@@ -19,7 +19,7 @@ public sealed class ColumnBaselineTests
         new($"<!doctype html><style>body{{margin:0}}</style><div style=\"display:flex;flex-direction:column;width:300px;height:200px;align-items:{align}\">{Items}</div>");
 
     [Fact]
-    public void FirstBaselinesLineUpTheStartBorderEdges()
+    public void FirstBaselinesLineUpTheLeftBorderEdges()
     {
         // The largest start margin (30px) decides where the shared baseline is; every border box starts there.
         var lay = Column("baseline");
@@ -29,13 +29,14 @@ public sealed class ColumnBaselineTests
     }
 
     [Fact]
-    public void LastBaselinesLineUpTheEndBorderEdges()
+    public void LastBaselinesLineUpTheSameEdgeAndPackTheGroupAtTheCrossEnd()
     {
-        // The widest end distance is b's (90px border box + 25px margin); all end edges meet 25px before the line end (275px).
+        // The group is 30px (largest left margin) + 115px (b: 90px + 25px margin) wide and flush with the end of the line
+        // (300px): the shared left edges are at 300 - 115 = 185px (observed in Chromium, ADR-0034).
         var lay = Column("last baseline");
-        Assert.Equal("235 0 40 30", lay.Box("a"));
+        Assert.Equal("185 0 40 30", lay.Box("a"));
         Assert.Equal("185 30 90 30", lay.Box("b"));
-        Assert.Equal("215 60 60 30", lay.Box("c"));
+        Assert.Equal("185 60 60 30", lay.Box("c"));
     }
 
     [Theory]
