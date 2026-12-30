@@ -10,7 +10,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
     /// <summary>Position of the box being laid out inside its block formatting context.</summary>
     internal readonly record struct BfcPosition(ExclusionSpace Exclusions, LayoutUnit X, LayoutUnit Y);
 
-    public static bool IsFormattingContext(LayoutBox box) => box.Kind == BoxKind.Replaced || box.IsFloating || box.Style.IsOutOfFlow || box.Style.IsFlexItem
+    public static bool IsFormattingContext(LayoutBox box) => box.Kind == BoxKind.Replaced || box.IsFloating || box.Style.IsOutOfFlow || box.Style.IsFlexItem || box.Style.IsGridItem
         || box.Style.IsScrollContainer || box.Style.LayoutContainment || box.Style.PaintContainment || box.Style.SizeContainment
         || box.Style.Display is not ("block" or "list-item" or "block flow" or "inline" or "contents");
 
@@ -170,6 +170,11 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
         LayoutUnit? specified = Sizing.BlockValue(box, s.Height, space.ContainingHeight, marginSum, sizingEdges.Vertical);
         LayoutUnit? ratio = specified is null && s.AspectRatio is > 0 ? Sizing.HeightFromRatio(s, width, sizingEdges) : null;
         LayoutUnit? definite = space.ForcedHeight ?? ((specified ?? ratio) is { } h ? LayoutUnit.Max(Sizing.ClampHeight(box, h, space.ContainingHeight, sizingEdges.Vertical, null), edges.Vertical) : null);
+        if (s.IsGridContainer)
+        {
+            return new Kweb.Layout.Grid.GridAlgorithm(this, box, space, width, padding, barWidth, barHeight, edges, definite).Run();
+        }
+
         if (s.IsFlexContainer)
         {
             return FlexContents(box, space, width, padding, barWidth, barHeight, edges, definite);
@@ -423,7 +428,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
     private void ReportUnsupported(LayoutBox box)
     {
         string d = box.Style.Display;
-        if (d.Contains("grid", StringComparison.Ordinal) || d.Contains("table", StringComparison.Ordinal))
+        if (d.Contains("table", StringComparison.Ordinal))
         {
             Report("unsupported-display:" + d);
         }
@@ -433,6 +438,8 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
             Report("unsupported-position:" + box.Style.Position);
         }
     }
+
+    internal void ReportGrid(string diagnostic) => Report(diagnostic);
 
     private void Report(string diagnostic)
     {

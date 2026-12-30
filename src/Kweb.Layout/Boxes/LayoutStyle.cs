@@ -111,6 +111,12 @@ internal sealed record LayoutStyle
 
     public bool IsFlexContainer => Display is "flex" or "inline-flex";
 
+    /// <summary>Whether the box is a grid container (<c>display: grid | inline-grid</c>).</summary>
+    public bool IsGridContainer => Display is "grid" or "inline-grid";
+
+    /// <summary>Whether the box is an in-flow child of a grid container; it establishes an independent formatting context (css-grid-1 6).</summary>
+    public bool IsGridItem { get; init; }
+
     public string FlexDirection { get; init; } = "row";
 
     public string FlexWrap { get; init; } = "nowrap";

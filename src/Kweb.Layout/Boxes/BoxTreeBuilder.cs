@@ -329,7 +329,11 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         }
         else
         {
-            if (style.IsFlexContainer)
+            if (style.IsGridContainer)
+            {
+                FillFlex(box, children, grid: true);
+            }
+            else if (style.IsFlexContainer)
             {
                 FillFlex(box, children);
             }
@@ -616,7 +620,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
     /// an anonymous item, a run of only collapsible white space generates nothing; floats do not float; positioned children
     /// stay children of the container and do not take part in flex layout.
     /// </summary>
-    private static void FillFlex(LayoutBox box, List<LayoutBox> children)
+    private static void FillFlex(LayoutBox box, List<LayoutBox> children, bool grid = false)
     {
         var run = new List<LayoutBox>();
 
@@ -624,7 +628,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         {
             if (run.Exists(c => !IsCollapsibleSpace(c)))
             {
-                var anonymous = new LayoutBox(BoxKind.Block, box.Style.Anonymous()) { ChildrenAreInline = true };
+                var anonymous = new LayoutBox(BoxKind.Block, grid ? box.Style.Anonymous() with { IsGridItem = true } : box.Style.Anonymous()) { ChildrenAreInline = true };
                 run.ForEach(anonymous.Add);
                 box.Add(anonymous);
             }
@@ -646,20 +650,20 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
             else
             {
                 Flush();
-                box.Add(FlexItem(child));
+                box.Add(FlexItem(child, grid));
             }
         }
 
         Flush();
     }
 
-    private static LayoutBox FlexItem(LayoutBox child)
+    private static LayoutBox FlexItem(LayoutBox child, bool grid)
     {
         string display = child.Style.Display;
         string blockified = display.StartsWith("inline-", StringComparison.Ordinal) ? (display == "inline-block" ? "flow-root" : display[7..])
             : display is "inline" || display.StartsWith("table-", StringComparison.Ordinal) ? "block"
             : display;
-        child.Style = child.Style with { Float = FloatSide.None, Display = blockified, IsFlexItem = true };
+        child.Style = child.Style with { Float = FloatSide.None, Display = blockified, IsFlexItem = !grid, IsGridItem = grid };
         if (child.Kind != BoxKind.Inline)
         {
             return child;

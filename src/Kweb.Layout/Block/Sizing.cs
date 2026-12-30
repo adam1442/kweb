@@ -207,6 +207,10 @@ internal static class Sizing
             LayoutSize size = Replaced(box, new ConstraintSpace(LayoutUnit.Zero, null), default);
             min = max = size.Width;
         }
+        else if (!box.Style.SizeContainment && box.Style.IsGridContainer)
+        {
+            (min, max) = Grid.GridIntrinsic.Of(box);
+        }
         else if (!box.Style.SizeContainment && box.Style.IsFlexContainer)
         {
             (min, max) = Flex.FlexIntrinsic.Of(box);

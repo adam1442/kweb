@@ -1,0 +1,190 @@
+using Xunit;
+
+namespace Kweb.Layout.Tests.Grid;
+
+/// <summary>
+/// css-grid-1 on hand-computed layouts: every expected number follows from the algorithm (see the comment of each test).
+/// Chromium parity of the same features is proven by tests/conformance/cases/grid.
+/// </summary>
+public sealed class GridTests
+{
+    private static string Page(string container, string items) =>
+        $"<!doctype html><style>body{{margin:0}} .i{{box-sizing:border-box}}</style><div id=c style=\"{container}\">{items}</div>";
+
+    private static string Item(string id, string style = "") => $"<div class=i id={id} style=\"height:10px;{style}\"></div>";
+
+    [Fact]
+    public void FlexibleTracksShareTheLeftoverSpace()
+    {
+        // 11.7.1: leftover 400 - 100 = 300, flex factor sum 3, 1fr = 100.
+        var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:100px 1fr 2fr", Item("a") + Item("b") + Item("d")));
+        Assert.Equal("0 0 100 10", lay.Box("a"));
+        Assert.Equal("100 0 100 10", lay.Box("b"));
+        Assert.Equal("200 0 200 10", lay.Box("d"));
+    }
+
+    [Fact]
+    public void AutoFillCreatesAsManyTracksAsFit()
+    {
+        // 7.2.3.2: floor(350 / 100) = 3 repetitions, the fourth item starts a new row.
+        var lay = new Lay(Page("display:grid;width:350px;grid-template-columns:repeat(auto-fill,100px)", Item("a") + Item("b") + Item("d") + Item("e")));
+        Assert.Equal("200 0 100 10", lay.Box("d"));
+        Assert.Equal("0 10 100 10", lay.Box("e"));
+    }
+
+    [Fact]
+    public void AutoFitCollapsesEmptyTracks()
+    {
+        // 4 repetitions fit, the two empty ones collapse, the two 1fr tracks share 400px.
+        var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))", Item("a") + Item("b")));
+        Assert.Equal("0 0 200 10", lay.Box("a"));
+        Assert.Equal("200 0 200 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void AutoFillKeepsEmptyTracks()
+    {
+        var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))", Item("a") + Item("b")));
+        Assert.Equal("0 0 100 10", lay.Box("a"));
+        Assert.Equal("100 0 100 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void NamedAreasPlaceItems()
+    {
+        var lay = new Lay(Page(
+            "display:grid;width:300px;grid-template-areas:'h h' 's m';grid-template-columns:100px 1fr;grid-template-rows:20px 30px",
+            "<div class=i id=h style=\"grid-area:h\"></div><div class=i id=s style=\"grid-area:s\"></div><div class=i id=m style=\"grid-area:m\"></div>"));
+        Assert.Equal("0 0 300 20", lay.Box("h"));
+        Assert.Equal("0 20 100 30", lay.Box("s"));
+        Assert.Equal("100 20 200 30", lay.Box("m"));
+    }
+
+    [Theory]
+    [InlineData("row", "100 10 50 10")]
+    [InlineData("row dense", "100 0 50 10")]
+    public void DensePackingBackfillsHoles(string flow, string expected)
+    {
+        // 8.5: a (2 columns) and b (2 columns) do not share a row of 3 columns; c fills the hole only with dense packing.
+        var lay = new Lay(Page($"display:grid;width:150px;grid-template-columns:repeat(3,50px);grid-auto-flow:{flow}",
+            Item("a", "grid-column:span 2") + Item("b", "grid-column:span 2") + Item("d")));
+        Assert.Equal("0 0 100 10", lay.Box("a"));
+        Assert.Equal("0 10 100 10", lay.Box("b"));
+        Assert.Equal(expected, lay.Box("d"));
+    }
+
+    [Fact]
+    public void GapsSeparateTracks()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-columns:50px 50px;column-gap:10px;row-gap:5px", Item("a") + Item("b") + Item("d")));
+        Assert.Equal("60 0 50 10", lay.Box("b"));
+        Assert.Equal("0 15 50 10", lay.Box("d"));
+    }
+
+    [Fact]
+    public void SpanningItemGrowsIntrinsicTracksThenAutoTracksStretch()
+    {
+        // 11.5.1 and 11.8: columns 80 and 40 grow by 40 each to hold the 200px item, then 100px of free space is split equally.
+        var lay = new Lay(Page("display:grid;width:300px;grid-template-columns:auto auto",
+            Item("a", "width:80px") + Item("b", "width:40px") + Item("w", "width:200px;grid-column:1 / 3")));
+        Assert.Equal("0 0 80 10", lay.Box("a"));
+        Assert.Equal("170 0 40 10", lay.Box("b"));
+        Assert.Equal("0 10 200 10", lay.Box("w"));
+    }
+
+    [Fact]
+    public void AutomaticMinimumKeepsFlexibleTracksFromShrinkingBelowContent()
+    {
+        // 6.6 and 11.7.1: 1fr cannot be smaller than its 150px item, so the first track is inflexible and the second gets nothing.
+        var lay = new Lay(Page("display:grid;width:100px;grid-template-columns:1fr 1fr", Item("a", "width:150px") + Item("b")));
+        Assert.Equal("150 0 0 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void JustifyContentCentersTheTracks()
+    {
+        var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:100px 100px;justify-content:center", Item("a") + Item("b")));
+        Assert.Equal("100 0 100 10", lay.Box("a"));
+        Assert.Equal("200 0 100 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void RightToLeftReversesTheColumns()
+    {
+        var lay = new Lay(Page("display:grid;direction:rtl;width:300px;grid-template-columns:100px 100px", Item("a") + Item("b")));
+        Assert.Equal("200 0 100 10", lay.Box("a"));
+        Assert.Equal("100 0 100 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void AlignItemsCentersInTheArea()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-columns:100px;grid-template-rows:100px;align-items:center", Item("a", "width:20px")));
+        Assert.Equal("0 45 20 10", lay.Box("a"));
+    }
+
+    [Fact]
+    public void LinesCanBeNumberedNegativeAndSpanned()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-columns:repeat(4,50px)",
+            Item("a", "grid-column:2 / span 2") + Item("b", "grid-column:-2")));
+        Assert.Equal("50 0 100 10", lay.Box("a"));
+        Assert.Equal("150 0 50 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void NamedLinesResolveByName()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-columns:[start] 100px [mid] 100px [end]",
+            Item("a", "grid-column:mid / end") + Item("b", "grid-column:start / mid")));
+        Assert.Equal("100 0 100 10", lay.Box("a"));
+
+        // b has a definite column but an automatic row; its column is before the cursor of a, so sparse packing starts a new row (8.5).
+        Assert.Equal("0 10 100 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void PercentageTracksResolveAgainstTheContainer()
+    {
+        var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:25% 75%", Item("a") + Item("b")));
+        Assert.Equal("100 0 300 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void InlineGridShrinksToItsTracks()
+    {
+        var lay = new Lay(Page("display:inline-grid;grid-template-columns:50px auto", Item("a", "width:50px") + Item("b", "width:30px")), shaper: new FakeTextShaper());
+        Assert.Equal("80", lay.Box("c").Split(' ')[2]);
+    }
+
+    [Fact]
+    public void AutoMarginsAbsorbTheFreeSpace()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-columns:100px", Item("a", "width:40px;margin-left:auto")));
+        Assert.Equal("60 0 40 10", lay.Box("a"));
+    }
+
+    [Fact]
+    public void ExplicitRowsAndImplicitRowsUseAutoRows()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-columns:50px;grid-template-rows:20px;grid-auto-rows:30px", Item("a", "height:auto") + Item("b", "height:auto")));
+        Assert.Equal("0 20 50 30", lay.Box("b"));
+        Assert.Equal("0 0 800 50", lay.Box("c"));
+    }
+
+    [Fact]
+    public void ColumnFlowFillsColumnsFirst()
+    {
+        var lay = new Lay(Page("display:grid;grid-template-rows:10px 10px;grid-auto-flow:column;grid-auto-columns:40px", Item("a") + Item("b") + Item("d")));
+        Assert.Equal("0 10 40 10", lay.Box("b"));
+        Assert.Equal("40 0 40 10", lay.Box("d"));
+    }
+
+    [Fact]
+    public void SubgridIsReportedAndTreatedAsNone()
+    {
+        var lay = new Lay(Page("display:grid;width:100px;grid-template-columns:subgrid", Item("a")));
+        Assert.Equal("0 0 100 10", lay.Box("a"));
+        Assert.Contains("KWEB2310:subgrid-not-supported", lay.Tree.Diagnostics);
+    }
+}
