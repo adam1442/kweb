@@ -42,6 +42,26 @@ public sealed class GridTests
     }
 
     [Fact]
+    public void RepeatedLineNamesAreNumberedPerOccurrence()
+    {
+        // 7.2.3.1 and 8.1.1: repeat(2, [a] 50px [b]) has the lines 1 [a], 2 [b a], 3 [b]; "a 2" is line 2 and "b 2" is line 3.
+        var lay = new Lay(Page("display:grid;width:200px;grid-template-columns:repeat(2, [a] 50px [b])",
+            Item("x", "grid-column:a 2 / b 2") + Item("y", "grid-column:a 2 / span 1")));
+        Assert.Equal("50 0 50 10", lay.Box("x"));
+        Assert.Equal("50 10 50 10", lay.Box("y"));
+    }
+
+    [Fact]
+    public void GuttersAreSubtractedBeforeTheFlexFractionIsFound()
+    {
+        // 11.7.1 (find the size of an fr): leftover = 400 - 2 * 20 of gutters = 360, three 1fr tracks of 120.
+        var lay = new Lay(Page("display:grid;width:400px;column-gap:20px;grid-template-columns:repeat(3, 1fr)", Item("a") + Item("b") + Item("d")));
+        Assert.Equal("0 0 120 10", lay.Box("a"));
+        Assert.Equal("140 0 120 10", lay.Box("b"));
+        Assert.Equal("280 0 120 10", lay.Box("d"));
+    }
+
+    [Fact]
     public void AutoFillKeepsEmptyTracks()
     {
         var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))", Item("a") + Item("b")));

@@ -193,9 +193,38 @@
       "named",
       "shorthand"
     ],
+    "css:grid-column-end": [
+      "line",
+      "named",
+      "span"
+    ],
+    "css:grid-column-gap": [
+      "length"
+    ],
+    "css:grid-column-start": [
+      "line",
+      "named",
+      "span"
+    ],
+    "css:grid-gap": [
+      "both"
+    ],
     "css:grid-row": [
       "line",
       "shorthand"
+    ],
+    "css:grid-row-end": [
+      "line",
+      "named",
+      "span"
+    ],
+    "css:grid-row-gap": [
+      "length"
+    ],
+    "css:grid-row-start": [
+      "line",
+      "named",
+      "span"
     ],
     "css:grid-template": [
       "areas",

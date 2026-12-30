@@ -78,6 +78,19 @@ for name, st in [("line", "grid-column:2;grid-row:2"), ("line-range", "grid-colu
 for name, st in [("start-only", "grid-column-start:3"), ("end-span", "grid-column-end:span 2"), ("area-shorthand", "grid-area:2 / 2 / 3 / 4"),
                  ("area-short", "grid-area:2 / 3"), ("area-span", "grid-area:1 / 1 / span 2 / span 2")]:
     case(f"place-{name}", ["css:grid-area#lines", "css:grid-column#line"], GRID4, [st, ""])
+# longhands and the legacy gap aliases (each has its own feature row in the support matrix)
+NAMED4 = "display:grid;width:400px;grid-template-columns:[a] 100px [b] 100px [c] 100px [d] 100px [e];grid-template-rows:[r1] 40px [r2] 40px [r3] 40px [r4]"
+for name, st, feats in [("start-line", "grid-column-start:2;grid-row-start:2", ["css:grid-column-start#line", "css:grid-row-start#line"]),
+                        ("start-span", "grid-column-start:span 2;grid-row-start:span 2", ["css:grid-column-start#span", "css:grid-row-start#span"]),
+                        ("start-named", "grid-column-start:c;grid-row-start:r3", ["css:grid-column-start#named", "css:grid-row-start#named"]),
+                        ("end-line", "grid-column-end:4;grid-row-end:3", ["css:grid-column-end#line", "css:grid-row-end#line"]),
+                        ("end-span", "grid-column-end:span 3;grid-row-end:span 2", ["css:grid-column-end#span", "css:grid-row-end#span"]),
+                        ("end-named", "grid-column-end:d;grid-row-end:r2", ["css:grid-column-end#named", "css:grid-row-end#named"]),
+                        ("start-end-pair", "grid-column-start:b;grid-column-end:e;grid-row-start:2;grid-row-end:span 2", ["css:grid-column-start#line", "css:grid-column-end#line", "css:grid-row-start#line", "css:grid-row-end#span"])]:
+    case(f"longhand-{name}", feats, NAMED4, [st, "grid-row:1;grid-column:1"])
+case("legacy-gap-grid-gap", ["css:grid-gap#both"], "display:grid;width:300px;grid-gap:10px 20px;grid-template-columns:repeat(2, 1fr)", boxes(4, 20))
+case("legacy-gap-grid-row-gap", ["css:grid-row-gap#length"], "display:grid;width:300px;grid-row-gap:15px;grid-template-columns:repeat(2, 1fr)", boxes(4, 20))
+case("legacy-gap-grid-column-gap", ["css:grid-column-gap#length"], "display:grid;width:300px;grid-column-gap:25px;grid-template-columns:repeat(2, 1fr)", boxes(4, 20))
 AREAS = "display:grid;width:400px;grid-template-areas:'header header header' 'nav main aside' 'footer footer footer';grid-template-columns:80px 1fr 100px;grid-template-rows:40px 1fr 30px;height:300px"
 case("areas-basic", ["css:grid-template-areas#named-areas", "css:grid-area#named"], AREAS, ["grid-area:header", "grid-area:nav", "grid-area:main", "grid-area:aside", "grid-area:footer"])
 case("areas-dots", ["css:grid-template-areas#named-areas"], "display:grid;width:300px;grid-template-areas:'a . b' '. c .';grid-template-columns:repeat(3,100px);grid-auto-rows:30px", ["grid-area:a", "grid-area:b", "grid-area:c"])
