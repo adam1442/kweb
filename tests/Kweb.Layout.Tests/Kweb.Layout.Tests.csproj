@@ -4,6 +4,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Wpt\**\*.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\wpt\*.json" Link="wpt\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\conformance\cases\layout-block\*.html" Link="cases\%(Filename).html" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\conformance\expected-layout\layout-block.json" Link="chromium-layout.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\conformance\schema\result.schema.json" Link="result.schema.json" CopyToOutputDirectory="PreserveNewest" />

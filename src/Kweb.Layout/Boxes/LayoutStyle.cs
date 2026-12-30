@@ -106,6 +106,9 @@ internal sealed record LayoutStyle
     public bool IsOutOfFlow => Position is "absolute" or "fixed";
 
     /// <summary>Whether the box is a flex container (<c>display: flex | inline-flex</c>).</summary>
+    /// <summary>Whether the box is an in-flow child of a flex container; it establishes an independent formatting context (css-flexbox-1 4).</summary>
+    public bool IsFlexItem { get; init; }
+
     public bool IsFlexContainer => Display is "flex" or "inline-flex";
 
     public string FlexDirection { get; init; } = "row";

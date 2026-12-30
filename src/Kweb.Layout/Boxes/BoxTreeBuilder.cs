@@ -659,7 +659,7 @@ internal sealed class BoxTreeBuilder(StyleEngine styles, LayoutOptions options, 
         string blockified = display.StartsWith("inline-", StringComparison.Ordinal) ? (display == "inline-block" ? "flow-root" : display[7..])
             : display is "inline" || display.StartsWith("table-", StringComparison.Ordinal) ? "block"
             : display;
-        child.Style = child.Style with { Float = FloatSide.None, Display = blockified };
+        child.Style = child.Style with { Float = FloatSide.None, Display = blockified, IsFlexItem = true };
         if (child.Kind != BoxKind.Inline)
         {
             return child;

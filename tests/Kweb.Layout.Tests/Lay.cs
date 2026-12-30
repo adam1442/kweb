@@ -5,10 +5,10 @@ namespace Kweb.Layout.Tests;
 
 internal sealed class Lay
 {
-    public Lay(string html, int width = 800, int height = 600)
+    public Lay(string html, int width = 800, int height = 600, Kweb.Layout.Text.ITextShaper? shaper = null)
     {
         Document = Parse(html);
-        Engine = new LayoutEngine();
+        Engine = shaper is null ? new LayoutEngine() : new LayoutEngine(new LayoutOptions { TextShaper = shaper });
         Tree = Engine.Layout(Document, new Viewport(width, height));
         Geometry = new ElementGeometry(Tree);
     }

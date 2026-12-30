@@ -10,7 +10,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
     /// <summary>Position of the box being laid out inside its block formatting context.</summary>
     internal readonly record struct BfcPosition(ExclusionSpace Exclusions, LayoutUnit X, LayoutUnit Y);
 
-    public static bool IsFormattingContext(LayoutBox box) => box.Kind == BoxKind.Replaced || box.IsFloating || box.Style.IsOutOfFlow
+    public static bool IsFormattingContext(LayoutBox box) => box.Kind == BoxKind.Replaced || box.IsFloating || box.Style.IsOutOfFlow || box.Style.IsFlexItem
         || box.Style.IsScrollContainer || box.Style.LayoutContainment || box.Style.PaintContainment || box.Style.SizeContainment
         || box.Style.Display is not ("block" or "list-item" or "block flow" or "inline" or "contents");
 

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Kweb.Dom;
 using Kweb.Layout.Dump;
@@ -19,10 +20,12 @@ public sealed partial class WptCheckLayoutTests
     [MemberData(nameof(Files))]
     public void Check_layout(string file)
     {
-        var lay = new Lay(File.ReadAllText(Path.Combine(Root, file)));
+        string html = File.ReadAllText(Path.Combine(Root, file));
+        // Tests with text name the Ahem font (the importer enforces it); the others run without a shaper as before.
+        var lay = new Lay(html, shaper: html.Contains("Ahem", StringComparison.Ordinal) ? new AhemTextShaper() : null);
         var failures = new List<string>();
         int assertions = 0;
-        MatchCollection calls = Selector().Matches(File.ReadAllText(Path.Combine(Root, file)));
+        MatchCollection calls = Selector().Matches(html);
         Assert.NotEmpty(calls);
         foreach (Element root in calls.SelectMany(c => lay.Document.QuerySelectorAll(c.Groups[2].Value)))
         {
@@ -32,8 +35,35 @@ public sealed partial class WptCheckLayoutTests
             }
         }
 
-        Assert.True(failures.Count == 0, string.Join('\n', failures));
         Assert.True(assertions > 0, "no annotation was checked");
+        if (KnownFailures().ContainsKey(file))
+        {
+            Assert.True(failures.Count > 0, $"{file} passes now: remove it from tests/wpt/css-flexbox.known-failures.json");
+            return;
+        }
+
+        Assert.True(failures.Count == 0, string.Join('\n', failures));
+    }
+
+    private static Dictionary<string, string> KnownFailures()
+    {
+        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wpt", "css-flexbox.known-failures.json")));
+        return document.RootElement.GetProperty("failures").EnumerateArray().ToDictionary(f => f.GetProperty("file").GetString()!, f => f.GetProperty("reason").GetString()!);
+    }
+
+    /// <summary>The reviewed manifest names the imported css-flexbox tests: all of them are present and at least 95 % pass.</summary>
+    [Fact]
+    public void Flexbox_pass_rate()
+    {
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wpt", "css-flexbox.manifest.json")));
+        string[] included = [.. manifest.RootElement.GetProperty("included").EnumerateArray().Select(i => i.GetProperty("file").GetString()!)];
+        Assert.NotEmpty(included);
+        Assert.All(included, f => Assert.True(File.Exists(Path.Combine(Root, f)), f + " is in the manifest but was not imported"));
+        Assert.Empty(Directory.GetFiles(Root, "css-flexbox_*.html").Select(Path.GetFileName).Except(included));
+        Assert.All(KnownFailures().Keys, f => Assert.Contains(f, included));
+        double rate = 100.0 * (included.Length - KnownFailures().Count) / included.Length;
+        Console.WriteLine($"css-flexbox WPT check-layout tests: {included.Length - KnownFailures().Count} of {included.Length} pass ({rate:F1} %), {manifest.RootElement.GetProperty("excluded").GetArrayLength()} excluded");
+        Assert.True(rate >= 95.0, $"pass rate {rate:F1} % is below 95 %");
     }
 
     private static void Check(ElementGeometry g, Element e, List<string> failures, ref int assertions)

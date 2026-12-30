@@ -26,13 +26,34 @@ internal static class FlexIntrinsic
 
         if (!row)
         {
-            return (items.Select(i => i.Min + i.Margins).DefaultIfEmpty().Max(), items.Select(i => i.Max + i.Margins).DefaultIfEmpty().Max());
+            LayoutUnit largestMin = items.Select(i => i.Min + i.Margins).DefaultIfEmpty().Max();
+            return wrap && items.Count > 0 ? (largestMin, LayoutUnit.Max(largestMin, ColumnWrapWidth(box))) : (largestMin, items.Select(i => i.Max + i.Margins).DefaultIfEmpty().Max());
         }
 
         LayoutUnit gaps = gap * Math.Max(0, items.Count - 1);
         LayoutUnit max = Sum(items, c => c.RawMax, gaps);
         LayoutUnit min = wrap ? items.Select(i => i.Min + i.Margins).DefaultIfEmpty().Max() : Sum(items, c => c.RawMin, gaps);
         return (min, LayoutUnit.Max(min, max));
+    }
+
+    /// <summary>
+    /// A multi-line column container is as wide as its lines: Chromium lays the items out at their max-content widths
+    /// within the container's height (or max-height) and adds up the line widths and the gaps (see ADR-0033).
+    /// </summary>
+    private static LayoutUnit ColumnWrapWidth(LayoutBox box)
+    {
+        LayoutStyle s = box.Style;
+        BoxStrut padding = Sizing.Padding(box, null);
+        BoxStrut edges = s.Border + padding;
+        LayoutUnit? height = Sizing.BlockValue(box, s.Height, null, LayoutUnit.Zero, edges.Vertical);
+        if (height is { } h)
+        {
+            height = Sizing.ClampHeight(box, h, null, edges.Vertical, null);
+        }
+
+        var block = new BlockLayout([], box.Shaper);
+        var algorithm = new FlexAlgorithm(block, box, new ConstraintSpace(LayoutUnit.Zero, null), edges.Horizontal, padding, LayoutUnit.Zero, LayoutUnit.Zero, edges, height, columnWrapIntrinsic: true);
+        return algorithm.SumOfLineCrossSizes();
     }
 
     private static Contribution Column(LayoutBox child)

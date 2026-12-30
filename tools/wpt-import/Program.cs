@@ -3,8 +3,14 @@
 //
 //   dotnet run --project tools/wpt-import -- <wpt checkout> <commit> <output dir> <wpt dir>...
 //
-// Files are copied verbatim (a provenance comment is added). A file is skipped only for what it *uses*, never for its
-// result: every skip reason names a feature that block layout does not implement.
+// Files are copied verbatim with two mechanical changes: a provenance comment is added and local style sheets
+// (<link rel=stylesheet>, e.g. support/flexbox.css, /fonts/ahem.css) are inlined as <style> because the unit-test host
+// loads no files. A file is skipped only for what it *uses*, never for its result: every skip reason names a feature
+// that the layout engine does not implement.
+//
+// Options (before the directories): --json=<path> --suite=<wpt dir> write a reviewed manifest (included and excluded
+// tests with reasons) of the tests under that directory. Text is measured with the Ahem simulation of the test host
+// (tests/Kweb.Layout.Tests/AhemTextShaper.cs), so a test with text is imported only when it uses the Ahem font.
 using System.Text;
 using System.Text.RegularExpressions;
 using Kweb.Dom;
@@ -12,13 +18,18 @@ using Kweb.Layout;
 using Kweb.Syntax;
 using Kweb.Syntax.Html;
 
+string? jsonPath = args.FirstOrDefault(a => a.StartsWith("--json=", StringComparison.Ordinal))?[7..];
+string suite = args.FirstOrDefault(a => a.StartsWith("--suite=", StringComparison.Ordinal))?[8..] ?? string.Empty;
+args = [.. args.Where(a => !a.StartsWith("--", StringComparison.Ordinal))];
 if (args.Length < 4)
 {
-    Console.Error.WriteLine("usage: <wpt checkout> <commit> <output dir> <wpt dir>...");
+    Console.Error.WriteLine("usage: [--json=<manifest.json> --suite=<wpt dir>] <wpt checkout> <commit> <output dir> <wpt dir>...");
     return 2;
 }
 
 string root = args[0], commit = args[1], output = args[2];
+var included = new List<(string Path, string File)>();
+var excluded = new List<(string Path, string Reason)>();
 Directory.CreateDirectory(output);
 foreach (string old in Directory.GetFiles(output, "*.html"))
 {
@@ -38,10 +49,11 @@ foreach (string file in files)
     }
 
     string relative = Path.GetRelativePath(root, file).Replace('\\', '/');
-    if (Skip(html) is { } reason)
+    if (Skip(html, file, root, out html) is { } reason)
     {
         manifest.Append("skip ").Append(relative).Append(": ").Append(reason).Append('\n');
         reasons[reason] = reasons.GetValueOrDefault(reason) + 1;
+        excluded.Add((relative, reason));
         continue;
     }
 
@@ -50,10 +62,16 @@ foreach (string file in files)
     int firstLine = html.StartsWith("<!", StringComparison.Ordinal) ? html.IndexOf('>', StringComparison.Ordinal) + 1 : 0;
     File.WriteAllText(Path.Combine(output, name), firstLine > 0 ? html.Insert(firstLine, "\n" + header) : header + "\n" + html);
     manifest.Append("import ").Append(relative).Append('\n');
+    included.Add((relative, name));
     imported++;
 }
 
 File.WriteAllText(Path.Combine(output, "MANIFEST.txt"), manifest.ToString());
+if (jsonPath is not null)
+{
+    WriteJson(jsonPath, suite, commit, included, excluded);
+}
+
 Console.WriteLine($"imported {imported}");
 foreach ((string reason, int count) in reasons)
 {
@@ -62,8 +80,14 @@ foreach ((string reason, int count) in reasons)
 
 return 0;
 
-static string? Skip(string html)
+static string? Skip(string source, string file, string root, out string html)
 {
+    html = Inline(source, file, root, out string? missing);
+    if (missing is not null)
+    {
+        return "style sheet outside the suite: " + missing;
+    }
+
     if (!Regex.IsMatch(html, @"data-(expected|offset|total)-"))
     {
         return "no annotations";
@@ -74,9 +98,9 @@ static string? Skip(string html)
         return "replaced, form or table elements";
     }
 
-    if (Regex.IsMatch(html, @"writing-mode|@font-face|fonts/ahem|rel=[""']?stylesheet", RegexOptions.IgnoreCase))
+    if (Regex.IsMatch(html, @"writing-mode|@font-face\s*\{(?![^}]*Ahem)", RegexOptions.IgnoreCase))
     {
-        return "writing modes or external style sheets and fonts";
+        return "writing modes or web fonts other than Ahem";
     }
 
     if (Regex.IsMatch(html, @"flex-wrap\s*:\s*(wrap\s+balance|balance)|text-wrap\s*:\s*balance|\bbalance\b", RegexOptions.IgnoreCase))
@@ -94,7 +118,60 @@ static string? Skip(string html)
     }
 
     Document document = DomBuilder.FromSyntax(HtmlParser.Parse(SourceText.From(html)).Root).Document;
-    LayoutTree tree = new LayoutEngine().Layout(document, new Viewport(800, 600));
-    return tree.Diagnostics.IsEmpty ? null : "needs " + tree.Diagnostics.Order(StringComparer.Ordinal).First().Split(':')[0]
-        + (tree.Diagnostics.Any(d => d.StartsWith("unsupported", StringComparison.Ordinal)) ? " (flex, grid, table or positioning)" : string.Empty);
+    string[] diagnostics = [.. new LayoutEngine().Layout(document, new Viewport(800, 600)).Diagnostics];
+    if (diagnostics.Contains("inline-content-not-laid-out", StringComparer.Ordinal))
+    {
+        // Text: measured with the Ahem simulation of the test host, so the test must ask for Ahem.
+        if (!html.Contains("Ahem", StringComparison.Ordinal))
+        {
+            return "text in a font other than Ahem";
+        }
+
+        diagnostics = [.. new LayoutEngine(new LayoutOptions { TextShaper = new Kweb.Layout.Tests.AhemTextShaper() }).Layout(document, new Viewport(800, 600)).Diagnostics];
+    }
+
+    // Positioned boxes: only the static position and relative offsets of the block layout exist, the insets of positioned
+    // boxes are prompt 13. A test that positions a box and sets insets uses that feature and is excluded for it.
+    bool positioned = Regex.IsMatch(html, @"position\s*:\s*(relative|absolute|fixed|sticky)", RegexOptions.IgnoreCase);
+    if (positioned && Regex.IsMatch(html, @"(?<![\w-])(top|left|right|bottom|inset(-[a-z]+)*)\s*:\s*[^;}""'\s]", RegexOptions.IgnoreCase))
+    {
+        return "positioned box with insets (positioning is prompt 13)";
+    }
+
+    diagnostics = [.. diagnostics.Where(d => !d.StartsWith("unsupported-position", StringComparison.Ordinal))];
+    return diagnostics.Length == 0 ? null : "needs " + diagnostics.Order(StringComparer.Ordinal).First().Split(':')[0];
+}
+
+// Inlines local style sheets; "missing" names a style sheet that cannot be found below the checkout.
+static string Inline(string html, string file, string root, out string? missing)
+{
+    string? notFound = null;
+    string result = Regex.Replace(html, @"<link\b(?=[^>]*rel=[""']?stylesheet)[^>]*>", link =>
+    {
+        Match href = Regex.Match(link.Value, @"href=[""']?([^""' >]+)");
+        string target = href.Groups[1].Value;
+        string path = target.StartsWith('/', StringComparison.Ordinal) ? Path.Combine(root, target.TrimStart('/')) : Path.GetFullPath(Path.Combine(Path.GetDirectoryName(file)!, target));
+        if (!href.Success || !File.Exists(path))
+        {
+            notFound ??= target;
+            return link.Value;
+        }
+
+        return "<style>/* inlined " + target + " */\n" + File.ReadAllText(path).Replace("</style", "<\\/style", StringComparison.OrdinalIgnoreCase) + "</style>";
+    }, RegexOptions.IgnoreCase);
+    missing = notFound;
+    return result;
+}
+
+static void WriteJson(string path, string suite, string commit, List<(string Path, string File)> included, List<(string Path, string Reason)> excluded)
+{
+    static string Quote(string text) => System.Text.Json.JsonSerializer.Serialize(text);
+    string prefix = suite.TrimEnd('/') + "/";
+    var json = new StringBuilder("{\n");
+    json.Append("  \"suite\": ").Append(Quote(suite)).Append(",\n  \"commit\": ").Append(Quote(commit)).Append(",\n");
+    json.Append("  \"license\": \"BSD-3-Clause, (c) web-platform-tests contributors\",\n  \"importer\": \"tools/wpt-import (generated, do not edit by hand)\",\n");
+    json.Append("  \"note\": \"A test is excluded only for what it uses (text outside Ahem, writing modes, replaced/form/table elements, scripts, balance), never for its result. Local style sheets are inlined. Tests that fail are listed in css-flexbox.known-failures.json, never dropped. Excluded tests are still covered where possible by tests/conformance/cases/flex against Chromium.\",\n");
+    json.Append("  \"included\": [\n").Append(string.Join(",\n", included.Where(i => i.Path.StartsWith(prefix, StringComparison.Ordinal)).Select(i => $"    {{ \"path\": {Quote(i.Path)}, \"file\": {Quote(i.File)} }}"))).Append("\n  ],\n");
+    json.Append("  \"excluded\": [\n").Append(string.Join(",\n", excluded.Where(e => e.Path.StartsWith(prefix, StringComparison.Ordinal)).Select(e => $"    {{ \"path\": {Quote(e.Path)}, \"reason\": {Quote(e.Reason)} }}"))).Append("\n  ]\n}\n");
+    File.WriteAllText(path, json.ToString());
 }

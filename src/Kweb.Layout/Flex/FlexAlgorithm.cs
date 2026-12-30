@@ -29,9 +29,11 @@ internal sealed partial class FlexAlgorithm
     private readonly bool _crossFlipped;
     private readonly LayoutUnit _mainGap;
     private readonly LayoutUnit _crossGap;
+    private readonly bool _columnWrapIntrinsic;
 
-    public FlexAlgorithm(BlockLayout block, LayoutBox box, ConstraintSpace space, LayoutUnit width, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, BoxStrut edges, LayoutUnit? definiteHeight)
+    public FlexAlgorithm(BlockLayout block, LayoutBox box, ConstraintSpace space, LayoutUnit width, BoxStrut padding, LayoutUnit barWidth, LayoutUnit barHeight, BoxStrut edges, LayoutUnit? definiteHeight, bool columnWrapIntrinsic = false)
     {
+        _columnWrapIntrinsic = columnWrapIntrinsic;
         _block = block;
         _box = box;
         _space = space;
@@ -168,7 +170,20 @@ internal sealed partial class FlexAlgorithm
 
     // ---- 9.2 Line Length Determination ----------------------------------------------------------------------------
 
-    private FlexState Compute(List<Item> items, List<LayoutUnit>? struts)
+    /// <summary>
+    /// The max-content width of a multi-line column container, as Chromium computes it (FlexLayoutAlgorithm::
+    /// ComputeMinMaxSizeOfMultilineColumnContainer): lay the lines out with every item as wide as its max-content
+    /// contribution and add up the cross sizes of the lines and the gaps between them.
+    /// </summary>
+    public LayoutUnit SumOfLineCrossSizes()
+    {
+        List<Item> items = GenerateFlexItems(out _);
+        List<Line> lines = ResolveLinesAndCrossSizes(items, null, out _);
+        return lines.Aggregate(_crossGap * Math.Max(0, lines.Count - 1), (sum, line) => sum + line.CrossSize);
+    }
+
+    /// <summary>Steps 2 to 8 of section 9: flex base sizes, lines, flexible lengths and the cross size of each line.</summary>
+    private List<Line> ResolveLinesAndCrossSizes(List<Item> items, List<LayoutUnit>? struts, out LayoutUnit innerMain)
     {
         foreach (Item it in items)
         {
@@ -179,7 +194,7 @@ internal sealed partial class FlexAlgorithm
 
         LayoutUnit available = DetermineAvailableMainSpace();
         List<Line> lines = CollectFlexItemsIntoFlexLines(items, available);
-        LayoutUnit innerMain = DetermineMainSizeOfContainer(lines);
+        innerMain = DetermineMainSizeOfContainer(lines);
         foreach (Line line in lines)
         {
             ResolveFlexibleLengths(line, innerMain);
@@ -195,6 +210,12 @@ internal sealed partial class FlexAlgorithm
             CalculateCrossSizeOfEachFlexLine(lines[i], struts is not null && i < struts.Count ? struts[i] : LayoutUnit.Zero);
         }
 
+        return lines;
+    }
+
+    private FlexState Compute(List<Item> items, List<LayoutUnit>? struts)
+    {
+        List<Line> lines = ResolveLinesAndCrossSizes(items, struts, out LayoutUnit innerMain);
         LayoutUnit innerCross = DetermineCrossSizeOfContainer(lines);
         AlignLines(lines, innerCross);
         foreach (Line line in lines)
@@ -290,16 +311,27 @@ internal sealed partial class FlexAlgorithm
         it.Hypothetical = Clamp(it.FlexBase, it.MinMain, it.MaxMain);
     }
 
+    /// <summary>
+    /// The style of an item with its preferred aspect ratio resolved: the author's ratio applies to the box named by
+    /// <c>box-sizing</c>, the natural ratio of a replaced element to its content box (css-sizing-4 aspect-ratio).
+    /// </summary>
+    private static LayoutStyle? RatioStyle(Item it)
+    {
+        LayoutStyle s = it.Style;
+        bool natural = !(s.AspectRatio is > 0 && !(s.AspectRatioAuto && it.Box.NaturalSize?.Ratio is > 0));
+        double? ratio = natural ? it.Box.NaturalSize?.Ratio : s.AspectRatio;
+        return ratio is > 0 ? s with { AspectRatio = ratio, AspectRatioAuto = false, BorderBox = s.BorderBox && !natural } : null;
+    }
+
     private LayoutUnit ContentBasedSize(Item it)
     {
         LayoutStyle s = it.Style;
         if (_row)
         {
             // 9.2 3.B: a preferred aspect ratio and a definite cross size give the flex base size.
-            double? ratio = s.AspectRatio is > 0 && !(s.AspectRatioAuto && it.Box.NaturalSize?.Ratio is > 0) ? s.AspectRatio : it.Box.NaturalSize?.Ratio;
-            if (ratio is > 0 && s.Width.IsAuto && DefiniteCrossSizeOf(it) is { } cross)
+            if (RatioStyle(it) is { } ratioStyle && s.Width.IsAuto && DefiniteCrossSizeOf(it) is { } cross)
             {
-                return Sizing.WidthFromRatio(s with { AspectRatio = ratio, AspectRatioAuto = false, BorderBox = false }, cross, it.BorderPadding);
+                return Sizing.WidthFromRatio(ratioStyle, cross, it.BorderPadding);
             }
 
             if (it.Box.Kind == BoxKind.Replaced)
@@ -313,10 +345,9 @@ internal sealed partial class FlexAlgorithm
         if (it.Box.Kind == BoxKind.Replaced)
         {
             LayoutUnit width = ColumnItemWidth(it, _contentWidth);
-            double? ratio = s.AspectRatio is > 0 && !(s.AspectRatioAuto && it.Box.NaturalSize?.Ratio is > 0) ? s.AspectRatio : it.Box.NaturalSize?.Ratio;
-            if (s.Height.IsAuto && ratio is > 0)
+            if (s.Height.IsAuto && RatioStyle(it) is { } ratioStyle)
             {
-                return Sizing.HeightFromRatio(s with { AspectRatio = ratio, AspectRatioAuto = false, BorderBox = false }, width, it.BorderPadding);
+                return Sizing.HeightFromRatio(ratioStyle, width, it.BorderPadding);
             }
 
             return WithoutMainLimits(it, () => Sizing.Replaced(it.Box, ItemSpace(null, width), it.BorderPadding).Height);
@@ -369,7 +400,10 @@ internal sealed partial class FlexAlgorithm
         LayoutBox box = it.Box;
         LayoutStyle saved = box.Style;
         LayoutUnit width = ColumnItemWidth(it, _contentWidth);
-        box.Style = saved with { Height = CssSize.Auto, MinHeight = CssSize.Auto, MaxHeight = new CssSize(SizeKind.None) };
+        // A preferred aspect ratio gives the base size from the width; the automatic minimum height (content size) must not
+        // lift it (that minimum is applied by DetermineMinimumMainSize), so it is dropped here.
+        CssSize minHeight = saved.AspectRatio is > 0 && box.Kind != BoxKind.Replaced ? CssSize.Zero : CssSize.Auto;
+        box.Style = saved with { Height = CssSize.Auto, MinHeight = minHeight, MaxHeight = new CssSize(SizeKind.None) };
         try
         {
             LayoutUnit height = box.Kind == BoxKind.Replaced
@@ -387,6 +421,11 @@ internal sealed partial class FlexAlgorithm
     /// <summary>The border-box width of a column item: stretched to the available cross size, or shrink-to-fit.</summary>
     private LayoutUnit ColumnItemWidth(Item it, LayoutUnit availableCross)
     {
+        if (_columnWrapIntrinsic)
+        {
+            return IntrinsicCrossSize(it);
+        }
+
         bool stretch = it.Align == "stretch" && !it.AutoCrossStart && !it.AutoCrossEnd;
         LayoutUnit available = (availableCross - it.Margins.Horizontal).ClampNegativeToZero();
         if (it.Box.Kind == BoxKind.Replaced && !(stretch && it.Style.Width.IsAuto))
@@ -632,13 +671,18 @@ internal sealed partial class FlexAlgorithm
         }
         else
         {
-            it.HypotheticalCross = it.Box.Kind == BoxKind.Replaced
+            it.HypotheticalCross = _columnWrapIntrinsic ? IntrinsicCrossSize(it)
+                : it.Box.Kind == BoxKind.Replaced
                 ? Sizing.Replaced(it.Box, ItemSpace(null), it.BorderPadding).Width
                 : Sizing.Width(it.Box, ItemSpace(null), (_contentWidth - it.Margins.Horizontal).ClampNegativeToZero(), it.BorderPadding, stretch: false);
         }
 
         it.UsedCross = it.HypotheticalCross;
     }
+
+    /// <summary>While measuring a multi-line column container an item is as wide as its max-content contribution.</summary>
+    private static LayoutUnit IntrinsicCrossSize(Item it) =>
+        (Sizing.Contribution(it.Box).Max - it.Margins.Horizontal).ClampNegativeToZero();
 
     private LayoutResult LayoutItem(Item it, LayoutUnit borderWidth, LayoutUnit? forcedHeight) =>
         _block.Independent(it.Box, ItemSpace(forcedHeight, borderWidth), borderWidth);

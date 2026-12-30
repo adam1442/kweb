@@ -5,6 +5,9 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\..\tests\Kweb.Layout.Tests\AhemTextShaper.cs" Link="AhemTextShaper.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Kweb.Layout\Kweb.Layout.csproj" />
   </ItemGroup>
 </Project>

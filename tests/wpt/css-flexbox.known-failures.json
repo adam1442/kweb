@@ -1,0 +1,10 @@
+{
+  "suite": "css/css-flexbox",
+  "note": "Imported tests that fail in the unit-test host. A test listed here must fail (a test that starts to pass makes the unit test fail so the entry gets removed); the pass rate of the imported tests is printed by WptCheckLayoutTests.Flexbox_pass_rate and has to stay at or above 95 %.",
+  "failures": [
+    {
+      "file": "css-flexbox_intrinsic-size_col-wrap-baseline-001.html",
+      "reason": "align-items: baseline in the cross axis of a column container is not implemented (only the cross axis of row containers has baselines). The width of the multi-line column container (intrinsic size) is exact; the offsets of the baseline-aligned items are not. Which edge of the border box Chromium synthesises the baseline from is not verified, so it was not guessed (see docs/PROGRESS.md)."
+    }
+  ]
+}
