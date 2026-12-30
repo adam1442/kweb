@@ -225,6 +225,30 @@ case("aspect-ratio-column-min-height-zero", ["css:flex-basis#auto"], "", [], pro
      outer='<div id="c" style="display:flex;flex-direction:column;align-items:flex-start;width:100px;height:200px"><div style="width:10px;aspect-ratio:1/5;flex:0 0 auto;min-height:0;background:#64b5f6"><div style="height:300px"></div></div><div style="width:30px;height:20px;background:#81c784"></div></div>')
 
 
+# ---- baseline alignment in the cross (inline) axis of column containers: the baselines are synthesized from the border edges --
+COL_BASE = ["width:40px;height:30px;margin-left:30px", "width:90px;height:30px;margin-right:25px", "width:60px;height:30px;margin-left:10px;margin-right:10px"]
+for a, b in [("baseline", "baseline"), ("last baseline", "last-baseline")]:
+    n = a.replace(" ", "-")
+    case(f"baseline-column-margins-{n}", [f"css:align-items#{b}"], f"display:flex;flex-direction:column;width:300px;height:200px;align-items:{a}", COL_BASE)
+    case(f"baseline-column-wrap-reverse-{n}", [f"css:align-items#{b}", "css:flex-wrap#wrap-reverse"], f"display:flex;flex-flow:column wrap-reverse;width:300px;height:200px;align-items:{a}", COL_BASE)
+    case(f"baseline-column-rtl-{n}", [f"css:align-items#{b}"], f"display:flex;flex-direction:column;direction:rtl;width:300px;height:200px;align-items:{a}", COL_BASE)
+    case(f"baseline-column-wrap-intrinsic-{n}", [f"css:align-items#{b}"], f"display:flex;flex-flow:column wrap;width:max-content;height:100px;align-items:{a}",
+         ["width:10px;height:40px;margin-left:20px", "width:10px;height:40px;margin-right:20px", "width:25px;height:100px"])
+case("baseline-column-self", ["css:align-self#override"], "display:flex;flex-direction:column;width:300px;height:200px;align-items:flex-start",
+     ["width:40px;height:30px;margin-left:30px;align-self:baseline", "width:90px;height:30px;margin-right:25px;align-self:baseline", "width:60px;height:30px;margin-left:10px"])
+case("baseline-column-auto-margin", ["css:align-items#baseline"], "display:flex;flex-direction:column;width:300px;height:200px;align-items:baseline",
+     ["width:40px;height:30px;margin-left:30px", "width:90px;height:30px;margin-left:auto", "width:60px;height:30px;margin-right:20px"])
+
+
+# ---- percentages in column containers (margins and padding resolve against the width of the container as in block layout) ----
+case("percent-margin-column", ["css:flex-basis#auto"], "display:flex;flex-direction:column;width:400px;height:300px", ["width:60px;height:40px;margin:5% 10%", "height:40px;padding:2% 5%"])
+case("percent-margin-column-auto-height", ["css:flex-basis#auto"], "display:flex;flex-direction:column;width:400px", ["width:60px;height:40px;margin:5% 10%", "height:40px;padding:2% 5%"])
+case("percent-margin-column-wrap", ["css:flex-basis#auto"], "display:flex;flex-flow:column wrap;width:400px;height:100px", ["width:60px;height:40px;margin:2% 5%", "width:60px;height:40px;margin:2% 5%", "width:60px;height:40px;margin:2% 5%"])
+case("percent-margin-column-auto-margin", ["css:flex-basis#auto"], "display:flex;flex-direction:column;width:400px;height:300px", ["width:60px;height:40px;margin:3% auto", "width:60px;height:40px;margin-top:auto;margin-left:7%"])
+case("percent-min-max-column", ["css:flex-shrink#min-content-floor"], "display:flex;flex-direction:column;width:400px;height:300px", ["flex:1;min-height:50%", "flex:1;max-height:10%", "flex:1;min-width:50%;max-width:80%"])
+case("percent-min-max-row", ["css:flex-shrink#min-content-floor"], "display:flex;width:400px;height:300px", ["flex:1;min-width:50%", "flex:1;max-width:10%", "flex:1;min-height:50%;max-height:80%"])
+
+
 def render(c):
     probes = c["probes"]
     meta = {"id": "flex." + c["name"], "title": c["title"], "kind": "layout", "features": c["feats"] + (["html:div"] if False else []), "probes": probes,

@@ -107,6 +107,7 @@ None of these was run: no browser is available in the sandbox and there is no Ch
       margins must stay inside the item (the item is as tall as p plus both margins) in kweb and Chrome.
 - [ ] **Multi-line column container shrink-to-fit.** Open `float: left; display: flex; flex-flow: column wrap; height: 100px`
       with a few 40px-high items of different widths in kweb and Chrome: the container width must be the same.
-- [ ] **Column baseline alignment (not implemented).** `align-items: baseline` in `flex-direction: column` containers: verify in
-      Chrome which edge the items align at before the next session implements it (known failure `col-wrap-baseline-001`).
+- [ ] **Column baseline alignment.** `align-items: baseline` / `last baseline` in `flex-direction: column` containers with items of
+      different widths and side margins (see `tests/conformance/cases/flex/baseline-column-margins-*.case.html`): compare kweb and
+      Chrome (also with `direction: rtl` and `flex-wrap: wrap-reverse`); the border boxes must start (end) at the same x.
 

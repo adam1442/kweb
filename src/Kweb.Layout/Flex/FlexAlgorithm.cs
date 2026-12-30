@@ -687,9 +687,20 @@ internal sealed partial class FlexAlgorithm
     private LayoutResult LayoutItem(Item it, LayoutUnit borderWidth, LayoutUnit? forcedHeight) =>
         _block.Independent(it.Box, ItemSpace(forcedHeight, borderWidth), borderWidth);
 
-    /// <summary>The distance from the margin-box cross-start edge to the baseline; synthesized from the border box when the item has none.</summary>
-    private LayoutUnit BaselineFromCrossStart(Item it, bool last)
+    /// <summary>
+    /// The distance from the margin-box cross-start edge to the baseline. In a row container it is the item's own
+    /// baseline (synthesized from the border box when it has none). In a column container the cross axis is the inline
+    /// axis of the items, which has no baselines, so they are synthesized from the border edges of the box
+    /// (css-align-3 9.1: flex items synthesize from their border edges): first baseline = inline-start edge, last
+    /// baseline = inline-end edge. <c>wrap-reverse</c> makes the inline-start edge the cross-end one.
+    /// </summary>
+    private LayoutUnit BaselineFromCrossStart(Item it, bool last, LayoutUnit crossSize)
     {
+        if (!_row)
+        {
+            return it.CrossMarginStart + (last ^ _wrapReverse ? crossSize : LayoutUnit.Zero);
+        }
+
         Fragment f = it.Fragment!;
         LayoutUnit fromTop = (last ? f.LastBaseline ?? f.Baseline : f.Baseline) ?? f.Rect.Height;
         LayoutUnit fromMarginTop = it.Margins.Top + fromTop;
@@ -705,17 +716,17 @@ internal sealed partial class FlexAlgorithm
         foreach (Item it in line.Items)
         {
             LayoutUnit outer = it.HypotheticalCross + it.CrossMarginStart + it.CrossMarginEnd;
-            bool baselineAligned = _row && !it.AutoCrossStart && !it.AutoCrossEnd;
+            bool baselineAligned = !it.AutoCrossStart && !it.AutoCrossEnd;
             if (baselineAligned && it.Align == "baseline")
             {
-                LayoutUnit before = BaselineFromCrossStart(it, false);
+                LayoutUnit before = BaselineFromCrossStart(it, false, it.HypotheticalCross);
                 firstBefore = LayoutUnit.Max(firstBefore, before);
                 firstAfter = LayoutUnit.Max(firstAfter, outer - before);
                 anyFirst = true;
             }
             else if (baselineAligned && it.Align == "last-baseline")
             {
-                LayoutUnit before = BaselineFromCrossStart(it, true);
+                LayoutUnit before = BaselineFromCrossStart(it, true, it.HypotheticalCross);
                 lastBefore = LayoutUnit.Max(lastBefore, before);
                 lastAfter = LayoutUnit.Max(lastAfter, outer - before);
                 anyLast = true;
@@ -979,13 +990,13 @@ internal sealed partial class FlexAlgorithm
                     it.CrossMarginEnd = it.AutoCrossEnd ? share : it.CrossMarginEnd;
                 }
             }
-            else if (_row && it.Align == "baseline")
+            else if (it.Align == "baseline")
             {
-                offset = line.FirstBefore - BaselineFromCrossStart(it, false);
+                offset = line.FirstBefore - BaselineFromCrossStart(it, false, it.UsedCross);
             }
-            else if (_row && it.Align == "last-baseline")
+            else if (it.Align == "last-baseline")
             {
-                offset = line.CrossSize - line.LastAfter - BaselineFromCrossStart(it, true);
+                offset = line.CrossSize - line.LastAfter - BaselineFromCrossStart(it, true, it.UsedCross);
             }
             else
             {

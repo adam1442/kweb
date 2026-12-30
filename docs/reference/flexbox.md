@@ -13,7 +13,7 @@ those runs in the [support matrix](../support-matrix/matrix.md).
   (lengths, percentages, `content`, `min-content`, `max-content`, `fit-content`), the `flex` shorthand.
 - `gap`, `row-gap`, `column-gap` (lengths and percentages).
 - `justify-content` (`flex-start`, `flex-end`, `center`, `space-between|around|evenly`, `start`, `end`, `left`, `right`,
-  `stretch`/`normal`, `safe`, `unsafe`), `align-items`, `align-self`, `align-content`, `place-*`, baseline alignment
+  `stretch`/`normal`, `safe`, `unsafe`), `align-items`, `align-self`, `align-content`, `place-*`, baseline alignment (in column containers the baselines are synthesized from the border edges, ADR-0034)
   (first and last, row containers), auto margins in both axes.
 - Automatic minimum size (`min-width: auto`), aspect ratio of items, replaced items, scroll containers as items,
   `direction: rtl`, text and inline content in anonymous items, abspos children (static position of a sole flex item).
@@ -23,7 +23,6 @@ those runs in the [support matrix](../support-matrix/matrix.md).
 - `writing-mode` other than `horizontal-tb`, `flex-wrap: balance`, fragmentation (`break-*`).
 - Offsets (`top`, `left`, …) of positioned children: positioning is prompt 13; only the static position is computed.
 - `visibility: collapse` on items lays out like `visibility: hidden` (Chromium keeps the box; the specification removes it).
-- `align-items: baseline` / `last baseline` in the cross axis of a *column* container (known failure of the WPT test `intrinsic-size/col-wrap-baseline-001`).
 - Free space is rounded per item (`Math.Round` to 1/64); Blink distributes the remaining free space item by item. Differences are a few 1/64 px.
 
 ## Where things are
