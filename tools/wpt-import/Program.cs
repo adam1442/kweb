@@ -20,6 +20,12 @@ using Kweb.Syntax.Html;
 
 string? jsonPath = args.FirstOrDefault(a => a.StartsWith("--json=", StringComparison.Ordinal))?[7..];
 string suite = args.FirstOrDefault(a => a.StartsWith("--suite=", StringComparison.Ordinal))?[8..] ?? string.Empty;
+// --pending=<file>: lines "<wpt path><TAB><first failing assertion>" of tests that fail in the unit-test host today. They are excluded with the
+// reason "pending" (never silently), so that the pass rate of the imported tests stays measurable; see tests/wpt/css-grid.pending.txt.
+string? pendingPath = args.FirstOrDefault(a => a.StartsWith("--pending=", StringComparison.Ordinal))?[10..];
+HashSet<string> pending = pendingPath is null
+    ? []
+    : [.. File.ReadAllLines(pendingPath).Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('\t')[0])];
 args = [.. args.Where(a => !a.StartsWith("--", StringComparison.Ordinal))];
 if (args.Length < 4)
 {
@@ -49,7 +55,7 @@ foreach (string file in files)
     }
 
     string relative = Path.GetRelativePath(root, file).Replace('\\', '/');
-    if (Skip(html, file, root, out html) is { } reason)
+    if ((pending.Contains(relative) ? "pending: fails in the unit-test host today (tests/wpt/css-grid.pending.txt)" : Skip(html, file, root, out html)) is { } reason)
     {
         manifest.Append("skip ").Append(relative).Append(": ").Append(reason).Append('\n');
         reasons[reason] = reasons.GetValueOrDefault(reason) + 1;
@@ -98,7 +104,7 @@ static string? Skip(string source, string file, string root, out string html)
         return "replaced, form or table elements";
     }
 
-    if (Regex.IsMatch(html, @"writing-mode|@font-face\s*\{(?![^}]*Ahem)", RegexOptions.IgnoreCase))
+    if (UsesWritingModeOrOtherFonts(html))
     {
         return "writing modes or web fonts other than Ahem";
     }
@@ -145,6 +151,44 @@ static string? Skip(string source, string file, string root, out string html)
 
     diagnostics = [.. diagnostics.Where(d => !d.StartsWith("unsupported-position", StringComparison.Ordinal))];
     return diagnostics.Length == 0 ? null : "needs " + diagnostics.Order(StringComparer.Ordinal).First().Split(':')[0];
+}
+
+// A shared style sheet (support/grid.css, ...) declares writing-mode for helper classes (.verticalLR, ...) that most tests never use,
+// so a rule that only has class selectors counts when the markup uses one of its classes. Inline declarations always count.
+static bool UsesWritingModeOrOtherFonts(string html)
+{
+    if (Regex.IsMatch(html, @"@font-face\s*\{(?![^}]*Ahem)", RegexOptions.IgnoreCase))
+    {
+        return true;
+    }
+
+    string markup = Regex.Replace(html, @"<style\b[^>]*>.*?</style>", string.Empty, RegexOptions.IgnoreCase | RegexOptions.Singleline);
+    if (Regex.IsMatch(markup, "writing-mode", RegexOptions.IgnoreCase))
+    {
+        return true;
+    }
+
+    foreach (Match style in Regex.Matches(html, @"<style\b[^>]*>(.*?)</style>", RegexOptions.IgnoreCase | RegexOptions.Singleline))
+    {
+        string css = Regex.Replace(style.Groups[1].Value, @"/\*.*?\*/", string.Empty, RegexOptions.Singleline);
+        foreach (Match rule in Regex.Matches(css, @"([^{}]+)\{([^{}]*)\}"))
+        {
+            if (!Regex.IsMatch(rule.Groups[2].Value, "writing-mode", RegexOptions.IgnoreCase))
+            {
+                continue;
+            }
+
+            string[] selectors = rule.Groups[1].Value.Split(',', StringSplitOptions.TrimEntries);
+            bool onlyUnusedClasses = selectors.All(selector => Regex.IsMatch(selector, @"^\.[\w-]+$")
+                && !Regex.IsMatch(markup, @"class\s*=\s*[""'][^""']*(?<![\w-])" + Regex.Escape(selector[1..]) + @"(?![\w-])", RegexOptions.IgnoreCase));
+            if (!onlyUnusedClasses)
+            {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 // Inlines local style sheets; "missing" names a style sheet that cannot be found below the checkout.

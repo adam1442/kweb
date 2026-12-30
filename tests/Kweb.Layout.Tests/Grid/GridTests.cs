@@ -62,6 +62,19 @@ public sealed class GridTests
     }
 
     [Fact]
+    public void PositionedChildrenOfAPositionedGridContainerFillTheirGridArea()
+    {
+        // 9.2: the containing block is the grid area bounded by the named lines; an auto line is the padding edge, a line outside the
+        // implicit grid is treated as auto and creates no track. Padding box: 420 x 120 (content 400 x 100, padding 10).
+        const string fill = "position:absolute;width:100%;height:100%;";
+        var lay = new Lay(Page("display:grid;position:relative;width:400px;padding:10px;grid-template-columns:100px 100px;grid-template-rows:50px 50px",
+            Item("p", fill + "grid-column:2 / 3;grid-row:1 / 2") + Item("q", fill) + Item("r", fill + "grid-column:2 / 9;grid-row:2 / 3")));
+        Assert.Equal("110 10 100 50", lay.Box("p"));
+        Assert.Equal("0 0 420 120", lay.Box("q"));
+        Assert.Equal("110 60 310 50", lay.Box("r"));
+    }
+
+    [Fact]
     public void AutoFillKeepsEmptyTracks()
     {
         var lay = new Lay(Page("display:grid;width:400px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))", Item("a") + Item("b")));

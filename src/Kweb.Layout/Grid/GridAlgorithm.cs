@@ -371,14 +371,14 @@ internal sealed class GridAlgorithm
             children.Add(f);
         }
 
-        foreach (LayoutBox child in _grid.OutOfFlow)
-        {
-            children.Add(StaticPosition(child, contentLeft, contentTop, contentHeight));
-        }
-
         LayoutUnit auto = (s.SizeContainment ? LayoutUnit.Zero : contentHeight) + _edges.Vertical;
         LayoutUnit height = _definiteHeight ?? Sizing.ClampHeight(_box, auto, _space.ContainingHeight, _edges.Vertical, auto);
         var size = new LayoutSize(_width, height);
+        for (int i = 0; i < _grid.OutOfFlow.Count; i++)
+        {
+            children.Add(PositionedChild(_grid.OutOfFlow[i], _grid.PositionedLines[i], contentLeft, contentTop, contentHeight, (height - _edges.Vertical).ClampNegativeToZero()));
+        }
+
         // The grid areas are part of the scrollable overflow; positioned children only when the container is their containing block.
         LayoutUnit rowsEnd = _start[1].Length > 0 ? Round(_start[1][^1] + _size[1][^1]) : LayoutUnit.Zero;
         List<Fragment> overflowChildren = s.Position == "static" ? [.. placed.Select(p => p.Fragment)] : children;
@@ -508,16 +508,43 @@ internal sealed class GridAlgorithm
         return (ff.Rect.Y + (ff.Baseline ?? ff.Rect.Height), lf.Rect.Y + (lf.LastBaseline ?? lf.Baseline ?? lf.Rect.Height));
     }
 
-    /// <summary>css-grid-1 9.? the static position of a positioned child is that of a sole grid item filling the content box. Insets belong to prompt 13.</summary>
-    private Fragment StaticPosition(LayoutBox child, LayoutUnit contentLeft, LayoutUnit contentTop, LayoutUnit contentHeight)
+    /// <summary>
+    /// css-grid-1 9.2 and 9.3: the containing block of a positioned child is its grid area when the grid container is positioned (a
+    /// line that is auto or outside the implicit grid is the padding edge); otherwise the child is laid out as a sole item of the
+    /// content box. Insets belong to prompt 13: only the static position, aligned by the self-alignment properties, is computed.
+    /// </summary>
+    private Fragment PositionedChild(LayoutBox child, (int? Start, int? End)[] lines, LayoutUnit contentLeft, LayoutUnit contentTop, LayoutUnit contentHeight, LayoutUnit finalContentHeight)
     {
-        Fragment f = _block.OutOfFlow(child, new ConstraintSpace(_contentWidth, _definiteContentHeight), LayoutUnit.Zero, LayoutUnit.Zero);
+        if (_style.Position == "static")
+        {
+            return StaticPosition(child, contentLeft, contentTop, LayoutUnit.Zero, _contentWidth, LayoutUnit.Zero, contentHeight, _definiteContentHeight);
+        }
+
+        LayoutUnit paddingInlineStart = _rtl ? _padding.Right : _padding.Left, paddingInlineEnd = _rtl ? _padding.Left : _padding.Right;
+        (LayoutUnit inlineStart, LayoutUnit inlineEnd) = AreaEdges(0, lines[0], -paddingInlineStart, _contentWidth + paddingInlineEnd);
+        (LayoutUnit blockStart, LayoutUnit blockEnd) = AreaEdges(1, lines[1], -_padding.Top, finalContentHeight + _padding.Bottom);
+        LayoutUnit areaWidth = (inlineEnd - inlineStart).ClampNegativeToZero(), areaHeight = (blockEnd - blockStart).ClampNegativeToZero();
+        return StaticPosition(child, contentLeft, contentTop, inlineStart, areaWidth, blockStart, areaHeight, areaHeight);
+    }
+
+    private (LayoutUnit Start, LayoutUnit End) AreaEdges(int axis, (int? Start, int? End) lines, LayoutUnit paddingStart, LayoutUnit paddingEnd)
+    {
+        double[] starts = _start[axis], sizes = _size[axis];
+        LayoutUnit At(int line, bool endSide) => starts.Length == 0
+            ? LayoutUnit.Zero
+            : Round(endSide ? (line > 0 ? starts[line - 1] + sizes[line - 1] : starts[0]) : (line < starts.Length ? starts[line] : starts[^1] + sizes[^1]));
+        return (lines.Start is { } a ? At(a, false) : paddingStart, lines.End is { } b ? At(b, true) : paddingEnd);
+    }
+
+    private Fragment StaticPosition(LayoutBox child, LayoutUnit contentLeft, LayoutUnit contentTop, LayoutUnit areaX, LayoutUnit areaWidth, LayoutUnit areaY, LayoutUnit areaHeight, LayoutUnit? definiteHeight)
+    {
+        Fragment f = _block.OutOfFlow(child, new ConstraintSpace(areaWidth, definiteHeight), LayoutUnit.Zero, LayoutUnit.Zero);
         var item = new GridItem(child, 0);
         LayoutUnit outerWidth = f.Rect.Width + f.Margin.Horizontal, outerHeight = f.Rect.Height + f.Margin.Vertical;
         (string inlineKeyword, bool inlineSafe) = SelfAlignment(item, true);
         (string blockKeyword, bool blockSafe) = SelfAlignment(item, false);
-        LayoutUnit inlineOffset = AlignOffset(inlineKeyword == "stretch" ? "start" : inlineKeyword, inlineSafe, _contentWidth - outerWidth);
-        LayoutUnit blockOffset = AlignOffset(blockKeyword == "stretch" ? "start" : blockKeyword, blockSafe, contentHeight - outerHeight);
+        LayoutUnit inlineOffset = areaX + AlignOffset(inlineKeyword == "stretch" ? "start" : inlineKeyword, inlineSafe, areaWidth - outerWidth);
+        LayoutUnit blockOffset = areaY + AlignOffset(blockKeyword == "stretch" ? "start" : blockKeyword, blockSafe, areaHeight - outerHeight);
         LayoutUnit x = _rtl ? _contentWidth - inlineOffset - outerWidth : inlineOffset;
         return f.MoveTo(contentLeft + x + f.Margin.Left, contentTop + blockOffset + f.Margin.Top, f.Margin);
     }

@@ -214,6 +214,42 @@ internal sealed class GridPlacer(List<GridItem> items, int[] explicitCount, Dict
         item.Span[axis] = Math.Max(1, item.Span[axis]);
     }
 
+    /// <summary>
+    /// css-grid-1 9.2: the lines (0-based, counted from the first explicit line) that bound the containing block of an absolutely
+    /// positioned child. A null line is the padding edge: <c>auto</c>, and a named line that does not exist, which is treated as auto
+    /// instead of creating implicit lines.
+    /// </summary>
+    public (int? Start, int? End) ResolvePositioned(GridLine start, GridLine end, int axis)
+    {
+        int? startLine = Known(start, axis, true), endLine = Known(end, axis, false);
+        if (startLine is null && endLine is { } e && start.IsSpan && start.Name is null)
+        {
+            startLine = LineBefore(axis, e, start.Number > 0 ? start.Number : 1, null);
+        }
+        else if (endLine is null && startLine is { } s && end.IsSpan && end.Name is null)
+        {
+            endLine = LineAfter(axis, s, end.Number > 0 ? end.Number : 1, null);
+        }
+
+        if (startLine is { } a && endLine is { } b && a > b)
+        {
+            (startLine, endLine) = (b, a);
+        }
+
+        return (startLine, endLine);
+    }
+
+    private int? Known(GridLine line, int axis, bool isStart)
+    {
+        if (line.Name is not null && !line.IsSpan
+            && !names[axis].ContainsKey(line.Name) && !(line.Number == 0 && names[axis].ContainsKey(line.Name + (isStart ? "-start" : "-end"))))
+        {
+            return null;
+        }
+
+        return Definite(line, axis, isStart);
+    }
+
     /// <summary>The 0-based line a non-span, non-auto value names; null for auto and spans.</summary>
     private int? Definite(GridLine line, int axis, bool isStart)
     {

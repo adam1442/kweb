@@ -42,7 +42,7 @@ public sealed partial class WptCheckLayoutTests
             return;
         }
 
-        Assert.True(failures.Count == 0, string.Join('\n', failures));
+        Assert.True(failures.Count == 0, file + "\n" + string.Join('\n', failures));
     }
 
     private static Dictionary<string, string> KnownFailures(string suite)

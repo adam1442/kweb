@@ -26,6 +26,9 @@ internal sealed class GridSetup
 
     public List<LayoutBox> OutOfFlow { get; } = [];
 
+    /// <summary>Per positioned child (same order as <see cref="OutOfFlow"/>) and axis: the lines of the implicit grid that bound its grid area, null for the padding edge (9.2).</summary>
+    public List<(int? Start, int? End)[]> PositionedLines { get; } = [];
+
     public ExpandedTemplate[] Templates { get; } = new ExpandedTemplate[2];
 
     /// <summary>Index of the first explicit track in the implicit grid, per axis.</summary>
@@ -87,7 +90,8 @@ internal sealed class GridSetup
             lines.Sort();
         }
 
-        (int First, int Last)[] extent = new GridPlacer(setup.Items, explicitCount, names, setup.Style.ColumnFlow, setup.Style.Dense).Place();
+        var placer = new GridPlacer(setup.Items, explicitCount, names, setup.Style.ColumnFlow, setup.Style.Dense);
+        (int First, int Last)[] extent = placer.Place();
         for (int axis = 0; axis < 2; axis++)
         {
             setup.Offset[axis] = -extent[axis].First;
@@ -110,8 +114,25 @@ internal sealed class GridSetup
             }
         }
 
+        foreach (LayoutBox child in setup.OutOfFlow)
+        {
+            GridItemStyle placement = GridItemStyle.From(child);
+            var lines = new (int? Start, int? End)[2];
+            for (int axis = 0; axis < 2; axis++)
+            {
+                (int? start, int? end) = placer.ResolvePositioned(axis == 0 ? placement.ColumnStart : placement.RowStart, axis == 0 ? placement.ColumnEnd : placement.RowEnd, axis);
+                lines[axis] = (Shift(start, setup, axis), Shift(end, setup, axis));
+            }
+
+            setup.PositionedLines.Add(lines);
+        }
+
         return setup;
     }
+
+    /// <summary>A line that lies outside the implicit grid does not create tracks: it is treated as auto (9.2).</summary>
+    private static int? Shift(int? line, GridSetup setup, int axis) =>
+        line is { } l && l + setup.Offset[axis] is var shifted && shifted >= 0 && shifted <= setup.TrackCount[axis] ? shifted : null;
 
     /// <summary>The tracks of an axis with their sizing functions resolved against <paramref name="basis"/>, and the gaps between them.</summary>
     public (List<Track> Tracks, double[] Gaps) BuildTracks(int axis, double? basis, double gap)
