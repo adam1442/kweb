@@ -372,7 +372,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
             s.Border.Top,
             (size.Width - s.Border.Horizontal - barWidth).ClampNegativeToZero(),
             (size.Height - s.Border.Vertical - barHeight).ClampNegativeToZero());
-        LayoutUnit right = paddingBox.Right, bottom = paddingBox.Bottom;
+        LayoutUnit left = paddingBox.X, right = paddingBox.Right, bottom = paddingBox.Bottom;
         foreach (Fragment child in children.SelectMany(Scrollable))
         {
             LayoutRect r = child.IsScrollContainer || child.ContainsPaint
@@ -387,6 +387,12 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
                 right = LayoutUnit.Max(right, child.Rect.Right + child.Margin.Right + padding.Right);
             }
 
+            if (s.Rtl)
+            {
+                // css-overflow-3: the inline-start side of a right-to-left box is the left one, so overflow there is scrollable (to the negative scroll range).
+                left = LayoutUnit.Min(left, r.X);
+            }
+
             bottom = LayoutUnit.Max(bottom, r.Bottom);
         }
 
@@ -396,7 +402,7 @@ internal sealed partial class BlockLayout(List<string> diagnostics, Text.ITextSh
             bottom = LayoutUnit.Max(bottom, endContent + padding.Bottom);
         }
 
-        return new LayoutRect(paddingBox.X, paddingBox.Y, right - paddingBox.X, bottom - paddingBox.Y);
+        return new LayoutRect(left, paddingBox.Y, right - left, bottom - paddingBox.Y);
     }
 
     // Culled inline boxes contribute their content; hanging spaces contribute nothing.

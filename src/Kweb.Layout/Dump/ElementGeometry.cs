@@ -245,7 +245,7 @@ public sealed class ElementGeometry
         LayoutUnit width = (f.Rect.Width - f.Border.Horizontal - f.VerticalScrollbarWidth).ClampNegativeToZero();
         LayoutUnit height = (f.Rect.Height - f.Border.Vertical - f.HorizontalScrollbarHeight).ClampNegativeToZero();
         return new LayoutSize(
-            LayoutUnit.Max(width, f.ScrollableOverflow.Right - f.Border.Left),
+            LayoutUnit.Max(width, f.ScrollableOverflow.Right - LayoutUnit.Min(f.Border.Left, f.ScrollableOverflow.X)),
             LayoutUnit.Max(height, f.ScrollableOverflow.Bottom - f.Border.Top));
     }
 

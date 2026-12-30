@@ -307,7 +307,15 @@ internal sealed class GridAlgorithm
                 return (LayoutUnit.Max(Sizing.ToBorderBox(s, fixedMinimum, sides), sides) + margins).ToDouble() + it.ShimStart + it.ShimEnd;
             }
 
-            return autoMinimum ? Content() : (sides + margins).ToDouble() + it.ShimStart + it.ShimEnd;
+            if (!autoMinimum)
+            {
+                return (sides + margins).ToDouble() + it.ShimStart + it.ShimEnd;
+            }
+
+            // 6.6: with only fixed maximums in the span, the automatic minimum is clamped to what fits the span (never below the box's own sides).
+            return GridIntrinsic.FixedSpanLimit(spanned) is { } cap
+                ? Math.Max((sides + margins).ToDouble() + it.ShimStart + it.ShimEnd, Math.Min(Content(), cap + (sides + margins).ToDouble() + it.ShimStart + it.ShimEnd))
+                : Content();
         }
 
         return new SizingItem(it.Start[1], it.End(1), Minimum, Content, Content);

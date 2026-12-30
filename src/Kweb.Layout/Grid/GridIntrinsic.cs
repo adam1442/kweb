@@ -46,13 +46,13 @@ internal static class GridIntrinsic
         return new SizingItem(
             item.Start[0],
             item.End(0),
-            () => InlineMinimum(item, autoMinimum, Get()).ToDouble(),
+            () => InlineMinimum(item, autoMinimum, Get(), FixedSpanLimit(spanned)).ToDouble(),
             () => Get().Min.ToDouble(),
             () => Get().Max.ToDouble());
     }
 
     /// <summary>The minimum contribution (11.5): the used minimum size as the preferred size when that is automatic, else the min-content contribution.</summary>
-    private static LayoutUnit InlineMinimum(GridItem item, bool autoMinimum, (LayoutUnit Min, LayoutUnit Max) contribution)
+    private static LayoutUnit InlineMinimum(GridItem item, bool autoMinimum, (LayoutUnit Min, LayoutUnit Max) contribution, double? limit)
     {
         LayoutStyle s = item.Style;
         LayoutUnit sides = (s.Border + Sizing.Padding(item.Box, null)).Horizontal;
@@ -68,6 +68,15 @@ internal static class GridIntrinsic
             return LayoutUnit.Max(Sizing.ToBorderBox(s, fixedMinimum, sides), sides) + margins;
         }
 
-        return autoMinimum ? contribution.Min : sides + margins;
+        if (!autoMinimum)
+        {
+            return sides + margins;
+        }
+
+        // 6.6: with only fixed maximums in the span, the automatic minimum is clamped to what fits the span (never below the box's own sides).
+        return limit is { } cap ? LayoutUnit.Max(sides + margins, LayoutUnit.Min(contribution.Min, LayoutUnit.FromDouble(cap) + margins + sides)) : contribution.Min;
     }
+
+    /// <summary>6.6: the size necessary to fit the span of an item whose spanned tracks all have a fixed maximum (null otherwise).</summary>
+    public static double? FixedSpanLimit(List<Track> spanned) => spanned.All(t => t.MaxKind == BreadthKind.Fixed) ? spanned.Sum(t => t.MaxPx) : null;
 }

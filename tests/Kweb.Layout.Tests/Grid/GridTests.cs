@@ -220,4 +220,27 @@ public sealed class GridTests
         Assert.Equal("0 70 150 70", lay.Box("d"));
         Assert.Equal("150 70 210 70", lay.Box("e"));
     }
+
+    [Fact]
+    public void RightToLeftOverflowTowardsTheInlineStartSideIsScrollable()
+    {
+        // 150px wide rtl container, tracks of 100px: the second column sits at x = -50, so scrollWidth is 200 (Chromium: grid.rtl-overflow).
+        var lay = new Lay(Page("display:grid;direction:rtl;width:150px;grid-template-columns:100px 100px", Item("a") + Item("b")));
+        Assert.Equal("50 0 100 10", lay.Box("a"));
+        Assert.Equal("-50 0 100 10", lay.Box("b"));
+        Assert.Equal(200, lay.Geometry.ScrollSizeRaw(lay.Element("c")).Width.ToDouble());
+    }
+
+    [Fact]
+    public void AutomaticMinimumIsClampedByAFixedMaximumTrack()
+    {
+        // 6.6: the item spans only a track with a fixed maximum (0px), so its automatic minimum (100px of content) is clamped to what fits the span;
+        // the box's own padding (2 * 5px) is the floor. WPT grid-item-min-width-margin-box-001, grid-item-min-height-border-box-001.
+        string content = "<div style=\"width:100px;height:10px\"></div>";
+        const string Grid = "display:grid;width:300px;grid-template-columns:minmax(auto,0px)";
+        var plain = new Lay(Page(Grid, "<div class=i id=a>" + content + "</div>"));
+        Assert.Equal("0 0 0 10", plain.Box("a"));
+        var padded = new Lay(Page(Grid, "<div class=i id=b style=\"padding:5px\">" + content + "</div>"));
+        Assert.Equal("0 0 10 20", padded.Box("b"));
+    }
 }
