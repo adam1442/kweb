@@ -37,7 +37,8 @@ Inline formatting contexts are described in [inline layout and text](text.md).
 ## Tests
 
 - `tests/Kweb.Layout.Tests`: unit tests, the `layout-block` conformance cases against checked-in Chromium geometry, and imported WPT check-layout tests.
-- Update the WPT copies: `dotnet run --project tools/wpt-import -- <wpt checkout> <commit> tests/Kweb.Layout.Tests/Wpt css/CSS2/normal-flow css/CSS2/margin-padding-clear css/CSS2/floats css/CSS2/floats-clear css/css-sizing`
+- Update the WPT copies: `dotnet run --project tools/wpt-import -- <wpt checkout> <commit> tests/Kweb.Layout.Tests/Wpt css/CSS2/normal-flow css/CSS2/margin-padding-clear css/CSS2/floats css/CSS2/floats-clear css/css-sizing css/css-flexbox`
+  Add `--json=tests/wpt/css-flexbox.manifest.json --suite=css/css-flexbox` (before the checkout path) to regenerate the reviewed flexbox manifest. Text is measured with `AhemTextShaper` (a test-host simulation of the Ahem font), local style sheets are inlined; the pinned commit is in `tests/Kweb.Layout.Tests/Wpt/MANIFEST.txt`.
 - Regenerate cases: `python3 tools/gen-layout-cases/generate.py`; refresh expectations from the `chromium-captures` artifact with `python3 tools/extract-chromium-layout.py <artifact>/run-a/chromium`.
 
 Flex containers: see [flexbox](flexbox.md).

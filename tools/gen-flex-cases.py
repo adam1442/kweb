@@ -206,6 +206,25 @@ case("inline-block-item-blockified", ["css:flex-direction#row"], "display:flex;w
 case("flex-item-margins-border", ["css:flex-grow#distribute"], "display:flex;width:400px;height:100px", ["flex:1;margin:10px 5px;border:3px solid #333", "flex:2;margin-left:20px;padding:6px"])
 
 
+# ---- prompt 11, second session: items are formatting contexts, column-wrap intrinsic width, border-box ratios -----------------
+case("item-contains-child-margins", ["css:flex-basis#auto"], "", [], probes=["#c", "#c > *", "#c p"],
+     outer='<div id="c" style="display:flex;width:300px"><div style="width:100px;background:#64b5f6"><p style="margin:10px 0;height:20px;background:#ffd54f"></p></div><div style="width:80px;background:#81c784"><p style="margin:5px;height:10px;background:#ffd54f"></p><p style="margin:15px 0 0;height:10px;background:#ffd54f"></p></div></div>')
+case("column-wrap-float-intrinsic", ["css:flex-wrap#wrap"], "float:left;display:flex;flex-flow:column wrap;height:100px",
+     ["width:40px;height:60px", "width:70px;height:60px", "width:30px;height:30px"])
+case("column-wrap-inline-flex-gap", ["css:flex-wrap#wrap"], "display:inline-flex;flex-flow:column wrap;height:100px;column-gap:10px;row-gap:5px",
+     ["width:40px;height:45px", "width:70px;height:45px", "width:30px;height:45px", "width:50px;height:45px"])
+case("column-wrap-max-height", ["css:flex-wrap#wrap"], "float:left;display:flex;flex-flow:column wrap;max-height:100px",
+     ["width:35px;height:40px", "width:25px;height:40px", "width:45px;height:40px", "width:20px;height:40px", "width:60px;height:40px"])
+case("column-wrap-margins-min-content", ["css:flex-wrap#wrap"], "float:left;display:flex;flex-flow:column wrap;height:120px",
+     ["width:50px;height:70px;margin:0 10px", "width:30px;height:70px;margin-left:5px", "width:20px;height:20px"])
+case("aspect-ratio-border-box-row", ["css:flex-basis#auto"], "display:flex;align-items:flex-start;width:200px",
+     ["box-sizing:border-box;border-left:50px solid #64b5f6;border-right:50px solid #64b5f6;height:40px;aspect-ratio:1/1;flex:1 0 auto", "flex:1 0 0px;height:20px"])
+case("aspect-ratio-border-box-column", ["css:flex-basis#auto"], "display:flex;flex-direction:column;align-items:flex-start;width:100px;height:200px",
+     ["box-sizing:border-box;border-top:50px solid #64b5f6;border-bottom:50px solid #64b5f6;width:40px;aspect-ratio:1/1;flex:1 0 auto", "flex:1 0 0px;width:20px"])
+case("aspect-ratio-column-min-height-zero", ["css:flex-basis#auto"], "", [], probes=["#c", "#c > *"],
+     outer='<div id="c" style="display:flex;flex-direction:column;align-items:flex-start;width:100px;height:200px"><div style="width:10px;aspect-ratio:1/5;flex:0 0 auto;min-height:0;background:#64b5f6"><div style="height:300px"></div></div><div style="width:30px;height:20px;background:#81c784"></div></div>')
+
+
 def render(c):
     probes = c["probes"]
     meta = {"id": "flex." + c["name"], "title": c["title"], "kind": "layout", "features": c["feats"] + (["html:div"] if False else []), "probes": probes,

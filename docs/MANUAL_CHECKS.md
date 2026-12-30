@@ -103,3 +103,10 @@ None of these was run: no browser is available in the sandbox and there is no Ch
       the window: lines must re-wrap without flicker or stale geometry.
 - [ ] **Scrolling items.** In a flex row with `overflow: auto` items, scroll with wheel and touch: the items must scroll, not
       the container.
+- [ ] **Flex items as formatting contexts.** Open a page with a flex row whose items contain `<p style="margin:1em">`: the
+      margins must stay inside the item (the item is as tall as p plus both margins) in kweb and Chrome.
+- [ ] **Multi-line column container shrink-to-fit.** Open `float: left; display: flex; flex-flow: column wrap; height: 100px`
+      with a few 40px-high items of different widths in kweb and Chrome: the container width must be the same.
+- [ ] **Column baseline alignment (not implemented).** `align-items: baseline` in `flex-direction: column` containers: verify in
+      Chrome which edge the items align at before the next session implements it (known failure `col-wrap-baseline-001`).
+

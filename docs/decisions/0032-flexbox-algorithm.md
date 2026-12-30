@@ -25,7 +25,7 @@ Prompt 11 adds `display: flex | inline-flex` to the own layout engine (ADR-0004)
 - Intrinsic sizes (`FlexIntrinsic`) follow 9.9.1: desired flex fractions per item, the chosen fraction of the line, items
   that can shrink and meet a non-positive chosen fraction contribute their own contribution. This is the behaviour the
   WPT tests `intrinsic-size/row-005.html` and `row-wrap-001.html` (which Chromium passes) describe in their comments.
-- Remaining free space is rounded per item with `Math.Round(x * 64)` (round half away from zero) to the 1/64 px grid.
+- (Checked in ADR-0033: Blink rounds with `FromDoubleRound`, but distributes the shares of the remaining free space item by item.) Remaining free space is rounded per item with `Math.Round(x * 64)` (round half away from zero) to the 1/64 px grid.
   This is the rounding Blink uses (`LayoutUnit::FromFloatRound`); it was **not** re-read in the Blink sources in this
   session (the sources could not be fetched), the CI comparison with Chromium is the evidence.
 - Chromium serialises the computed values `flex-start` / `flex-end` of `align-content`, `align-items`, `align-self`,
@@ -52,7 +52,7 @@ check-layout tests. The spec was not re-fetched in this session, so any rule not
 
 - Percentages of an indefinite container height behave as `auto`, as in the specification; Chromium may differ in rare cases
   (not observed in the 184 cases).
-- Not implemented: `writing-mode` other than horizontal-tb, fragmentation, `flex-wrap: balance`, insets of positioned
+- (ADR-0033 replaced the column-wrap intrinsic width by Chromium's algorithm.) Not implemented: `writing-mode` other than horizontal-tb, fragmentation, `flex-wrap: balance`, insets of positioned
   boxes (positioning is prompt 13), `contain: size` beyond sizing the container to zero.
 
 ## Sources
