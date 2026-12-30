@@ -17,7 +17,7 @@ CASES = []
 
 
 def case(name, feats, container, items, css="", probes=None, styles=(), text=False, outer="", viewport=(600, 400)):
-    CASES.append(dict(name=name, feats=feats, container=container, items=items, css=css, probes=probes or ["#c", "#c > *"],
+    CASES.append(dict(name=name, feats=feats, container=container, items=items, css=css, probes=probes or (["#c", "#c > *"] if items or outer else ["#c"]),
                       styles=list(styles), text=text, outer=outer, viewport=viewport))
 
 
