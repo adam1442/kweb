@@ -38,3 +38,4 @@ ua.tr table layout is not implemented
 ua.track element box generation or rendering differs: background-color: reference , candidate rgba(0, 0, 0, 0)
 ua.video video controls/poster painting is not implemented
 grid.subgrid-columns subgrid is not supported: grid-template-columns: subgrid reports KWEB2310 and behaves as none, so the nested items do not share the parent tracks (out of scope for prompt 12, see docs/reference/grid.md)
+grid.rtl-overflow scrollable overflow towards the inline-start side of a right-to-left container is not computed: the engine extends scrollable overflow only to the right and bottom (a layout-wide limitation, not grid specific)

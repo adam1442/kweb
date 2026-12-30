@@ -10,7 +10,8 @@ internal static class GridIntrinsic
     public static (LayoutUnit Min, LayoutUnit Max) Of(LayoutBox box)
     {
         double gap = box.Style.ColumnGap.Resolve(null)?.ToDouble() ?? 0;
-        GridSetup grid = GridSetup.Create(box, [new AxisInput(null, null, null, gap), new AxisInput(null, null, null, 0)]);
+        double? minimum = ContentLimit(box, box.Style.MinWidth), maximum = ContentLimit(box, box.Style.MaxWidth);
+        GridSetup grid = GridSetup.Create(box, [new AxisInput(null, minimum is > 0 ? minimum : null, maximum, gap), new AxisInput(null, null, null, 0)]);
         LayoutUnit Measure(SizingMode mode)
         {
             (List<Track> tracks, double[] gaps) = grid.BuildTracks(0, null, gap);
@@ -21,6 +22,17 @@ internal static class GridIntrinsic
 
         LayoutUnit min = Measure(SizingMode.MinContent);
         return (min, LayoutUnit.Max(min, Measure(SizingMode.MaxContent)));
+    }
+
+    private static double? ContentLimit(LayoutBox box, CssSize size)
+    {
+        if (size.Kind != SizeKind.Length || size.Resolve(null) is not { } value)
+        {
+            return null;
+        }
+
+        LayoutUnit sides = (box.Style.Border + Sizing.Padding(box, null)).Horizontal;
+        return box.Style.BorderBox ? Math.Max(0, (value - sides).ToDouble()) : value.ToDouble();
     }
 
     /// <summary>6.6 and 11.5: the contributions of an item to the column tracks it spans.</summary>

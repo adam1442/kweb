@@ -4013,7 +4013,7 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 130 (align-content)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.align-content-between-overflow",
         "flex.align-content-center",
@@ -4028,9 +4028,21 @@
         "flex.align-content-space-evenly",
         "flex.align-content-stretch",
         "flex.align-content-wrap-reverse",
+        "grid.align-content-center",
+        "grid.align-content-end",
+        "grid.align-content-flex-end",
+        "grid.align-content-normal",
+        "grid.align-content-safe-center",
+        "grid.align-content-space-around",
+        "grid.align-content-space-between",
+        "grid.align-content-space-evenly",
+        "grid.align-content-start",
+        "grid.align-content-start-no-stretch",
+        "grid.align-content-stretch",
+        "grid.align-content-stretch-multiple-auto",
         "style.initial-values"
       ],
-      "notes": "all 14 linked case(s) pass; all 7 documented behaviour(s) covered",
+      "notes": "26 linked case(s), 14 passing in kweb runs; not run: grid.align-content-center, grid.align-content-end, grid.align-content-flex-end, grid.align-content-normal, grid.align-content-safe-center, grid.align-content-space-around, grid.align-content-space-between, grid.align-content-space-evenly, grid.align-content-start, grid.align-content-start-no-stretch, grid.align-content-stretch, grid.align-content-stretch-multiple-auto; behaviours without a passing case: center-grid, end-grid, flex-end-grid, normal-grid, space-around-grid, space-between-grid, space-evenly-grid, start-grid, stretch-grid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -4041,7 +4053,7 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 30 (align-items)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.align-items-center-column",
         "flex.align-items-center-row",
@@ -4083,9 +4095,22 @@
         "flex.replaced-canvas-column",
         "flex.replaced-canvas-stretch",
         "flex.stretch-child-percent",
+        "grid.align-items-center",
+        "grid.align-items-end",
+        "grid.align-items-flex-end",
+        "grid.align-items-flex-start",
+        "grid.align-items-normal",
+        "grid.align-items-safe-end",
+        "grid.align-items-self-end",
+        "grid.align-items-start",
+        "grid.align-items-stretch",
+        "grid.baseline-first",
+        "grid.baseline-last",
+        "grid.baseline-no-text",
+        "grid.baseline-padding",
         "style.initial-values"
       ],
-      "notes": "all 41 linked case(s) pass; all 6 documented behaviour(s) covered",
+      "notes": "54 linked case(s), 41 passing in kweb runs; not run: grid.align-items-center, grid.align-items-end, grid.align-items-flex-end, grid.align-items-flex-start, grid.align-items-normal, grid.align-items-safe-end, grid.align-items-self-end, grid.align-items-start, grid.align-items-stretch, grid.baseline-first, grid.baseline-last, grid.baseline-no-text, grid.baseline-padding; behaviours without a passing case: baseline-grid, end, last-baseline-grid, normal, self-end, start",
       "lastVerified": "2026-12-30"
     },
     {
@@ -4096,15 +4121,20 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 93 (align-self)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.align-self-override",
         "flex.align-self-wrap-reverse",
         "flex.baseline-column-self",
         "flex.baseline-self",
+        "grid.abspos-static-align",
+        "grid.align-self-override",
+        "grid.auto-margins-block",
+        "grid.baseline-self",
+        "grid.stretch-max-size",
         "style.initial-values"
       ],
-      "notes": "all 5 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "10 linked case(s), 5 passing in kweb runs; not run: grid.abspos-static-align, grid.align-self-override, grid.auto-margins-block, grid.baseline-self, grid.stretch-max-size; behaviours without a passing case: auto-margins, baseline-grid, stretch",
       "lastVerified": "2026-12-30"
     },
     {
@@ -4438,12 +4468,15 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.aspect-ratio-container",
+        "grid.aspect-ratio-item-auto-row",
+        "grid.normal-replaced-like-start",
         "layout-block.aspect-ratio",
         "layout-block.aspect-ratio-content",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "7 linked case(s), 4 passing in kweb runs; not run: grid.aspect-ratio-container, grid.aspect-ratio-item-auto-row, grid.normal-replaced-like-start; behaviours without a passing case: grid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -6206,11 +6239,12 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.box-sizing-items",
         "layout-block.box-sizing",
         "layout.box-sizing.content-vs-border",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 3 passing in kweb runs; not run: grid.box-sizing-items; behaviours without a passing case: grid-item",
       "lastVerified": "2026-12-30"
     },
     {
@@ -6502,16 +6536,17 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 131 (column-gap)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.gap-percent",
         "flex.gap-row-main",
         "flex.gap-space-around",
         "flex.gap-with-grow",
         "flex.gap-with-justify-between",
+        "grid.gap-both",
         "style.initial-values"
       ],
-      "notes": "all 6 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "7 linked case(s), 6 passing in kweb runs; not run: grid.gap-both; behaviours without a passing case: length",
       "lastVerified": "2026-12-30"
     },
     {
@@ -7561,10 +7596,17 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.abspos-rtl",
+        "grid.rtl-auto-margins",
+        "grid.rtl-columns",
+        "grid.rtl-item-own-direction",
+        "grid.rtl-justify",
+        "grid.rtl-justify-content",
+        "grid.rtl-overflow",
         "layout-block.direction-rtl",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "9 linked case(s), 2 passing in kweb runs; not run: grid.abspos-rtl, grid.rtl-auto-margins, grid.rtl-columns, grid.rtl-item-own-direction, grid.rtl-justify, grid.rtl-justify-content, grid.rtl-overflow; behaviours without a passing case: grid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -7577,6 +7619,21 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.anonymous-text-item",
+        "grid.display-none-and-contents",
+        "grid.grid-size-containment",
+        "grid.inline-children-blockified",
+        "grid.intrinsic-fit-content-width",
+        "grid.intrinsic-flex-item",
+        "grid.intrinsic-float",
+        "grid.intrinsic-inline-grid",
+        "grid.intrinsic-max-content-width",
+        "grid.intrinsic-min-content-width",
+        "grid.intrinsic-nested-grid",
+        "grid.nested-grid",
+        "grid.nested-grid-in-flex",
+        "grid.visibility-hidden-item",
+        "grid.whitespace-only-ignored",
         "inline.block.baseline-last-line",
         "inline.block.baseline-overflow",
         "inline.block.empty",
@@ -7594,7 +7651,7 @@
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "16 linked case(s), 16 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "31 linked case(s), 16 passing in kweb runs; not run: grid.anonymous-text-item, grid.display-none-and-contents, grid.grid-size-containment, grid.inline-children-blockified, grid.intrinsic-fit-content-width, grid.intrinsic-flex-item, grid.intrinsic-float, grid.intrinsic-inline-grid, grid.intrinsic-max-content-width, grid.intrinsic-min-content-width, grid.intrinsic-nested-grid, grid.nested-grid, grid.nested-grid-in-flex, grid.visibility-hidden-item, grid.whitespace-only-ignored; behaviours without a passing case: grid, inline-grid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8731,13 +8788,21 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 66 (gap)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.gap-row-main",
         "flex.gap-shorthand-wrap",
+        "grid.gap-both",
+        "grid.gap-calc",
+        "grid.gap-normal-is-zero",
+        "grid.gap-percent-definite",
+        "grid.gap-percent-indefinite-rows",
+        "grid.gap-with-span",
+        "grid.shorthand-gap-single",
+        "grid.span-gap-included",
         "style.shorthands"
       ],
-      "notes": "all 3 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "11 linked case(s), 3 passing in kweb runs; not run: grid.gap-both, grid.gap-calc, grid.gap-normal-is-zero, grid.gap-percent-definite, grid.gap-percent-indefinite-rows, grid.gap-with-span, grid.shorthand-gap-single, grid.span-gap-included; behaviours without a passing case: both, column, length, percent",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8762,8 +8827,11 @@
       "tierBasis": "priority.json css_properties rank 489 (grid)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "grid.shorthand-grid-auto-flow-columns",
+        "grid.shorthand-grid-auto-flow-rows-dense"
+      ],
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: grid.shorthand-grid-auto-flow-columns, grid.shorthand-grid-auto-flow-rows-dense; behaviours without a passing case: auto-flow",
       "lastVerified": null
     },
     {
@@ -8776,9 +8844,16 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.areas-basic",
+        "grid.place-area-short",
+        "grid.place-area-shorthand",
+        "grid.place-area-span",
+        "grid.place-end-span",
+        "grid.place-start-only",
+        "grid.shorthand-grid-area-four",
         "style.shorthands"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "8 linked case(s), 1 passing in kweb runs; not run: grid.areas-basic, grid.place-area-short, grid.place-area-shorthand, grid.place-area-span, grid.place-end-span, grid.place-start-only, grid.shorthand-grid-area-four; behaviours without a passing case: lines, named",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8791,9 +8866,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.implicit-auto-columns-pattern",
+        "grid.implicit-columns-before",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 1 passing in kweb runs; not run: grid.implicit-auto-columns-pattern, grid.implicit-columns-before; behaviours without a passing case: pattern",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8806,10 +8883,19 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.auto-flow-column",
+        "grid.auto-flow-column-dense",
+        "grid.auto-flow-column-locked-col",
+        "grid.auto-flow-locked-row-row",
+        "grid.auto-flow-locked-row-row-dense",
+        "grid.auto-flow-order",
+        "grid.auto-flow-row",
+        "grid.auto-flow-row-dense",
+        "grid.auto-flow-span-wider-than-grid",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "11 linked case(s), 2 passing in kweb runs; not run: grid.auto-flow-column, grid.auto-flow-column-dense, grid.auto-flow-column-locked-col, grid.auto-flow-locked-row-row, grid.auto-flow-locked-row-row-dense, grid.auto-flow-order, grid.auto-flow-row, grid.auto-flow-row-dense, grid.auto-flow-span-wider-than-grid; behaviours without a passing case: column, dense, row",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8822,9 +8908,14 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.implicit-auto-rows-fr",
+        "grid.implicit-auto-rows-minmax",
+        "grid.implicit-auto-rows-pattern",
+        "grid.implicit-before-explicit",
+        "grid.implicit-content-sized",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "6 linked case(s), 1 passing in kweb runs; not run: grid.implicit-auto-rows-fr, grid.implicit-auto-rows-minmax, grid.implicit-auto-rows-pattern, grid.implicit-before-explicit, grid.implicit-content-sized; behaviours without a passing case: pattern",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8836,8 +8927,31 @@
       "tierBasis": "priority.json css_properties rank 160 (grid-column)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "grid.areas-implicit-lines",
+        "grid.implicit-columns-before",
+        "grid.lines-named-span",
+        "grid.lines-negative-named",
+        "grid.lines-unknown-name",
+        "grid.place-area-short",
+        "grid.place-area-shorthand",
+        "grid.place-area-span",
+        "grid.place-beyond-explicit",
+        "grid.place-end-only",
+        "grid.place-end-span",
+        "grid.place-line",
+        "grid.place-line-range",
+        "grid.place-negative",
+        "grid.place-negative-beyond",
+        "grid.place-reversed",
+        "grid.place-same-line",
+        "grid.place-span",
+        "grid.place-span-beyond",
+        "grid.place-span-from-end",
+        "grid.place-start-only",
+        "grid.shorthand-grid-row-column"
+      ],
+      "notes": "22 linked case(s), 0 passing in kweb runs; not run: grid.areas-implicit-lines, grid.implicit-columns-before, grid.lines-named-span, grid.lines-negative-named, grid.lines-unknown-name, grid.place-area-short, grid.place-area-shorthand, grid.place-area-span, grid.place-beyond-explicit, grid.place-end-only, grid.place-end-span, grid.place-line, grid.place-line-range, grid.place-negative, grid.place-negative-beyond, grid.place-reversed, grid.place-same-line, grid.place-span, grid.place-span-beyond, grid.place-span-from-end, grid.place-start-only, grid.shorthand-grid-row-column; behaviours without a passing case: line, named, shorthand",
       "lastVerified": null
     },
     {
@@ -8910,9 +9024,22 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.implicit-before-explicit",
+        "grid.place-beyond-explicit",
+        "grid.place-end-only",
+        "grid.place-line",
+        "grid.place-line-range",
+        "grid.place-negative",
+        "grid.place-negative-beyond",
+        "grid.place-reversed",
+        "grid.place-same-line",
+        "grid.place-span",
+        "grid.place-span-beyond",
+        "grid.place-span-from-end",
+        "grid.shorthand-grid-row-column",
         "style.shorthands"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "14 linked case(s), 1 passing in kweb runs; not run: grid.implicit-before-explicit, grid.place-beyond-explicit, grid.place-end-only, grid.place-line, grid.place-line-range, grid.place-negative, grid.place-negative-beyond, grid.place-reversed, grid.place-same-line, grid.place-span, grid.place-span-beyond, grid.place-span-from-end, grid.shorthand-grid-row-column; behaviours without a passing case: line, shorthand",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8969,8 +9096,11 @@
       "tierBasis": "priority.json css_properties rank 308 (grid-template)",
       "flags": [],
       "status": "not-supported",
-      "tests": [],
-      "notes": "no conformance case is linked to this feature",
+      "tests": [
+        "grid.shorthand-grid-template-areas-rows",
+        "grid.shorthand-grid-template-tracks"
+      ],
+      "notes": "2 linked case(s), 0 passing in kweb runs; not run: grid.shorthand-grid-template-areas-rows, grid.shorthand-grid-template-tracks; behaviours without a passing case: areas, tracks",
       "lastVerified": null
     },
     {
@@ -8983,9 +9113,15 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.areas-basic",
+        "grid.areas-dots",
+        "grid.areas-explicit-lines-override",
+        "grid.areas-implicit-lines",
+        "grid.areas-invalid",
+        "grid.areas-more-rows-than-template",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "7 linked case(s), 1 passing in kweb runs; not run: grid.areas-basic, grid.areas-dots, grid.areas-explicit-lines-override, grid.areas-implicit-lines, grid.areas-invalid, grid.areas-more-rows-than-template; behaviours without a passing case: named-areas",
       "lastVerified": "2026-12-30"
     },
     {
@@ -8998,11 +9134,61 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.areas-explicit-lines-override",
+        "grid.box-sizing-items",
+        "grid.fr-indefinite-width",
+        "grid.fr-less-than-one",
+        "grid.fr-min-content-floor",
+        "grid.fr-min-content-floor-three",
+        "grid.fr-minmax-zero",
+        "grid.fr-spanning-item",
+        "grid.fr-spanning-item-intrinsic",
+        "grid.grid-percent-width-items",
+        "grid.max-width-items-in-tracks",
+        "grid.min-width-auto-items",
+        "grid.overflow-item-auto-minimum",
+        "grid.overflow-items-scroll",
+        "grid.repeat-auto-fill-250",
+        "grid.repeat-auto-fill-400",
+        "grid.repeat-auto-fill-430",
+        "grid.repeat-auto-fill-max-width",
+        "grid.repeat-auto-fill-minmax-250",
+        "grid.repeat-auto-fill-minmax-400",
+        "grid.repeat-auto-fill-minmax-430",
+        "grid.repeat-auto-fill-with-fixed",
+        "grid.repeat-auto-fit-250",
+        "grid.repeat-auto-fit-400",
+        "grid.repeat-auto-fit-430",
+        "grid.repeat-auto-fit-gap",
+        "grid.repeat-auto-fit-none",
+        "grid.repeat-count",
+        "grid.repeat-named-lines",
+        "grid.repeat-named-lines-fill",
+        "grid.span-flex-item",
+        "grid.span-intrinsic-max-content-tracks",
+        "grid.span-intrinsic-min-content-tracks",
+        "grid.span-intrinsic-min-max",
+        "grid.span-intrinsic-three",
+        "grid.span-intrinsic-two",
+        "grid.subgrid-columns",
+        "grid.tracks-auto",
+        "grid.tracks-calc",
+        "grid.tracks-fit-content",
+        "grid.tracks-fixed",
+        "grid.tracks-fr",
+        "grid.tracks-fr-fixed",
+        "grid.tracks-fr-fraction",
+        "grid.tracks-line-names",
+        "grid.tracks-min-content",
+        "grid.tracks-minmax-auto-fr",
+        "grid.tracks-minmax-fixed-fr",
+        "grid.tracks-minmax-min-max",
+        "grid.tracks-percent",
         "style.computed",
         "style.initial-values",
         "style.shorthands"
       ],
-      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "53 linked case(s), 3 passing in kweb runs; not run: grid.areas-explicit-lines-override, grid.box-sizing-items, grid.fr-indefinite-width, grid.fr-less-than-one, grid.fr-min-content-floor, grid.fr-min-content-floor-three, grid.fr-minmax-zero, grid.fr-spanning-item, grid.fr-spanning-item-intrinsic, grid.grid-percent-width-items, grid.max-width-items-in-tracks, grid.min-width-auto-items, grid.overflow-item-auto-minimum, grid.overflow-items-scroll, grid.repeat-auto-fill-250, grid.repeat-auto-fill-400, grid.repeat-auto-fill-430, grid.repeat-auto-fill-max-width, grid.repeat-auto-fill-minmax-250, grid.repeat-auto-fill-minmax-400, grid.repeat-auto-fill-minmax-430, grid.repeat-auto-fill-with-fixed, grid.repeat-auto-fit-250, grid.repeat-auto-fit-400, grid.repeat-auto-fit-430, grid.repeat-auto-fit-gap, grid.repeat-auto-fit-none, grid.repeat-count, grid.repeat-named-lines, grid.repeat-named-lines-fill, grid.span-flex-item, grid.span-intrinsic-max-content-tracks, grid.span-intrinsic-min-content-tracks, grid.span-intrinsic-min-max, grid.span-intrinsic-three, grid.span-intrinsic-two, grid.subgrid-columns, grid.tracks-auto, grid.tracks-calc, grid.tracks-fit-content, grid.tracks-fixed, grid.tracks-fr, grid.tracks-fr-fixed, grid.tracks-fr-fraction, grid.tracks-line-names, grid.tracks-min-content, grid.tracks-minmax-auto-fr, grid.tracks-minmax-fixed-fr, grid.tracks-minmax-min-max, grid.tracks-percent; behaviours without a passing case: auto, fr, length, max-content, min-content, minmax, named-lines, repeat, subgrid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -9015,9 +9201,22 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.fr-rows-auto-height",
+        "grid.fr-rows-definite-height",
+        "grid.fr-rows-max-height",
+        "grid.fr-rows-min-height",
+        "grid.grid-height-from-rows",
+        "grid.grid-percent-height-items",
+        "grid.min-height-auto-items",
+        "grid.repeat-auto-fill-rows",
+        "grid.span-rows-intrinsic",
+        "grid.tracks-rows-auto-content",
+        "grid.tracks-rows-fixed-fr",
+        "grid.tracks-rows-percent-definite",
+        "grid.tracks-rows-percent-indefinite",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "14 linked case(s), 1 passing in kweb runs; not run: grid.fr-rows-auto-height, grid.fr-rows-definite-height, grid.fr-rows-max-height, grid.fr-rows-min-height, grid.grid-height-from-rows, grid.grid-percent-height-items, grid.min-height-auto-items, grid.repeat-auto-fill-rows, grid.span-rows-intrinsic, grid.tracks-rows-auto-content, grid.tracks-rows-fixed-fr, grid.tracks-rows-percent-definite, grid.tracks-rows-percent-indefinite; behaviours without a passing case: auto, fr, length, repeat",
       "lastVerified": "2026-12-30"
     },
     {
@@ -9535,7 +9734,7 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 31 (justify-content)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.abspos-static-center-center",
         "flex.abspos-static-default",
@@ -9568,9 +9767,24 @@
         "flex.margin-auto-main",
         "flex.margin-auto-negative-free",
         "flex.margin-auto-row-reverse",
+        "grid.content-overflow-center",
+        "grid.content-overflow-space-around",
+        "grid.content-overflow-space-between",
+        "grid.content-space-between-gap",
+        "grid.justify-content-center",
+        "grid.justify-content-end",
+        "grid.justify-content-flex-end",
+        "grid.justify-content-normal",
+        "grid.justify-content-safe-center",
+        "grid.justify-content-space-around",
+        "grid.justify-content-space-between",
+        "grid.justify-content-space-evenly",
+        "grid.justify-content-start",
+        "grid.justify-content-stretch",
+        "grid.rtl-justify-content",
         "style.initial-values"
       ],
-      "notes": "all 32 linked case(s) pass; all 10 documented behaviour(s) covered",
+      "notes": "47 linked case(s), 32 passing in kweb runs; not run: grid.content-overflow-center, grid.content-overflow-space-around, grid.content-overflow-space-between, grid.content-space-between-gap, grid.justify-content-center, grid.justify-content-end, grid.justify-content-flex-end, grid.justify-content-normal, grid.justify-content-safe-center, grid.justify-content-space-around, grid.justify-content-space-between, grid.justify-content-space-evenly, grid.justify-content-start, grid.justify-content-stretch, grid.rtl-justify-content; behaviours without a passing case: center-grid, end-grid, flex-end-grid, normal-grid, space-around-grid, space-between-grid, space-evenly-grid, start-grid, stretch-grid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -9583,9 +9797,24 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.justify-items-center",
+        "grid.justify-items-end",
+        "grid.justify-items-flex-end",
+        "grid.justify-items-flex-start",
+        "grid.justify-items-left",
+        "grid.justify-items-normal",
+        "grid.justify-items-right",
+        "grid.justify-items-safe-center",
+        "grid.justify-items-self-end",
+        "grid.justify-items-self-start",
+        "grid.justify-items-start",
+        "grid.justify-items-stretch",
+        "grid.justify-items-unsafe-end",
+        "grid.rtl-item-own-direction",
+        "grid.rtl-justify",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "16 linked case(s), 1 passing in kweb runs; not run: grid.justify-items-center, grid.justify-items-end, grid.justify-items-flex-end, grid.justify-items-flex-start, grid.justify-items-left, grid.justify-items-normal, grid.justify-items-right, grid.justify-items-safe-center, grid.justify-items-self-end, grid.justify-items-self-start, grid.justify-items-start, grid.justify-items-stretch, grid.justify-items-unsafe-end, grid.rtl-item-own-direction, grid.rtl-justify; behaviours without a passing case: center, end, flex-end, flex-start, left, normal, right, self-end, self-start, start, stretch",
       "lastVerified": "2026-12-30"
     },
     {
@@ -9598,9 +9827,16 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.align-self-override",
+        "grid.auto-margins-inline",
+        "grid.auto-margins-overflow",
+        "grid.margins-and-stretch",
+        "grid.normal-replaced-like-start",
+        "grid.percent-margins-padding",
+        "grid.stretch-max-size",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "8 linked case(s), 1 passing in kweb runs; not run: grid.align-self-override, grid.auto-margins-inline, grid.auto-margins-overflow, grid.margins-and-stretch, grid.normal-replaced-like-start, grid.percent-margins-padding, grid.stretch-max-size; behaviours without a passing case: auto-margins, normal, override, stretch",
       "lastVerified": "2026-12-30"
     },
     {
@@ -10492,11 +10728,12 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.max-width-items-in-tracks",
         "layout-block.intrinsic-constraints",
         "layout-block.min-max-width",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 3 passing in kweb runs; not run: grid.max-width-items-in-tracks; behaviours without a passing case: grid-item",
       "lastVerified": "2026-12-30"
     },
     {
@@ -10524,10 +10761,11 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.min-height-auto-items",
         "layout-block.min-max-height",
         "style.initial-values"
       ],
-      "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "3 linked case(s), 2 passing in kweb runs; not run: grid.min-height-auto-items; behaviours without a passing case: grid-item",
       "lastVerified": "2026-12-30"
     },
     {
@@ -10581,11 +10819,12 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.min-width-auto-items",
         "layout-block.intrinsic-constraints",
         "layout-block.min-max-width",
         "style.initial-values"
       ],
-      "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "4 linked case(s), 3 passing in kweb runs; not run: grid.min-width-auto-items; behaviours without a passing case: grid-item",
       "lastVerified": "2026-12-30"
     },
     {
@@ -10801,16 +11040,17 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 128 (order)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.order-column-reverse",
         "flex.order-negative",
         "flex.order-reorder",
         "flex.order-wrap",
+        "grid.auto-flow-order",
         "style.computed",
         "style.initial-values"
       ],
-      "notes": "all 6 linked case(s) pass; all 2 documented behaviour(s) covered",
+      "notes": "7 linked case(s), 6 passing in kweb runs; not run: grid.auto-flow-order; behaviours without a passing case: grid",
       "lastVerified": "2026-12-30"
     },
     {
@@ -10916,6 +11156,10 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.overflow-container-hidden-content",
+        "grid.overflow-container-scroll",
+        "grid.overflow-item-auto-minimum",
+        "grid.overflow-items-scroll",
         "layout-block.aspect-ratio-content",
         "layout-block.bfc-beside-float",
         "layout-block.bfc-overflow-hidden",
@@ -10926,7 +11170,7 @@
         "paint.overflow.clip",
         "style.shorthands"
       ],
-      "notes": "9 linked case(s), 9 passing in kweb runs; behaviours without a passing case: user-scrolling",
+      "notes": "13 linked case(s), 9 passing in kweb runs; not run: grid.overflow-container-hidden-content, grid.overflow-container-scroll, grid.overflow-item-auto-minimum, grid.overflow-items-scroll; behaviours without a passing case: grid-item",
       "lastVerified": "2026-12-30"
     },
     {
@@ -11573,13 +11817,14 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 254 (place-content)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.place-content-shorthand",
         "flex.place-content-single",
+        "grid.place-content",
         "style.shorthands"
       ],
-      "notes": "all 3 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "4 linked case(s), 3 passing in kweb runs; not run: grid.place-content; behaviours without a passing case: both",
       "lastVerified": "2026-12-30"
     },
     {
@@ -11590,12 +11835,13 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 243 (place-items)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.place-items-shorthand",
+        "grid.place-items",
         "style.shorthands"
       ],
-      "notes": "all 2 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "3 linked case(s), 2 passing in kweb runs; not run: grid.place-items; behaviours without a passing case: both",
       "lastVerified": "2026-12-30"
     },
     {
@@ -11606,11 +11852,12 @@
       "tier": "P1",
       "tierBasis": "priority.json css_properties rank 395 (place-self)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
-        "flex.place-self-shorthand"
+        "flex.place-self-shorthand",
+        "grid.place-self"
       ],
-      "notes": "all 1 linked case(s) pass; all 1 documented behaviour(s) covered",
+      "notes": "2 linked case(s), 1 passing in kweb runs; not run: grid.place-self; behaviours without a passing case: both",
       "lastVerified": "2026-12-30"
     },
     {
@@ -11716,9 +11963,13 @@
       "flags": [],
       "status": "partial",
       "tests": [
+        "grid.abspos-ignored-by-grid",
+        "grid.abspos-rtl",
+        "grid.abspos-static-align",
+        "grid.abspos-static-default",
         "style.initial-values"
       ],
-      "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
+      "notes": "5 linked case(s), 1 passing in kweb runs; not run: grid.abspos-ignored-by-grid, grid.abspos-rtl, grid.abspos-static-align, grid.abspos-static-default; behaviours without a passing case: grid-abspos",
       "lastVerified": "2026-12-30"
     },
     {
@@ -11986,14 +12237,15 @@
       "tier": "P0",
       "tierBasis": "priority.json css_properties rank 142 (row-gap)",
       "flags": [],
-      "status": "supported",
+      "status": "partial",
       "tests": [
         "flex.gap-column-main",
         "flex.gap-shorthand-wrap",
         "flex.gap-wrap-reverse-align",
+        "grid.gap-both",
         "style.initial-values"
       ],
-      "notes": "all 4 linked case(s) pass; all 2 documented behaviour(s) covered",
+      "notes": "5 linked case(s), 4 passing in kweb runs; not run: grid.gap-both; behaviours without a passing case: length",
       "lastVerified": "2026-12-30"
     },
     {

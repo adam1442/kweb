@@ -49,7 +49,8 @@ internal sealed class GridAlgorithm
     public LayoutResult Run()
     {
         double columnGap = _style.ColumnGap.Resolve(_contentWidth)?.ToDouble() ?? 0;
-        double rowGap = _style.RowGap.Resolve(_definiteContentHeight)?.ToDouble() ?? 0;
+        // A percentage row gap of a container with an indefinite height is 0 in the first pass and resolves against the height of that pass in the second.
+        double rowGap = _style.RowGap.Resolve(_definiteContentHeight ?? LayoutUnit.Zero)?.ToDouble() ?? 0;
 
         // The inner height limits of an automatic height (min-height and max-height), for repeat() and for the sizing steps that redo with them.
         LayoutUnit minInner = (Sizing.ClampHeight(_box, LayoutUnit.Zero, _space.ContainingHeight, _edges.Vertical, null) - _edges.Vertical).ClampNegativeToZero();
@@ -93,11 +94,12 @@ internal sealed class GridAlgorithm
             double total = rows.Sum(t => t.Base) + rowGaps.Sum();
             double clamped = Math.Max(minInner.ToDouble(), maxInner is { } m ? Math.Min(total, m) : total);
             bool percentRows = _grid.Style.Rows.HasPercentage || _grid.Style.AutoRows.Any(HasPercentage);
-            if (Math.Abs(clamped - total) > 1e-6 || percentRows)
+            double secondGap = _style.RowGap.HasPercent ? _style.RowGap.Resolve(Round(clamped))?.ToDouble() ?? rowGap : rowGap;
+            if (Math.Abs(clamped - total) > 1e-6 || percentRows || Math.Abs(secondGap - rowGap) > 1e-6)
             {
                 // 11.6 and 11.7: redo with the clamped inner size as the (now definite) available space; percentage rows, which
                 // behaved as auto while the height was indefinite, now resolve against that height (second pass, 11.1 note).
-                (rows, rowGaps) = SizeRows(SizingMode.Definite, clamped, rowGap, percentRows ? clamped : null);
+                (rows, rowGaps) = SizeRows(SizingMode.Definite, clamped, secondGap, percentRows ? clamped : null);
             }
 
             contentHeight = Round(clamped);
@@ -210,7 +212,8 @@ internal sealed class GridAlgorithm
         }
 
         (string keyword, bool safe) = Flex.FlexAlgorithm.ParseAlignment(value);
-        bool intrinsicRatio = it.Box.Kind == BoxKind.Replaced || it.Style.AspectRatio is > 0;
+        // css-grid-1 6.2: only replaced items with a natural size behave as start; other items, including those with a preferred aspect ratio, are sized like blocks (stretched).
+        bool intrinsicRatio = it.Box.Kind == BoxKind.Replaced;
         keyword = keyword switch
         {
             "normal" => intrinsicRatio ? "start" : "stretch",
@@ -354,7 +357,10 @@ internal sealed class GridAlgorithm
         LayoutUnit auto = (s.SizeContainment ? LayoutUnit.Zero : contentHeight) + _edges.Vertical;
         LayoutUnit height = _definiteHeight ?? Sizing.ClampHeight(_box, auto, _space.ContainingHeight, _edges.Vertical, auto);
         var size = new LayoutSize(_width, height);
-        LayoutRect overflow = BlockLayout.Overflow(_box, size, _padding, _barWidth, _barHeight, children, contentTop + contentHeight);
+        // The grid areas are part of the scrollable overflow; positioned children only when the container is their containing block.
+        LayoutUnit rowsEnd = _start[1].Length > 0 ? Round(_start[1][^1] + _size[1][^1]) : LayoutUnit.Zero;
+        List<Fragment> overflowChildren = s.Position == "static" ? [.. placed.Select(p => p.Fragment)] : children;
+        LayoutRect overflow = BlockLayout.Overflow(_box, size, _padding, _barWidth, _barHeight, overflowChildren, contentTop + LayoutUnit.Max(contentHeight, rowsEnd));
         (LayoutUnit? first, LayoutUnit? last) = ContainerBaselines(placed);
         Fragment container = BlockLayout.Create(_box, size, _padding, [.. children], _barWidth, _barHeight, overflow, first, last);
         var own = default(MarginStrut).Append(Sizing.Margins(_box, _space.ContainingWidth).Bottom);

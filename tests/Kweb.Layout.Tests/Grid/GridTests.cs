@@ -187,4 +187,23 @@ public sealed class GridTests
         Assert.Equal("0 0 100 10", lay.Box("a"));
         Assert.Contains("KWEB2310:subgrid-not-supported", lay.Tree.Diagnostics);
     }
+
+    [Fact]
+    public void SpanningItemsFinishGrowthLimitsOfEarlierSpans()
+    {
+        // 11.5.1: the span-2 item leaves 25px tracks with finite growth limits, so the span-3 item (200px) is accommodated "beyond
+        // limits" equally: 30 + 25 + 25 = 80, 120px more, 40 each: 70, 65, 65.
+        var lay = new Lay(Page("display:grid;width:200px;grid-template-columns:auto auto auto",
+            Item("a", "width:30px;grid-column:1") + Item("b", "width:50px;grid-column:2 / 4") + Item("w", "width:200px;grid-column:1 / 4")));
+        Assert.Equal("70 0 50 10", lay.Box("b"));
+    }
+
+    [Fact]
+    public void PercentageRowGapResolvesAgainstTheFirstPassHeight()
+    {
+        // Blink: rows 20 + 20 = 40 and a first-pass gap of 5px give 45; the gap then is 5px + 2% of 45 (the container stays 45 high).
+        var lay = new Lay(Page("display:grid;grid-template-columns:100px;row-gap:calc(5px + 2%)", Item("a", "height:20px") + Item("b", "height:20px")));
+        Assert.Equal("0 25.890625 100 20", lay.Box("b"));
+        Assert.Equal("0 0 800 45", lay.Box("c"));
+    }
 }

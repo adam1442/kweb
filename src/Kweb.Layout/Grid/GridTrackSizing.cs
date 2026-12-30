@@ -317,6 +317,7 @@ internal sealed class TrackSizer(List<Track> tracks, double[] gaps, List<SizingI
             t.Planned = 0;
         }
 
+        var touched = new HashSet<Track>();
         foreach (SizingItem item in group)
         {
             List<Track> spanned = Spanned(item);
@@ -325,6 +326,8 @@ internal sealed class TrackSizer(List<Track> tracks, double[] gaps, List<SizingI
             {
                 continue;
             }
+
+            touched.UnionWith(targets);
 
             // Find the space to distribute.
             double space = Math.Max(0, contribution(item) - spanned.Sum(t => AffectedSize(t, toBase)) - GapsBetween(item.Start, item.End));
@@ -370,7 +373,8 @@ internal sealed class TrackSizer(List<Track> tracks, double[] gaps, List<SizingI
         }
 
         // Update the tracks' affected sizes by adding in the planned increase.
-        foreach (Track t in tracks.Where(t => t.Planned > 0))
+        // An infinite growth limit of an affected track becomes the base size plus the planned increase, even when that is zero.
+        foreach (Track t in touched)
         {
             if (toBase)
             {
