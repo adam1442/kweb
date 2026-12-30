@@ -199,7 +199,7 @@
         "lists.counter-style-rules"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-at-rule:custom-media",
@@ -409,7 +409,7 @@
         "conditional.media"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-at-rule:mixin",
@@ -619,7 +619,7 @@
         "conditional.supports"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-at-rule:supports-condition",
@@ -884,7 +884,7 @@
         "selectors.structural"
       ],
       "notes": "2 linked case(s), 1 passing in kweb runs; failing: selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:autofill",
@@ -1009,7 +1009,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:dir()",
@@ -1024,7 +1024,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:disabled",
@@ -1054,7 +1054,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:enabled",
@@ -1097,7 +1097,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:first-letter",
@@ -1151,7 +1151,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:focus",
@@ -1239,7 +1239,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:has-slotted",
@@ -1347,7 +1347,7 @@
         "selectors.state-hover"
       ],
       "notes": "3 linked case(s), 1 passing in kweb runs; failing: selectors.state-active, selectors.state-click; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:in-range",
@@ -1429,7 +1429,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:lang()",
@@ -1444,7 +1444,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:last-child",
@@ -1459,7 +1459,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:last-of-page",
@@ -1487,7 +1487,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:left",
@@ -1516,7 +1516,7 @@
         "selectors.structural"
       ],
       "notes": "2 linked case(s), 1 passing in kweb runs; failing: selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:link-to()",
@@ -1622,7 +1622,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:nth()",
@@ -1650,7 +1650,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:nth-col()",
@@ -1678,7 +1678,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:nth-last-col()",
@@ -1706,7 +1706,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:nth-of-page()",
@@ -1734,7 +1734,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:only-child",
@@ -1749,7 +1749,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:only-of-type",
@@ -1764,7 +1764,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:open",
@@ -1779,7 +1779,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:optimal-value",
@@ -1999,7 +1999,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:scope",
@@ -2014,7 +2014,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:seeking",
@@ -2253,7 +2253,7 @@
         "selectors.structural"
       ],
       "notes": "2 linked case(s), 1 passing in kweb runs; failing: selectors.state-form; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:volume-locked",
@@ -2281,7 +2281,7 @@
         "selectors.structural"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-class:xr-overlay",
@@ -2323,7 +2323,7 @@
         "lists.generated-content"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-element:backdrop",
@@ -2354,7 +2354,7 @@
         "lists.generated-content"
       ],
       "notes": "4 linked case(s), 3 passing in kweb runs; failing: lists.counter-styles; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-element:checkmark",
@@ -2541,7 +2541,7 @@
         "inline.first-letter.punctuation"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-element:first-line",
@@ -2562,7 +2562,7 @@
         "inline.first-line.transform"
       ],
       "notes": "7 linked case(s), 7 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-element:grammar-error",
@@ -2618,7 +2618,7 @@
         "lists.markers"
       ],
       "notes": "3 linked case(s), 2 passing in kweb runs; failing: lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css-pseudo-element:nth-fragment()",
@@ -3531,7 +3531,7 @@
         "text.overflow.line-clamp"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:-webkit-mask",
@@ -3829,7 +3829,7 @@
         "text.stroke.basic"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:-webkit-text-stroke-color",
@@ -4003,7 +4003,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:align-content",
@@ -4031,7 +4031,7 @@
         "style.initial-values"
       ],
       "notes": "all 14 linked case(s) pass; all 7 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:align-items",
@@ -4077,7 +4077,7 @@
         "style.initial-values"
       ],
       "notes": "all 32 linked case(s) pass; all 6 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:align-self",
@@ -4095,7 +4095,7 @@
         "style.initial-values"
       ],
       "notes": "all 4 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:alignment-baseline",
@@ -4162,7 +4162,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-composition",
@@ -4190,7 +4190,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-delay-end",
@@ -4231,7 +4231,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-duration",
@@ -4246,7 +4246,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-fill-mode",
@@ -4261,7 +4261,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-iteration-count",
@@ -4276,7 +4276,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-name",
@@ -4291,7 +4291,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-play-state",
@@ -4306,7 +4306,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-range",
@@ -4373,7 +4373,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-timing-function",
@@ -4388,7 +4388,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:animation-trigger",
@@ -4416,7 +4416,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:aspect-ratio",
@@ -4434,7 +4434,7 @@
         "style.initial-values"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:backdrop-filter",
@@ -4449,7 +4449,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:backface-visibility",
@@ -4464,7 +4464,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background",
@@ -4492,7 +4492,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-blend-mode",
@@ -4522,7 +4522,7 @@
         "style.initial-values"
       ],
       "notes": "all 3 linked case(s) pass; all 3 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-color",
@@ -4542,7 +4542,7 @@
         "style.shorthands"
       ],
       "notes": "6 linked case(s), 5 passing in kweb runs; failing: style.color",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-image",
@@ -4562,7 +4562,7 @@
         "style.shorthands"
       ],
       "notes": "6 linked case(s), 6 passing in kweb runs; behaviours without a passing case: url",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-origin",
@@ -4578,7 +4578,7 @@
         "style.initial-values"
       ],
       "notes": "all 2 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-position",
@@ -4596,7 +4596,7 @@
         "style.shorthands"
       ],
       "notes": "all 4 linked case(s) pass; all 2 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-position-block",
@@ -4666,7 +4666,7 @@
         "style.shorthands"
       ],
       "notes": "4 linked case(s), 3 passing in kweb runs; failing: paint.background.round-space; behaviours without a passing case: round, space",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:background-repeat-block",
@@ -4735,7 +4735,7 @@
         "style.shorthands"
       ],
       "notes": "all 3 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:baseline-shift",
@@ -4789,7 +4789,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:block-step",
@@ -4908,7 +4908,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block",
@@ -4988,7 +4988,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block-end-radius",
@@ -5016,7 +5016,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block-end-width",
@@ -5031,7 +5031,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block-start",
@@ -5072,7 +5072,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block-start-radius",
@@ -5100,7 +5100,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block-start-width",
@@ -5115,7 +5115,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-block-style",
@@ -5182,7 +5182,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-bottom-left-radius",
@@ -5197,7 +5197,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-bottom-radius",
@@ -5225,7 +5225,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-bottom-style",
@@ -5240,7 +5240,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-bottom-width",
@@ -5255,7 +5255,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-boundary",
@@ -5296,7 +5296,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-color",
@@ -5311,7 +5311,7 @@
         "paint.border-style.basic"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-end-end-radius",
@@ -5326,7 +5326,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-end-start-radius",
@@ -5341,7 +5341,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-image",
@@ -5499,7 +5499,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-inline-end-radius",
@@ -5527,7 +5527,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-inline-end-width",
@@ -5542,7 +5542,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-inline-start",
@@ -5583,7 +5583,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-inline-start-radius",
@@ -5611,7 +5611,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-inline-start-width",
@@ -5626,7 +5626,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-inline-style",
@@ -5693,7 +5693,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-left-radius",
@@ -5721,7 +5721,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-left-width",
@@ -5736,7 +5736,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-limit",
@@ -5767,7 +5767,7 @@
         "style.shorthands"
       ],
       "notes": "all 4 linked case(s) pass; all 8 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-right",
@@ -5808,7 +5808,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-right-radius",
@@ -5836,7 +5836,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-right-width",
@@ -5851,7 +5851,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-shape",
@@ -5880,7 +5880,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-start-end-radius",
@@ -5895,7 +5895,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-start-start-radius",
@@ -5910,7 +5910,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-style",
@@ -5925,7 +5925,7 @@
         "paint.border-style.basic"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-top",
@@ -5971,7 +5971,7 @@
         "style.shorthands"
       ],
       "notes": "6 linked case(s), 5 passing in kweb runs; failing: style.color",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-top-left-radius",
@@ -5988,7 +5988,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-top-radius",
@@ -6016,7 +6016,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-top-style",
@@ -6033,7 +6033,7 @@
         "style.shorthands"
       ],
       "notes": "all 3 linked case(s) pass; all 8 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-top-width",
@@ -6051,7 +6051,7 @@
         "style.shorthands"
       ],
       "notes": "all 4 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:border-width",
@@ -6069,7 +6069,7 @@
         "style.shorthands"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:bottom",
@@ -6084,7 +6084,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:box-decoration-break",
@@ -6100,7 +6100,7 @@
         "inline.box.split-slice"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:box-shadow",
@@ -6119,7 +6119,7 @@
         "style.initial-values"
       ],
       "notes": "all 5 linked case(s) pass; all 8 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:box-shadow-blur",
@@ -6201,7 +6201,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:box-snap",
@@ -6268,7 +6268,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:caret",
@@ -6309,7 +6309,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:caret-shape",
@@ -6341,7 +6341,7 @@
         "style.initial-values"
       ],
       "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:clip",
@@ -6369,7 +6369,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:clip-rule",
@@ -6400,7 +6400,7 @@
         "style.variables"
       ],
       "notes": "4 linked case(s), 3 passing in kweb runs; failing: style.color; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:color-adjust",
@@ -6467,7 +6467,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-fill",
@@ -6482,7 +6482,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-gap",
@@ -6502,7 +6502,7 @@
         "style.initial-values"
       ],
       "notes": "all 6 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-height",
@@ -6517,7 +6517,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-rule",
@@ -6558,7 +6558,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-rule-inset",
@@ -6690,7 +6690,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-rule-visibility-items",
@@ -6718,7 +6718,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-span",
@@ -6733,7 +6733,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-width",
@@ -6748,7 +6748,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:column-wrap",
@@ -6776,7 +6776,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:contain",
@@ -6882,7 +6882,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:container-type",
@@ -6897,7 +6897,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:content",
@@ -6915,7 +6915,7 @@
         "style.initial-values"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:content-visibility",
@@ -7412,7 +7412,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:counter-reset",
@@ -7429,7 +7429,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:counter-set",
@@ -7445,7 +7445,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:cue",
@@ -7500,7 +7500,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:cx",
@@ -7555,7 +7555,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:display",
@@ -7585,7 +7585,7 @@
         "style.initial-values"
       ],
       "notes": "16 linked case(s), 16 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:display-visibility",
@@ -7639,7 +7639,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:environment",
@@ -7888,7 +7888,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:fit-tolerance",
@@ -7928,7 +7928,7 @@
         "style.shorthands"
       ],
       "notes": "all 13 linked case(s) pass; all 3 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:flex-basis",
@@ -7940,7 +7940,10 @@
       "flags": [],
       "status": "supported",
       "tests": [
+        "flex.aspect-ratio-border-box-column",
+        "flex.aspect-ratio-border-box-row",
         "flex.aspect-ratio-column",
+        "flex.aspect-ratio-column-min-height-zero",
         "flex.aspect-ratio-item-stretch",
         "flex.basis-0",
         "flex.basis-100px",
@@ -7954,13 +7957,14 @@
         "flex.basis-overrides-width",
         "flex.basis-percent-column-definite",
         "flex.basis-percent-indefinite-column",
+        "flex.item-contains-child-margins",
         "flex.margin-percent",
         "flex.nested-shrink-to-fit-item",
         "flex.text-item-max-content-width",
         "style.initial-values"
       ],
-      "notes": "all 18 linked case(s) pass; all 5 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "notes": "all 22 linked case(s) pass; all 5 documented behaviour(s) covered",
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:flex-direction",
@@ -8006,7 +8010,7 @@
         "style.initial-values"
       ],
       "notes": "all 32 linked case(s) pass; all 5 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:flex-flow",
@@ -8025,7 +8029,7 @@
         "style.shorthands"
       ],
       "notes": "all 5 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:flex-grow",
@@ -8050,7 +8054,7 @@
         "style.initial-values"
       ],
       "notes": "all 11 linked case(s) pass; all 2 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:flex-line-count",
@@ -8089,7 +8093,7 @@
         "style.initial-values"
       ],
       "notes": "all 12 linked case(s) pass; all 3 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:flex-wrap",
@@ -8103,6 +8107,10 @@
       "tests": [
         "flex.collapse-multi-line",
         "flex.collapse-single-line",
+        "flex.column-wrap-float-intrinsic",
+        "flex.column-wrap-inline-flex-gap",
+        "flex.column-wrap-margins-min-content",
+        "flex.column-wrap-max-height",
         "flex.container-max-height-column-wrap",
         "flex.matrix-column-nowrap",
         "flex.matrix-column-reverse-nowrap",
@@ -8121,8 +8129,8 @@
         "flex.overflow-container-hidden",
         "style.initial-values"
       ],
-      "notes": "all 19 linked case(s) pass; all 3 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "notes": "all 23 linked case(s) pass; all 3 documented behaviour(s) covered",
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:float",
@@ -8150,7 +8158,7 @@
         "style.initial-values"
       ],
       "notes": "14 linked case(s), 14 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:float-defer",
@@ -8256,7 +8264,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-family",
@@ -8276,7 +8284,7 @@
         "text.noto-sans.wrapped"
       ],
       "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-feature-settings",
@@ -8304,7 +8312,7 @@
         "text.font.kerning-none"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-language-override",
@@ -8362,7 +8370,7 @@
         "text.noto-sans.one-line"
       ],
       "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-size-adjust",
@@ -8379,7 +8387,7 @@
         "text.adjust.ex-height"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-stretch",
@@ -8397,7 +8405,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-style",
@@ -8414,7 +8422,7 @@
         "text.noto-sans.one-line"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-synthesis",
@@ -8520,7 +8528,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-variant-east-asian",
@@ -8617,7 +8625,7 @@
         "text.noto-sans.one-line"
       ],
       "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:font-width",
@@ -8712,7 +8720,7 @@
         "style.shorthands"
       ],
       "notes": "all 3 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:glyph-orientation-vertical",
@@ -8753,7 +8761,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-auto-columns",
@@ -8768,7 +8776,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-auto-flow",
@@ -8784,7 +8792,7 @@
         "style.shorthands"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-auto-rows",
@@ -8799,7 +8807,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-column",
@@ -8827,7 +8835,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-column-gap",
@@ -8857,7 +8865,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-gap",
@@ -8887,7 +8895,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-row-end",
@@ -8902,7 +8910,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-row-gap",
@@ -8932,7 +8940,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-template",
@@ -8960,7 +8968,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-template-columns",
@@ -8977,7 +8985,7 @@
         "style.shorthands"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:grid-template-rows",
@@ -8992,7 +9000,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:hanging-punctuation",
@@ -9026,7 +9034,7 @@
         "units.em-rem-percent-vw"
       ],
       "notes": "7 linked case(s), 7 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:hyphenate-character",
@@ -9108,7 +9116,7 @@
         "text.break.soft-hyphen"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:image-animation",
@@ -9214,7 +9222,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:inline-sizing",
@@ -9255,7 +9263,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:inset-back",
@@ -9296,7 +9304,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:inset-block-start",
@@ -9311,7 +9319,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:inset-bottom",
@@ -9365,7 +9373,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:inset-inline-start",
@@ -9380,7 +9388,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:inset-left",
@@ -9499,7 +9507,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:justify-content",
@@ -9545,7 +9553,7 @@
         "style.initial-values"
       ],
       "notes": "all 32 linked case(s) pass; all 10 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:justify-items",
@@ -9560,7 +9568,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:justify-self",
@@ -9575,7 +9583,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:left",
@@ -9590,7 +9598,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:letter-spacing",
@@ -9607,7 +9615,7 @@
         "text.spacing.letter"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:lighting-color",
@@ -9637,7 +9645,7 @@
         "text.line-break.anywhere"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:line-clamp",
@@ -9712,7 +9720,7 @@
         "text.noto-sans.wrapped"
       ],
       "notes": "22 linked case(s), 22 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:line-height-step",
@@ -9779,7 +9787,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:list-style-image",
@@ -9794,7 +9802,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:list-style-position",
@@ -9811,7 +9819,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:list-style-type",
@@ -9834,7 +9842,7 @@
         "style.initial-values"
       ],
       "notes": "9 linked case(s), 7 passing in kweb runs; failing: lists.counter-styles, lists.markers; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin",
@@ -9882,7 +9890,7 @@
         "style.shorthands"
       ],
       "notes": "34 linked case(s), 34 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-block",
@@ -9910,7 +9918,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-block-start",
@@ -9925,7 +9933,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-bottom",
@@ -9940,7 +9948,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-break",
@@ -9981,7 +9989,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-inline-start",
@@ -9996,7 +10004,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-left",
@@ -10013,7 +10021,7 @@
         "style.shorthands"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-right",
@@ -10029,7 +10037,7 @@
         "style.shorthands"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-top",
@@ -10044,7 +10052,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:margin-trim",
@@ -10397,7 +10405,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:max-height",
@@ -10413,7 +10421,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:max-inline-size",
@@ -10428,7 +10436,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:max-lines",
@@ -10471,7 +10479,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:min-block-size",
@@ -10486,7 +10494,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:min-height",
@@ -10502,7 +10510,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:min-inline-size",
@@ -10517,7 +10525,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:min-intrinsic-sizing",
@@ -10560,7 +10568,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:mix-blend-mode",
@@ -10575,7 +10583,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:nav-down",
@@ -10642,7 +10650,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:object-position",
@@ -10657,7 +10665,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:object-view-box",
@@ -10765,7 +10773,7 @@
         "style.initial-values"
       ],
       "notes": "all 3 linked case(s) pass; all 3 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:order",
@@ -10785,7 +10793,7 @@
         "style.initial-values"
       ],
       "notes": "all 6 linked case(s) pass; all 2 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:orphans",
@@ -10815,7 +10823,7 @@
         "style.shorthands"
       ],
       "notes": "3 linked case(s), 2 passing in kweb runs; failing: paint.outline.focus-ring; behaviours without a passing case: auto",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:outline-color",
@@ -10831,7 +10839,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 1 passing in kweb runs; failing: style.color; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:outline-offset",
@@ -10847,7 +10855,7 @@
         "style.initial-values"
       ],
       "notes": "all 2 linked case(s) pass; all 2 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:outline-style",
@@ -10862,7 +10870,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:outline-width",
@@ -10878,7 +10886,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:overflow",
@@ -10901,7 +10909,7 @@
         "style.shorthands"
       ],
       "notes": "9 linked case(s), 9 passing in kweb runs; behaviours without a passing case: user-scrolling",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:overflow-anchor",
@@ -11101,7 +11109,7 @@
         "text.overflow-wrap.break-word"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:overflow-x",
@@ -11118,7 +11126,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:overflow-y",
@@ -11134,7 +11142,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:overlay",
@@ -11244,7 +11252,7 @@
         "style.shorthands"
       ],
       "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-block",
@@ -11272,7 +11280,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-block-start",
@@ -11287,7 +11295,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-bottom",
@@ -11302,7 +11310,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-inline",
@@ -11330,7 +11338,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-inline-start",
@@ -11345,7 +11353,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-left",
@@ -11360,7 +11368,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-right",
@@ -11375,7 +11383,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:padding-top",
@@ -11390,7 +11398,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:page",
@@ -11522,7 +11530,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:perspective-origin",
@@ -11537,7 +11545,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:place-content",
@@ -11554,7 +11562,7 @@
         "style.shorthands"
       ],
       "notes": "all 3 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:place-items",
@@ -11570,7 +11578,7 @@
         "style.shorthands"
       ],
       "notes": "all 2 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:place-self",
@@ -11585,7 +11593,7 @@
         "flex.place-self-shorthand"
       ],
       "notes": "all 1 linked case(s) pass; all 1 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:pointer-events",
@@ -11600,7 +11608,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:pointer-timeline",
@@ -11693,7 +11701,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:position-anchor",
@@ -11813,7 +11821,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:r",
@@ -11880,7 +11888,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:rest",
@@ -11934,7 +11942,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:rotate",
@@ -11950,7 +11958,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:row-gap",
@@ -11968,7 +11976,7 @@
         "style.initial-values"
       ],
       "notes": "all 4 linked case(s) pass; all 2 documented behaviour(s) covered",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:row-rule",
@@ -12412,7 +12420,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:scroll-axis-lock",
@@ -12440,7 +12448,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:scroll-initial-target",
@@ -13393,7 +13401,7 @@
         "text.white-space.tab-size"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:table-layout",
@@ -13408,7 +13416,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-align",
@@ -13431,7 +13439,7 @@
         "text.align.start"
       ],
       "notes": "9 linked case(s), 9 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-align-all",
@@ -13460,7 +13468,7 @@
         "text.align.last-center"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-anchor",
@@ -13566,7 +13574,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-decoration-color",
@@ -13581,7 +13589,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-decoration-inset",
@@ -13614,7 +13622,7 @@
         "text.decoration.underline"
       ],
       "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-decoration-skip",
@@ -13655,7 +13663,7 @@
         "text.decoration.skip-ink"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-decoration-skip-self",
@@ -13700,7 +13708,7 @@
         "text.decoration.style-wavy"
       ],
       "notes": "5 linked case(s), 5 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-decoration-thickness",
@@ -13717,7 +13725,7 @@
         "text.decoration.thickness-offset"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-emphasis",
@@ -13758,7 +13766,7 @@
         "text.emphasis.under"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-emphasis-skip",
@@ -13789,7 +13797,7 @@
         "text.emphasis.roomy"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-fit",
@@ -13835,7 +13843,7 @@
         "text.indent.percent"
       ],
       "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-justify",
@@ -13878,7 +13886,7 @@
         "text.overflow.ellipsis"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-rendering",
@@ -13908,7 +13916,7 @@
         "text.shadow.basic"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-size-adjust",
@@ -13967,7 +13975,7 @@
         "text.transform.uppercase"
       ],
       "notes": "6 linked case(s), 6 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-underline-offset",
@@ -13983,7 +13991,7 @@
         "text.decoration.thickness-offset"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-underline-position",
@@ -13998,7 +14006,7 @@
         "text.decoration.position-under"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-wrap",
@@ -14014,7 +14022,7 @@
         "text.wrap.nowrap"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-wrap-mode",
@@ -14029,7 +14037,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:text-wrap-style",
@@ -14200,7 +14208,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:touch-action",
@@ -14229,7 +14237,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transform-box",
@@ -14258,7 +14266,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transform-style",
@@ -14286,7 +14294,7 @@
         "style.shorthands"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transition-behavior",
@@ -14301,7 +14309,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transition-delay",
@@ -14316,7 +14324,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transition-duration",
@@ -14332,7 +14340,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transition-property",
@@ -14347,7 +14355,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:transition-timing-function",
@@ -14362,7 +14370,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:translate",
@@ -14377,7 +14385,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:trigger-scope",
@@ -14405,7 +14413,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:user-select",
@@ -14420,7 +14428,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:vector-effect",
@@ -14471,7 +14479,7 @@
         "style.initial-values"
       ],
       "notes": "24 linked case(s), 24 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:view-timeline",
@@ -14591,7 +14599,7 @@
         "style.initial-values"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; behaviours without a passing case: collapse",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:voice-balance",
@@ -14723,7 +14731,7 @@
         "text.white-space.trailing-hang"
       ],
       "notes": "14 linked case(s), 14 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:white-space-collapse",
@@ -14738,7 +14746,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:white-space-trim",
@@ -14792,7 +14800,7 @@
         "units.em-rem-percent-vw"
       ],
       "notes": "14 linked case(s), 14 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:will-change",
@@ -14807,7 +14815,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:window-drag",
@@ -14838,7 +14846,7 @@
         "text.word-break.normal"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:word-space-transform",
@@ -14868,7 +14876,7 @@
         "text.spacing.word"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:word-wrap",
@@ -14963,7 +14971,7 @@
         "style.initial-values"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:x",
@@ -15032,7 +15040,7 @@
         "style.initial-values"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; behaviours without a passing case: flex-grid-items",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "css:zoom",
@@ -15060,7 +15068,7 @@
         "ua.a"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:abbr",
@@ -15075,7 +15083,7 @@
         "ua.abbr"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:acronym",
@@ -15092,7 +15100,7 @@
         "ua.acronym"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:address",
@@ -15107,7 +15115,7 @@
         "ua.address"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:applet",
@@ -15124,7 +15132,7 @@
         "ua.applet"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:area",
@@ -15139,7 +15147,7 @@
         "ua.area"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:article",
@@ -15154,7 +15162,7 @@
         "ua.article"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:aside",
@@ -15169,7 +15177,7 @@
         "ua.aside"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:audio",
@@ -15199,7 +15207,7 @@
         "ua.b"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:base",
@@ -15214,7 +15222,7 @@
         "ua.base"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:basefont",
@@ -15231,7 +15239,7 @@
         "ua.basefont"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:bdi",
@@ -15246,7 +15254,7 @@
         "ua.bdi"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:bdo",
@@ -15261,7 +15269,7 @@
         "ua.bdo"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:bgsound",
@@ -15278,7 +15286,7 @@
         "ua.bgsound"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:big",
@@ -15295,7 +15303,7 @@
         "ua.big"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:blink",
@@ -15312,7 +15320,7 @@
         "ua.blink"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:blockquote",
@@ -15327,7 +15335,7 @@
         "ua.blockquote"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:body",
@@ -15342,7 +15350,7 @@
         "ua.body"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:br",
@@ -15358,7 +15366,7 @@
         "ua.br"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:button",
@@ -15374,7 +15382,7 @@
         "ua.button"
       ],
       "notes": "2 linked case(s), 1 passing in kweb runs; failing: selectors.input-types; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:canvas",
@@ -15389,7 +15397,7 @@
         "ua.canvas"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:caption",
@@ -15422,7 +15430,7 @@
         "ua.center"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:cite",
@@ -15437,7 +15445,7 @@
         "ua.cite"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:code",
@@ -15452,7 +15460,7 @@
         "ua.code"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:col",
@@ -15497,7 +15505,7 @@
         "ua.data"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:datalist",
@@ -15512,7 +15520,7 @@
         "ua.datalist"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:dd",
@@ -15527,7 +15535,7 @@
         "ua.dd"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:del",
@@ -15542,7 +15550,7 @@
         "ua.del"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:details",
@@ -15558,7 +15566,7 @@
         "ua.details"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:dfn",
@@ -15573,7 +15581,7 @@
         "ua.dfn"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:dialog",
@@ -15605,7 +15613,7 @@
         "ua.dir"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:div",
@@ -15680,7 +15688,7 @@
         "units.em-rem-percent-vw"
       ],
       "notes": "61 linked case(s), 61 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:dl",
@@ -15695,7 +15703,7 @@
         "ua.dl"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:dt",
@@ -15710,7 +15718,7 @@
         "ua.dt"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:em",
@@ -15726,7 +15734,7 @@
         "ua.em"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:embed",
@@ -15741,7 +15749,7 @@
         "ua.embed"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:fieldset",
@@ -15756,7 +15764,7 @@
         "ua.fieldset"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:figcaption",
@@ -15771,7 +15779,7 @@
         "ua.figcaption"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:figure",
@@ -15786,7 +15794,7 @@
         "ua.figure"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:font",
@@ -15803,7 +15811,7 @@
         "ua.font"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:footer",
@@ -15818,7 +15826,7 @@
         "ua.footer"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:form",
@@ -15833,7 +15841,7 @@
         "ua.form"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:frame",
@@ -15882,7 +15890,7 @@
         "ua.h1"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:h2",
@@ -15897,7 +15905,7 @@
         "ua.h2"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:h3",
@@ -15912,7 +15920,7 @@
         "ua.h3"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:h4",
@@ -15927,7 +15935,7 @@
         "ua.h4"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:h5",
@@ -15942,7 +15950,7 @@
         "ua.h5"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:h6",
@@ -15957,7 +15965,7 @@
         "ua.h6"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:head",
@@ -15972,7 +15980,7 @@
         "ua.head"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:header",
@@ -15987,7 +15995,7 @@
         "ua.header"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:hgroup",
@@ -16002,7 +16010,7 @@
         "ua.hgroup"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:hr",
@@ -16017,7 +16025,7 @@
         "ua.hr"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:html",
@@ -16032,7 +16040,7 @@
         "ua.html"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:i",
@@ -16047,7 +16055,7 @@
         "ua.i"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:iframe",
@@ -16062,7 +16070,7 @@
         "ua.iframe"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:img",
@@ -16077,7 +16085,7 @@
         "ua.img"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:input",
@@ -16108,7 +16116,7 @@
         "ua.ins"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:isindex",
@@ -16125,7 +16133,7 @@
         "ua.isindex"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:kbd",
@@ -16140,7 +16148,7 @@
         "ua.kbd"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:keygen",
@@ -16157,7 +16165,7 @@
         "ua.keygen"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:label",
@@ -16172,7 +16180,7 @@
         "ua.label"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:legend",
@@ -16203,7 +16211,7 @@
         "ua.li"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:link",
@@ -16218,7 +16226,7 @@
         "ua.link"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:listing",
@@ -16235,7 +16243,7 @@
         "ua.listing"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:main",
@@ -16250,7 +16258,7 @@
         "ua.main"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:map",
@@ -16265,7 +16273,7 @@
         "ua.map"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:mark",
@@ -16280,7 +16288,7 @@
         "ua.mark"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:marquee",
@@ -16312,7 +16320,7 @@
         "ua.menu"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:menuitem",
@@ -16329,7 +16337,7 @@
         "ua.menuitem"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:meta",
@@ -16344,7 +16352,7 @@
         "ua.meta"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:meter",
@@ -16376,7 +16384,7 @@
         "ua.multicol"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:nav",
@@ -16391,7 +16399,7 @@
         "ua.nav"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:nextid",
@@ -16408,7 +16416,7 @@
         "ua.nextid"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:nobr",
@@ -16425,7 +16433,7 @@
         "ua.nobr"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:noembed",
@@ -16442,7 +16450,7 @@
         "ua.noembed"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:noframes",
@@ -16459,7 +16467,7 @@
         "ua.noframes"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:noscript",
@@ -16474,7 +16482,7 @@
         "ua.noscript"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:object",
@@ -16505,7 +16513,7 @@
         "ua.ol"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:optgroup",
@@ -16520,7 +16528,7 @@
         "ua.optgroup"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:option",
@@ -16535,7 +16543,7 @@
         "ua.option"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:output",
@@ -16550,7 +16558,7 @@
         "ua.output"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:p",
@@ -16568,7 +16576,7 @@
         "ua.p"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:param",
@@ -16585,7 +16593,7 @@
         "ua.param"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:picture",
@@ -16600,7 +16608,7 @@
         "ua.picture"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:plaintext",
@@ -16617,7 +16625,7 @@
         "ua.plaintext"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:pre",
@@ -16632,7 +16640,7 @@
         "ua.pre"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:progress",
@@ -16663,7 +16671,7 @@
         "ua.q"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:rb",
@@ -16680,7 +16688,7 @@
         "ua.rb"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:rp",
@@ -16695,7 +16703,7 @@
         "ua.rp"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:rt",
@@ -16727,7 +16735,7 @@
         "ua.rtc"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:ruby",
@@ -16742,7 +16750,7 @@
         "ua.ruby"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:s",
@@ -16757,7 +16765,7 @@
         "ua.s"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:samp",
@@ -16772,7 +16780,7 @@
         "ua.samp"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:script",
@@ -16787,7 +16795,7 @@
         "ua.script"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:search",
@@ -16802,7 +16810,7 @@
         "ua.search"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:section",
@@ -16817,7 +16825,7 @@
         "ua.section"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:select",
@@ -16848,7 +16856,7 @@
         "ua.selectedcontent"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:slot",
@@ -16863,7 +16871,7 @@
         "ua.slot"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:small",
@@ -16878,7 +16886,7 @@
         "ua.small"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:source",
@@ -16910,7 +16918,7 @@
         "ua.spacer"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:span",
@@ -16928,7 +16936,7 @@
         "ua.span"
       ],
       "notes": "4 linked case(s), 4 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:strike",
@@ -16945,7 +16953,7 @@
         "ua.strike"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:strong",
@@ -16961,7 +16969,7 @@
         "ua.strong"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:style",
@@ -16976,7 +16984,7 @@
         "ua.style"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:sub",
@@ -16993,7 +17001,7 @@
         "ua.sub"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:summary",
@@ -17009,7 +17017,7 @@
         "ua.summary"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:sup",
@@ -17026,7 +17034,7 @@
         "ua.sup"
       ],
       "notes": "3 linked case(s), 3 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:table",
@@ -17086,7 +17094,7 @@
         "ua.template"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:textarea",
@@ -17162,7 +17170,7 @@
         "ua.time"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:title",
@@ -17177,7 +17185,7 @@
         "ua.title"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:tr",
@@ -17224,7 +17232,7 @@
         "ua.tt"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:u",
@@ -17239,7 +17247,7 @@
         "ua.u"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:ul",
@@ -17255,7 +17263,7 @@
         "ua.ul"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:var",
@@ -17270,7 +17278,7 @@
         "ua.var"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:video",
@@ -17301,7 +17309,7 @@
         "ua.wbr"
       ],
       "notes": "2 linked case(s), 2 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     },
     {
       "id": "html:xmp",
@@ -17318,7 +17326,7 @@
         "ua.xmp"
       ],
       "notes": "1 linked case(s), 1 passing in kweb runs; no documented behaviour list in behaviours.json, so the feature cannot be supported yet",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2026-12-30"
     }
   ]
 }
