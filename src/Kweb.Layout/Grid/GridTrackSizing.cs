@@ -264,10 +264,10 @@ internal sealed class TrackSizer(List<Track> tracks, double[] gaps, List<SizingI
         List<SizingItem> flexItems = items.Where(CrossesFlex).ToList();
         if (flexItems.Count > 0)
         {
-            Distribute(flexItems, x => UnderContentConstraint ? Limited(x, x.MinContent) : x.Minimum, true, t => t.IsFlex, null, weighted: true);
+            Distribute(flexItems, x => UnderContentConstraint ? Limited(x, x.MinContent) : x.Minimum, true, t => t.IsFlex && t.HasIntrinsicMin, null, weighted: true);
             if (mode == SizingMode.MaxContent)
             {
-                Distribute(flexItems, x => Limited(x, x.MaxContent), true, t => t.IsFlex, null, weighted: true);
+                Distribute(flexItems, x => Limited(x, x.MaxContent), true, t => t.IsFlex && t.MinKind is BreadthKind.Auto or BreadthKind.MaxContent, null, weighted: true);
             }
 
             FloorLimits();

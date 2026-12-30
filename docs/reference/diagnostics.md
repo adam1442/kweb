@@ -123,3 +123,12 @@ formatted with the invariant culture.
 | `KWEB3001` | duplicate element id | [SPEC §7](../SPEC.md) (typed element access), implemented by the compiler prompt |
 
 New ids are added to this table in the same change that introduces their descriptor.
+
+## Layout diagnostics (grid)
+
+Layout diagnostics are plain strings in `LayoutTree.Diagnostics`.
+
+| Id | Title | Meaning |
+|---|---|---|
+| `KWEB2310` | `subgrid-not-supported` | `grid-template-columns | rows: subgrid` was used; it behaves as `none`. |
+| `KWEB2311` | `masonry-not-supported` | `grid-template-columns | rows: masonry` was used; it behaves as `none`. |

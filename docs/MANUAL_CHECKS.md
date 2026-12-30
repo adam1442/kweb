@@ -111,3 +111,16 @@ None of these was run: no browser is available in the sandbox and there is no Ch
       different widths and side margins (see `tests/conformance/cases/flex/baseline-column-margins-*.case.html`): compare kweb and
       Chrome (also with `direction: rtl` and `flex-wrap: wrap-reverse`); the border boxes must start (end) at the same x.
 
+## Grid (prompt 12)
+
+- [ ] **Look of the grid cases.** Run the runner on `tests/conformance/cases/grid` and view the PNGs next to Chrome: colours, item
+      edges, gaps and the text baselines of `baseline-*` must coincide.
+- [ ] **Windows.** Repeat the Chromium capture on Windows and compare the `grid.*` results (text cases depend on the bundled
+      fonts only).
+- [ ] **Live resize.** Host a `KwebView` with `grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))` and resize the
+      window: the number of columns must change without flicker or stale geometry.
+- [ ] **Scrolling grid items.** In a grid with `overflow: auto` items and a `1fr` row, scroll with wheel and touch: the items
+      scroll, not the container.
+- [ ] **Subgrid diagnostic.** Open a page using `grid-template-columns: subgrid` in the previewer: the layout differs from Chrome
+      (known gap) and `KWEB2310` is listed.
+
